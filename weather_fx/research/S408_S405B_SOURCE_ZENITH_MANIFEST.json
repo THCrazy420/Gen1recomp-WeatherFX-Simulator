@@ -1,0 +1,164 @@
+{
+  "checkpoint": "S408",
+  "parent": "S407 / 8.5.7-dev.282",
+  "source": "S405b immutable exact 3D R16F Field8",
+  "optical_integrator": "S337 exact 3D upward vertical density, not screen-space",
+  "source_uv": "wxS288RegisteredUVW same as S407 camera density, directional light and S408 zenith",
+  "safety": "S404 matched directional source/light must pass before S408 zenith profile allowed",
+  "hardware_timing_and_visual_acceptance": false,
+  "original_source_modified": false,
+  "frames": [
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_048.r16f",
+      "density_sha256": "bbaf7018c1e3a6f3fa491dc65259f60d0f80f0f56ac445ff99fc45538dd76a29",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_048.r16f",
+      "zenith_sha256": "89b2bc6b336fcdc7a41b2c98b8fd0c3a4a5d749e0da970204f16f900c6c8fc4d",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.703125,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_072.r16f",
+      "density_sha256": "0ea2e6121e5179bd5d4789e623244468fe59c7880af656705b1d72c9c5bce56c",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_072.r16f",
+      "zenith_sha256": "933893d79ad37e165f19e576de5b5013406f7bd604ac891f9bb3da87509e1b02",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.7890625,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_096.r16f",
+      "density_sha256": "fe08f006c5839ac75539727b8842def9cb8f5d81f0b15d75ff54cc8d4649f596",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_096.r16f",
+      "zenith_sha256": "bb7e11390b4b8f8a532f9afce74fc8b4754dffc7cd13d214757c71858609d9db",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.8203125,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_120.r16f",
+      "density_sha256": "fa01c442975a2407b66c498d80fd4dbc071a0a1b14511c95c60598ea9fce3656",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_120.r16f",
+      "zenith_sha256": "dde1ddec597c8e56a07a58eb71affd89c70a3dc488c3c0cad0580df0db3e9b3e",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.90625,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_144.r16f",
+      "density_sha256": "ba90b7bc2608f44b6569de9835f11fe612ff6071483e7b0cd485bf3e04260c7d",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_144.r16f",
+      "zenith_sha256": "208e5826a0dd9c4eb60a6dfb63f75e8c94d1130ae12351ccb9c7c53f9b9bb48a",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 13.0,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_168.r16f",
+      "density_sha256": "f75dc0890a034124193e775345458ca2a44b7eaf64826381e8cd51362193a31f",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_168.r16f",
+      "zenith_sha256": "53fe5a7ef13a86bd25da42375ae60e2b26b4b3cbc60b7346d8a28f9178922627",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.8828125,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_192.r16f",
+      "density_sha256": "fe90d07f1c16740ae96e5701ec3f2623c89189d149aca5294ce73e9195557b79",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_192.r16f",
+      "zenith_sha256": "396fe276b16d1d2dcffa075ef8215d392c144cda062839b3619f14811f9d1975",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 12.8359375,
+      "bytes": 147456
+    },
+    {
+      "density": "assets/front_cb_s405b_fuller_towers/field_8/frame_216.r16f",
+      "density_sha256": "9f582b43ad8ec07e57383f10228eaf020329f59f9a72d95740a9d5322eb62a44",
+      "zenith": "assets/front_s337_zenith_private/s405b/field_8/frame_216.r16f",
+      "zenith_sha256": "ecc0e87ee7fdf57099f721dee69b1be5da0329ab30bdf77ffa991cf5e34b9c8a",
+      "density_shape": [
+        24,
+        96,
+        128
+      ],
+      "light_shape": [
+        24,
+        48,
+        64
+      ],
+      "top_density_above": 0.0,
+      "max_vertical_density_column": 13.1640625,
+      "bytes": 147456
+    }
+  ]
+}

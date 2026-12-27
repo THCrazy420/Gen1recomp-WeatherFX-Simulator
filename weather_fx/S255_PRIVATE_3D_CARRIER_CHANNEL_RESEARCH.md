@@ -1,0 +1,17 @@
+# S255 / 8.5.7-dev.153 — actual source-carrier 3-D dry-air channels
+
+**CODED + NATIVE-TESTED PRIVATE RESEARCH. ART NOT APPROVED. OFF BY DEFAULT.** Protected preferred S244 / dev.142, parent S254 / dev.152, public 8.5.6, VDB originals and cirrus recovery are untouched.
+
+## Research and implementation
+S254 showed that carving the real cloud source can change altocumulus but height-only gaps barely affected stratocumulus. The original `diff = smoothstep(...)` saturates at high coverage, leaving broad linked gray sheets. S255 changes the topology of existing **actual source density** for Sc/Ac only: a correlated three-dimensional dry-air corridor is calculated from the very same advected macro, cellular, XZ, XY and YZ fields used by the cloud carrier. The shader subtracts density from lower/mid-volume (not upper connected mass) AFTER constructing the source `rho`, before both the view and sunward probes. No new random atlas, camera-anchored cards, added volume footprint, ray samples, light/opacity boost or new cloud owner.
+
+`CinematicAtmos._S255CarrierVoidsManualTrial` = 0 (normal, **default**), 1 (restrained), 2 (deep). This is a private manual QA switch, not a user setting. Must set S254 and S250 trials to OFF when attributing S255. Requires active opt-in native-source path. Its OFF state leaves the previous cloud image unchanged.
+
+## Actual tests and limits
+- Real original Gen1Recomp **0.3.20** launched **Pokémon Yellow BA 1.11.0** and **Pokémon Crystal BA 2.1.2** in disposable copies of protected QA profiles; each completed 11 genuine unedited in-game captures, yielding 22 original PNGs archived **outside** the installer in the S255 QA ZIP. Advanced/GBA palette and FPV/voxel pipeline. For Sc: front A/off, B/level1, C/level2, D/off-restored; second side/underside E/off, F/deep, G/off-restored. For Ac: front A/B/C/D. All at 32 view ray steps.
+- Both game process exit codes 0 and driver completion markers; complete genuine original source logs retained. Original 3-D native shader compiled with `WX_S16_SOURCE_VOLUME=1` in extracted host LÖVE 11.5. LÖVE graphics 29/29 reconstruction-state checks passed. No assertion of other optional shader/fallback configurations.
+- Measured comparison of frame A vs C across rows 50–574 at 1024×768: Yellow Sc ~36.5% pixels changed by >5 average RGB values; Crystal Sc ~61.0%. Restored A vs D returns within ~0.32 and ~0.08 average RGB levels, respectively. These indicate actual pixel ownership, **NOT** AAA quality or a frozen-time A/B, since changing live owner region count and cloud evolution may contribute.
+- Qualitative veto: clouds continue to appear diffuse, repetitive, connected sheets and some unnatural rounded/straight valleys; S255 is not aesthetically good enough for user release or art promotion. Do not claim S255 is the preferred visual baseline. Software Mesa llvmpipe ~1–2fps is NOT hardware/performance acceptance.
+
+## What remains
+Do deeper AAA shape/morphology architecture research instead of repeated noise/opacity/strength tweaks; create genuinely separated, authored sub-lobe/cavity and open sky topology consistent with WMO family anatomy, registered at the real source and persistent world owners. Conduct frozen-state paired native 32/128 Original/35°/FPV/low/high/edge-on and sunset/storm/family/performance A/B before art promotion or user visual review. Separately qualify S253 cloud-only spatial reconstruction and safe temporal history. Preserve all original S190/191 cirrus and 10 VDB masters, protected S244/S254, native captures and hashes.

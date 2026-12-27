@@ -1,0 +1,7 @@
+# Seasonal petals in the first-person storm view
+
+S556 isolated a small pink rectangle over Olivine's roofs. It stayed visible without the organized cloud, its precipitation shaft, the near particles or the companion's voxel meshes. In the native Yellow harbor control, disabling only the existing seasonal petals removed a similar solid 16 × 7 pixel rectangle. Restoring that particle reproduced the original pixels.
+
+Each S557 petal has a rounded, tapered outline and a slight central fold. The surface rotates in the world as it drifts. Its original weather eligibility, seed, lane, center, lifetime and count still come from LivingWorld. The same color is visible across the narrow rim and brighter center. A close pass fades smoothly within 14 game units of the eye. Turning the camera leaves the world geometry fixed. The change applies wherever the existing LivingWorld seasonal petals render. Cloud density, celestial lighting and precipitation optics use the S556 implementation.
+
+The frozen Yellow daylight control recorded natural petal strength 0.1874. Six colored pixels in the same location remained visible when the new petal replaced the original. The native QA includes the zero-petal control and restoration, the Crystal core comparison, and captures of the complete integrated build. The host LuaJIT mesh test checks the active and disabled states, two camera headings, near-eye fading, a moving frame, and the extent of 24 simultaneous petals.

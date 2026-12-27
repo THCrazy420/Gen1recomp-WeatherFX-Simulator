@@ -1,0 +1,7 @@
+# S462 private world-owner source residency test — OFF by default
+
+Research: WMO International Cloud Atlas ten genera and cirrus profile; Guerrilla SIGGRAPH 2015/2017 Nubis regional coverage and volume ray sampling. The S459-S461 native source-to-pixel evidence shows world AABB rays can hit mostly empty source; S461's Yellow fallback appears in upward and side views, not the original shallow view. Previous two-owner native tests prewarmed only the two nearest world regions, even when those are not in frame.
+
+Changes only CloudResidencyScheduler439.lua and its CinematicAtmos opt-in routing, plus manifest and this README. `_S462WorldOwnerViewPrewarmTrial=false` is exact S461 selection. When true and a valid camera focus exists, the GPU residency scheduler conservatively prioritizes existing persistent 3D owner AABBs in a broad view guard; out-of-view regions retain a fallback priority, no source geometry moves, no new owners, no screen texture/cards, no camera-following. Other nine genera also may be prioritised if expressly enabled; ALL family geometry/render source unchanged. This is a renderer scheduling experiment, not a cloud art fix, and a two-owner toy QA could be misleading. Native controlled fixed-angle A/B/A, multiple camera poses, 128+ GPU qualification, lifecycle and storm anatomy remain necessary.
+
+OFF path must preserve the exact previous nearest order and world IDs. Do not publish or enable by default until a visually meaningful matched Yellow/Crystal proof and no popping are established. S461 is the protected immediate rollback.

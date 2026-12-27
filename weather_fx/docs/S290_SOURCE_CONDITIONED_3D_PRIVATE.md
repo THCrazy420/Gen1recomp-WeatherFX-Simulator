@@ -1,0 +1,9 @@
+# S290 / 8.5.7-dev.180 — Source-conditioned 3D parent, PRIVATE NOT ART APPROVED
+
+New R16F source-owned FULL 3D reconstructed material for Fields 2, 6, 8, all 23 historical animation frames. Source physical IDs and matching A/B animation pair remain unchanged. The input source, source components and field dimensions are verified by `research/build_s290_source_conditioned.py` and `research/s290_source_geometry_oracle.json`.
+
+The generated material deliberately adds connected mesoscale finite 3D condensate SUPPORT around original source occupancy, plus source-dependent grounded convective masses; preserves >99% of original positive source voxels, original negative-space gaps (over 81% total voxels clear even at Field8 mature), and follows each independent source rather than using one cloned cloud shape. It is an independently authored starting approximation of fluid growth, NOT a faithful reproduction of Guerrilla's unpublished Aero solver. There are no new camera-facing alpha sprites or screen-space effects. The original R16F voxel arrays in assets/front_cb_vdb are entirely untouched.
+
+The existing shader's same-world coordinate, rotation, shear, time, sun and ordered extinction path is reused without new sampler slots. SourceConditioningS290.lua loads new material ONLY on private opt-in, bounded GPU residency; default `CinematicAtmos._S290SourceConditionedTrial=false`. For any field not 2/6/8 or missing derived texture, exact original source is retained. Requires `CinematicAtmos._S289SourceRecoveryMode=2`, source-qualified StormCell, and actual 3D Fronts. Sky, 2D/3D weather, golden saves and precipitation unchanged.
+
+This does NOT yet implement full Nubis3 four-channel detail, signed distance ray skip, cached sunlight, or full physical simulation. User must view actual native A/B and decide if the shape improves. A numeric connectivity pass is not an artistic pass.

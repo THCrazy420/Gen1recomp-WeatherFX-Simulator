@@ -1,0 +1,39 @@
+{
+  "parent": "WEATHER_FX_8.5.7-dev.195_S305_PRIVATE_EDITABLE_ATLAS_128_NO_ROM.zip",
+  "parent_sha256": "ee3e23b6acab998d185f58da323533d65b9408bbef5f817dce93d601ffd930de",
+  "parent_file_count": 739,
+  "preserved_parent_files": 737,
+  "changed_parent_files": [
+    "weather_fx/lib/voxel_atmos/CinematicAtmos.lua",
+    "weather_fx/manifest.json"
+  ],
+  "original_VDB_frames_byte_identical": 71,
+  "all_preexisting_derived_frames_byte_identical": 212,
+  "new_banks_sha256": {
+    "s306": {
+      "frame_048.r16f": "386a352f3a4cb1130f6010eecba057cb9a0939f9161605a5803a197569885735",
+      "frame_072.r16f": "307560f907da245e8e9974afac463a4138f4605bfd2d2253464b4d9422d8b05d",
+      "frame_096.r16f": "24974e8afa240caec70bd64f97e550316fca0e4d0c4ce068709e50896e9d4e47",
+      "frame_120.r16f": "c8f6b31e744ac73f6d7a6f210a7679d26b5e961e01de966db7d8774b1492e24e",
+      "frame_144.r16f": "9b8dd05d4d2dba248f351fcd772faf254f60dbd7d3f4b69f5ce26ebb03005ec5",
+      "frame_168.r16f": "38ce1cecb48d5af85f3898f85b385a57d7025c11ae93e2e7f0665d13592d8a81",
+      "frame_192.r16f": "da243460ef9d7eef00710fd64de7bcc1321c597102a27065785f45c8268656a7",
+      "frame_216.r16f": "a375ba7be4bfcad7de847e93a01d0919bd34ed1ffff17b4e0038795448bcbe20"
+    },
+    "s307": {
+      "frame_048.r16f": "421bec9c15adb910203b67c1f1edfe34a5502224ad6aa1f9cec59f0adefd382b",
+      "frame_072.r16f": "822606a91bd2d9d002cea9da7587a3bbabac71da419468d4fd9ba50d4271d5fc",
+      "frame_096.r16f": "fa5c239926195107d8f87cc5b664be28e9fc89365287098ddf02ba9fc91a7708",
+      "frame_120.r16f": "d9133cad30c803c33891f93d146786a2da05199a084ee0f75e341cfcaf91fb7b",
+      "frame_144.r16f": "0570cd3871260045abb4901de7683d747d606f32c51a851ec8ffb8a1f3ed3852",
+      "frame_168.r16f": "bfff3c9bfdd1ec7111b3efcfc011f219eb107b1e2e5962ec60c961c42ba21f02",
+      "frame_192.r16f": "50a3c469b5cc029b8e4b5ab52f153c19b9e92242f2cd75916ba9288accc5d82e",
+      "frame_216.r16f": "107797125ac7699f252619aebc792c58727a13ded662cc2c2c2342d6746f30ae"
+    }
+  },
+  "total_source_file_count": 763,
+  "coded_version": "8.5.7-dev.197",
+  "private_by_default": true,
+  "native_hardware_performance_qualified": false,
+  "visual_approval": false
+}

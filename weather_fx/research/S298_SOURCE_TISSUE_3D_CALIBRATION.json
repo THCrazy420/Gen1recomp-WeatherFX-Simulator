@@ -1,0 +1,344 @@
+{
+  "method": "fixed per-field/per-altitude-band optical material normalization: native 70th percentile / extra source-conditioned material 70th percentile, stable between frames; no post alpha/contrast; not measured meteorology",
+  "mature_frames": {
+    "2": [
+      168,
+      190
+    ],
+    "6": [
+      180,
+      210,
+      240
+    ],
+    "8": [
+      168,
+      192,
+      216
+    ]
+  },
+  "bands": {
+    "2": [
+      {
+        "z_lo": 4,
+        "z_hi": 12,
+        "reference_p70": 0.18115234375,
+        "new_material_p70": 0.0,
+        "calibration_factor": 1.0
+      },
+      {
+        "z_lo": 12,
+        "z_hi": 17,
+        "reference_p70": 0.15152586996555328,
+        "new_material_p70": 0.0,
+        "calibration_factor": 1.0
+      },
+      {
+        "z_lo": 17,
+        "z_hi": 20,
+        "reference_p70": 0.17723388224840164,
+        "new_material_p70": 0.0,
+        "calibration_factor": 1.0
+      },
+      {
+        "z_lo": 20,
+        "z_hi": 23,
+        "reference_p70": 0.15368042141199112,
+        "new_material_p70": 0.0,
+        "calibration_factor": 1.0
+      }
+    ],
+    "6": [
+      {
+        "z_lo": 4,
+        "z_hi": 12,
+        "reference_p70": 0.1668701171875,
+        "new_material_p70": 0.012224577367305756,
+        "calibration_factor": 4.2
+      },
+      {
+        "z_lo": 12,
+        "z_hi": 17,
+        "reference_p70": 0.09238281100988388,
+        "new_material_p70": 0.01297149807214737,
+        "calibration_factor": 4.2
+      },
+      {
+        "z_lo": 17,
+        "z_hi": 20,
+        "reference_p70": 0.05393066257238388,
+        "new_material_p70": 0.0121917724609375,
+        "calibration_factor": 4.2
+      },
+      {
+        "z_lo": 20,
+        "z_hi": 23,
+        "reference_p70": 0.0,
+        "new_material_p70": 0.00512008648365736,
+        "calibration_factor": 1.0
+      }
+    ],
+    "8": [
+      {
+        "z_lo": 4,
+        "z_hi": 12,
+        "reference_p70": 0.17955315113067627,
+        "new_material_p70": 0.04443359375,
+        "calibration_factor": 4.04093245621566
+      },
+      {
+        "z_lo": 12,
+        "z_hi": 17,
+        "reference_p70": 0.161376953125,
+        "new_material_p70": 0.036346435546875,
+        "calibration_factor": 4.439966414777498
+      },
+      {
+        "z_lo": 17,
+        "z_hi": 20,
+        "reference_p70": 0.1318359375,
+        "new_material_p70": 0.0264739990234375,
+        "calibration_factor": 4.979827089337176
+      },
+      {
+        "z_lo": 20,
+        "z_hi": 23,
+        "reference_p70": 0.14002075046300888,
+        "new_material_p70": 0.02050475776195526,
+        "calibration_factor": 5.75
+      }
+    ]
+  },
+  "frame_stats": [
+    {
+      "field": 2,
+      "frame": 24,
+      "sha256": "9d20076706f2149af08123186cdcacb54415c046832d157f7abcdaaedeab4b65",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 1566,
+      "max_density": 0.363525390625
+    },
+    {
+      "field": 2,
+      "frame": 48,
+      "sha256": "0f0f1e1ebf53deabc2d6b7274482955f3d95b4c66c0acbed69d5353519103442",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 7450,
+      "max_density": 0.40234375
+    },
+    {
+      "field": 2,
+      "frame": 72,
+      "sha256": "f2f32eef62a467f35c55280ccf648242b1f280d64710d4bfe7335758c4e6e636",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 13590,
+      "max_density": 0.42822265625
+    },
+    {
+      "field": 2,
+      "frame": 96,
+      "sha256": "7750cfe888ad5b22d2545bc48c3523f3e2c923dcedf5b113357307528c9b1df0",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 19676,
+      "max_density": 0.43017578125
+    },
+    {
+      "field": 2,
+      "frame": 120,
+      "sha256": "8a8012cfc5f5d1469c235522e4816602fcaf47d65dadaeebebc382f712e4ada8",
+      "upper_new_integrated_density": 1.4010719060897827,
+      "upper_prev_integrated_density": 1.4010719060897827,
+      "upper_added_optical_material_factor": 1.0,
+      "new_voxels_above_0p01": 25989,
+      "max_density": 0.43017578125
+    },
+    {
+      "field": 2,
+      "frame": 144,
+      "sha256": "f2929427d0c9f5213e04436c22f8ada38b3a71c6ed5cb9b0ee04555dc7b8a6a7",
+      "upper_new_integrated_density": 52.18389129638672,
+      "upper_prev_integrated_density": 52.18389129638672,
+      "upper_added_optical_material_factor": 1.0,
+      "new_voxels_above_0p01": 31646,
+      "max_density": 0.43017578125
+    },
+    {
+      "field": 2,
+      "frame": 168,
+      "sha256": "a3981aa5cc9dc22f38c652a5730708d2400927e2530fb24879d749fad1e7dd19",
+      "upper_new_integrated_density": 200.80531311035156,
+      "upper_prev_integrated_density": 200.80531311035156,
+      "upper_added_optical_material_factor": 1.0,
+      "new_voxels_above_0p01": 36741,
+      "max_density": 0.43017578125
+    },
+    {
+      "field": 2,
+      "frame": 190,
+      "sha256": "118f6b6304f0bdbe6a39a76be2fe876a0f817ce95e31a085a417b620c25003d8",
+      "upper_new_integrated_density": 338.4068603515625,
+      "upper_prev_integrated_density": 338.4068603515625,
+      "upper_added_optical_material_factor": 1.0,
+      "new_voxels_above_0p01": 40455,
+      "max_density": 0.43017578125
+    },
+    {
+      "field": 6,
+      "frame": 60,
+      "sha256": "92c512265be7aea6a3cf25ea20bd29cb22e033fdbc11a21d0cb46d793add70c2",
+      "upper_new_integrated_density": 81.74925231933594,
+      "upper_prev_integrated_density": 19.806926727294922,
+      "upper_added_optical_material_factor": 4.1273064613342285,
+      "new_voxels_above_0p01": 48677,
+      "max_density": 0.8408203125
+    },
+    {
+      "field": 6,
+      "frame": 90,
+      "sha256": "980f9e61a0b60388a3fc16b5b7471055505fbac5fba98a50b44fb84a9b73ff2b",
+      "upper_new_integrated_density": 137.13966369628906,
+      "upper_prev_integrated_density": 33.00526809692383,
+      "upper_added_optical_material_factor": 4.155084133148193,
+      "new_voxels_above_0p01": 62531,
+      "max_density": 0.67724609375
+    },
+    {
+      "field": 6,
+      "frame": 120,
+      "sha256": "8e556f73bd4c389bed94bf1ab35c8fc5d240fcca882016efd78b91c6b233a61c",
+      "upper_new_integrated_density": 152.26895141601562,
+      "upper_prev_integrated_density": 45.644622802734375,
+      "upper_added_optical_material_factor": 3.3359668254852295,
+      "new_voxels_above_0p01": 67713,
+      "max_density": 0.8330078125
+    },
+    {
+      "field": 6,
+      "frame": 150,
+      "sha256": "f27cc51888d5d17930d4029d6f107921c1ca1157d062767c6989e0a1387c8084",
+      "upper_new_integrated_density": 203.7024383544922,
+      "upper_prev_integrated_density": 52.99029541015625,
+      "upper_added_optical_material_factor": 3.8441460132598877,
+      "new_voxels_above_0p01": 74090,
+      "max_density": 0.888671875
+    },
+    {
+      "field": 6,
+      "frame": 180,
+      "sha256": "d5738866ab694450138941b0db1eaba75e13f7850ae90c7ca7533269db60cf90",
+      "upper_new_integrated_density": 227.19158935546875,
+      "upper_prev_integrated_density": 61.62401580810547,
+      "upper_added_optical_material_factor": 3.6867377758026123,
+      "new_voxels_above_0p01": 73806,
+      "max_density": 0.87744140625
+    },
+    {
+      "field": 6,
+      "frame": 210,
+      "sha256": "ac84ae175575a9d3e3964434b5a5d5b3adadb50c0fe555cd43531f4eacab068a",
+      "upper_new_integrated_density": 264.3184814453125,
+      "upper_prev_integrated_density": 70.1526107788086,
+      "upper_added_optical_material_factor": 3.767764091491699,
+      "new_voxels_above_0p01": 75087,
+      "max_density": 0.85546875
+    },
+    {
+      "field": 6,
+      "frame": 240,
+      "sha256": "5744c023b4a99f9ff9609e1d678f3585eea864ea9179b56b2e7058160770ecc3",
+      "upper_new_integrated_density": 270.96881103515625,
+      "upper_prev_integrated_density": 74.52301788330078,
+      "upper_added_optical_material_factor": 3.6360418796539307,
+      "new_voxels_above_0p01": 75554,
+      "max_density": 0.73486328125
+    },
+    {
+      "field": 8,
+      "frame": 48,
+      "sha256": "458e01d47a3d254b35fa51b4e76402e581c8d7d4f7f4041294484fc146fbd6a9",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 13826,
+      "max_density": 0.8125
+    },
+    {
+      "field": 8,
+      "frame": 72,
+      "sha256": "0217415fc127a293ff9415bbf1ebcfd0532e7aec90a223471d3100403ed56c70",
+      "upper_new_integrated_density": 0.0,
+      "upper_prev_integrated_density": 0.0,
+      "upper_added_optical_material_factor": 0.0,
+      "new_voxels_above_0p01": 27298,
+      "max_density": 0.9300000071525574
+    },
+    {
+      "field": 8,
+      "frame": 96,
+      "sha256": "0f82050e161474cbe3c4536c1f1e01734712029cf02c03fade3bd63b0569b5c0",
+      "upper_new_integrated_density": 4.959007740020752,
+      "upper_prev_integrated_density": 0.9251205921173096,
+      "upper_added_optical_material_factor": 5.360390663146973,
+      "new_voxels_above_0p01": 38813,
+      "max_density": 0.9300000071525574
+    },
+    {
+      "field": 8,
+      "frame": 120,
+      "sha256": "247018c05258f96ec937a33c9c5f329a37bb359d60981f5e925aca783396d0a3",
+      "upper_new_integrated_density": 268.3569641113281,
+      "upper_prev_integrated_density": 50.210418701171875,
+      "upper_added_optical_material_factor": 5.34464693069458,
+      "new_voxels_above_0p01": 54767,
+      "max_density": 0.85009765625
+    },
+    {
+      "field": 8,
+      "frame": 144,
+      "sha256": "2a0eb74dd9500fca81006f84676f0e8b0ae4bd67a97049a289a40c97bb377064",
+      "upper_new_integrated_density": 753.84814453125,
+      "upper_prev_integrated_density": 148.32138061523438,
+      "upper_added_optical_material_factor": 5.082531929016113,
+      "new_voxels_above_0p01": 67037,
+      "max_density": 0.8428035378456116
+    },
+    {
+      "field": 8,
+      "frame": 168,
+      "sha256": "bebc1e499e75063c31623c96eb75efdf2545d40be416d558d35b8e711c831260",
+      "upper_new_integrated_density": 1487.8675537109375,
+      "upper_prev_integrated_density": 322.3419189453125,
+      "upper_added_optical_material_factor": 4.615805149078369,
+      "new_voxels_above_0p01": 76285,
+      "max_density": 0.9300000071525574
+    },
+    {
+      "field": 8,
+      "frame": 192,
+      "sha256": "15f87ed9e23cf00e7333819ff8ce4d3b85cdd712ef03d5b8c64aa340a3a9982a",
+      "upper_new_integrated_density": 2009.9501953125,
+      "upper_prev_integrated_density": 499.6031188964844,
+      "upper_added_optical_material_factor": 4.0230937004089355,
+      "new_voxels_above_0p01": 81430,
+      "max_density": 0.9300000071525574
+    },
+    {
+      "field": 8,
+      "frame": 216,
+      "sha256": "1d95393761f2b65dc499a63817eb1d6012f380d9a9cf0951ad7e1395334bc8a8",
+      "upper_new_integrated_density": 2406.774169921875,
+      "upper_prev_integrated_density": 664.4212036132812,
+      "upper_added_optical_material_factor": 3.6223621368408203,
+      "new_voxels_above_0p01": 85477,
+      "max_density": 0.9300000071525574
+    }
+  ],
+  "AAA_visual_approved": false
+}

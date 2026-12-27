@@ -1,0 +1,72 @@
+{
+  "coded_checkpoint": "S321 / 8.5.7-dev.211",
+  "test_result": "PASS",
+  "native_render_validation": "not performed for this checkpoint",
+  "physical_GPU_performance": "not evaluated",
+  "visual_approval": false,
+  "art_release": false,
+  "checks": {
+    "protected_baseline": {
+      "all_S315_original_files_still_present": 853,
+      "exactly_unchanged_S315_files": 850,
+      "intentionally_changed_files": [
+        "CHANGELOG.md",
+        "lib/voxel_atmos/CinematicAtmos.lua",
+        "manifest.json"
+      ]
+    },
+    "s316": {
+      "n_frames": 8,
+      "orig_upper_slices_exact": 24,
+      "min_lower_connected_fraction": 0.9999286
+    },
+    "s318": {
+      "n_frames": 7,
+      "original_unaudited_sources_changed": 0,
+      "min_rooted_fraction": 0.997463
+    },
+    "s321": {
+      "original_families_preserved": 10,
+      "original_volumes_preserved": 71,
+      "warnings": {
+        "2": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "3": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "4": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "6": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "8": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "9": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "10": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "11": [
+          "source islands / disconnected systems; confirm intended multi-cell design"
+        ],
+        "12": [
+          "source islands / disconnected systems; confirm intended multi-cell design",
+          "nearly empty authored frame; ensure valid time interpolation"
+        ]
+      }
+    },
+    "isolation": {
+      "all_four_new_trials_off_by_default": true,
+      "no_ROM_or_save_files": true,
+      "original_public_release_untouched": true
+    },
+    "executed_tests": {
+      "s317_numerical_random_cases": 15000,
+      "s320_camera_cache_and_source_lru_lua_test": "passed"
+    }
+  }
+}

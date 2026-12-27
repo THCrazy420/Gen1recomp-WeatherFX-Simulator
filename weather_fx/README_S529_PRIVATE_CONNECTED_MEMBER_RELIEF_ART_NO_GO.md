@@ -1,0 +1,11 @@
+# Weather FX S529 / 8.5.7-dev.399 — private, ART NO-GO
+
+Experiment: a **world-space, 3D member-saddle lower-deck relief adjustment** in the genuine existing Stratocumulus mode-5 shader. S528 found the S524 member density was weak at its *insertion point*, not lost primarily to later opacity stages. S529 does not indiscriminately increase cloud opacity. It subtracts a limited amount of the EXISTING procedural lower-deck rho in spatial saddles between authentic members using the same S516 33x33 RGBA atlas and existing eye/sun densityAt().
+
+New OFF-by-default `CinematicAtmos._S529ScConnectedReliefTrial=0` (1 conservative, 2 research strong). Uses existing original member B wet-support, source RG vertical envelope and world Y. Strongest carve <=0.43, leaving >=0.57 original density, never changing far-away B=0 sky, member-centre B=1, upper cloud or any other genus/storm/front. No extra shader samples/cloud objects/cards, time/camera-space anchoring, cloud ID changes, alpha gain, new world generation or S506 changes.
+
+S529 is NOT a proven cosmetic improvement. The S506 fuller reference remains preferred; S527 and S528 remain rollback/evidence. Run true in-game original Yellow/Crystal capture comparisons and reject if boundaries, holes or silhouette worsens. Both games require Advanced/GBA `redpp`, original Gen1Recomp 0.3.20 and Battle Art Fork 1.11.0 / Gen2 2.1.2.
+
+Source QA: set `WFX_S529_SOURCE_ROOT` to extracted package root and use the bundled original host LuaJIT to run `research/test_s529_connected_relief.lua` (source formula, edge, continuity and fail-closed assertions). Native driver `research/native_s529_connected_relief_in_game.lua` stages accelerated weather (225 simulated s, **not naturally elapsed gameplay**) and captures baseline/gentle/strong/restored plus cardinal/upward views. It never declares release readiness.
+
+Preserve complete S509→S528 recovery ancestry, S527 four protected Library parts, S528 private Page attachments, S506/S476 art references, historical complete S503/S502/S499, all native QA and ten WMO VDB masters. Public 8.5.6 unaffected. Separate unresolved: Mesa cold shader OOM, 120-second unforced fronts, connected Ns/Cb rain curtains, ten-genus fidelity, hardware 24/32/128 rays and Android qualification.

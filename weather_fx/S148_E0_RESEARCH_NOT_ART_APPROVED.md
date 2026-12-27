@@ -1,0 +1,3 @@
+# S148 E0 — VDB source provenance research only
+
+Built on the exact S145A 313-file engineering control. Changes only `CinematicAtmos.lua`, `manifest.json`, and adds this document. This is a PRIVATE test instrument, not an art or player feature. `CinematicAtmos._S148ProvenanceTest` is NIL unless a separate QA driver enables it. 0=prototype (S145A), 1=max(proto,native), 2=native-only with shield off, 3=raw native-only with shield off. All modes require physical Field 8 in 3D Fronts. Unlike a texture residency log, native pixel comparisons can validate participation. Do not deploy until native Yellow/Crystal and strict same-scene controls are checked. Public 8.5.6, S30, S117, V363, S142A and S145A unchanged. Host and Battle Art fixed.

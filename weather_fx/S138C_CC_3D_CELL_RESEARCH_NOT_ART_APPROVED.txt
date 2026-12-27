@@ -1,0 +1,1 @@
+S138C: only mode7 Cirrocumulus world-space density cell scaffold in the S137 opt-in renderer. S138A and S138B Sc/Ac artwork rejected. The default retained look remains OFF; public 8.5.6 and all protected versions untouched. Original VDB assets unchanged.

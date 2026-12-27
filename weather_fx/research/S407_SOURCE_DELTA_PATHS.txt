@@ -1,0 +1,13 @@
+S407_PRIVATE_NOT_ART_APPROVED.md
+assets/front_s322_light_private/s405b/field_8/frame_048.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_072.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_096.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_120.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_144.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_168.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_192.rgba16f
+assets/front_s322_light_private/s405b/field_8/frame_216.rgba16f
+lib/SourceLightingS322.lua
+lib/voxel_atmos/CinematicAtmos.lua
+manifest.json
+research/S407_SOURCE_REGISTERED_LIGHT_MANIFEST.json

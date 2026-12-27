@@ -1,0 +1,523 @@
+{
+  "method": "Independent offline cross-author-source VDB Atlas, source-attributed 3D geometry, no image-plane cards",
+  "source_pockets": [
+    [
+      59.0,
+      72.0,
+      0.5075787305831909
+    ],
+    [
+      101.0,
+      19.0,
+      0.12139640748500824
+    ]
+  ],
+  "original_field2_centroid_by_height": [
+    [
+      55.0,
+      75.0
+    ],
+    [
+      53.876129150390625,
+      54.65822219848633
+    ],
+    [
+      54.020957946777344,
+      56.63693618774414
+    ],
+    [
+      54.145687103271484,
+      58.95753860473633
+    ],
+    [
+      54.21659469604492,
+      61.696533203125
+    ],
+    [
+      54.376220703125,
+      64.24497985839844
+    ],
+    [
+      54.60493087768555,
+      66.33728790283203
+    ],
+    [
+      54.842708587646484,
+      67.86251068115234
+    ],
+    [
+      55.145992279052734,
+      69.0739517211914
+    ],
+    [
+      55.57307815551758,
+      70.12592315673828
+    ],
+    [
+      56.210777282714844,
+      70.92789459228516
+    ],
+    [
+      56.994693756103516,
+      71.61589813232422
+    ],
+    [
+      57.71088409423828,
+      72.72261810302734
+    ],
+    [
+      58.00788497924805,
+      74.73518371582031
+    ],
+    [
+      58.02360916137695,
+      77.30931854248047
+    ],
+    [
+      58.10920333862305,
+      79.80941009521484
+    ],
+    [
+      58.26887512207031,
+      82.39158630371094
+    ],
+    [
+      58.205204010009766,
+      84.8647689819336
+    ],
+    [
+      57.99715042114258,
+      87.25301361083984
+    ],
+    [
+      57.51994323730469,
+      89.80323028564453
+    ],
+    [
+      57.29444885253906,
+      92.264404296875
+    ],
+    [
+      57.27616882324219,
+      93.89606475830078
+    ],
+    [
+      57.8123664855957,
+      94.78386688232422
+    ],
+    [
+      55.0,
+      75.0
+    ]
+  ],
+  "frames": [
+    {
+      "field": 2,
+      "frame": 24,
+      "target_sha256": "9d20076706f2149af08123186cdcacb54415c046832d157f7abcdaaedeab4b65",
+      "original_field_sha256": "ac5ed52b624421adbdfe16e597d8d2049a38df5c986aebd0f12d2360653ec881",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.0,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 48,
+      "target_sha256": "0f0f1e1ebf53deabc2d6b7274482955f3d95b4c66c0acbed69d5353519103442",
+      "original_field_sha256": "bb0e2a81743ca4b7696eaac5026449d08af4be55458e00d5bcfa088fd4dbd016",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.0,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 72,
+      "target_sha256": "f2f32eef62a467f35c55280ccf648242b1f280d64710d4bfe7335758c4e6e636",
+      "original_field_sha256": "7b24752651b2e610b75693de6256f4c718ee14f6e8cff5c32e27290e7549e919",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.0042572021484375,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 96,
+      "target_sha256": "7750cfe888ad5b22d2545bc48c3523f3e2c923dcedf5b113357307528c9b1df0",
+      "original_field_sha256": "6e4c691f4dfb0aa00e1bfcacac27677748611aa17f8ec4dfc89b447f66585617",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.0130157470703125,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 120,
+      "target_sha256": "8a8012cfc5f5d1469c235522e4816602fcaf47d65dadaeebebc382f712e4ada8",
+      "original_field_sha256": "9d53d0c6cbba6a4180f5c0ed62fb011294d42c3c854e97c2663f31ff5f4b272d",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.01201629638671875,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 144,
+      "target_sha256": "f2929427d0c9f5213e04436c22f8ada38b3a71c6ed5cb9b0ee04555dc7b8a6a7",
+      "original_field_sha256": "0383cc25d1b56ac80d209056fb78d5c115aa4615bd2197d36bafe1255fe16b06",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.011383056640625,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 168,
+      "target_sha256": "a3981aa5cc9dc22f38c652a5730708d2400927e2530fb24879d749fad1e7dd19",
+      "original_field_sha256": "7a41da7a8a0e7b6530c2850e8400f2c4aa66813e84f4d7cfefc496c5085a9ea9",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.011474609375,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": 190,
+      "target_sha256": "0dc8adfbfcf6004006f906f49b2c467e56a5438ede9826d2cbabd51e4aa9eace",
+      "original_field_sha256": "969e83479b796ae42b43924aa1813c72939de3f85504c021b7e42386596a55db",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.005626678466796875,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 60,
+      "target_sha256": "890746cef5f494be9e1f60963ef5235d8e1cfcc8efd9bf763d32a72bc05d997b",
+      "original_field_sha256": "9e5c1af370e4f6f0ee65f66200fc7d15b95883fe328a5627db9055511de2b2df",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.1953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 90,
+      "target_sha256": "f8448813c52b9aed1d9f508f6129f9aa5e33491f0923b21ad9a8fd24159022c6",
+      "original_field_sha256": "43e6dc25eba150e5c9ef201fb975d4493377d67d1e3ec205bdc28ffebd4753e4",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.130126953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 120,
+      "target_sha256": "e1eaec5efd7b4db03a83765d3eac505024fce5e842b96a0657da88c5361b2711",
+      "original_field_sha256": "979e833efd6962936af7c710cd1c3c214b91d1091e9ac15b969812800c58b2ed",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.1298828125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 150,
+      "target_sha256": "5119333bfef39784f2d062aca758d8c7c280a2c267cec52899d0877f4e70716d",
+      "original_field_sha256": "c121f09a68f5a00ba8245a7c3ebaf2d5795d1668bba0303e263ab15f2e383498",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.1385498046875,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 180,
+      "target_sha256": "1de8699f4cc1cf5381dccb70402f260f48bad798efab07ce5808cffe3fdbaf4b",
+      "original_field_sha256": "783983fb8ca6cf73be24c7d18686e6b4c43a78e177e6dc78be126abf9818a466",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.127197265625,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 210,
+      "target_sha256": "9072a77f53d94459dbd446bd4ccfd2402c27a9cfc487bb3c4a7abb3db39fe6a6",
+      "original_field_sha256": "5bee8afd5ca17accce5e20c1a14d34d3733943fe7f096401b85b3bf4a841ef62",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.11376953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": 240,
+      "target_sha256": "4265781c1885bbfbff82d149e0952253b59d1ff6d294fe697966b186c08749b5",
+      "original_field_sha256": "3135bae15f12ea09e054031547e1ad50e005ff997249994cb18265073b7afc24",
+      "delta_density_from_S300": 0.005,
+      "max_border_density": 0.12371826171875,
+      "donors": []
+    },
+    {
+      "field": 8,
+      "frame": 48,
+      "target_sha256": "b3f94a6ad35e3a6459d3897605bcf5ad1486c505faf5ebf3564c026bef9e1851",
+      "original_field_sha256": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+      "delta_density_from_S300": 0.0,
+      "max_border_density": 0.0,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_024.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 0.0,
+          "upper_added_positive_tissue": 0.0
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_024.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 0.0,
+          "upper_added_positive_tissue": 0.0
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 72,
+      "target_sha256": "50956dc3cd0f4395f1f2c841ed5bb8fdd2354d4782a7cd25f73938d6d6d6e13f",
+      "original_field_sha256": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+      "delta_density_from_S300": 3.31,
+      "max_border_density": 0.0,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_048.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 1.35,
+          "upper_added_positive_tissue": 0.0
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_048.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 1.96,
+          "upper_added_positive_tissue": 0.0
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 96,
+      "target_sha256": "88a73df2cddcfc52f0485c0d85900040f385d64457a3fa53516e99268d3e8ee3",
+      "original_field_sha256": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+      "delta_density_from_S300": 152.557,
+      "max_border_density": 0.00872039794921875,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_072.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 83.85,
+          "upper_added_positive_tissue": 0.0
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_072.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 68.71,
+          "upper_added_positive_tissue": 0.0
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 120,
+      "target_sha256": "7917413414218c59745a3e3a3c4b59ce0e0f64d3d4d0a7a04e58461b68c3484b",
+      "original_field_sha256": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+      "delta_density_from_S300": 529.55,
+      "max_border_density": 0.00998687744140625,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_096.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 302.48,
+          "upper_added_positive_tissue": 19.59
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_096.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 227.07,
+          "upper_added_positive_tissue": 24.6
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 144,
+      "target_sha256": "ff85abd578b2301a9ac9f6ccf770cc28f3f133ca87ccf19133c8f02aeaf15402",
+      "original_field_sha256": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+      "delta_density_from_S300": 837.921,
+      "max_border_density": 0.01071929931640625,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_120.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 507.66,
+          "upper_added_positive_tissue": 122.68
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_120.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 330.26,
+          "upper_added_positive_tissue": 140.8
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 168,
+      "target_sha256": "d39e15cbb8264e096c29064a5ba5e81db4a530ebb560c36ebb0ca17fa78f5905",
+      "original_field_sha256": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+      "delta_density_from_S300": 985.818,
+      "max_border_density": 0.0113372802734375,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_144.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 650.86,
+          "upper_added_positive_tissue": 160.75
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_144.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 334.96,
+          "upper_added_positive_tissue": 175.59
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 192,
+      "target_sha256": "196d403eceec85b63ab44a5825c8b686f69774836da27ae4937f858b340603ab",
+      "original_field_sha256": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+      "delta_density_from_S300": 1207.752,
+      "max_border_density": 0.0117645263671875,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_168.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 854.85,
+          "upper_added_positive_tissue": 163.71
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_168.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 352.9,
+          "upper_added_positive_tissue": 167.9
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 216,
+      "target_sha256": "059d5757c20c181f0cea7227ba2b6c544cfb04ac139b04caceeb086793e9a910",
+      "original_field_sha256": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f",
+      "delta_density_from_S300": 1542.544,
+      "max_border_density": 0.0086212158203125,
+      "donors": [
+        {
+          "name": "western-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_190.r16f",
+          "root_xy": [
+            59.0,
+            72.0
+          ],
+          "local_gain": 1.03,
+          "summed_positive_tissue": 1099.36,
+          "upper_added_positive_tissue": 172.58
+        },
+        {
+          "name": "eastern-turret",
+          "donor_field": 2,
+          "donor_frame": "frame_190.r16f",
+          "root_xy": [
+            101.0,
+            19.0
+          ],
+          "local_gain": 0.93,
+          "summed_positive_tissue": 443.18,
+          "upper_added_positive_tissue": 168.63
+        }
+      ]
+    }
+  ],
+  "user_visual_approved": false
+}

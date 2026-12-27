@@ -1,0 +1,67 @@
+{
+  "trial": "S405B-fuller-natural-towers",
+  "status": "PRIVATE OFF until full dual-native A/B approval",
+  "shape_zyx": [
+    24,
+    96,
+    128
+  ],
+  "frames": [
+    {
+      "frame": 48,
+      "sha256": "bbaf7018c1e3a6f3fa491dc65259f60d0f80f0f56ac445ff99fc45538dd76a29",
+      "density_mean": 0.05646,
+      "density_z20": 0.055423,
+      "occupancy_gt_0025": 0.174422
+    },
+    {
+      "frame": 72,
+      "sha256": "0ea2e6121e5179bd5d4789e623244468fe59c7880af656705b1d72c9c5bce56c",
+      "density_mean": 0.060373,
+      "density_z20": 0.055838,
+      "occupancy_gt_0025": 0.196252
+    },
+    {
+      "frame": 96,
+      "sha256": "fe08f006c5839ac75539727b8842def9cb8f5d81f0b15d75ff54cc8d4649f596",
+      "density_mean": 0.063733,
+      "density_z20": 0.055636,
+      "occupancy_gt_0025": 0.216543
+    },
+    {
+      "frame": 120,
+      "sha256": "fa01c442975a2407b66c498d80fd4dbc071a0a1b14511c95c60598ea9fce3656",
+      "density_mean": 0.065696,
+      "density_z20": 0.054793,
+      "occupancy_gt_0025": 0.232249
+    },
+    {
+      "frame": 144,
+      "sha256": "ba90b7bc2608f44b6569de9835f11fe612ff6071483e7b0cd485bf3e04260c7d",
+      "density_mean": 0.066779,
+      "density_z20": 0.052846,
+      "occupancy_gt_0025": 0.242988
+    },
+    {
+      "frame": 168,
+      "sha256": "f75dc0890a034124193e775345458ca2a44b7eaf64826381e8cd51362193a31f",
+      "density_mean": 0.0675,
+      "density_z20": 0.053011,
+      "occupancy_gt_0025": 0.252153
+    },
+    {
+      "frame": 192,
+      "sha256": "fe90d07f1c16740ae96e5701ec3f2623c89189d149aca5294ce73e9195557b79",
+      "density_mean": 0.068369,
+      "density_z20": 0.056136,
+      "occupancy_gt_0025": 0.260301
+    },
+    {
+      "frame": 216,
+      "sha256": "9f582b43ad8ec07e57383f10228eaf020329f59f9a72d95740a9d5322eb62a44",
+      "density_mean": 0.069112,
+      "density_z20": 0.060446,
+      "occupancy_gt_0025": 0.268399
+    }
+  ]
+}

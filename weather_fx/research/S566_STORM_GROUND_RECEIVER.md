@@ -1,0 +1,20 @@
+# Weather FX S566 — private organized storm receiver
+
+**ART NO-GO / private engineering candidate**. Version 8.5.7-dev.436. Parent S565 / dev.435, SHA-256 `9388a1652bad18d6eace2542db15b886a09d52d718e92584840f38e67a337edf`. Preserve S565 immediate rollback, S562 retained full rollback, S537 protected and public 8.5.6. Preserve all intervening exact recovery kits and research. The complete installer ZIP is editable source; no ROM, saves or host included.
+
+## Changes
+- Actual native opaque terrain receiver using the same organized storm density function, material/structure bindings and extinction as the visible organized storm. Integrate directional Sun and Moon rays (24–96 bounded quadrature samples), multiply transmittance across owners, and composite once using native depth and atlas cutouts. Neutral direct/diffuse irradiance weighting, not full spectral or BRDF-correct lighting. The pass neither darkens the sky globally nor changes cloud movement/formation or Director selections.
+- Retire matching legacy shadow cards only when the same owner successfully composites its native receiver this frame. Otherwise keep the old path. Ordinary cloud shadow path retained. No user settings/default changes. Map-context guard corrected using canonical current world origin when mapId is missing.
+- New `lib/StormGroundReceiver566.lua`; integrations in `lib/OrganizedThunderstorm547.lua`, `lib/DramalessAtmos.lua`, `lib/voxel_atmos/CinematicAtmos.lua`; manifest bumped. See source research note and QA.
+
+## Native results and limitations
+Original 0.3.20 host, copied Golden Saves, redpp Advanced/GBA palette, controlled regional observation stations, 320x240 potato/minimum. Final day Crystal storm core 22,879 mask and changed image pixels; dry HERO exterior zero; enabled/restore exact. Legacy same-owner 28 patches when receiver omitted, zero when active. Yellow core 27,962 attenuated pixels; enabled/restore differ 57 pixels (not exact); 32 same-owner legacy patches -> zero; exterior 40 pixels changed by at most 1 level. Crystal moon core 22,781 mask pixels, 19,273 changed image pixels, exact enabled/restore, solar weight zero. Prior intermediate Crystal run 22,816 changed pixels but duplicate cards had not yet been handed off. Initial map guard rejected shading (retained failure). Five runs have native complete markers; three launcher wrappers timed out after capture and lack final run receipts, two exited normally. 24 native PNGs including 15 final-candidate frames and nine initial/intermediate frames. The original 480 Lua sources compile via LuaJIT. No full visual acceptance: water/actors not shaded, neutral irradiance approximation, no verified partial celestial disk, overlapping multiple storms and low-angle rays not verified natively, no long-walk/all-30-weather/lightning/performance pass. The flat storm underside is unchanged. Do not publish.
+
+## Continuation order
+1. Match spatial ground-light footprint at low Sun angles, transitions and multiple owners; profile cost and preserve fallback. Native test physical walking across front, not just station injection.
+2. Improve three-dimensional parent shield underside with source-owned variations; preserve clear slots, persistent IDs, storm core precipitation coupling. Native matched low/up/FPV/horizon A/B in Yellow and Crystal, day/dusk/night.
+3. Integrate water and actor lighting and celestial disk partial occlusion using the same density; avoid double-counting direct attenuation. Maintain solar/moon physically based shading.
+4. Complete all-30 native weather/particle/lighting continuity/performance audit and visual user review. Keep approved defaults and no test/private controls in a public release.
+
+## Recovery
+Use `recover.py` in the exact recovery ZIP: `python recover.py s565_to_s566 S565.zip S566.zip` or `python recover.py s566_to_s565 S566.zip S565.zip`. Both exact directions verified. Preserve S565 and S562 full anchors, S565/S564/S563/S562 and earlier recovery kits, S537, public 8.5.6 and native evidence. See integrity JSON and SHA256SUMS. The research note added after native testing is documentation only; executable source is unchanged.

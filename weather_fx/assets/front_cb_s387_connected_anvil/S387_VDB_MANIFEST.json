@@ -1,0 +1,119 @@
+{
+  "trial": "S387",
+  "authoring": "source-rooted voxel core, irregular glaciated anvil, original low four layers preserved",
+  "dims": [
+    128,
+    24,
+    96
+  ],
+  "dtype": "r16f",
+  "license": "private experimental derivative of protected VDB. Original parent not modified; do not redistribute until rights checked",
+  "original_source": "assets/front_cb_vdb/field_8/",
+  "owner": "mode-2 physical front StormCell field8 only",
+  "frames": [
+    {
+      "frame": 48,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_048.r16f",
+      "sha256": "eccc8b26e76edb22065fdb070e9ac2397d671647ca795445c03f5ecad631aa62",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        63.08,
+        48.97
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.157019,
+      "max": 0.8125
+    },
+    {
+      "frame": 72,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_072.r16f",
+      "sha256": "51765d3e432cf0e20b40b759ce3bbde7fba1bdca0031f4a34e776254182fe093",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        65.46,
+        48.88
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.155201,
+      "max": 0.8047
+    },
+    {
+      "frame": 96,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_096.r16f",
+      "sha256": "80f4a0af9a5e37aee72dec060ef17872792551930b939957304d34db7d1c02ef",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        65.95,
+        48.6
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154713,
+      "max": 0.8042
+    },
+    {
+      "frame": 120,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_120.r16f",
+      "sha256": "51d264f6cd08849ba0a81984b075cbd367e609c0750437e9aea4267a9b11e778",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        65.49,
+        48.78
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154297,
+      "max": 0.8501
+    },
+    {
+      "frame": 144,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_144.r16f",
+      "sha256": "2a848b3fa62175f31af80d3d1d5a0526750a0c7490e096a458da7296311f5fc4",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        64.94,
+        49.75
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154423,
+      "max": 0.7886
+    },
+    {
+      "frame": 168,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_168.r16f",
+      "sha256": "9a2fd7d13e14d110b8bd180089e0c5efb0dc2e39a666ff981241f9c52354a233",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        66.07,
+        49.68
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154387,
+      "max": 0.8062
+    },
+    {
+      "frame": 192,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_192.r16f",
+      "sha256": "dd42a65ffb75cd7e3f5726a9d315cc4ad84e1aee7ec57a860339d5ced6e403aa",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        66.41,
+        48.12
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154351,
+      "max": 0.7886
+    },
+    {
+      "frame": 216,
+      "path": "assets/front_cb_s387_connected_anvil/field_8/frame_216.r16f",
+      "sha256": "9ea71f305f27784deb63a4d0a316df69cc5452a96e7b27b7d1d86a91abb21bec",
+      "original_lower_four_voxels_exact": true,
+      "source_center_xz": [
+        67.73,
+        46.15
+      ],
+      "connected_added_voxels_fraction": 1.0,
+      "upper_fraction_gt_016": 0.154405,
+      "max": 0.8228
+    }
+  ]
+}

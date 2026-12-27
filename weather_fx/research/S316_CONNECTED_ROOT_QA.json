@@ -1,0 +1,587 @@
+{
+  "version": "S316 / 8.5.7-dev.206",
+  "off_by_default": true,
+  "art_approved": false,
+  "topology": "source-connected 3D 6-neighbour",
+  "original_24_source_layers_preserved": true,
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "original_source_hash": "f83ea0dba4c4c3912779105d36bcbad45f344d4100ff7c58f148a1c4bcf34bf0",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "d204f4ffa005da293b8acbb640d280979a3b6707b9ebdab10efaf206681925d4",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 47,
+          "distance": 12.689,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 22,
+          "distance": 11.045,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 6,
+          "distance": 2.449,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 6,
+          "distance": 2.236,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 6,
+          "distance": 6.708,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 4,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 4,
+          "distance": 3.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 29,
+          "distance": 7.348,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 10,
+          "distance": 10.724,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 6,
+          "distance": 2.236,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 6,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 6,
+          "distance": 5.385,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 5,
+          "distance": 9.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 4,
+          "distance": 17.029,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 3,
+          "distance": 2.236,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 3,
+          "distance": 7.81,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 3,
+          "distance": 11.446,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 3,
+          "distance": 10.863,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 3,
+          "distance": 12.884,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 6.325,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 3.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 4.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 4.359,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 13.342,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 14.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 10.344,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 8.246,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 11.358,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 15.395,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 16.155,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 12.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 12.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 12.845,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 10.44,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 1,
+          "distance": 15.166,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 16226,
+          "rooted_voxels": 16226,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 13201,
+          "rooted_voxels": 13201,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_072.r16f",
+      "original_source_hash": "e8db82776e11a8a339b680358c226185c87dc1fc7b89d3ec14fe0c28d2f23590",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "aa2b02cea18e4937c0042a44e3c0770ea26a8713e299697da05235b39fe0c181",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 3369,
+          "distance": 1.732,
+          "method": "short_source_neck",
+          "start": [
+            6,
+            148,
+            202
+          ],
+          "parent": [
+            7,
+            149,
+            203
+          ]
+        },
+        {
+          "level": 0.025,
+          "voxels": 14,
+          "distance": 4.123,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 3,
+          "distance": 4.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 112,
+          "distance": 3.317,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 44,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 31,
+          "distance": 2.236,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 26172,
+          "rooted_voxels": 26172,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 22020,
+          "rooted_voxels": 22020,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_096.r16f",
+      "original_source_hash": "50428b97a232d46f01a20133e54b2aec752169d6c21c4a00873265c8e1e7e697",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "728a9586c5ac41008376bc853c7b6574e92d40b7555c2270990dace0e15da5c6",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 45,
+          "distance": 3.606,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 4.123,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 27730,
+          "rooted_voxels": 27730,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 23063,
+          "rooted_voxels": 23063,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_120.r16f",
+      "original_source_hash": "dca997e29b9717f5973c6201a28e90d5197cdcb9d853f5b88cb29e2c4555ce65",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "23a89cf6f62fa44770f5158cd4a341b0e53ef398577345c9a05cbe565fae5b5a",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 28,
+          "distance": 3.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.025,
+          "voxels": 8,
+          "distance": 2.828,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 21,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 9,
+          "distance": 3.162,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 7,
+          "distance": 1.414,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 33743,
+          "rooted_voxels": 33743,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 28314,
+          "rooted_voxels": 28314,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_144.r16f",
+      "original_source_hash": "28628ac1b734ddbb28fe39f16e66f81f66c28f8f942d323ef8345125b1ae1871",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "38d2243f9f18ceca3ef27f1f241111324854fcde09c801b2ba735a729397d74f",
+      "actions": [
+        {
+          "level": 0.018,
+          "voxels": 2,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 35350,
+          "rooted_voxels": 35350,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 29953,
+          "rooted_voxels": 29953,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_168.r16f",
+      "original_source_hash": "ece70c577f284a1302b48b1383fcd463c7722f125453f33e4ea81437d83be333",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "744c49587be25d8fe66981d804f2bbb5fcc285ed5a113a396bf40ab7c6e1c796",
+      "actions": [
+        {
+          "level": 0.018,
+          "voxels": 70,
+          "distance": 2.0,
+          "method": "discard_unrooted_crumb"
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 33002,
+          "rooted_voxels": 33002,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 28251,
+          "rooted_voxels": 28251,
+          "fraction": 1.0
+        }
+      ]
+    },
+    {
+      "frame": "frame_192.r16f",
+      "original_source_hash": "33ca1f563049998e790fbd85a727281de5c40201d6d223ad2f833f325564b60b",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "3191f6c3300a9a31785fe739f2b6fef7e8a88def01b2aee142913658547ad5c5",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 43,
+          "distance": 3.0,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 138,
+          "distance": 2.0,
+          "method": "short_source_neck",
+          "start": [
+            5,
+            136,
+            215
+          ],
+          "parent": [
+            7,
+            136,
+            215
+          ]
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 32830,
+          "rooted_voxels": 32830,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 27994,
+          "rooted_voxels": 27992,
+          "fraction": 0.9999286
+        }
+      ]
+    },
+    {
+      "frame": "frame_216.r16f",
+      "original_source_hash": "07bcea04ae89b02336dce2ce87454b2517f73af86a9771d50041e673133a6e7c",
+      "preserved_upper_24": true,
+      "whole_s316_hash": "3338640c512840095fd1ff77cdc6f30863f8c322cf7c11dd723a62f617625e58",
+      "actions": [
+        {
+          "level": 0.025,
+          "voxels": 1,
+          "distance": 3.606,
+          "method": "discard_unrooted_crumb"
+        },
+        {
+          "level": 0.018,
+          "voxels": 142,
+          "distance": 2.0,
+          "method": "short_source_neck",
+          "start": [
+            5,
+            141,
+            213
+          ],
+          "parent": [
+            7,
+            141,
+            213
+          ]
+        }
+      ],
+      "threshold_stats": [
+        {
+          "threshold": 0.018,
+          "lower_voxels": 33051,
+          "rooted_voxels": 33051,
+          "fraction": 1.0
+        },
+        {
+          "threshold": 0.025,
+          "lower_voxels": 28180,
+          "rooted_voxels": 28178,
+          "fraction": 0.999929
+        }
+      ]
+    }
+  ]
+}

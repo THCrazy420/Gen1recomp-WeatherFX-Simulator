@@ -1,0 +1,174 @@
+{
+  "method": "source-conditioned 3D donor advection with 2 nonparallel younger feeder paths",
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "base_sha": "64c8ee10e8167892d9fc4e40fb9d9379cbf5013d3d39eb556de8386809c9c9e9",
+      "out_sha": "386a352f3a4cb1130f6010eecba057cb9a0939f9161605a5803a197569885735",
+      "density_added": 1457.2213134765625,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 31,
+        "largest": 9069,
+        "total": 23276,
+        "largest_share": 0.38962880219969065
+      },
+      "new_topology": {
+        "components": 27,
+        "largest": 16241,
+        "total": 31755,
+        "largest_share": 0.5114470162179184
+      },
+      "low_z_added": 1147.23193359375,
+      "middle_z_added": 309.9831848144531
+    },
+    {
+      "frame": "frame_072.r16f",
+      "base_sha": "2dbbf0cb9748607b14d6f6f05ec54169c1fd284449a3311e71493c93ef0e2c01",
+      "out_sha": "307560f907da245e8e9974afac463a4138f4605bfd2d2253464b4d9422d8b05d",
+      "density_added": 2368.097900390625,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 58,
+        "largest": 16869,
+        "total": 44736,
+        "largest_share": 0.3770788626609442
+      },
+      "new_topology": {
+        "components": 53,
+        "largest": 31829,
+        "total": 60655,
+        "largest_share": 0.5247547605308713
+      },
+      "low_z_added": 1134.7647705078125,
+      "middle_z_added": 1209.8837890625
+    },
+    {
+      "frame": "frame_096.r16f",
+      "base_sha": "97206b335302106cfc1a98b64dc63ea57ca4aa3fe5c516eb9305aa7157f0c76c",
+      "out_sha": "24974e8afa240caec70bd64f97e550316fca0e4d0c4ce068709e50896e9d4e47",
+      "density_added": 2143.4013671875,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 39,
+        "largest": 35407,
+        "total": 61998,
+        "largest_share": 0.5710990677118617
+      },
+      "new_topology": {
+        "components": 36,
+        "largest": 50373,
+        "total": 74396,
+        "largest_share": 0.6770928544545406
+      },
+      "low_z_added": 1049.444091796875,
+      "middle_z_added": 1027.75390625
+    },
+    {
+      "frame": "frame_120.r16f",
+      "base_sha": "d5e50a4dedfb23f72ff31e3ae621b793bb0cc44c78fd29c628c8ad1a629fb5b2",
+      "out_sha": "c8f6b31e744ac73f6d7a6f210a7679d26b5e961e01de966db7d8774b1492e24e",
+      "density_added": 2095.564697265625,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 51,
+        "largest": 55107,
+        "total": 83247,
+        "largest_share": 0.6619698007135393
+      },
+      "new_topology": {
+        "components": 41,
+        "largest": 96000,
+        "total": 96909,
+        "largest_share": 0.9906200662477169
+      },
+      "low_z_added": 1159.2880859375,
+      "middle_z_added": 904.1346435546875
+    },
+    {
+      "frame": "frame_144.r16f",
+      "base_sha": "a43cca005727764f84775b26f1169865bd01a4ee80224693dfc3fbbcff5e5f94",
+      "out_sha": "9b8dd05d4d2dba248f351fcd772faf254f60dbd7d3f4b69f5ce26ebb03005ec5",
+      "density_added": 2098.526123046875,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 57,
+        "largest": 75624,
+        "total": 102458,
+        "largest_share": 0.7380975619278143
+      },
+      "new_topology": {
+        "components": 49,
+        "largest": 116209,
+        "total": 116402,
+        "largest_share": 0.9983419528874075
+      },
+      "low_z_added": 1187.8795166015625,
+      "middle_z_added": 880.4529418945312
+    },
+    {
+      "frame": "frame_168.r16f",
+      "base_sha": "e19dc7cfb219ddfb394aeb85a916fe6cab48c3d5601a19e765fde8a3c58119d1",
+      "out_sha": "38ce1cecb48d5af85f3898f85b385a57d7025c11ae93e2e7f0665d13592d8a81",
+      "density_added": 1897.5411376953125,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 35,
+        "largest": 89753,
+        "total": 116053,
+        "largest_share": 0.773379404237719
+      },
+      "new_topology": {
+        "components": 33,
+        "largest": 125749,
+        "total": 126494,
+        "largest_share": 0.9941103925877908
+      },
+      "low_z_added": 1066.319091796875,
+      "middle_z_added": 803.889892578125
+    },
+    {
+      "frame": "frame_192.r16f",
+      "base_sha": "35d0ae192608030b008e8285e605904c1aad3b15697f24977dcd334d02a97260",
+      "out_sha": "da243460ef9d7eef00710fd64de7bcc1321c597102a27065785f45c8268656a7",
+      "density_added": 1744.570556640625,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 50,
+        "largest": 98072,
+        "total": 122730,
+        "largest_share": 0.7990874276867922
+      },
+      "new_topology": {
+        "components": 41,
+        "largest": 111884,
+        "total": 132563,
+        "largest_share": 0.8440062460867663
+      },
+      "low_z_added": 1029.3319091796875,
+      "middle_z_added": 682.0772705078125
+    },
+    {
+      "frame": "frame_216.r16f",
+      "base_sha": "825ce989d9e771293e606b1977a5fe72cbc64260484d64aab428095c149c6d9b",
+      "out_sha": "a375ba7be4bfcad7de847e93a01d0919bd34ed1ffff17b4e0038795448bcbe20",
+      "density_added": 1992.8642578125,
+      "border_max": 0.0,
+      "old_topology": {
+        "components": 40,
+        "largest": 106354,
+        "total": 132032,
+        "largest_share": 0.8055168444013573
+      },
+      "new_topology": {
+        "components": 34,
+        "largest": 118507,
+        "total": 144504,
+        "largest_share": 0.8200949454686376
+      },
+      "low_z_added": 1147.6275634765625,
+      "middle_z_added": 817.1784057617188
+    }
+  ],
+  "approval": "OFF/default NO AAA visual approval"
+}

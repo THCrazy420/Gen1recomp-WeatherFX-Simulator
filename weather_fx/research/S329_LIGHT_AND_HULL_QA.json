@@ -1,0 +1,114 @@
+{
+  "checkpoint": "S329",
+  "profiles_count": {
+    "s329": 8
+  },
+  "sunlight_data": "RGBA16F four source-owned semi-Lagrangian optical columns",
+  "hull_includes_full_animated_source": true,
+  "records": [
+    {
+      "frame": 48,
+      "density_sha256": "d1863aeb445e67a0fc8c9ac9096b8f36b48ab0b55058a919ca0d51214db7987e",
+      "light_sha256": "d281f39498ad9d17938d4b105cd0172160686592b4cba08ee33ec4c4287d5b78",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        0.875
+      ],
+      "light_min": 0.0,
+      "light_max": 3.376953125
+    },
+    {
+      "frame": 72,
+      "density_sha256": "9f45823f177bf134aed03ec4c8469a4962327294c1aacb6153fd21cd08a39232",
+      "light_sha256": "f1631279e0195296d53a3e4d1553ec4f8658c5d9faf3a6a5e8c5d790b888397f",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 4.984375
+    },
+    {
+      "frame": 96,
+      "density_sha256": "3692a42bbc2a6e2513aa39f98e4fd0daf3324199837289df35e061988c477da3",
+      "light_sha256": "b2134b2f8a1b882cb1dc2b6edb6801149ba449a9799690a1b54e534ad36a189f",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 5.4453125
+    },
+    {
+      "frame": 120,
+      "density_sha256": "7d1d56d215773c6c077cccaebe423be4011585518699903057cd03858b786ed4",
+      "light_sha256": "ce2580dce11fa7a60d0e44a82ca2c0d564663a94e4ecb11b16397bfe13e6198a",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 6.0546875
+    },
+    {
+      "frame": 144,
+      "density_sha256": "9ab70c5dbf095c1c258cad24aee5fb6217f34dfd2d103c2496a599b1125681a9",
+      "light_sha256": "fc37a200b76ec40d03f46ad500116e9fe97f5dbdcdab07d1026687134692dbf0",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 6.34765625
+    },
+    {
+      "frame": 168,
+      "density_sha256": "f30a5cdfc827f29f6e5bb314af9e9a3ccaf461d0055d459be8955a2daa95073c",
+      "light_sha256": "930b667a8bc99ea4abdea1ac9092ef5561dcabd2eefd921305772da436198588",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 7.28515625
+    },
+    {
+      "frame": 192,
+      "density_sha256": "fc6b2cdf71d77c1d63f192b47bfce483966edd89e12e7ed9f6b74c9ab95853fd",
+      "light_sha256": "b68cfe5a1ac78157105a5cd1456cb022c413450fc1ce66b8bb2fb7d073e03c7d",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 7.33984375
+    },
+    {
+      "frame": 216,
+      "density_sha256": "2994a165ab1f103e1dde997b26a42d0278fcf24aac6c68b7616b3dc3f36d2e26",
+      "light_sha256": "4ef30f1d0b88334effbf4bf5f1df199d4f5b7f4814c51ffdc68309a2439ee0a1",
+      "bounds": [
+        1.0,
+        1.0,
+        0,
+        1
+      ],
+      "light_min": 0.0,
+      "light_max": 7.5234375
+    }
+  ]
+}

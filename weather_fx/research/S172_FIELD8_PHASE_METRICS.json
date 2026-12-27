@@ -1,0 +1,18 @@
+{
+  "status": "S172 PRIVATE, OFF, visual approval NOT claimed",
+  "carrier_sha256_unchanged": "dd6fdb24dad516df10774efa7fae25f33ddff14f19d0d38d0943a02a383ba09b",
+  "phase_sha256": "63a88e8fd2a240d8d70329192d2c40857b1a9910012b28787ac11ebcf72a67af",
+  "phase_dims_zyx": [
+    60,
+    56,
+    56
+  ],
+  "phase_bytes": 376320,
+  "phase_max": 0.9132115840911865,
+  "phase_mean": 0.009083460085093975,
+  "phase_fraction_gt_0p35": 0.012951743197278912,
+  "phase_nonzero_upper_voxels": 2437,
+  "phase_basement_mean": 0.0,
+  "original_vdb_count_hash_unchanged": 71,
+  "note": "Supplemental volumetric material fraction, not a cloud-density source or second cloud owner."
+}

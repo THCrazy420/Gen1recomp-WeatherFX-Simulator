@@ -1,0 +1,18 @@
+{
+  "purpose": "private S244 resolution-separated world-anchored 3D boundary detail; no weather ownership",
+  "method": "periodic smooth 3D value-noise octaves + jittered Worley7 cellular mask",
+  "resolution": [
+    64,
+    64,
+    64
+  ],
+  "channels": "R16F",
+  "layout": "z slices of row-major y,x little-endian binary16",
+  "seed": 24420261020,
+  "sha256": "bf1fb3330484db56cc9ebc5d1824e39b7d01e3e5bcc3d3141ac3b2eedc2612a7",
+  "mean": 0.5245821475982666,
+  "stddev": 0.2957169711589813,
+  "min": 0.0,
+  "max": 1.0,
+  "generation": "make_s244_3d_edge.py"
+}

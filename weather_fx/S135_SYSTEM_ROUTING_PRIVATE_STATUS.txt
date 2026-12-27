@@ -1,0 +1,1 @@
+PRIVATE SYSTEM-ROUTING QA; no artwork approval or public release. Based on exact S133 cloud assets with three Lua modules, manifest, and this status file changed. Rejected shape variants S135-A/B/C are explicitly excluded. Fixed host + BA renderer are not modified.

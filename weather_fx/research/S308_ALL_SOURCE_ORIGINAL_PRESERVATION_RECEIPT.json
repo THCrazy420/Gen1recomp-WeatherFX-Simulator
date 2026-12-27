@@ -1,0 +1,47 @@
+{
+  "coded_version": "8.5.7-dev.198",
+  "immutable_s305_parent_files": 737,
+  "previous_source_files_different": [
+    "weather_fx/lib/voxel_atmos/CinematicAtmos.lua",
+    "weather_fx/manifest.json"
+  ],
+  "original_VDB_frames_byte_identical": 71,
+  "previous_derived_volume_frames_byte_identical": 212,
+  "new_private_source_banks": {
+    "s306": {
+      "frame_048.r16f": "386a352f3a4cb1130f6010eecba057cb9a0939f9161605a5803a197569885735",
+      "frame_072.r16f": "307560f907da245e8e9974afac463a4138f4605bfd2d2253464b4d9422d8b05d",
+      "frame_096.r16f": "24974e8afa240caec70bd64f97e550316fca0e4d0c4ce068709e50896e9d4e47",
+      "frame_120.r16f": "c8f6b31e744ac73f6d7a6f210a7679d26b5e961e01de966db7d8774b1492e24e",
+      "frame_144.r16f": "9b8dd05d4d2dba248f351fcd772faf254f60dbd7d3f4b69f5ce26ebb03005ec5",
+      "frame_168.r16f": "38ce1cecb48d5af85f3898f85b385a57d7025c11ae93e2e7f0665d13592d8a81",
+      "frame_192.r16f": "da243460ef9d7eef00710fd64de7bcc1321c597102a27065785f45c8268656a7",
+      "frame_216.r16f": "a375ba7be4bfcad7de847e93a01d0919bd34ed1ffff17b4e0038795448bcbe20"
+    },
+    "s307": {
+      "frame_048.r16f": "421bec9c15adb910203b67c1f1edfe34a5502224ad6aa1f9cec59f0adefd382b",
+      "frame_072.r16f": "822606a91bd2d9d002cea9da7587a3bbabac71da419468d4fd9ba50d4271d5fc",
+      "frame_096.r16f": "fa5c239926195107d8f87cc5b664be28e9fc89365287098ddf02ba9fc91a7708",
+      "frame_120.r16f": "d9133cad30c803c33891f93d146786a2da05199a084ee0f75e341cfcaf91fb7b",
+      "frame_144.r16f": "0570cd3871260045abb4901de7683d747d606f32c51a851ec8ffb8a1f3ed3852",
+      "frame_168.r16f": "bfff3c9bfdd1ec7111b3efcfc011f219eb107b1e2e5962ec60c961c42ba21f02",
+      "frame_192.r16f": "50a3c469b5cc029b8e4b5ab52f153c19b9e92242f2cd75916ba9288accc5d82e",
+      "frame_216.r16f": "107797125ac7699f252619aebc792c58727a13ded662cc2c2c2342d6746f30ae"
+    },
+    "s308": {
+      "frame_048.r16f": "3b2dd2639bd19a5d915ee2ac74793db301099fa277d4ba5f39039b5efc541d52",
+      "frame_072.r16f": "639b134a88576d4befa7a71a9e31991bd36c3496a7a466873b0d93aca7b83fda",
+      "frame_096.r16f": "8f6284382199d796bdf2c015bc0da9f443d969891c69dcf97ee420792e2cce3e",
+      "frame_120.r16f": "2e13a2a6e557d3f3ddb702a3f4ab16e7e4d62b9cba2bd9484f7aecce71838e95",
+      "frame_144.r16f": "4181fa27f91a959e54d4e98544c444ff8ce8b9c65314d1676169fa96e9a1c6df",
+      "frame_168.r16f": "d034a1e4b7644e2d3cc558e445b3a68f1bb7bc3217a45034434c8f7343d905dc",
+      "frame_192.r16f": "31064642ca93bb3caabfe7a711ffa3ce6360b50751327aeba4b9bae226e03966",
+      "frame_216.r16f": "c830449f5802a22aa8ebf615e0c4a417d01daa35e9ee0c10b70ad7a3faf40d6e"
+    }
+  },
+  "new_source_file_count": 777,
+  "all_new_art_modes_OFF": true,
+  "public_unchanged": true,
+  "hardware_gpu_qualification": "OPEN",
+  "AAA_art_approval": "OPEN"
+}

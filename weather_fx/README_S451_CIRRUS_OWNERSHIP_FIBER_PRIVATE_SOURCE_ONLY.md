@@ -1,0 +1,13 @@
+# Weather FX S451 — PRIVATE SOURCE-ONLY ownership + internal Ci fiber trial
+
+**Not native tested; NOT visual-approved.** Parent is **exact S450R2** (SHA-256 `4f0d29d61a5310eff8a36b607d4b50774b4c64101457e7858f1421cbd00238fa`) reconstructed from protected S446, which was recovered via the S441→S442→S443→S444→S445→S446 exact chain. S447–S449 source was unavailable; this work does not claim to inherit it.
+
+S450R1 was visually vetoed for cloud loss; S450R2 showed real Yellow/Crystal rendering but did NOT fix the Crystal pale rectangle. S451 is a new **independent OFF-by-default source diagnostic** on the same original procedural Ci mode 8, not a promoted fix.
+
+`CinematicAtmos._S451CirrusSourceMode`: `0` baseline (default), `1` complete **procedural mode-8 Ci source ablation only** to prove whether the remaining patch belongs to this shader source, `2` conservative internal 3D ice-fiber **candidate**. Mode 2 evaluates two anisotropic real XYZ-dependent noise fields in the original `wxS243OriginalDensityAt` scalar source, applies a bounded 0.87–1.11 factor, and adds no more than 0.045 of attached moisture-gated bridge material inside the EXISTING core and support. The original S450 perimeter toggle stays **false**.
+
+**Do not interpret source-level mass/continuity checks as native screenshots or art acceptance.** Do not release. Source mode 1 is intentionally destructive and only to be used for diagnostic captures. Both camera and sun rays use the same density function. All other WMO modes, generated S415 texture branch, storm fronts, SmoothSky, external mods, profiles, and public Weather FX 8.5.6 remain unchanged.
+
+Native acceptance plan: Real Gen1Recomp 0.3.20 with user's legal Yellow + Crystal originals, original Battle Art Yellow 1.11.0 / Crystal Gen2 2.1.2, Advanced/GBA palette, cloned saved profiles. Run `research/native_s451_cirrus_owner_and_fiber_ab.lua` in each game. 5 captures/game: baseline→source ablated→restored→fiber→restored. Check sky patch ROI versus same-scene OFF bracketing drift; if it persists in ablation, REJECT the Ci-ownership hypothesis and inspect sky/generated/card presentation, not another Ci cut. Check mass, cloud-edge quality and 3D coherence from FPV, 35°, up/down, different distances, sunrise/sunset and storms. Post genuine Yellow+Crystal contact sheets INLINE after each actual native testing session. Do not use fabricated/offline renders as native evidence.
+
+Protected rollback: exact S450R2; additionally protect S446 and S441..445 recovery. No deletes. Full installer contains source only, no ROM, saves or host binary. The S451 source patch is exact-recoverable over S450R2.

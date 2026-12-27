@@ -1,0 +1,9 @@
+# Weather FX S429 / 8.5.7-dev.304 — PRIVATE and visually UNAPPROVED
+
+Exact child of S428/dev.303; public 8.5.6 and protected S428/S427/S426/S425 preserved.
+
+S429 adds an opt-in `CinematicAtmos._S429ConvectiveTowerAnvilTrial=false` requiring the original S420 regional source, S424 physical Ns, S425 3 daughter cells, S426 daughter optical transport, actual live original Field8 owner/VDB and exact S403 source qualification. It is OFF by default. S429 is NOT an extra alpha card or new weather front: it changes the S425 cell density geometry within the original S108 shared Ns+Cb Beer-Lambert ray.
+
+The exact original S425 density function remains the fallback when S429 is off. When on: each real rooted daughter cell's vertical support rises in source-local world units, with persistent multi-scale billows, side cavities that preserve a connected updraft, height-dependent shear and a lobe-shaped asymmetric downwind ice anvil. All geometry is world-owned and seeded by the original source; no frame randomization, camera/player tracking or asset replacement. The proxy world XYZ dimensions and AABB-sampling interval extend to cover the same conservative 4.35-radius envelope, preventing torn-off outside-the-proxy anvils. The sky colour, Ns sky path, original VDB and other nine cloud families are not modified. Lighting uses S426 same-density directional/zenith probes. Shader binding resets to zero per ineligible draw.
+
+**Limitations:** The experimental result is source-engineering only unless genuine new host Yellow + Crystal native screenbuffers, source-logged A/B and matching FPS testing are produced. No claims of art approval, real GPU 128+ ray performance, collision/terrain ambient correctness or all ten cloud families production completeness. Need test combined S108 physical sky and S428, changing camera and storm phases, 35deg/FPV/near/mid/far and day/evening.

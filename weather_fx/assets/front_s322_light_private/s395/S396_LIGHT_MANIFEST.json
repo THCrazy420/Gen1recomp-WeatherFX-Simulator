@@ -1,0 +1,129 @@
+{
+  "checkpoint": "S396",
+  "meaning": "four physically volumetric source-matched azimuthal semi-Lagrangian optical columns for the exact S395 source and voxel frames",
+  "view_angle_dependent": false,
+  "flags_default": "OFF",
+  "original_vdb_unchanged": true,
+  "frames": [
+    {
+      "frame": 48,
+      "source_sha256": "a55d38d0dd654e1d5f165fcf3908e302d64386b51750938aff58b3c2bc22c78f",
+      "matched_light_sha256": "462a86b40d0c1a86ea23d49ec2f4e9cca432d383f06dc2c550998cf402a65d73",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        14.8906
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 72,
+      "source_sha256": "60dd01bd3a51e477ec4db07f2624086761821caafd9825e923f6093a9ab7fd00",
+      "matched_light_sha256": "cf237da6016df5bff257e6ec5977c31a993eaf06c8f2e464e58c36c22f331d8d",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.0
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 96,
+      "source_sha256": "9fcc06a3435fb84db3d59ae55acaca7daca4ed793ded5c3c52b45be7acab2e17",
+      "matched_light_sha256": "04c662f774282bcd62ec787689d7638f33736e122f36aac3054ee66ff3dbb48b",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.0312
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 120,
+      "source_sha256": "6597ff511c5ecf5f06193da4472d1f40febfaf64bb249c44714d3d73b3d9b3a1",
+      "matched_light_sha256": "a193de2b45d88f389108ee5cd9daa6a37113a221989cb3360cca23d81a0d4b48",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.0781
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 144,
+      "source_sha256": "bdf31fef3d806fce64ff18ecd99d063c2fde25f54af76219d281d2b344586973",
+      "matched_light_sha256": "ef1f4c3b3f6104d7009b5d33d7a36a32118b07a595a4deabb9ac22f42994a71d",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.0781
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 168,
+      "source_sha256": "7d893b6eb1e1249af06bd12c62d3d65949e2cd4b2a276dc82bce51d3b85baa65",
+      "matched_light_sha256": "d3e216fccbaebd1277f40e02174d9e2c49fe9321398de5d4e5cd9b2e706001cf",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.125
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 192,
+      "source_sha256": "096c9d43f2b18530b9ff10dd4b27d6d79307d17b9ed5386b4135c9e89168f50d",
+      "matched_light_sha256": "7b3a45fa578dfda14469a9446fca29bc7f941ccc2afc74413e14c86b10bc726d",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        15.0938
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    },
+    {
+      "frame": 216,
+      "source_sha256": "b62e3f8907cd378bd7104155f24925c5c320d14370990ae872d6f5f428aa30a1",
+      "matched_light_sha256": "e8e88af534535970edd9f5a62a62bcdf1fe65697b86609c692450198fc391458",
+      "profile": "s395",
+      "light_range": [
+        0.0,
+        14.9219
+      ],
+      "light_dim_xyz": [
+        64,
+        48,
+        24
+      ]
+    }
+  ]
+}

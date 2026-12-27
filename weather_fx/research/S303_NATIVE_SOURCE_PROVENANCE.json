@@ -1,0 +1,462 @@
+{
+  "original_data": "original 10 user-owned VDB source identities unchanged",
+  "frames": [
+    {
+      "field": 2,
+      "frame": "frame_024.r16f",
+      "sha256": "9d20076706f2149af08123186cdcacb54415c046832d157f7abcdaaedeab4b65",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_048.r16f",
+      "sha256": "0f0f1e1ebf53deabc2d6b7274482955f3d95b4c66c0acbed69d5353519103442",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_072.r16f",
+      "sha256": "f2f32eef62a467f35c55280ccf648242b1f280d64710d4bfe7335758c4e6e636",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0042572021484375,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_096.r16f",
+      "sha256": "7750cfe888ad5b22d2545bc48c3523f3e2c923dcedf5b113357307528c9b1df0",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0130157470703125,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_120.r16f",
+      "sha256": "8a8012cfc5f5d1469c235522e4816602fcaf47d65dadaeebebc382f712e4ada8",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.01201629638671875,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_144.r16f",
+      "sha256": "f2929427d0c9f5213e04436c22f8ada38b3a71c6ed5cb9b0ee04555dc7b8a6a7",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.011383056640625,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_168.r16f",
+      "sha256": "a3981aa5cc9dc22f38c652a5730708d2400927e2530fb24879d749fad1e7dd19",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.011474609375,
+      "donors": []
+    },
+    {
+      "field": 2,
+      "frame": "frame_190.r16f",
+      "sha256": "0dc8adfbfcf6004006f906f49b2c467e56a5438ede9826d2cbabd51e4aa9eace",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.005626678466796875,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_060.r16f",
+      "sha256": "890746cef5f494be9e1f60963ef5235d8e1cfcc8efd9bf763d32a72bc05d997b",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.1953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_090.r16f",
+      "sha256": "f8448813c52b9aed1d9f508f6129f9aa5e33491f0923b21ad9a8fd24159022c6",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.130126953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_120.r16f",
+      "sha256": "e1eaec5efd7b4db03a83765d3eac505024fce5e842b96a0657da88c5361b2711",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.1298828125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_150.r16f",
+      "sha256": "5119333bfef39784f2d062aca758d8c7c280a2c267cec52899d0877f4e70716d",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.1385498046875,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_180.r16f",
+      "sha256": "1de8699f4cc1cf5381dccb70402f260f48bad798efab07ce5808cffe3fdbaf4b",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.127197265625,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_210.r16f",
+      "sha256": "9072a77f53d94459dbd446bd4ccfd2402c27a9cfc487bb3c4a7abb3db39fe6a6",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.11376953125,
+      "donors": []
+    },
+    {
+      "field": 6,
+      "frame": "frame_240.r16f",
+      "sha256": "4265781c1885bbfbff82d149e0952253b59d1ff6d294fe697966b186c08749b5",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.12371826171875,
+      "donors": []
+    },
+    {
+      "field": 8,
+      "frame": "frame_048.r16f",
+      "sha256": "b3f94a6ad35e3a6459d3897605bcf5ad1486c505faf5ebf3564c026bef9e1851",
+      "additional_source_mass": 0.0,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_024.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 0.0,
+          "upper_14_to_22_mass": 0.0
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_024.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 0.0,
+          "upper_14_to_22_mass": 0.0
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_072.r16f",
+      "sha256": "0e4350ca68ef8b6729e830d6f16d0a8c0d0271795ede00a4f310d0c9a3869ac6",
+      "additional_source_mass": 3.3795456886291504,
+      "upper_14_22_delta": 0.0,
+      "border": 0.0,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_048.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 2.77,
+          "upper_14_to_22_mass": 0.0
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_048.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 0.61,
+          "upper_14_to_22_mass": 0.0
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_096.r16f",
+      "sha256": "63efa6b115a3a15cc45929e375d738739f77d678cf6bd7c179ae40cdb3cbcad5",
+      "additional_source_mass": 338.8892517089844,
+      "upper_14_22_delta": 0.16473346948623657,
+      "border": 0.00872039794921875,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_072.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 211.75,
+          "upper_14_to_22_mass": 0.084
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_072.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 127.139,
+          "upper_14_to_22_mass": 0.081
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_120.r16f",
+      "sha256": "4d87a7c5b3f52d5775bf414ccb4d59b74672c095e86344bf0c1737d6d0dba832",
+      "additional_source_mass": 1159.106689453125,
+      "upper_14_22_delta": 203.67550659179688,
+      "border": 0.00998687744140625,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_096.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 715.141,
+          "upper_14_to_22_mass": 116.593
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_096.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 443.966,
+          "upper_14_to_22_mass": 87.083
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_144.r16f",
+      "sha256": "0ce1449e007575c66622410f9141571132f190d83747e77ac29b0fe42b43382d",
+      "additional_source_mass": 1672.35791015625,
+      "upper_14_22_delta": 614.2984619140625,
+      "border": 0.01071929931640625,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_120.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 1137.898,
+          "upper_14_to_22_mass": 403.866
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_120.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 534.46,
+          "upper_14_to_22_mass": 210.432
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_168.r16f",
+      "sha256": "51c7457a76b6b455dc727fa94f12a75774ac307ce6c66f8d9edfe06ed9f98dd2",
+      "additional_source_mass": 1866.008056640625,
+      "upper_14_22_delta": 755.1452026367188,
+      "border": 0.0113372802734375,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_144.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 1323.224,
+          "upper_14_to_22_mass": 518.061
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_144.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 542.784,
+          "upper_14_to_22_mass": 237.084
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_192.r16f",
+      "sha256": "26590124ecffeea41d814364bda3c6ac335699539c37f54c961d90c9206a2a02",
+      "additional_source_mass": 2022.897705078125,
+      "upper_14_22_delta": 780.0037231445312,
+      "border": 0.0117645263671875,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_168.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 1434.514,
+          "upper_14_to_22_mass": 545.072
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_168.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 588.384,
+          "upper_14_to_22_mass": 234.932
+        }
+      ]
+    },
+    {
+      "field": 8,
+      "frame": "frame_216.r16f",
+      "sha256": "27e7f709e4f5541e55e28a4a18102614d5b4ca0bcaab3939c2490188958e6d6f",
+      "additional_source_mass": 2202.68896484375,
+      "upper_14_22_delta": 826.8682861328125,
+      "border": 0.0086212158203125,
+      "donors": [
+        {
+          "name": "downshear-west",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_190.r16f",
+          "root_original_xy": [
+            59,
+            72
+          ],
+          "height_dependent_advection": [
+            -30.0,
+            -12.0
+          ],
+          "additional_mass": 1583.015,
+          "upper_14_to_22_mass": 566.124
+        },
+        {
+          "name": "high-east-feeder",
+          "source": "Field 2 original-conditioned S294",
+          "source_frame": "frame_190.r16f",
+          "root_original_xy": [
+            63,
+            54
+          ],
+          "height_dependent_advection": [
+            31.0,
+            -10.0
+          ],
+          "additional_mass": 619.674,
+          "upper_14_to_22_mass": 260.744
+        }
+      ]
+    }
+  ],
+  "method": "original field2 3D conditioned donor, layer-conditioned deterministic buoyant vertical remap to two distinct source-root Field8 updraft pockets",
+  "approval": false
+}

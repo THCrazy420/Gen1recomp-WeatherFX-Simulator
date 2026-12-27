@@ -1,0 +1,11 @@
+# S420 — persistent, screen-spanning regional weather systems (PRIVATE)
+
+S420 is a narrow, developer-only experiment. `StormCells._S420RegionalStormTrial=false` by default. It is NOT a public release, visually approved storm, final source-matched volumetric Ns/Cb, or any claim that huge world-scale density renders on screen yet.
+
+The existing per-region Fronts sourceKey and world-sector authority now deterministically select a regional regime at storm birth, instead of mostly 280–1800-unit moving individual cells. Of qualifying front-owned precipitating weather: ~10% remains compact, ~24% is a slow organized frontal line, ~47% is an almost-stationary large regional canopy and ~19% is a slowly drifting synoptic shield. Width, length, translation and lifetime follow the same immutable source identity; multiple embedded convective cores are spatial structure INSIDE the same persistent StormCell, not extra simulated storms. These proportions are developer targets, not measured production event frequencies.
+
+Overhead cloud is sampled at the current world point from the same storm. Broad shields anchor their descriptor banks to the persistent storm centre, not a remote advancing rain edge. The camera never defines the cell centre or weather anchor. Moving frontal lines retain an advancing edge. Local rain, electrical cells and audio continue to use StormCells. `DistantWeather` forwards source-owned footprint metadata to the unchanged renderer. No extra textures, frame clocks, RNG, GPU passes, weather managers or public flags.
+
+S420 DOES NOT yet implement near-field streaming of 3D tiles under a horizon-size cloud roof. The inherited front renderer has few fixed 7–8 descriptor columns and a camera far plane; huge storms may still have thin/faint/frustum-clipped cloud visuals. Treat the new source as world-scale weather ownership only until genuine Yellow/Crystal multi-camera original captures establish full-sky cloud coverage. S419 source art was already an AAA visual NO-GO; S420 does not change its material. Storm/ambient experimental source flags remain OFF.
+
+Protected: public Weather FX 8.5.6, S419 immediate source rollback, S418 native QA and all unique ancestral VDB, source, screenshots and saves. Only run new tests in isolated source/profile copies and never package ROMs or test hosts into a distributed installer.

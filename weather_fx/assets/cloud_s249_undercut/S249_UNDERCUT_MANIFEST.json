@@ -1,0 +1,41 @@
+{
+  "disposition": "PRIVATE RESEARCH; NEVER DEFAULT; S244 UNCHANGED",
+  "purpose": "visible volumetric underside and lateral lower-cloud valleys, not a new full-body envelope",
+  "layout": "(z,y,x) R16F, XYZ world sample; channel mask subtractive-only",
+  "assets": [
+    {
+      "family": "stratocumulus",
+      "size": [
+        128,
+        72,
+        128
+      ],
+      "features": 19,
+      "volume_fraction_gt05": 0.061325920952690974,
+      "underside_fraction_gt05": 0.15712327223557693,
+      "upper_fraction_gt05": 0.0,
+      "mean_intensity": 0.06676343083381653,
+      "max": 0.9999985694885254,
+      "sha256": "4bdb5e4376575f83e7f3a72aaeaf067fd08b5e10a94591e8fb00bef56f2169c2",
+      "bytes": 2359296,
+      "path": "S249_stratocumulus_undercut_128x72x128.r16f"
+    },
+    {
+      "family": "altocumulus",
+      "size": [
+        128,
+        72,
+        128
+      ],
+      "features": 26,
+      "volume_fraction_gt05": 0.06468963623046875,
+      "underside_fraction_gt05": 0.1667198768028846,
+      "upper_fraction_gt05": 0.0,
+      "mean_intensity": 0.07059970498085022,
+      "max": 0.9999869465827942,
+      "sha256": "816d70c67d3a3f655313e357ae6241714144bcfeed429dc80dd72c05b0163c18",
+      "bytes": 2359296,
+      "path": "S249_altocumulus_undercut_128x72x128.r16f"
+    }
+  ]
+}

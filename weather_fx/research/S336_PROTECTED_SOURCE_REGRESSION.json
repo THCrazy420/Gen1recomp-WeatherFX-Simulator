@@ -1,0 +1,16 @@
+{
+  "checkpoint": "S336 / dev.226",
+  "old_files_preserved": 1032,
+  "altered_existing_files": [
+    "CHANGELOG.md",
+    "lib/SourceLightingS322.lua",
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "source_immutable": true,
+  "world_to_atlas_azimuth_correct": true,
+  "metric_beer_contract": true,
+  "opt_in_disabled": true,
+  "physical_GPU_fps": "not measured",
+  "visual_AAA": "not approved"
+}

@@ -1,0 +1,7 @@
+# Weather FX S508 / 8.5.7-dev.378 - private source-depth experiment (NOT RELEASED)
+
+Research first: WMO Stratocumulus sheet can display creases, joined rolls and uneven bases, but not all layers have a dramatic hanging bottom. S507's staged authentic Sc population had original region minY ~135.269, maxY ~192.901, and centerY ~163.5, while the S137 proxy chose ~32 world units half-height for a >2km span. Increasing underside noise alone made only a few pixels difference (ART NO-GO).
+
+S508 adds ScSourceDepthS508.bounds, a pure selector that tests conservative / strong *extra raymarch proxy support* only where the genuine source descriptor vertical envelope passes integrity/altitude checks. It does not change cloud center, source IDs, members, opacity, weather Director regime, rain/storm, or the original family shader. No camera-local effect. The extended AABB is explicitly opt-in: CinematicAtmos._S508ScSourceDepthTrial = 0 default, 1=conservative, 2=research strong. Requires S506 physical opacity and S137 3D resident active; only nonfront Stratocumulus. All other families and front-owned storms unchanged.
+
+This is a diagnostic-to-engineering candidate; expanding a box alone is NOT demonstrated to resolve a flat cloud base or to improve visual art. Only actual native matched Yellow/Crystal screenshots can establish that. S507 stronger lower-noise trial remains independently OFF. Protect S503 full parent, S506 preferred optical reference, S507 research recovery and all original native artifacts; public 8.5.6 untouched.

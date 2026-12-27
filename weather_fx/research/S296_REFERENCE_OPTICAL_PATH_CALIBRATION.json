@@ -1,0 +1,83 @@
+{
+  "experiment": "S296 physically dimensioned original VDB density/optical path calibration",
+  "interpretation": "The source voxel density is arbitrary authoring units, not measured liquid-water content. Fixed tau=2.8 at 80th-percentile positive column means a bounded *rendering reference*, not a meteorological measurement or AAA artwork approval.",
+  "target_mature_p80_tau": 2.8,
+  "footprint_multiplier": 2.8,
+  "native_3d_dimensions": [
+    128,
+    96,
+    24
+  ],
+  "original_r16f_immutable": true,
+  "per_field": {
+    "2": {
+      "reference_column_sum": 5.640599012374878,
+      "legacy_expected_tau_before_live_convective_factor": 0.560855015435002,
+      "calibrated_extinction_coefficient": 4.992377571640873,
+      "frames": [
+        {
+          "frame": 168,
+          "sha256": "a3981aa5cc9dc22f38c652a5730708d2400927e2530fb24879d749fad1e7dd19",
+          "density_column_p80": {
+            "z-ray": 4.685183525085449,
+            "x-ray": 6.4536542892456055
+          }
+        },
+        {
+          "frame": 190,
+          "sha256": "118f6b6304f0bdbe6a39a76be2fe876a0f817ce95e31a085a417b620c25003d8",
+          "density_column_p80": {
+            "z-ray": 4.82754373550415,
+            "x-ray": 6.930083274841309
+          }
+        }
+      ]
+    },
+    "6": {
+      "reference_column_sum": 4.2330803871154785,
+      "legacy_expected_tau_before_live_convective_factor": 0.42090287940068677,
+      "calibrated_extinction_coefficient": 6.652365989956759,
+      "frames": [
+        {
+          "frame": 210,
+          "sha256": "77fc090a52fdd1b6726291e04691e0fc0d481fc022b021c367abd1fd93526982",
+          "density_column_p80": {
+            "z-ray": 4.224566459655762,
+            "x-ray": 3.844197988510132
+          }
+        },
+        {
+          "frame": 240,
+          "sha256": "3120d3cc2880ab32c5397f7d23279d58e5d408ec754aecc8b3d2c8c20d5f7bc2",
+          "density_column_p80": {
+            "z-ray": 4.332280158996582,
+            "x-ray": 4.241594314575195
+          }
+        }
+      ]
+    },
+    "8": {
+      "reference_column_sum": 7.593138694763184,
+      "legacy_expected_tau_before_live_convective_factor": 0.754999586127021,
+      "calibrated_extinction_coefficient": 3.7086113044953755,
+      "frames": [
+        {
+          "frame": 192,
+          "sha256": "87d2a0a35d05812751d5100d75558ac41d28d60e263820b0829339e69b019d9d",
+          "density_column_p80": {
+            "z-ray": 9.663548469543457,
+            "x-ray": 6.455190658569336
+          }
+        },
+        {
+          "frame": 216,
+          "sha256": "a5a1ea67daeed0e67abc9eb9e30c32d1b9a0c4682a3dafd947c45c4d5df6ec5f",
+          "density_column_p80": {
+            "z-ray": 8.731086730957031,
+            "x-ray": 6.350379943847656
+          }
+        }
+      ]
+    }
+  }
+}

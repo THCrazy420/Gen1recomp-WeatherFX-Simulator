@@ -1,0 +1,277 @@
+{
+  "process": "source-anchored 3D voxel recomposition, P70 optical calibration and generated-support-only boundary taper",
+  "frame_metrics": [
+    {
+      "field": 2,
+      "frame": 24,
+      "sha256": "9d20076706f2149af08123186cdcacb54415c046832d157f7abcdaaedeab4b65",
+      "mean_density": 0.0004720300785265863,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 48,
+      "sha256": "0f0f1e1ebf53deabc2d6b7274482955f3d95b4c66c0acbed69d5353519103442",
+      "mean_density": 0.002789716934785247,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 72,
+      "sha256": "f2f32eef62a467f35c55280ccf648242b1f280d64710d4bfe7335758c4e6e636",
+      "mean_density": 0.005454340483993292,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 96,
+      "sha256": "7750cfe888ad5b22d2545bc48c3523f3e2c923dcedf5b113357307528c9b1df0",
+      "mean_density": 0.00814758613705635,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 120,
+      "sha256": "8a8012cfc5f5d1469c235522e4816602fcaf47d65dadaeebebc382f712e4ada8",
+      "mean_density": 0.011101567186415195,
+      "upper_density_integral": 1.4010719060897827,
+      "previous_upper_integral": 1.4010719060897827,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 144,
+      "sha256": "f2929427d0c9f5213e04436c22f8ada38b3a71c6ed5cb9b0ee04555dc7b8a6a7",
+      "mean_density": 0.013406392186880112,
+      "upper_density_integral": 52.18389129638672,
+      "previous_upper_integral": 52.18389129638672,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 168,
+      "sha256": "a3981aa5cc9dc22f38c652a5730708d2400927e2530fb24879d749fad1e7dd19",
+      "mean_density": 0.015513055957853794,
+      "upper_density_integral": 200.80531311035156,
+      "previous_upper_integral": 200.80531311035156,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 2,
+      "frame": 190,
+      "sha256": "118f6b6304f0bdbe6a39a76be2fe876a0f817ce95e31a085a417b620c25003d8",
+      "mean_density": 0.017367394641041756,
+      "upper_density_integral": 338.4068603515625,
+      "previous_upper_integral": 338.4068603515625,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 60,
+      "sha256": "890746cef5f494be9e1f60963ef5235d8e1cfcc8efd9bf763d32a72bc05d997b",
+      "mean_density": 0.009486743248999119,
+      "upper_density_integral": 75.9278564453125,
+      "previous_upper_integral": 81.74826049804688,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 90,
+      "sha256": "f8448813c52b9aed1d9f508f6129f9aa5e33491f0923b21ad9a8fd24159022c6",
+      "mean_density": 0.013867814093828201,
+      "upper_density_integral": 125.65301513671875,
+      "previous_upper_integral": 137.13865661621094,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 120,
+      "sha256": "e1eaec5efd7b4db03a83765d3eac505024fce5e842b96a0657da88c5361b2711",
+      "mean_density": 0.013137266039848328,
+      "upper_density_integral": 139.6599884033203,
+      "previous_upper_integral": 152.26856994628906,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 150,
+      "sha256": "5119333bfef39784f2d062aca758d8c7c280a2c267cec52899d0877f4e70716d",
+      "mean_density": 0.015122656710445881,
+      "upper_density_integral": 190.21034240722656,
+      "previous_upper_integral": 203.7004852294922,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 180,
+      "sha256": "1de8699f4cc1cf5381dccb70402f260f48bad798efab07ce5808cffe3fdbaf4b",
+      "mean_density": 0.015402876771986485,
+      "upper_density_integral": 211.86672973632812,
+      "previous_upper_integral": 227.1925506591797,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 210,
+      "sha256": "9072a77f53d94459dbd446bd4ccfd2402c27a9cfc487bb3c4a7abb3db39fe6a6",
+      "mean_density": 0.015422150492668152,
+      "upper_density_integral": 249.28811645507812,
+      "previous_upper_integral": 264.3168029785156,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 6,
+      "frame": 240,
+      "sha256": "7c33a17d20cf6c75ad7ab9c9a8e0707b5499ee9118743c766858e70e41950166",
+      "mean_density": 0.015737384557724,
+      "upper_density_integral": 257.2496337890625,
+      "previous_upper_integral": 270.9649963378906,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": []
+    },
+    {
+      "field": 8,
+      "frame": 48,
+      "sha256": "cddc7e8447635546b9aa4643eb4e5ec488f77f097671fc2339eeca2549f2dc05",
+      "mean_density": 0.004764875862747431,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 72,
+      "sha256": "e0da9f13e7333989e92a14516ef822c47df8dc544b939093fcc1306fa50b9e00",
+      "mean_density": 0.012271716259419918,
+      "upper_density_integral": 0.0,
+      "previous_upper_integral": 0.0,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 96,
+      "sha256": "51d699255bad5af5c226375e7e60e4ef07e4287b529bf6c6ef01154e9e90082a",
+      "mean_density": 0.020072318613529205,
+      "upper_density_integral": 3.68748140335083,
+      "previous_upper_integral": 4.959067344665527,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.00872039794921875,
+        0.0
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 120,
+      "sha256": "182fce5129554ced6142184f5ae64206db4ffa29ee8cb81ae27aec446a8846b4",
+      "mean_density": 0.0254086684435606,
+      "upper_density_integral": 232.42910766601562,
+      "previous_upper_integral": 268.3563232421875,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.00998687744140625,
+        0.008636474609375
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 144,
+      "sha256": "72ac59712ad379c11bfd695eaf4e6eb41cc3e097ae4933e50d0d813a79fb100a",
+      "mean_density": 0.030741078779101372,
+      "upper_density_integral": 664.8048095703125,
+      "previous_upper_integral": 753.848876953125,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.01071929931640625,
+        0.0086822509765625
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 168,
+      "sha256": "25d2c5e27abd671b25585632aca6bc284676a381a7357c078c80b95a7bf22689",
+      "mean_density": 0.03672492131590843,
+      "upper_density_integral": 1344.0985107421875,
+      "previous_upper_integral": 1487.87060546875,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.0113372802734375,
+        0.00946044921875
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 192,
+      "sha256": "10b1890ab923694f3eed45c83796fa806e8e802f50ab717a5f56d5d8a06bf358",
+      "mean_density": 0.03869001939892769,
+      "upper_density_integral": 1809.164306640625,
+      "previous_upper_integral": 2009.9677734375,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.0035610198974609375,
+        0.0117645263671875
+      ]
+    },
+    {
+      "field": 8,
+      "frame": 216,
+      "sha256": "af3a3127d1b17e79dc1024c67dde53bd87c979007a127a2f893c91308a234234",
+      "mean_density": 0.041155438870191574,
+      "upper_density_integral": 2057.021484375,
+      "previous_upper_integral": 2406.773193359375,
+      "real_source_support_fraction": 1.0,
+      "atlas_border_peak_values": [
+        0.0,
+        0.0,
+        0.0037899017333984375,
+        0.0086212158203125
+      ]
+    }
+  ],
+  "source_originals_unchanged": true,
+  "native_visual_approved": false
+}

@@ -1,0 +1,218 @@
+{
+  "stage": "S162 PRIVATE/UNAPPROVED; offline volumetric diagnosis, NOT native acceptance",
+  "hypothesis": "subtractive source-conditioned 3D silhouette replacing S94 diffuse max-union at opt-in renderer gate",
+  "references": [
+    "WMO cumulonimbus capillatus incus",
+    "Guerrilla Nubis voxel authoring",
+    "SideFX Houdini Cloud Shape from Line / Density Profile"
+  ],
+  "shape_zyx": [
+    120,
+    112,
+    112
+  ],
+  "source_sha256": "640296b6848e3184482573792a04bb669e6687d56136786ab3316786c2f58517",
+  "output_sha256": "5e8ee659323b7951e687e1daed32dd91ae1b1184ee088801f385ac038f2614d8",
+  "source_identity": "field_8 from actual S113 maxima; 10 original user VDB fields UNMODIFIED",
+  "roots": [
+    {
+      "root_xyz": [
+        57.0,
+        40.0,
+        22
+      ],
+      "s113_base_density": 0.4017,
+      "top_index": 105,
+      "lobes": 7
+    },
+    {
+      "root_xyz": [
+        48.0,
+        21.0,
+        18
+      ],
+      "s113_base_density": 0.38714,
+      "top_index": 82,
+      "lobes": 5
+    },
+    {
+      "root_xyz": [
+        56.0,
+        78.0,
+        19
+      ],
+      "s113_base_density": 0.38489,
+      "top_index": 92,
+      "lobes": 6
+    },
+    {
+      "root_xyz": [
+        87.0,
+        47.0,
+        20
+      ],
+      "s113_base_density": 0.36322,
+      "top_index": 73,
+      "lobes": 4
+    }
+  ],
+  "removed_voxels_gt_0.03": 206770,
+  "enhanced_voxels_gt_0.03": 229065,
+  "original_mass": 120184.7969,
+  "output_mass": 131430.1084,
+  "occupancy": {
+    "source_gt_0.06": 0.23967102465986395,
+    "trial_gt_0.06": 0.20471274447278912,
+    "source_gt_0.10": 0.2174891050170068,
+    "trial_gt_0.10": 0.18531436011904762,
+    "source_gt_0.15": 0.18986766581632653,
+    "trial_gt_0.15": 0.1668779230442177,
+    "source_gt_0.25": 0.1423024287840136,
+    "trial_gt_0.25": 0.13653008078231293,
+    "source_gt_0.35": 0.1065781781462585,
+    "trial_gt_0.35": 0.11040670174319728,
+    "source_gt_0.50": 0.048595610119047616,
+    "trial_gt_0.50": 0.06340282206632653
+  },
+  "components": {
+    "source_gt_0.06": {
+      "number": 457,
+      "largest_fraction": 0.9949857527746055,
+      "voxel_count": 360772
+    },
+    "trial_gt_0.06": {
+      "number": 31,
+      "largest_fraction": 0.9991757261074152,
+      "voxel_count": 308150
+    },
+    "source_gt_0.10": {
+      "number": 459,
+      "largest_fraction": 0.9970279367833296,
+      "voxel_count": 327382
+    },
+    "trial_gt_0.10": {
+      "number": 6,
+      "largest_fraction": 0.999487363326761,
+      "voxel_count": 278950
+    },
+    "source_gt_0.15": {
+      "number": 516,
+      "largest_fraction": 0.996392632713328,
+      "voxel_count": 285804
+    },
+    "trial_gt_0.15": {
+      "number": 8,
+      "largest_fraction": 0.9996178313521604,
+      "voxel_count": 251198
+    },
+    "source_gt_0.25": {
+      "number": 760,
+      "largest_fraction": 0.993501552251348,
+      "voxel_count": 214205
+    },
+    "trial_gt_0.25": {
+      "number": 14,
+      "largest_fraction": 0.9998345627591039,
+      "voxel_count": 205516
+    },
+    "source_gt_0.35": {
+      "number": 1209,
+      "largest_fraction": 0.9835878576326124,
+      "voxel_count": 160430
+    },
+    "trial_gt_0.35": {
+      "number": 28,
+      "largest_fraction": 0.9947169856732835,
+      "voxel_count": 166193
+    },
+    "source_gt_0.50": {
+      "number": 1890,
+      "largest_fraction": 0.8476281613123718,
+      "voxel_count": 73150
+    },
+    "trial_gt_0.50": {
+      "number": 100,
+      "largest_fraction": 0.6869937866071522,
+      "voxel_count": 95439
+    }
+  },
+  "altitude_by_ten": {
+    "0": {
+      "source_mass": 19.654605865478516,
+      "trial_mass": 1.3096729582500297,
+      "source_occupied_0.15": 0.0,
+      "trial_occupied_0.15": 0.0
+    },
+    "10": {
+      "source_mass": 2952.958984375,
+      "trial_mass": 3667.694020439657,
+      "source_occupied_0.15": 0.05834661989795918,
+      "trial_occupied_0.15": 0.073046875
+    },
+    "20": {
+      "source_mass": 12949.484375,
+      "trial_mass": 21571.58384752045,
+      "source_occupied_0.15": 0.2595344387755102,
+      "trial_occupied_0.15": 0.32303093112244896
+    },
+    "30": {
+      "source_mass": 18266.60546875,
+      "trial_mass": 25662.004438914984,
+      "source_occupied_0.15": 0.32704878826530615,
+      "trial_occupied_0.15": 0.3896603954081633
+    },
+    "40": {
+      "source_mass": 16999.79296875,
+      "trial_mass": 14075.638917621156,
+      "source_occupied_0.15": 0.30618622448979593,
+      "trial_occupied_0.15": 0.21557716836734694
+    },
+    "50": {
+      "source_mass": 14335.626953125,
+      "trial_mass": 11333.087576666505,
+      "source_occupied_0.15": 0.2674585459183674,
+      "trial_occupied_0.15": 0.16658163265306122
+    },
+    "60": {
+      "source_mass": 12884.2353515625,
+      "trial_mass": 12343.17933888161,
+      "source_occupied_0.15": 0.26143176020408165,
+      "trial_occupied_0.15": 0.19496173469387756
+    },
+    "70": {
+      "source_mass": 9484.9072265625,
+      "trial_mass": 11330.288819288395,
+      "source_occupied_0.15": 0.18447066326530612,
+      "trial_occupied_0.15": 0.18407206632653061
+    },
+    "80": {
+      "source_mass": 9621.794921875,
+      "trial_mass": 11121.506989311863,
+      "source_occupied_0.15": 0.17442602040816327,
+      "trial_occupied_0.15": 0.16244419642857144
+    },
+    "90": {
+      "source_mass": 12450.654296875,
+      "trial_mass": 11721.984060428907,
+      "source_occupied_0.15": 0.21754623724489797,
+      "trial_occupied_0.15": 0.15513392857142858
+    },
+    "100": {
+      "source_mass": 8930.904296875,
+      "trial_mass": 7833.806307198437,
+      "source_occupied_0.15": 0.20196906887755103,
+      "trial_occupied_0.15": 0.12382015306122449
+    },
+    "110": {
+      "source_mass": 1288.177001953125,
+      "trial_mass": 768.0243831966934,
+      "source_occupied_0.15": 0.019993622448979592,
+      "trial_occupied_0.15": 0.014205994897959184
+    }
+  },
+  "boundary_max_density": {
+    "source": 0.0,
+    "trial": 0.0
+  },
+  "status": "OFF by default; no art approval; no release"
+}

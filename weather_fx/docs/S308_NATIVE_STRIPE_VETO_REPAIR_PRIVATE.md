@@ -1,0 +1,3 @@
+# S308 — OFF by default corrective research / no AAA approval
+
+A real Crystal S307 render showed regular vertical banding on the outer cloud lower edge, absent in S305/S306. Traced to an experimental per-column clipping of 24-layer source density in S307. S308 restores S305 bottom volume and high-density source, retaining only the continuous VDB-derived feeder tissue introduced in S307. This makes no shader changes beyond the OFF-by-default module switch. The same world StormCell ID, native frame interpolation, camera transform, materials, and scoped 128 steps remain. The S307 candidate and its failure evidence are preserved for veto history. Native original Yellow and Crystal A/B screenshot acceptance remains required.

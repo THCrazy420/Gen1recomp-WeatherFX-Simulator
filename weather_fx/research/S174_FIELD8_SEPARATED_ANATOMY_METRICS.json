@@ -1,0 +1,119 @@
+{
+  "version": "S174 / 8.5.7-dev.86 PRIVATE geometry experiment, ART VETO",
+  "comparison": "S173 same owner, shader, light and genotypes",
+  "input_S170_sha256": "700f3997a82f47378a2e755ce737acd4e17a83f34604eb41ed9ec37e735d932e",
+  "control_S171_sha256": "dd6fdb24dad516df10774efa7fae25f33ddff14f19d0d38d0943a02a383ba09b",
+  "density_sha256": "9bc4543760ae744e1ea67f10528ba9ecdb62eab4473840f6a0b300259a9046f3",
+  "phase_sha256": "af4fb32b4f9da4e32f00f25cfbd5bd95a121f65a9a778a62e396f903f29b9718",
+  "density_shape_zyx": [
+    120,
+    112,
+    112
+  ],
+  "phase_shape_zyx": [
+    60,
+    56,
+    56
+  ],
+  "connected_fraction_gt_0p14": 1.0,
+  "density_occupancy_gt_0p1": 0.1479226456207483,
+  "S171_density_occupancy_gt_0p1": 0.1912547831632653,
+  "middle_occupancy_gt_0p12": 0.17260077859268708,
+  "upper_occupancy_gt_0p12": 0.12405760295189504,
+  "main_root_base_kept_exact": true,
+  "changed_voxels_gt_0p08": 210442,
+  "newly_eroded_voxels_gt_0p1": 158795,
+  "new_condensate_voxels_gt_0p1": 32468,
+  "phase_max": 0.902631938457489,
+  "original_vdb_frames_unchanged": 71,
+  "updrafts": [
+    {
+      "root": 0,
+      "source_root_xy": [
+        54.068180305814344,
+        41.10469722693831
+      ],
+      "top_z": 112.0,
+      "trajectory_dxdy": [
+        17.0,
+        -13.0
+      ],
+      "wet_visible_gt_0p15": 42612
+    },
+    {
+      "root": 1,
+      "source_root_xy": [
+        55.12190013900652,
+        50.61233729485003
+      ],
+      "top_z": 99.0,
+      "trajectory_dxdy": [
+        -20.0,
+        -5.0
+      ],
+      "wet_visible_gt_0p15": 33458
+    },
+    {
+      "root": 2,
+      "source_root_xy": [
+        57.22933980539087,
+        74.06451612903226
+      ],
+      "top_z": 85.0,
+      "trajectory_dxdy": [
+        12.0,
+        11.0
+      ],
+      "wet_visible_gt_0p15": 21771
+    }
+  ],
+  "ice_ribbons": [
+    {
+      "index": 0,
+      "end": 34.5,
+      "fan": -0.89
+    },
+    {
+      "index": 1,
+      "end": 41.699999999999996,
+      "fan": -0.7
+    },
+    {
+      "index": 2,
+      "end": 44.1,
+      "fan": -0.51
+    },
+    {
+      "index": 3,
+      "end": 51.3,
+      "fan": -0.3
+    },
+    {
+      "index": 4,
+      "end": 34.5,
+      "fan": -0.07
+    },
+    {
+      "index": 5,
+      "end": 41.699999999999996,
+      "fan": 0.17
+    },
+    {
+      "index": 6,
+      "end": 44.1,
+      "fan": 0.38
+    },
+    {
+      "index": 7,
+      "end": 51.3,
+      "fan": 0.61
+    },
+    {
+      "index": 8,
+      "end": 34.5,
+      "fan": 0.83
+    }
+  ],
+  "status": "single Field8 renderable experiment, OFF by default, no AAA art or performance approval",
+  "method": "connected source roots + separate vertical updrafts + carved entrainment + 3D ice-phase fan, common sample space"
+}

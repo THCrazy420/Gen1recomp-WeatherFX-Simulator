@@ -1,0 +1,11 @@
+# Weather FX S524 — original member 3D wet condensate (PRIVATE / OFF / ART NO-GO)
+
+The previous S523 source atlas encoded authentic world-owned original-member lower surface R, upper surface G, and horizontal wet-core B, but still lacked explicit vertical member material. S521's original Yellow/Crystal ray probes found no strong original density beneath the old box. S522 and S523 source-coordinate warps were visually insufficient.
+
+S524 keeps all 3 source atlas channels unchanged. When the new trial is explicitly ON, its previously unused alpha channel encodes the world-Y centre of original physical members, normalized to the R/G envelope. The existing single atlas fetch reconstructs a bounded 3D source profile from the horizontal member core B, measured original-member R/G surfaces, and source Y centre A. The resulting source-only density is combined with the unchanged original mode-5 S137 rho in the *same* eye/sun densityAt(). It vanishes outside authentic member vertical support and fades before box faces. It does not synthesize any new cloud objects, regions, IDs, camera overlays, extra fetches, or sky-hole cutouts.
+
+It is an analytic reconstruction from original-member descriptions, NOT measured liquid-water content or a faithful VDB voxel field. It should not be promoted without original native gameplay visual review. New settings `_S524ScMember3DTrial=0` and `ScSourceAtlasS516._S524Member3DTrial=0` are OFF by default; allowed test values 1 gentle and 2 strong. Only original ordinary Stratocumulus mode5 under S512/S516/S519/S508/S520 preflight may enable; other genera, fronts, cohorts and generated ambient fail closed. S523 and earlier default-OFF paths preserve their source channels. S524 source QA uses the original host's LuaJIT, quantized RGBA cache and continuous XYZ analytic tests, but this alone cannot approve art.
+
+WMO reference: https://cloudatlas.wmo.int/explanatory-remarks-stratocumulus.html; https://cloudatlas.wmo.int/en/clouds-varieties-undulatus.html. Met Office Sc explanation: https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds.
+
+No cartridge, save, test runtime or foreign game mod is included in the source archive. Public Weather FX 8.5.6 remains untouched. The exact S523 parent and all earlier recovery kits must be retained; S506 remains the visual benchmark.

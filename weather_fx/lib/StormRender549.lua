@@ -1,0 +1,150 @@
+-- Render optically thick regional cloud interiors at half linear resolution.
+-- Low-alpha and high-contrast boundaries are integrated at native resolution.
+-- This layer belongs to a single draw. No prior frame, pose or light survives.
+local M={}
+local graphics=love.graphics
+local sources=setmetatable({}, {__mode='k'})
+local variants=setmetatable({}, {__mode='k'})
+local failures=setmetatable({}, {__mode='k'})
+local layer,neutral,width,height
+local resourceFailure
+
+local resolve=[[
+uniform Image interior549;
+uniform int resolve549;
+uniform vec2 coarseSize549;
+bool resolveInterior549(vec2 position, out vec4 value) {
+    if (resolve549==0) return false;
+    // Near-horizontal rays cross long distances through the low shelf.
+    // Keep the thin structures at this horizon on the native pixel rays.
+    vec3 guardRay=normalize(mix(mix(corner00,corner10,position.x),mix(corner01,corner11,position.x),position.y));
+    if(abs(guardRay.y)<.065) return false;
+    vec2 xy=position*coarseSize549-.5;
+    vec2 lower=floor(xy);
+    vec2 f=fract(xy);
+    vec2 uv=(lower+.5)/coarseSize549;
+    vec2 stepSize=1./coarseSize549;
+    vec4 a=Texel(interior549,uv);
+    vec4 b=Texel(interior549,uv+vec2(stepSize.x,0.));
+    vec4 c=Texel(interior549,uv+vec2(0.,stepSize.y));
+    vec4 e=Texel(interior549,uv+stepSize);
+    vec4 lo=min(min(a,b),min(c,e)),hi=max(max(a,b),max(c,e));
+    // Require dense coverage at all four taps. Mixed coverage can reveal a
+    // feather, inset or silhouette; let the original ray resolve that pixel.
+    if (lo.a<.80 || hi.a-lo.a>.070) return false;
+    vec3 span=hi.rgb-lo.rgb;
+    if (max(max(span.r,span.g),span.b)>.12) return false;
+    vec4 premul=mix(mix(a,b,f.x),mix(c,e,f.x),f.y);
+    value=vec4(premul.rgb/max(.0001,premul.a),premul.a);
+    return true;
+}
+]]
+
+function M.remember(shader,source)
+    sources[shader]=source
+    return shader
+end
+
+local function variant(native,compileView)
+    if variants[native] then return variants[native] end
+    if failures[native] then return nil,failures[native] end
+    local ok,result=pcall(function()
+        local source=assert(sources[native],'unregistered storm source')
+        local marker='vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {'
+        local pos=assert(source:find(marker,1,true),'missing storm shader entry')
+        local added=resolve..'\n'..marker..[[
+    vec4 resolved;
+    if(resolveInterior549(rayUV,resolved)) return resolved*color;
+]]
+        local create=compileView or graphics.newShader
+        return create(source:sub(1,pos-1)..added..source:sub(pos+#marker))
+    end)
+    if not ok then failures[native]=tostring(result);return nil,failures[native] end
+    variants[native]=result
+    return result
+end
+
+local function prepare(w,h)
+    if layer and width==w and height==h then return end
+    if resourceFailure and width==w and height==h then error(resourceFailure,0) end
+    if layer then layer:release();layer=nil end
+    width,height=w,h
+    local ok,result=pcall(function()
+        if not neutral then
+            local data=love.image.newImageData(1,1)
+            neutral=graphics.newImage(data,{linear=true});data:release()
+        end
+        local target=graphics.newCanvas(math.ceil(w/2),math.ceil(h/2),
+           {format='rgba16f',readable=true,dpiscale=1,msaa=0})
+        target:setFilter('nearest','nearest')
+        return target
+    end)
+    if not ok then resourceFailure=tostring(result);error(resourceFailure,0) end
+    resourceFailure=nil;layer=result
+end
+
+function M.select(native,voxel,d,compileView)
+    if math.max(d.rx,d.rz)<4200 then d.economy549='native-compact';return native end
+    local dx,dz=voxel.eye[1]-d.x,voxel.eye[3]-d.z
+    local u=(dx*d.vx+dz*d.vz)/d.rx
+    local v=(-dx*d.vz+dz*d.vx)/d.rz
+    if u*u+v*v>1 then d.economy549='native-distant';return native end
+    local bound=graphics.getCanvas()
+    -- The voxel renderers expose a permanent depth attachment through the
+    -- current target. Temporary/default depth may be invalidated on a switch.
+    if type(bound)~='table' or bound[2] then
+        d.economy549='native-receiver';return native
+    end
+    local canvas=bound[1] or bound.color
+    local depth=bound.depthstencil or bound.depth
+    if type(canvas)=='table' then canvas=canvas[1] end
+    if type(depth)=='table' then depth=depth[1] end
+    if not (canvas and type(depth)=='userdata' and depth.getFormat and
+            depth:getFormat():sub(1,5)=='depth' and canvas.getTextureType and
+            canvas:getTextureType()=='2d') then
+        d.economy549='native-receiver';return native
+    end
+    local w,h
+    if canvas and canvas.getPixelDimensions then w,h=canvas:getPixelDimensions()
+    elseif canvas then w,h=canvas:getDimensions()
+    elseif graphics.getPixelDimensions then w,h=graphics.getPixelDimensions()
+    else w,h=graphics.getDimensions() end
+    local opt,failed=variant(native,compileView)
+    if opt then
+        local ok,e=pcall(prepare,w,h)
+        if ok then d.economy549='adaptive-interior';return opt end
+        failed=e
+    end
+    d.economy549='native-fallback';d.economyError=tostring(failed)
+    return native
+end
+
+function M.draw(shader,mesh,d)
+    if d.economy549~='adaptive-interior' then graphics.draw(mesh);return end
+    -- Restore the exact framebuffer, stencil/depth, scissor and color mask
+    -- before compositing onto terrain. Do not read a bound render target.
+    graphics.push('all')
+    local ok,err=pcall(function()
+        shader:send('resolve549',0)
+        shader:send('interior549',neutral)
+        graphics.setCanvas(layer)
+        graphics.setScissor();graphics.setStencilTest();graphics.setDepthMode()
+        graphics.setColorMask(true,true,true,true)
+        graphics.clear(0,0,0,0)
+        graphics.draw(mesh)
+    end)
+    graphics.pop()
+    if ok then
+        ok,err=pcall(function()
+            shader:send('coarseSize549',{layer:getDimensions()})
+            shader:send('interior549',layer)
+            shader:send('resolve549',1)
+        end)
+    end
+    if not ok then
+        shader:send('resolve549',0)
+        d.economy549='native-fallback';d.economyError=tostring(err)
+    end
+    graphics.draw(mesh)
+end
+return M

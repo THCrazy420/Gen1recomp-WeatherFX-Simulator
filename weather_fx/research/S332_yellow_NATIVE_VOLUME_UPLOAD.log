@@ -1,0 +1,23 @@
+[ALSOFT] (WW) No capture backend available!
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus connection failed with org.freedesktop.DBus.Error.FileNotFound: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[info] generated data loaded (223 maps, 151 species, 165 moves)
+[info] loaded mod BATTLE_ART_VOXEL_FORK 1.11.0
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] loaded mod weather_fx 8.5.7-dev.222
+[warn] [BATTLE_ART_VOXEL_FORK] love.filesystem.write was removed from the mod sandbox; writes are rerouted to this mod's private compat storage; migrate to mod.storage
+[warn] [BATTLE_ART_VOXEL_FORK] love.filesystem.getSaveDirectory was removed from the mod sandbox; paths are virtual now; everything under the returned root lands in this mod's private compat storage
+[BAV cache] log: /pokeport/BATTLE_ART_VOXEL_FORK/battleart-gen1-cache.log
+[BAV cache 0.379] invalidate map=* unspecified caller
+[warn] [BATTLE_ART_VOXEL_FORK] love.filesystem.append was removed from the mod sandbox; writes are rerouted to this mod's private compat storage; migrate to mod.storage
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] battle field art: chain-wrapped BattleState.draw
+[info] [weather_fx] weather_fx 8.5.7-dev.222: 30 types, 22 channels, clock=auto, battle=screen, with BATTLE_ART_VOXEL_FORK
+[info] game loaded
+[info] display: 1024x768 units, 1024x768 px, fit scale 5 px/GB px
+S332_NATIVE_MOD_FOUND	yellow	true	nil	true
+[WX-S329-VOLUME] source-conditioned R16F 3D frame=8:144 source original untouched
+S332_NATIVE_REAL_FRAME_UPLOADED	yellow	1	1	1	1	3145728
+S332_NATIVE_ACTUAL_SOURCE_LIGHT_AND_RELEASE_PASS	yellow

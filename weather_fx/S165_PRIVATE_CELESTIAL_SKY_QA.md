@@ -1,0 +1,5 @@
+# S165 OFF-BY-DEFAULT celestial sky-directional gate
+
+S164 has unconditional .06 solar-angle brightening and .035 antisolar brightening even on astronomical midnight sky, plus a sunward clearing term independent of sun presence. This S165 trial gates those terms by real astronomy: no direct solar tint below astronomical twilight; a phase/elevation/night-limited Moon-aligned, cool glow replaces the incorrect directional cue. Both existing CPU fog/sky grade and GPU 3D sky shader query the SAME smoothed WeatherLightingState; camera yaw never changes celestial fields.
+
+Activate only in private QA: `WeatherLightingState._S165DirectionalSkyTrial=true`. OFF is the unchanged S164 behavior. Does not upgrade Sun/Moon geometry, shader ray count, cloud source, terrain, water, renderer or lighting authority. Do not promote visually without matched Yellow/Crystal night/dusk/day A/B, GPU profiler, and residual daylight-ghost veto. 2D Weather remains unchanged where directional 3D sky is not rendered.

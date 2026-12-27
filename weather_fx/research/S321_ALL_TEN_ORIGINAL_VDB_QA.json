@@ -1,0 +1,1803 @@
+{
+  "version": "S321 ten-family original VDB audit",
+  "number_original_families": 10,
+  "number_original_frames": 71,
+  "originals_immutable": true,
+  "release_approval": false,
+  "thresholds_are_diagnostics_not_art_decisions": true,
+  "families": [
+    {
+      "field": 2,
+      "frame_count": 8,
+      "frame_hashes": [
+        {
+          "file": "frame_024.r16f",
+          "sha256": "ac5ed52b624421adbdfe16e597d8d2049a38df5c986aebd0f12d2360653ec881",
+          "occupied_voxels": 130,
+          "mass": 16.83,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.153846,
+          "source_center_height_slices": 1.0,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              1
+            ],
+            [
+              21,
+              75
+            ],
+            [
+              18,
+              98
+            ]
+          ]
+        },
+        {
+          "file": "frame_048.r16f",
+          "sha256": "bb0e2a81743ca4b7696eaac5026449d08af4be55458e00d5bcfa088fd4dbd016",
+          "occupied_voxels": 1105,
+          "mass": 141.43,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.638914,
+          "source_center_height_slices": 1.8559,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              6
+            ],
+            [
+              18,
+              91
+            ],
+            [
+              7,
+              102
+            ]
+          ]
+        },
+        {
+          "file": "frame_072.r16f",
+          "sha256": "7b24752651b2e610b75693de6256f4c718ee14f6e8cff5c32e27290e7549e919",
+          "occupied_voxels": 2460,
+          "mass": 264.91,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.576829,
+          "source_center_height_slices": 3.2175,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              9
+            ],
+            [
+              11,
+              91
+            ],
+            [
+              10,
+              108
+            ]
+          ]
+        },
+        {
+          "file": "frame_096.r16f",
+          "sha256": "6e4c691f4dfb0aa00e1bfcacac27677748611aa17f8ec4dfc89b447f66585617",
+          "occupied_voxels": 3694,
+          "mass": 363.06,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.586627,
+          "source_center_height_slices": 4.5669,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              12
+            ],
+            [
+              9,
+              91
+            ],
+            [
+              9,
+              109
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "9d53d0c6cbba6a4180f5c0ed62fb011294d42c3c854e97c2663f31ff5f4b272d",
+          "occupied_voxels": 5068,
+          "mass": 467.96,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.598461,
+          "source_center_height_slices": 5.2151,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              7,
+              91
+            ],
+            [
+              8,
+              111
+            ]
+          ]
+        },
+        {
+          "file": "frame_144.r16f",
+          "sha256": "0383cc25d1b56ac80d209056fb78d5c115aa4615bd2197d36bafe1255fe16b06",
+          "occupied_voxels": 6512,
+          "mass": 575.38,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.78363,
+          "source_center_height_slices": 5.813,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              5,
+              89
+            ],
+            [
+              8,
+              115
+            ]
+          ]
+        },
+        {
+          "file": "frame_168.r16f",
+          "sha256": "7a41da7a8a0e7b6530c2850e8400f2c4aa66813e84f4d7cfefc496c5085a9ea9",
+          "occupied_voxels": 7835,
+          "mass": 649.83,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.911551,
+          "source_center_height_slices": 6.5922,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              6,
+              89
+            ],
+            [
+              10,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_190.r16f",
+          "sha256": "969e83479b796ae42b43924aa1813c72939de3f85504c021b7e42386596a55db",
+          "occupied_voxels": 8800,
+          "mass": 708.31,
+          "max_density": 0.200195,
+          "max_xy_atlas_edge": 0.00478,
+          "largest_component_fraction": 0.917386,
+          "source_center_height_slices": 7.2673,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              4,
+              87
+            ],
+            [
+              14,
+              119
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 3,
+      "frame_count": 5,
+      "frame_hashes": [
+        {
+          "file": "frame_030.r16f",
+          "sha256": "cec1e5a62925beb8c42774f7433a9e09688c2be149409f27cd55d4e33deb69da",
+          "occupied_voxels": 104,
+          "mass": 23.26,
+          "max_density": 0.637207,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.125,
+          "source_center_height_slices": 1.2641,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              2
+            ],
+            [
+              10,
+              77
+            ],
+            [
+              4,
+              99
+            ]
+          ]
+        },
+        {
+          "file": "frame_060.r16f",
+          "sha256": "b3c55d553cc00b70e8c1ad15f812d043c859741c7f6dac587647d4e2f0f7fbad",
+          "occupied_voxels": 1398,
+          "mass": 184.95,
+          "max_density": 0.581055,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.248212,
+          "source_center_height_slices": 2.8157,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              11
+            ],
+            [
+              5,
+              84
+            ],
+            [
+              3,
+              122
+            ]
+          ]
+        },
+        {
+          "file": "frame_090.r16f",
+          "sha256": "ecea8fed5ed7bcfe2cd9549f165fe8dfc58eccdcc02ee1cf32edb9a3f04932fa",
+          "occupied_voxels": 3006,
+          "mass": 289.0,
+          "max_density": 0.540527,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.341317,
+          "source_center_height_slices": 3.8918,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              17
+            ],
+            [
+              5,
+              83
+            ],
+            [
+              3,
+              123
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "ebf75a27a413a41f99e8c8199e49498de4c745202b32cadbf17fcf517dc550c6",
+          "occupied_voxels": 4093,
+          "mass": 373.8,
+          "max_density": 0.62793,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.328121,
+          "source_center_height_slices": 4.4979,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              3,
+              82
+            ],
+            [
+              3,
+              122
+            ]
+          ]
+        },
+        {
+          "file": "frame_135.r16f",
+          "sha256": "9c2f7badc563c318009ad79038edb7c8ad8d9c8b756ccff4e0cd23434ed492ed",
+          "occupied_voxels": 4401,
+          "mass": 395.88,
+          "max_density": 0.581055,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.36628,
+          "source_center_height_slices": 4.9061,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              3,
+              123
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 4,
+      "frame_count": 10,
+      "frame_hashes": [
+        {
+          "file": "frame_024.r16f",
+          "sha256": "0eb40ae955e34764f6518c35885718b6e1922c837348973b44d5f0b48c4968cf",
+          "occupied_voxels": 130,
+          "mass": 11.87,
+          "max_density": 0.189819,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.038462,
+          "source_center_height_slices": 1.0,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              91
+            ],
+            [
+              6,
+              101
+            ]
+          ]
+        },
+        {
+          "file": "frame_036.r16f",
+          "sha256": "2db5d0f212f06b9e4bf31ffea2a5217b2cd7e3e6b15d60e7c6f4286529097c67",
+          "occupied_voxels": 1161,
+          "mass": 99.81,
+          "max_density": 0.23877,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.054264,
+          "source_center_height_slices": 1.5412,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              4,
+              117
+            ]
+          ]
+        },
+        {
+          "file": "frame_048.r16f",
+          "sha256": "5e4c118186240d13727d3c538d8b9d5454441c0835e8c34593d989d592cf9237",
+          "occupied_voxels": 2468,
+          "mass": 188.19,
+          "max_density": 0.218506,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.100486,
+          "source_center_height_slices": 2.0798,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              93
+            ],
+            [
+              2,
+              119
+            ]
+          ]
+        },
+        {
+          "file": "frame_072.r16f",
+          "sha256": "54a50512f9187d9c097b19402bfad27ddaebcafa936ef2c11dfe3c715158120b",
+          "occupied_voxels": 4741,
+          "mass": 320.11,
+          "max_density": 0.267334,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.242565,
+          "source_center_height_slices": 2.914,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              13
+            ],
+            [
+              1,
+              93
+            ],
+            [
+              4,
+              122
+            ]
+          ]
+        },
+        {
+          "file": "frame_096.r16f",
+          "sha256": "a90194b5d5807921cdaad1044b762aad465cf583339d2bce84b52d081a2ceef2",
+          "occupied_voxels": 6139,
+          "mass": 403.82,
+          "max_density": 0.217896,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.137482,
+          "source_center_height_slices": 3.5197,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              1,
+              94
+            ],
+            [
+              4,
+              122
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "772e40ff24a55fa15f725670f3f5297cdb4fb78211b55cbd2d094c94525b8754",
+          "occupied_voxels": 6514,
+          "mass": 448.06,
+          "max_density": 0.223267,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.127111,
+          "source_center_height_slices": 3.9053,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              18
+            ],
+            [
+              1,
+              94
+            ],
+            [
+              4,
+              119
+            ]
+          ]
+        },
+        {
+          "file": "frame_144.r16f",
+          "sha256": "57fd10767a21363eddc1140d1ca00850766b55d20c1866bddff0d9e5012e8d99",
+          "occupied_voxels": 6470,
+          "mass": 461.53,
+          "max_density": 0.258057,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.214529,
+          "source_center_height_slices": 4.1605,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              1,
+              94
+            ],
+            [
+              4,
+              118
+            ]
+          ]
+        },
+        {
+          "file": "frame_168.r16f",
+          "sha256": "768c633245ffbff62884c9db8504af6832ac55d631b84902e404b7b785841240",
+          "occupied_voxels": 6610,
+          "mass": 478.28,
+          "max_density": 0.251465,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.205144,
+          "source_center_height_slices": 4.2051,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              18
+            ],
+            [
+              2,
+              93
+            ],
+            [
+              5,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_192.r16f",
+          "sha256": "ff4368c0a7ae9db28c441bf86541577f0ebe4ef56d5b0d0fffa0a4bbe23aca52",
+          "occupied_voxels": 6750,
+          "mass": 485.64,
+          "max_density": 0.255859,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.147704,
+          "source_center_height_slices": 4.3052,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              4,
+              123
+            ]
+          ]
+        },
+        {
+          "file": "frame_216.r16f",
+          "sha256": "a2f8359114500b9ae8e3072049cb3fd3e8e59a6e231319d405d82b6b6c32ad9d",
+          "occupied_voxels": 6870,
+          "mass": 495.65,
+          "max_density": 0.258789,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.139592,
+          "source_center_height_slices": 4.3927,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              92
+            ],
+            [
+              4,
+              122
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 5,
+      "frame_count": 5,
+      "frame_hashes": [
+        {
+          "file": "frame_060.r16f",
+          "sha256": "9c5e990405789d2aaaa6a2b17304f9b26f91396f99a8c1813a9e5e527e67af8c",
+          "occupied_voxels": 350,
+          "mass": 25.22,
+          "max_density": 0.191406,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.594286,
+          "source_center_height_slices": 3.0752,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              9
+            ],
+            [
+              7,
+              80
+            ],
+            [
+              6,
+              124
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "d7f0a9d9752ffc3481f6d9241e63c27673c1a6af87c89a33d4b84cdc86fe5986",
+          "occupied_voxels": 721,
+          "mass": 45.71,
+          "max_density": 0.193604,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.571429,
+          "source_center_height_slices": 4.5925,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              15
+            ],
+            [
+              7,
+              80
+            ],
+            [
+              7,
+              124
+            ]
+          ]
+        },
+        {
+          "file": "frame_180.r16f",
+          "sha256": "b99ea087091bdaf036d06c0b97dffd9b7b61aeeaad0bc7d27f96e620c5461558",
+          "occupied_voxels": 649,
+          "mass": 45.22,
+          "max_density": 0.161133,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.64869,
+          "source_center_height_slices": 4.8094,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              17
+            ],
+            [
+              8,
+              88
+            ],
+            [
+              9,
+              125
+            ]
+          ]
+        },
+        {
+          "file": "frame_240.r16f",
+          "sha256": "90b5d2e48ad17d50ae9cd28a2cf340fc8ed253514ce3628fc9667d1337ca156d",
+          "occupied_voxels": 667,
+          "mass": 45.96,
+          "max_density": 0.168945,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.665667,
+          "source_center_height_slices": 4.5706,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              8,
+              87
+            ],
+            [
+              8,
+              125
+            ]
+          ]
+        },
+        {
+          "file": "frame_300.r16f",
+          "sha256": "0351969f4dbf4b33d3add5e4181449c864ecc6b404df63c9f59ebeb48b181db8",
+          "occupied_voxels": 572,
+          "mass": 41.18,
+          "max_density": 0.170166,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.47028,
+          "source_center_height_slices": 4.8233,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              8,
+              88
+            ],
+            [
+              7,
+              124
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": []
+    },
+    {
+      "field": 6,
+      "frame_count": 7,
+      "frame_hashes": [
+        {
+          "file": "frame_060.r16f",
+          "sha256": "9e5c1af370e4f6f0ee65f66200fc7d15b95883fe328a5627db9055511de2b2df",
+          "occupied_voxels": 1528,
+          "mass": 221.36,
+          "max_density": 0.84082,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.107984,
+          "source_center_height_slices": 2.8536,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              93
+            ],
+            [
+              9,
+              120
+            ]
+          ]
+        },
+        {
+          "file": "frame_090.r16f",
+          "sha256": "43e6dc25eba150e5c9ef201fb975d4493377d67d1e3ec205bdc28ffebd4753e4",
+          "occupied_voxels": 2333,
+          "mass": 275.23,
+          "max_density": 0.677246,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.141877,
+          "source_center_height_slices": 4.129,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              2,
+              93
+            ],
+            [
+              11,
+              123
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "979e833efd6962936af7c710cd1c3c214b91d1091e9ac15b969812800c58b2ed",
+          "occupied_voxels": 2222,
+          "mass": 258.29,
+          "max_density": 0.833008,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.112511,
+          "source_center_height_slices": 4.139,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              14,
+              125
+            ]
+          ]
+        },
+        {
+          "file": "frame_150.r16f",
+          "sha256": "c121f09a68f5a00ba8245a7c3ebaf2d5795d1668bba0303e263ab15f2e383498",
+          "occupied_voxels": 2308,
+          "mass": 271.77,
+          "max_density": 0.888672,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.116551,
+          "source_center_height_slices": 4.0017,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              18
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              15,
+              126
+            ]
+          ]
+        },
+        {
+          "file": "frame_180.r16f",
+          "sha256": "783983fb8ca6cf73be24c7d18686e6b4c43a78e177e6dc78be126abf9818a466",
+          "occupied_voxels": 2267,
+          "mass": 263.48,
+          "max_density": 0.877441,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.1191,
+          "source_center_height_slices": 4.0442,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              14,
+              126
+            ]
+          ]
+        },
+        {
+          "file": "frame_210.r16f",
+          "sha256": "5bee8afd5ca17accce5e20c1a14d34d3733943fe7f096401b85b3bf4a841ef62",
+          "occupied_voxels": 2214,
+          "mass": 259.5,
+          "max_density": 0.855469,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.136856,
+          "source_center_height_slices": 4.1892,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              18
+            ],
+            [
+              2,
+              93
+            ],
+            [
+              24,
+              125
+            ]
+          ]
+        },
+        {
+          "file": "frame_240.r16f",
+          "sha256": "3135bae15f12ea09e054031547e1ad50e005ff997249994cb18265073b7afc24",
+          "occupied_voxels": 2154,
+          "mass": 245.28,
+          "max_density": 0.734863,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.130455,
+          "source_center_height_slices": 4.1741,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              13,
+              124
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 8,
+      "frame_count": 8,
+      "frame_hashes": [
+        {
+          "file": "frame_048.r16f",
+          "sha256": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+          "occupied_voxels": 1297,
+          "mass": 291.83,
+          "max_density": 0.8125,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.251349,
+          "source_center_height_slices": 1.5765,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              5
+            ],
+            [
+              7,
+              88
+            ],
+            [
+              28,
+              113
+            ]
+          ]
+        },
+        {
+          "file": "frame_072.r16f",
+          "sha256": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+          "occupied_voxels": 3682,
+          "mass": 621.88,
+          "max_density": 0.804688,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.477458,
+          "source_center_height_slices": 2.3304,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              10
+            ],
+            [
+              5,
+              89
+            ],
+            [
+              6,
+              119
+            ]
+          ]
+        },
+        {
+          "file": "frame_096.r16f",
+          "sha256": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+          "occupied_voxels": 6197,
+          "mass": 850.45,
+          "max_density": 0.804199,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.92335,
+          "source_center_height_slices": 3.0046,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              12
+            ],
+            [
+              5,
+              89
+            ],
+            [
+              7,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+          "occupied_voxels": 8501,
+          "mass": 989.17,
+          "max_density": 0.850098,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.800376,
+          "source_center_height_slices": 3.6981,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              15
+            ],
+            [
+              2,
+              93
+            ],
+            [
+              8,
+              120
+            ]
+          ]
+        },
+        {
+          "file": "frame_144.r16f",
+          "sha256": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+          "occupied_voxels": 9966,
+          "mass": 1028.53,
+          "max_density": 0.788574,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.899659,
+          "source_center_height_slices": 4.5065,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              17
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              7,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_168.r16f",
+          "sha256": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+          "occupied_voxels": 10923,
+          "mass": 1050.31,
+          "max_density": 0.806152,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.91495,
+          "source_center_height_slices": 5.1495,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              4,
+              93
+            ],
+            [
+              16,
+              122
+            ]
+          ]
+        },
+        {
+          "file": "frame_192.r16f",
+          "sha256": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+          "occupied_voxels": 11789,
+          "mass": 1109.91,
+          "max_density": 0.788574,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.94427,
+          "source_center_height_slices": 5.4457,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              3,
+              93
+            ],
+            [
+              23,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_216.r16f",
+          "sha256": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f",
+          "occupied_voxels": 12368,
+          "mass": 1120.39,
+          "max_density": 0.822754,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.94599,
+          "source_center_height_slices": 5.8408,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              3,
+              92
+            ],
+            [
+              8,
+              121
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 9,
+      "frame_count": 6,
+      "frame_hashes": [
+        {
+          "file": "frame_048.r16f",
+          "sha256": "4fe50889dde62ac685312b7d0b947c9d3af9bd4a905408ff939eeb07566c1795",
+          "occupied_voxels": 449,
+          "mass": 81.05,
+          "max_density": 0.745605,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.140312,
+          "source_center_height_slices": 1.8292,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              6
+            ],
+            [
+              4,
+              90
+            ],
+            [
+              11,
+              82
+            ]
+          ]
+        },
+        {
+          "file": "frame_072.r16f",
+          "sha256": "6fde5dbb1a40c65eb191a4c07d7eeda32342ca7118d572b7b9acb0adc2560dd8",
+          "occupied_voxels": 1321,
+          "mass": 173.25,
+          "max_density": 0.675781,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.111279,
+          "source_center_height_slices": 2.8197,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              11
+            ],
+            [
+              4,
+              92
+            ],
+            [
+              10,
+              84
+            ]
+          ]
+        },
+        {
+          "file": "frame_096.r16f",
+          "sha256": "c637da2716941b23bc83628418980d665e700c44635b3ccd8e8745898172c5df",
+          "occupied_voxels": 2345,
+          "mass": 240.98,
+          "max_density": 0.699219,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.202985,
+          "source_center_height_slices": 3.4737,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              4,
+              92
+            ],
+            [
+              9,
+              84
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "426eef530706f0370b504f41e99542b992cc9cc3945b70c3b5d09531cad94f61",
+          "occupied_voxels": 3159,
+          "mass": 307.36,
+          "max_density": 0.766602,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.197847,
+          "source_center_height_slices": 3.7923,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              4,
+              91
+            ],
+            [
+              10,
+              85
+            ]
+          ]
+        },
+        {
+          "file": "frame_144.r16f",
+          "sha256": "5ffc808f01ae8fb80f3c5463b7edff52c9410ea3e1b029b7a166aa3f4756f630",
+          "occupied_voxels": 3846,
+          "mass": 373.9,
+          "max_density": 0.792969,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.266771,
+          "source_center_height_slices": 4.1154,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              3,
+              90
+            ],
+            [
+              11,
+              85
+            ]
+          ]
+        },
+        {
+          "file": "frame_166.r16f",
+          "sha256": "315f3eb6e88b32edf6258f32c66deef76a0222da12cb03f2208322a1c607047a",
+          "occupied_voxels": 4311,
+          "mass": 403.24,
+          "max_density": 0.717285,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.277198,
+          "source_center_height_slices": 4.6225,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              3,
+              90
+            ],
+            [
+              10,
+              84
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 10,
+      "frame_count": 8,
+      "frame_hashes": [
+        {
+          "file": "frame_036.r16f",
+          "sha256": "1fc56deb1fc40af90f4c5d1e96613d8d180eee295f81e811b867b96cc0af490f",
+          "occupied_voxels": 230,
+          "mass": 23.92,
+          "max_density": 0.230835,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.06087,
+          "source_center_height_slices": 1.2838,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              91
+            ],
+            [
+              5,
+              103
+            ]
+          ]
+        },
+        {
+          "file": "frame_060.r16f",
+          "sha256": "fd5f0baba10720cafd89aa673658c9cf627f23403dafc4009a7db603ee7fe9bd",
+          "occupied_voxels": 1344,
+          "mass": 105.34,
+          "max_density": 0.251953,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.080357,
+          "source_center_height_slices": 2.1729,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              9
+            ],
+            [
+              6,
+              91
+            ],
+            [
+              2,
+              123
+            ]
+          ]
+        },
+        {
+          "file": "frame_090.r16f",
+          "sha256": "6d8f13c0c3c38e13ddb53e4f392414f1a5c65d4cfe6cf1d47adff863e9dcc8b7",
+          "occupied_voxels": 2797,
+          "mass": 178.16,
+          "max_density": 0.26001,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.16911,
+          "source_center_height_slices": 3.0069,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              13
+            ],
+            [
+              3,
+              92
+            ],
+            [
+              4,
+              124
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "dbf129863674f7d2c77fcd33f2bf5fab88e899935a4a2abad1889fb3aa761fa5",
+          "occupied_voxels": 3190,
+          "mass": 199.57,
+          "max_density": 0.254883,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.116614,
+          "source_center_height_slices": 3.4087,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              15
+            ],
+            [
+              4,
+              90
+            ],
+            [
+              2,
+              123
+            ]
+          ]
+        },
+        {
+          "file": "frame_144.r16f",
+          "sha256": "c0e5efb288c3bde188bb8f4191cd7425856d74ae6863aa7eff7e38aab75d70f7",
+          "occupied_voxels": 2866,
+          "mass": 196.4,
+          "max_density": 0.255127,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.127006,
+          "source_center_height_slices": 3.543,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              3,
+              92
+            ],
+            [
+              1,
+              106
+            ]
+          ]
+        },
+        {
+          "file": "frame_168.r16f",
+          "sha256": "4141a6894cd78f349022f6a6d33d197aea3f38c7174f384bf0505df6fa78818f",
+          "occupied_voxels": 3064,
+          "mass": 211.66,
+          "max_density": 0.260986,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.139034,
+          "source_center_height_slices": 3.5543,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              19
+            ],
+            [
+              3,
+              91
+            ],
+            [
+              2,
+              107
+            ]
+          ]
+        },
+        {
+          "file": "frame_192.r16f",
+          "sha256": "53fd2b3da9b05f0f9054d4449e193811c262fa82af5c9b58c32aa27929f1edac",
+          "occupied_voxels": 3637,
+          "mass": 245.3,
+          "max_density": 0.275146,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.159472,
+          "source_center_height_slices": 3.6688,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              4,
+              92
+            ],
+            [
+              2,
+              118
+            ]
+          ]
+        },
+        {
+          "file": "frame_216.r16f",
+          "sha256": "c9bd985f42d681046718ebaba677e5de2b8ca0c95905fac588747da6923cdf04",
+          "occupied_voxels": 4211,
+          "mass": 279.34,
+          "max_density": 0.248657,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.286868,
+          "source_center_height_slices": 3.6269,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              3,
+              91
+            ],
+            [
+              3,
+              118
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 11,
+      "frame_count": 7,
+      "frame_hashes": [
+        {
+          "file": "frame_036.r16f",
+          "sha256": "53b716f6bb72f898a8c501a243b887bc4e7dfa48c1fd70d9ed93ff87dbcf54dd",
+          "occupied_voxels": 76,
+          "mass": 7.44,
+          "max_density": 0.269287,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.131579,
+          "source_center_height_slices": 1.335,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              3
+            ],
+            [
+              48,
+              86
+            ],
+            [
+              31,
+              108
+            ]
+          ]
+        },
+        {
+          "file": "frame_060.r16f",
+          "sha256": "3e7ddfa7838021b4c16a9858f3867a8e1d329bb77cc1058c52d293de61a5d8f6",
+          "occupied_voxels": 540,
+          "mass": 44.09,
+          "max_density": 0.216919,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.227778,
+          "source_center_height_slices": 2.0728,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              8
+            ],
+            [
+              14,
+              90
+            ],
+            [
+              13,
+              111
+            ]
+          ]
+        },
+        {
+          "file": "frame_090.r16f",
+          "sha256": "72a76baa73e74585f797fa9e7185b07b2ed492b37a356300b413e683acf91c06",
+          "occupied_voxels": 1314,
+          "mass": 86.46,
+          "max_density": 0.262207,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.370624,
+          "source_center_height_slices": 2.4643,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              12
+            ],
+            [
+              12,
+              91
+            ],
+            [
+              4,
+              118
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "9f33157e1f328ef9f0146c55c121100bf6ee795c21445abc907523b9bd0dc572",
+          "occupied_voxels": 2004,
+          "mass": 134.46,
+          "max_density": 0.25708,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.388224,
+          "source_center_height_slices": 3.0266,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              14
+            ],
+            [
+              13,
+              91
+            ],
+            [
+              3,
+              117
+            ]
+          ]
+        },
+        {
+          "file": "frame_180.r16f",
+          "sha256": "cec3accbf43030ebf0a3a9eddb12130144cae022cf9176f2ccfc38e945533717",
+          "occupied_voxels": 2422,
+          "mass": 151.79,
+          "max_density": 0.247437,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.4455,
+          "source_center_height_slices": 4.1245,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              17
+            ],
+            [
+              12,
+              89
+            ],
+            [
+              2,
+              119
+            ]
+          ]
+        },
+        {
+          "file": "frame_240.r16f",
+          "sha256": "ef54a4e2029af4a6da0283c99a32a75854686653e0d66960bf1c54c22ef0be40",
+          "occupied_voxels": 2213,
+          "mass": 136.13,
+          "max_density": 0.255615,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.355174,
+          "source_center_height_slices": 4.3432,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              21
+            ],
+            [
+              13,
+              90
+            ],
+            [
+              3,
+              119
+            ]
+          ]
+        },
+        {
+          "file": "frame_264.r16f",
+          "sha256": "f39b9ba218135b8f4e8f57f3d0656f598327847d423caac4f625892e4df49863",
+          "occupied_voxels": 2205,
+          "mass": 136.39,
+          "max_density": 0.236572,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.32381,
+          "source_center_height_slices": 3.941,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              13,
+              91
+            ],
+            [
+              12,
+              119
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design"
+      ]
+    },
+    {
+      "field": 12,
+      "frame_count": 7,
+      "frame_hashes": [
+        {
+          "file": "frame_024.r16f",
+          "sha256": "061c531a5c5c45f4357dbaaf7229244094ed8fc550116ca3f4d78901c852baeb",
+          "occupied_voxels": 14,
+          "mass": 1.03,
+          "max_density": 0.147339,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.142857,
+          "source_center_height_slices": 1.0,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              1
+            ],
+            [
+              26,
+              82
+            ],
+            [
+              12,
+              86
+            ]
+          ]
+        },
+        {
+          "file": "frame_036.r16f",
+          "sha256": "bc203e3cc823d9edd4bba8918e346e653835a35c03ee311270e7fe7daecd7345",
+          "occupied_voxels": 529,
+          "mass": 69.62,
+          "max_density": 0.28833,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.173913,
+          "source_center_height_slices": 1.2678,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              92
+            ],
+            [
+              7,
+              88
+            ]
+          ]
+        },
+        {
+          "file": "frame_048.r16f",
+          "sha256": "090cc07bbcd8d3f874117af83e27b93becd75fffc37ea02ab419dd9f209c1947",
+          "occupied_voxels": 1529,
+          "mass": 189.64,
+          "max_density": 0.288574,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.159581,
+          "source_center_height_slices": 1.8497,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              7
+            ],
+            [
+              5,
+              92
+            ],
+            [
+              4,
+              90
+            ]
+          ]
+        },
+        {
+          "file": "frame_072.r16f",
+          "sha256": "58dbd5d761395ba381eeeb55d19bf7337d48b45f4cd07b467bf1c9400aca7e87",
+          "occupied_voxels": 4148,
+          "mass": 438.99,
+          "max_density": 0.301758,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.305207,
+          "source_center_height_slices": 3.0172,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              12
+            ],
+            [
+              4,
+              92
+            ],
+            [
+              2,
+              91
+            ]
+          ]
+        },
+        {
+          "file": "frame_096.r16f",
+          "sha256": "dcb1193159fc20e36d43984c419bad759de3a617bdcf996132405ad8af6c9ff3",
+          "occupied_voxels": 7289,
+          "mass": 674.08,
+          "max_density": 0.303955,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.3744,
+          "source_center_height_slices": 3.7906,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              16
+            ],
+            [
+              2,
+              92
+            ],
+            [
+              2,
+              126
+            ]
+          ]
+        },
+        {
+          "file": "frame_120.r16f",
+          "sha256": "f790282ef71fa6b1917458f1576def69a2d078b9416630ed523112d781a8f956",
+          "occupied_voxels": 10508,
+          "mass": 894.61,
+          "max_density": 0.293213,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.758375,
+          "source_center_height_slices": 4.4046,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              20
+            ],
+            [
+              1,
+              92
+            ],
+            [
+              2,
+              121
+            ]
+          ]
+        },
+        {
+          "file": "frame_135.r16f",
+          "sha256": "4c9f2b1f8abaeddeca2d7d2a8542f393952f55974964a941374207b0aec3dd44",
+          "occupied_voxels": 12308,
+          "mass": 997.46,
+          "max_density": 0.297852,
+          "max_xy_atlas_edge": 0.0,
+          "largest_component_fraction": 0.980257,
+          "source_center_height_slices": 4.811,
+          "occupied_bounds_z_y_x": [
+            [
+              1,
+              22
+            ],
+            [
+              1,
+              92
+            ],
+            [
+              3,
+              91
+            ]
+          ]
+        }
+      ],
+      "source_warning_flags": [
+        "source islands / disconnected systems; confirm intended multi-cell design",
+        "nearly empty authored frame; ensure valid time interpolation"
+      ]
+    }
+  ]
+}

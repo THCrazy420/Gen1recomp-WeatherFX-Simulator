@@ -1,0 +1,256 @@
+-- S231 PRIVATE TRUE-DEPTH MORPHOLOGY TRIAL (protects S216 and S230) (separate S216 art preserved): explicit 3D bank anatomy and bounded optical ownership from REAL persistent world cloud descriptors.
+-- Zero camera/orbit dependency. Not a global family AABB or independently alpha shaded tiles.
+-- Shapes build a continuous R16F 3D material. Inactive unless QA explicit manual gate.
+local V=...
+local D=V.require('WorldCloudDensityS206R')
+local abs,ceil,floor,max,min,sqrt=math.abs,math.ceil,math.floor,math.max,math.min,math.sqrt
+local M={nx=64,ny=48,nz=64,entries={},frame=0,limit=10,
+  stats={uploads=0,cacheHits=0,failures=0,evictions=0,active=0,empty=0}}
+local function clamp(v,a,b)return max(a,min(b,v)) end
+local function smooth(a,b,x)local t=clamp((x-a)/max(.00001,b-a),0,1);return t*t*(3-2*t) end
+local function byteHalf(v)
+  v=clamp(v,0,1)
+  if v<=0 then return 0,0 end
+  local m,e=math.frexp(v);e=e+14
+  local bits
+  if e<=0 then bits=floor(v*16777216+.5)
+  else local f=floor((m*2-1)*1024+.5);if f>=1024 then f=0;e=e+1 end
+    bits=min(15360,e*1024+f)
+  end
+  return bits%256,floor(bits/256)
+end
+local function hash(s)
+  local h=5381
+  for i=1,#s do h=(h*33+s:byte(i))%2147483647 end
+  return h
+end
+local function unit(seed,salt)
+  return ((seed*1103515245+salt*12345)%2147483647)/2147483647
+end
+local function prepare(r)
+  local id=tostring(r.key or 'unidentified')
+  local seed=hash(id)
+  local members={}
+  for i,c in ipairs(r.members or {}) do
+    local cid=hash(tostring(c.ix or 0)..':'..tostring(c.iz or 0)..':'..tostring(c._persistentKey or ''))
+    members[#members+1]={
+      x=(tonumber(c.cx) or 0)-(tonumber(r.cx) or 0),
+      y=(tonumber(c.cy) or 0)-(tonumber(r.cy) or 0),
+      z=(tonumber(c.cz) or 0)-(tonumber(r.cz) or 0),
+      rx=65+(tonumber(c.spanX) or 70)*.39,
+      rz=62+(tonumber(c.spanZ) or 45)*.50,
+      ry=52+(tonumber(c.spanY) or 50)*.43,
+      seed=cid,
+      shoulder=unit(cid,31),tower=unit(cid,32),tilt=unit(cid,33),
+    }
+  end
+  -- Caller supplies the same world-lattice residents independent of view direction.
+  table.sort(members,function(a,b)
+    if a.x~=b.x then return a.x<b.x end
+    return a.z<b.z
+  end)
+  -- S231: genuine staggered 3D height/depth hierarchy. The root connects
+  -- THREE towers per owner, with an irregular 3D cluster of lobes centered
+  -- around the exposed rim and front/back shoulders of each tower.
+  -- This alters the SURFACE/SILHOUETTE, not just the opacity of a flat plane.
+  local towers,billows={},{}
+  for _,c in ipairs(members) do
+    for k=1,3 do
+      local salt=301+k*97
+      local u=unit(c.seed,salt)
+      local v=unit(c.seed,salt+1)
+      local tower={
+        x=c.x+(u-.5)*c.rx*.95,
+        z=c.z+(v-.5)*c.rz*1.09,
+        base=c.y-c.ry*(.54+.13*unit(c.seed,salt+2)),
+        top=c.y+c.ry*(.58+.48*unit(c.seed,salt+3)),
+        rx=c.rx*(.31+.13*unit(c.seed,salt+4)),
+        rz=c.rz*(.34+.12*unit(c.seed,salt+5)),
+        tiltX=(unit(c.seed,salt+6)-.5)*c.rx*.23,
+        tiltZ=(unit(c.seed,salt+7)-.5)*c.rz*.21,
+        seed=c.seed+salt,
+      }
+      towers[#towers+1]=tower
+      for j=1,5 do
+        local bseed=tower.seed+j*59
+        local phi=(j*2.3999632297 +unit(bseed,17)*1.70)
+        local layer=.46+.51*unit(bseed,18)
+        local radial=.55+.32*unit(bseed,19)
+        local dx=math.cos(phi)*tower.rx*radial
+        local dz=math.sin(phi)*tower.rz*radial
+        local elevation=tower.base+(tower.top-tower.base)*layer
+        billows[#billows+1]={
+          x=tower.x+dx+tower.tiltX*layer,
+          y=elevation,
+          z=tower.z+dz+tower.tiltZ*layer,
+          rx=tower.rx*(.42+.17*unit(bseed,20)),
+          ry=(tower.top-tower.base)*(.11+.08*unit(bseed,21)),
+          rz=tower.rz*(.43+.14*unit(bseed,22)),
+          weight=.87+.13*unit(bseed,23),
+          seed=bseed,
+        }
+      end
+    end
+  end
+  local links={}
+  for i=1,#members do for j=i+1,#members do
+    local a,b=members[i],members[j]
+    local dist=sqrt((a.x-b.x)^2+(a.z-b.z)^2)
+    if dist<290 then links[#links+1]={a=a,b=b,extent=dist,seed=seed+i*51+j*17} end
+  end end
+  return {key=id,seed=seed,members=members,towers=towers,billows=billows,links=links}
+end
+-- wp coordinates are LOCAL world units; each source cloud contributes asymmetric
+-- billows to one connected mass. Bridges lie between EXISTING neighboring owners,
+-- and never create a giant global bank spanning unrelated distant weather cells.
+-- S216 RESEARCH: non-card cloud *source anatomy*, not an opacity/noise retune.
+-- Each world owner contributes a real deep basal root, asymmetrical growing
+-- turrets, and attached meso lobes.  Only actual near neighbours connect.
+-- Texture-aligned columns are sculpted with continuous 3-D material, and
+-- all six physical bounds reach zero before the box faces.
+function M.density(g,x,y,z,hx,hy,hz)
+  if abs(x)>hx or abs(y)>hy or abs(z)>hz then return 0 end
+  local noise=D.noise3
+  local s=g.seed*.000037
+  local wide=noise(x/101+s,y/79,z/97-s,s+9)
+  local meso=noise(x/29-s,y/24,z/31+s,s+19)
+  local edge=noise(x/11+s,y/11,z/12-s,s+43)
+  -- Domain warp is an advected, world-tied sculpt, never a screen card.
+  local xw=x+(wide-.5)*21+(meso-.5)*9
+  local yw=y+(wide-.5)*10+(meso-.5)*7
+  local zw=z+(wide-.5)*19+(edge-.5)*3
+  local body=0
+  -- The low shared root is deliberately shallow and uneven. Keeping the S230
+  -- broad constant-height root here washed the tower valleys into a flat band.
+  for _,c in ipairs(g.members) do
+    local dx=xw-c.x;local dz=zw-c.z
+    local basalY=c.y-c.ry*.66
+    local h=(yw-basalY)/max(1,c.ry)
+    local radius=sqrt((dx/c.rx)^2+(dz/c.rz)^2)
+    local lateral=1-smooth(.48,1.13,radius)
+    local lower=smooth(-.08,.16,h)*(1-smooth(.22,.57,h))
+    local basal=.73*lateral*lower
+    body=max(body,basal)
+  end
+  -- Unequal cloud towers, physical front/back volumes with divergent height,
+  -- yaw/depth, taper and lateral tilt, replacing repetitive stacked puff cards.
+  for _,t in ipairs(g.towers) do
+    local height=max(32,t.top-t.base)
+    local v=(yw-t.base)/height
+    local rise=clamp(v,0,1.35)
+    local dx=xw-t.x-t.tiltX*rise
+    local dz=zw-t.z-t.tiltZ*rise
+    local neck=1-smooth(.65,1.12,sqrt((dx/(t.rx*1.06))^2+(dz/(t.rz*1.10))^2))
+    local baseSupport=neck*smooth(-.13,.11,v)*(1-smooth(.39,.64,v))*.65
+    local bulge=1.0+.17*math.sin(5.4*v+t.seed*.0025)-.20*rise*rise
+    local r=sqrt((dx/max(12,t.rx*max(.60,bulge)))^2+
+      (dz/max(12,t.rz*max(.60,bulge)))^2)
+    local bodyT=(1-smooth(.48,1.12,r))*smooth(-.08,.19,v)
+      *(1-smooth(.73,1.09,v))
+    body=max(body,bodyT,baseSupport)
+  end
+  -- Attached secondary cauliflower billows. Each changes the true 3D outline
+  -- from all view directions instead of adding only subpixel speckle.
+  for _,b in ipairs(g.billows) do
+    local dx=(xw-b.x)/max(8,b.rx)
+    local dy=(yw-b.y)/max(8,b.ry)
+    local dz=(zw-b.z)/max(8,b.rz)
+    local r=sqrt(dx*dx+dy*dy+dz*dz)
+    local lobe=(1-smooth(.55,1.20,r))*b.weight
+    body=max(body,lobe)
+  end
+  -- Sparse horizontal bridges connect only real nearby source organisms.
+  -- No full-sky average field and no uniformly level bank roof.
+  for _,link in ipairs(g.links) do
+    local a,b=link.a,link.b
+    local vx=b.x-a.x;local vz=b.z-a.z
+    local t=clamp(((xw-a.x)*vx+(zw-a.z)*vz)/max(1,vx*vx+vz*vz),0,1)
+    local px=a.x+t*vx;local pz=a.z+t*vz
+    local side=sqrt((xw-px)^2+(zw-pz)^2)
+    local centerY=(a.y+b.y)*.5-25+(wide-.5)*15
+    local cross=1-smooth(24,68,side)
+    local vertical=1-smooth(23,49,abs(yw-centerY))
+    body=max(body,.73*cross*vertical)
+  end
+  -- Erode the common boundary using physical 3-D meso and micro relief.
+  -- Densities inside connected roots remain strongly structured and dense.
+  -- S231: remove bulk where separate bell-forms should show negative space.
+  -- Three independent world-registered density bands: deep towers, 25-40 m
+  -- concave billow seams, and gentle ~12 m skin variation. Carving is bounded
+  -- to intermediate density, so attached root/tower cores do not pop away.
+  local boundary=smooth(.10,.37,body)*(1-smooth(.77,.98,body))
+  local crack=(.53-meso)*(.33+.16*max(0,.55-wide))*boundary
+  local emboss=(wide-.5)*.07+(meso-.5)*.19+(edge-.5)*.105
+  local rho=clamp((body-.145+emboss-crack)*1.73,0,1)
+  local clipX=1-smooth(hx*.82,hx*.985,abs(x))
+  local clipY=1-smooth(hy*.82,hy*.985,abs(y))
+  local clipZ=1-smooth(hz*.82,hz*.985,abs(z))
+  return rho*clipX*clipY*clipZ
+end
+function M.makeRaw(r,hx,hy,hz)
+  local g=prepare(r);local rows={};local occupied=0;local thick=0;local sum=0
+  for iz=0,M.nz-1 do
+    local z=(2*(iz+.5)/M.nz-1)*hz
+    for iy=0,M.ny-1 do
+      local y=(2*(iy+.5)/M.ny-1)*hy
+      for ix=0,M.nx-1 do
+        local x=(2*(ix+.5)/M.nx-1)*hx
+        local d=M.density(g,x,y,z,hx,hy,hz)
+        if d>.08 then occupied=occupied+1 end
+        if d>.58 then thick=thick+1 end
+        sum=sum+d
+        local lo,hi=byteHalf(d)
+        rows[#rows+1]=string.char(lo,hi)
+      end
+    end
+  end
+  return table.concat(rows),occupied,g,thick,sum/(M.nx*M.ny*M.nz)
+end
+local function signature(r,hx,hy,hz)
+  -- Persistent bank shape is a cloud-genome checkpoint, not a rolling per-frame
+  -- resample of advection. Dimension changes under 24 world units are handled
+  -- by the moving volume transform without re-uploading every camera frame.
+  local out={tostring(r.key),tostring(floor(hx/24+.5)),tostring(floor(hy/24+.5)),tostring(floor(hz/24+.5)),'S231-depth-tower-v1'}
+  for i,c in ipairs(r.members or {}) do
+    out[#out+1]=tostring(c.ix)..','..tostring(c.iz)
+  end
+  return table.concat(out,':')
+end
+function M.get(r,hx,hy,hz,frame)
+  M.frame=frame or M.frame+1
+  local key=tostring(r.key);local sig=signature(r,hx,hy,hz)
+  M.stats.lastMeasuredOwner={key=key,hx=hx,hy=hy,hz=hz,
+    pitchX=2*hx/M.nx,pitchY=2*hy/M.ny,pitchZ=2*hz/M.nz,
+    microScale=11,undersampledX=(2*hx/M.nx)*2>11,
+    undersampledY=(2*hy/M.ny)*2>11,
+    undersampledZ=(2*hz/M.nz)*2>12}
+  M.stats.measuredOwners=M.stats.measuredOwners or {}
+  M.stats.measuredOwners[key]=M.stats.lastMeasuredOwner
+  local e=M.entries[key]
+  if e and e.signature==sig and e.image then
+    e.lastFrame=M.frame;M.stats.cacheHits=M.stats.cacheHits+1
+    return e.image,e.occupied
+  end
+  local cat=V.require('FrontVolumeCatalog')
+  if not(cat and cat.supports and cat.supports()) then
+    M.stats.failures=M.stats.failures+1;return nil,'3D R16F unsupported'
+  end
+  local raw,occupied,_,thick,mean=M.makeRaw(r,hx,hy,hz)
+  if occupied==0 then M.stats.empty=M.stats.empty+1;return nil,'empty group '..key end
+  local image,why=cat.unpackVolume(raw,M.nx,M.ny,M.nz)
+  if not image then M.stats.failures=M.stats.failures+1;return nil,why end
+  M.entries[key]={image=image,signature=sig,occupied=occupied,thick=thick,mean=mean,lastFrame=M.frame}
+  M.stats.uploads=M.stats.uploads+1
+  if not M.stats.lastSample then M.stats.lastSample={key=key,occupied=occupied,thick=thick,mean=mean,n=M.nx*M.ny*M.nz,owners=#(r.members or {}),billows=#(prepare(r).billows),towers=#(prepare(r).towers)} end
+  return image,occupied
+end
+function M.trim(active)
+  local n=0
+  for key,e in pairs(M.entries) do
+    if not active[key] or M.frame-e.lastFrame>4 then
+      M.entries[key]=nil;M.stats.evictions=M.stats.evictions+1
+    else n=n+1 end
+  end
+  M.stats.active=n
+end
+return M

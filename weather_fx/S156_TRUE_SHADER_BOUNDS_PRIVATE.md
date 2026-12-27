@@ -1,0 +1,10 @@
+# S156 isolated private test: AAA conservative density bounds & finite 3D root
+This experiment explicitly tests the mismatch between the actual S88 shader uniform Y bounds and the lower Ns co-march clipping interval. The old S153 height probe logs `r.coreTop` but shader binds `max(r.coreTop, lowTop + 0.94*(stormTop-lowTop))`, a substantially higher top. Therefore the past `171.6` source height was NOT the effective GPU source Y span. Do not retain the previous height narrative as fact.
+
+Hypothesis: when a real 3D wet-root density has support above the old Ns clip, the ray cannot integrate its upper connecting cloud; this leaves a detached-looking horizontal low patch. Correct ONLY its bounding relationship, without changing source identity, textures, ray steps, extinction, lighting, StormCells or camera.
+
+OFF by default. Gate is `_S156RootBoundsTrial=true` with all S149/S150/S152/S154/S155 Field8 gates enabled. The new radius is physically limited by low cloud base, and `shieldBase/Top` are conservative bounds; the volume density tapers to zero before the artificial clip edges. Requires true native Yellow/Crystal matched cameras and WMO morphology review.
+
+AAA comparisons: Guerrilla Nubis³ (2023) full 3D voxel cloud modeling and accelerated sparse tracing, https://www.guerrilla-games.com/read/nubis-cubed ; Epic Volumetric Cloud documentation conservative density support and per-platform tracing https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine ; WMO Cumulonimbus base/ragged pannus and mature ice/anvil classifications https://cloudatlas.wmo.int/en/observation-of-clouds-from-aircraft-descriptions-cumulonimbus.html . These are studied design principles, NOT their licensed source/assets or renderer code.
+
+Accept only if original field8 VDB remains byte-identical, native images show a visually coherent wet root without a squared layer/top/small dangling sphere or unnatural clipping; no camera-following/teleportation. Reject if upper mass appears worse or disconnected despite numerical continuity. No hardware or natural lifecycle approval from staged captures alone.

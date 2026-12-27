@@ -1,0 +1,81 @@
+{
+  "checkpoint": "S397B",
+  "experimental_only": true,
+  "art_approval": false,
+  "originals_untouched": true,
+  "world_space_3D_cavities": true,
+  "frames": [
+    {
+      "frame": 48,
+      "sha256": "5170533c5ff581131b2f7ba2cbe1a59ba5152c86f85858aa8b0a5b5aedd22046",
+      "matched_light_sha256": "76f0838da6c8412725da4358b8117b1c5ef32b4ce2c47a6ef488e0e56350e196",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2776.22,
+      "high_occupancy_count": 17182,
+      "average_density": 0.115642
+    },
+    {
+      "frame": 72,
+      "sha256": "73e46f6816c39e09316e7b4dfd8639948de284689c5443b7dc481d93fb46c919",
+      "matched_light_sha256": "2650e0c3c41d6e4844dc709a30ecb348dd12adc4322efca0cae0db8111a5b58f",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2751.36,
+      "high_occupancy_count": 17045,
+      "average_density": 0.116799
+    },
+    {
+      "frame": 96,
+      "sha256": "5b52a6eee90dbcd2271c8f0569dfce4ef416f85a415dccfe2fa28de1fccb52e4",
+      "matched_light_sha256": "ba59aa5c792543ca82e056c288fccaf970f8fc8d2c92541fe2d4a58ef2e7a14a",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2742.37,
+      "high_occupancy_count": 16971,
+      "average_density": 0.117288
+    },
+    {
+      "frame": 120,
+      "sha256": "3c5446bda8dc4e4640b62f20726b949d699f456bcc93d9603ab550cbfdbbd732",
+      "matched_light_sha256": "3390139684d3145d0557cb396e259bc2f1cd74a552092661b2d27566269dd62e",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2755.01,
+      "high_occupancy_count": 16997,
+      "average_density": 0.11721
+    },
+    {
+      "frame": 144,
+      "sha256": "cbef55db2b61499245a1366eeffd82ee71256048a376510f4e119733624c2fc4",
+      "matched_light_sha256": "1a262a78ee8e1a37b27adaec8d54063dc52e26589c427e1f6f8aa6368eee06fd",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2773.39,
+      "high_occupancy_count": 17076,
+      "average_density": 0.116863
+    },
+    {
+      "frame": 168,
+      "sha256": "90ba96de20a71ea29f308bcefd90be0ce9cbd117dc28d83e8fdc92afea4455c4",
+      "matched_light_sha256": "c1c03cdd157377d991129dec99bbb2a0d8ec507ef5ff8c1d478c5df154d37c7d",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2812.81,
+      "high_occupancy_count": 17057,
+      "average_density": 0.116654
+    },
+    {
+      "frame": 192,
+      "sha256": "37ea5919671b3ebf06f0e67367d8642c3f02d9640c60d136ccf4cc4596155643",
+      "matched_light_sha256": "46f0e2011c974ce63ccfbcd096f90d2e8544f78472de0d104f6d902c07d0de97",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2879.54,
+      "high_occupancy_count": 16953,
+      "average_density": 0.116847
+    },
+    {
+      "frame": 216,
+      "sha256": "069a31da8f29d1d14a74a77e41a5274e99ace2adf84788c4f52588ebfba3ab62",
+      "matched_light_sha256": "f5247751b75db9bba9535d58f95d8f1e19883cf21d8e74fad93132ad27eb7ece",
+      "connected_fraction": 1.0,
+      "lost_upper_mass": 2888.42,
+      "high_occupancy_count": 16823,
+      "average_density": 0.116846
+    }
+  ]
+}

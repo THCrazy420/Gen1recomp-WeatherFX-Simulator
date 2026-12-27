@@ -1,0 +1,51 @@
+QA:
+[WX-S414-GENERATED-3D] owner=storm:100:8 genus=cumulonimbus structuralSeed=1545623478 32x24x12 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=storm:200:8 genus=cumulonimbus structuralSeed=989235819 32x24x12 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=storm:300:8 genus=cumulonimbus structuralSeed=432848160 32x24x12 2 true R16F volumes anatomy=legacy
+WFX_S414_GENERATION_REGRESSION_PASS	201600	voxels	120	owners	120	nonempty	120	varying	6	source texture uploads	6	releases
+WFX_S414_GENUS_SAMPLE	cirrus	mass=0.2062 peak=0.0772
+WFX_S414_GENUS_SAMPLE	cirrocumulus	mass=2.5205 peak=0.2861
+WFX_S414_GENUS_SAMPLE	cirrostratus	mass=9.4764 peak=0.3866
+WFX_S414_GENUS_SAMPLE	altocumulus	mass=6.3686 peak=0.4054
+WFX_S414_GENUS_SAMPLE	altostratus	mass=27.1917 peak=0.5826
+WFX_S414_GENUS_SAMPLE	cumulus	mass=26.6674 peak=0.5360
+WFX_S414_GENUS_SAMPLE	stratocumulus	mass=13.9827 peak=0.4776
+WFX_S414_GENUS_SAMPLE	stratus	mass=13.4831 peak=0.4642
+WFX_S414_GENUS_SAMPLE	nimbostratus	mass=42.9144 peak=0.6901
+WFX_S414_GENUS_SAMPLE	cumulonimbus	mass=41.9224 peak=0.6857
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:1 genus=cumulus structuralSeed=176484106 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:10 genus=cumulus structuralSeed=1154585673 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:11 genus=cumulus structuralSeed=1903692963 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:12 genus=cumulus structuralSeed=505316606 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:2 genus=cumulus structuralSeed=925591396 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:3 genus=cumulus structuralSeed=1674698686 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:4 genus=cumulus structuralSeed=276322329 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:5 genus=cumulus structuralSeed=1025429619 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:6 genus=cumulus structuralSeed=1774536909 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:7 genus=cumulus structuralSeed=376160552 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:8 genus=cumulus structuralSeed=1125267842 8x6x6 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=ambient:cumulus:9 genus=cumulus structuralSeed=1874375132 8x6x6 2 true R16F volumes anatomy=legacy
+WFX_S415_ROUTING_GLOBAL_BUDGET_PASS	10	families	144	slices	24	uploads	24	releases
+[WX-S414-GENERATED-3D] owner=test-persistent genus=cumulus structuralSeed=1679548396 8x6x4 2 true R16F volumes anatomy=legacy
+WFX_S416_POPULATION_LIFECYCLE_PASS	800	owner variants	100	time states	no reuploads
+WFX_S417_3D_DENSITY	cirrus	forming/mature/clearing	3	16	8
+WFX_S417_3D_DENSITY	cirrocumulus	forming/mature/clearing	5	87	42
+WFX_S417_3D_DENSITY	cirrostratus	forming/mature/clearing	48	276	181
+WFX_S417_3D_DENSITY	altocumulus	forming/mature/clearing	18	196	121
+WFX_S417_3D_DENSITY	altostratus	forming/mature/clearing	138	569	399
+WFX_S417_3D_DENSITY	cumulus	forming/mature/clearing	43	716	448
+WFX_S417_3D_DENSITY	stratocumulus	forming/mature/clearing	42	452	309
+WFX_S417_3D_DENSITY	stratus	forming/mature/clearing	98	463	320
+[WX-S414-GENERATED-3D] owner=PERSISTENT genus=stratocumulus structuralSeed=1194121732 8x6x4 2 true R16F volumes anatomy=legacy
+WFX_S417_MORPHODYNAMICS_PASS	6400	owner-age checks	8	3D family occupancy checks	zero regeneration
+WFX_S418_PRESENTATION_ARBITRATION_PASS	8	genera	10	fail-closed cases	original identities only
+WFX_S419_FAMILY_MASS	stratocumulus	increased-owner-count	32	varied	32	example	240	1170	56.94	593.34
+WFX_S419_FAMILY_MASS	cirrocumulus	increased-owner-count	32	varied	32	example	59	187	8.84	93.64
+[WX-S414-GENERATED-3D] owner=S419:stable:owner genus=stratocumulus structuralSeed=300817234 12x10x8 2 true R16F volumes anatomy=legacy
+[WX-S414-GENERATED-3D] owner=S419:stable:owner genus=stratocumulus structuralSeed=300817234 12x10x8 2 true R16F volumes anatomy=S419-source
+WFX_S419_SOURCE_ANATOMY_PASS	2	genus	64	owners	4	atomic uploads	no extra on age change
+WFX_S420_WORLD_STORM_PASS	regimes	62	23	29	14	world ownership	save/reload	stationary and moving	baseline byte parity
+WFX_S421_OVERCAST_SOURCE_PASS	800 cases	local/remote world ownership	lightning cloud-first	stage transition	stable source	off default
+WFX_S421_CELESTIAL_OPTICS_SOURCE_PASS	owner-source gating	sun-moon extinction	expired state	off reversion	clear-sky preservation
+WFX_S421_RENDERER_SOURCE_PARSE_PASS
+S421_CELESTIAL_PARSE_PASS

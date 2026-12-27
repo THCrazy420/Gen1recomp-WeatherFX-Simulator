@@ -1,0 +1,27 @@
+[
+  {
+    "path": "manifest.json",
+    "sha": "dc2e997b12fa54e7999b8117be7c65619b9103fd3f93a007d6226b2f0f5d7d6e",
+    "parent_sha": "5d84dc603f2d7fd64c4d218c70656fce4c6fa553a392c6455650dfe3d627861c"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha": "675a47037ad5c62c045a1916f6307c360d965b4ec6cce2ec06f5417e8c9423a5",
+    "parent_sha": "2c36c6f5e79a9a7d510e83fc75e3bb5735521cf394d3299d17dcba2a533b0394"
+  },
+  {
+    "path": "S164_PRIVATE_SUNMOON_CLOUD_LIGHT_QA.md",
+    "sha": "5302146df03ae438fb0d632b6b870e936ff8bf01d68734bc757efaa91c7fb690",
+    "parent_sha": null
+  },
+  {
+    "path": "lib/WeatherLightingState.lua",
+    "sha": "576a9d993551291c93f84ad8fb95e1ebd9c829599ca7883ab710d69525ca6e91",
+    "parent_sha": "8515b6f79613cd7d8d68c8f7face8d64bdcb06d3c13a53f759e42e5310e908f6"
+  },
+  {
+    "path": "lib/voxel_atmos/CinematicAtmos.lua",
+    "sha": "9cfe6cbeedcd3dda2a4f75616b129abecb42e25550f9845acb73cfc29846fa26",
+    "parent_sha": "23a9c80f283858b4ad1ee4c0699def6563429bf1628e2f40ed94b1063c175113"
+  }
+]

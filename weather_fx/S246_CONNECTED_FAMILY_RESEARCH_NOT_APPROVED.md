@@ -1,0 +1,3 @@
+# Weather FX S246/dev.144 — family-owned 3D source research (VETO / OFF DEFAULT)
+
+Protected source: S244/dev.142; this experiment adds connected 96×48×96 3D Sc/Ac volumes, registered loader and OFF-default per-family preview. No original S244 files deleted or cloud VDB/cirrus assets modified. Actual Yellow/Crystal 32-step A/B shows both new shapes remain oversoft: Sc renders as a broad sheet, Ac as large smooth lobes. Same-density integrated sunlight did not rescue the artwork. **Do not promote these visuals or enable them by default.** Preserve generator, original 3D density files, rejected V1 and V2 QA in separate QA archive. Original protected S244 preview works via OFF and must remain preferred for users. Original public 8.5.6 untouched.

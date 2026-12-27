@@ -1,0 +1,78 @@
+{
+  "cause": "S307 source-derived 24-layer lower clipping caused native Crystal right-edge striping; rollback low layers",
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "sha256": "3b2dd2639bd19a5d915ee2ac74793db301099fa277d4ba5f39039b5efc541d52",
+      "inherited_lower_source_mass": 3570.1142578125,
+      "candidate_lower_mass": 3764.0,
+      "additional_feeder_mass": 1654.1861572265625,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_072.r16f",
+      "sha256": "639b134a88576d4befa7a71a9e31991bd36c3496a7a466873b0d93aca7b83fda",
+      "inherited_lower_source_mass": 5110.29833984375,
+      "candidate_lower_mass": 5256.0,
+      "additional_feeder_mass": 2981.662353515625,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_096.r16f",
+      "sha256": "8f6284382199d796bdf2c015bc0da9f443d969891c69dcf97ee420792e2cce3e",
+      "inherited_lower_source_mass": 5859.7197265625,
+      "candidate_lower_mass": 6056.0,
+      "additional_feeder_mass": 2578.5888671875,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_120.r16f",
+      "sha256": "2e13a2a6e557d3f3ddb702a3f4ab16e7e4d62b9cba2bd9484f7aecce71838e95",
+      "inherited_lower_source_mass": 6378.4267578125,
+      "candidate_lower_mass": 6592.0,
+      "additional_feeder_mass": 2466.931884765625,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_144.r16f",
+      "sha256": "4181fa27f91a959e54d4e98544c444ff8ce8b9c65314d1676169fa96e9a1c6df",
+      "inherited_lower_source_mass": 6608.32958984375,
+      "candidate_lower_mass": 6840.0,
+      "additional_feeder_mass": 2422.02685546875,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_168.r16f",
+      "sha256": "d034a1e4b7644e2d3cc558e445b3a68f1bb7bc3217a45034434c8f7343d905dc",
+      "inherited_lower_source_mass": 6824.69189453125,
+      "candidate_lower_mass": 7040.0,
+      "additional_feeder_mass": 2149.6298828125,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_192.r16f",
+      "sha256": "31064642ca93bb3caabfe7a711ffa3ce6360b50751327aeba4b9bae226e03966",
+      "inherited_lower_source_mass": 6764.8671875,
+      "candidate_lower_mass": 6992.0,
+      "additional_feeder_mass": 1958.6673583984375,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    },
+    {
+      "frame": "frame_216.r16f",
+      "sha256": "c830449f5802a22aa8ebf615e0c4a417d01daa35e9ee0c10b70ad7a3faf40d6e",
+      "inherited_lower_source_mass": 6814.970703125,
+      "candidate_lower_mass": 7076.0,
+      "additional_feeder_mass": 2270.766357421875,
+      "max_atlas_boundary": 0.0,
+      "original_high_density_unchanged": true
+    }
+  ],
+  "visual_approval": false
+}

@@ -1,0 +1,5 @@
+# Weather FX S454: parent-rooted 3D cirrus exposed-surface relief (PRIVATE, unapproved)
+
+Direct, source-isolated child of exact S453. Default `CinematicAtmos._S454CiVolumeReliefMode=0` means byte-for-byte unchanged active gameplay. Modes 1 and 2 shape ONLY original procedural cirrus mode 8 when generated cloud source replacement and S451/S452 trials are OFF; mutually exclusive with S452 source geometry. Surface modulation uses shared advected local XYZ, same for eye and solar rays. NO new material outside original occupied source, no extra clouds/cards/screenspace. Unlike S453, no excavation of the central wet spine (only outer altitude shells). Modes 1/2 strength capped at .25/.44 times exposed mask and never bypass bounded root/altitude spine.
+
+This is a source experiment, not claimed to solve Crystal's pale disconnected patch. Native Yellow/Crystal comparison and actual GLSL compilation required; preserve protected rollback S453, S452 source patch and earlier archives; public 8.5.6 unchanged. DO NOT release or enable until visual approval.

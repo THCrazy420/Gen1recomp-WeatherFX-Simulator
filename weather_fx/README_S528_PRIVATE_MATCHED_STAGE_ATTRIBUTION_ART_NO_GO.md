@@ -1,0 +1,12 @@
+# Weather FX S528 / 8.5.7-dev.398 — private matching-instant research
+
+S528 adds a **default-OFF** diagnostic `_S528ScMatchedStagesProbeTrial=0`.
+When explicitly set to 1 in a real, original source-owned Stratocumulus mode-5 render (with all S508/S519/S520/S524 prerequisites active), R, G and B encode member-only source gain before the S519 envelope, after that envelope and after the S243 family finish. All three are computed from **the same original jittered world-space ray samples in one shader draw**, not three evolving sequential captures. The original densityAt two-output overload preserves the eye-independent sun and shadow calls; one additional vec3 out-argument is only consumed for the main eye march. The diagnostic output sets alpha=1 to prevent blending with the underlying sky.
+
+This is **optical transfer of source-density differences** (an attribution upper-bound diagnostic), not a physical cloud-water fraction nor confirmed causal alpha post-cap. The S509 occupied-base branch is intentionally OFF/vetoed when original S516 member atlas is active; R/G/B omit it as a no-op control. The original 9 other genera, storms, real cloud owners, 3D source, weather lifecycle, face/light/motion, and ordinary beauty output are not modified. Probe must never be enabled in a public build; source trial defaults to zero.
+
+The verification approach is source/host LuaJIT compilation; diagnostic consistency checks and real Gen1Recomp Yellow+Crystal native captures if host compiles successfully. Match each channel within **one** native screenshot, not across camera frames or evolving cloud states. Inspect whether R >= G and how B differs from G; the family finish can both add and subtract edge density so B is not required to be <= G. Correct for finite 8-bit channel rounding before inferring small differences, and do not infer cloud appearance approval from these measurements. S527 is the rollback and S506 remains the preferred visual target. Public 8.5.6 unchanged.
+
+## Completed real-game verification (2026-11-08)
+
+Original Gen1Recomp 0.3.20 dual-game native QA passed 7/7 Yellow + 7/7 Crystal original screenbuffers, both correct Advanced/GBA `redpp`, 12 software rays, each exit code 0, no reported final shader-send failures. Source 422/422 bundled LuaJIT and 240,000 mathematical tests passed. The verified S516 atlas shader compile uses `WFX_S517_COMPILER_MODE=2`, not S515-only mode 1. See `research/S528_MATCHED_STAGE_NATIVE_FINDINGS.md` and separate ROM-free original native QA ZIP. The cloud artwork remains ART NO-GO.

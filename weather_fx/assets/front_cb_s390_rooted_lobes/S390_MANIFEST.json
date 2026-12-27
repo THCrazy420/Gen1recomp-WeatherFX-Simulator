@@ -1,0 +1,109 @@
+{
+  "trial": "S390",
+  "dims": [
+    128,
+    24,
+    96
+  ],
+  "source": "assets/front_cb_vdb/field_8 original R16F unchanged",
+  "flags_default": "OFF",
+  "provenance": "private derivative, visual not approved, check underlying source rights",
+  "frames": [
+    {
+      "frame": 48,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_048.r16f",
+      "sha256": "e1632da469844a8c8c377c9005afdea49f921be6e21c535d8c7316895f356dad",
+      "sourceCenter": [
+        63.1,
+        49.0
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.087972
+    },
+    {
+      "frame": 72,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_072.r16f",
+      "sha256": "cf513531b56567d94ade44e1d911df08c20e3befe17720c82d48f5625d0ae632",
+      "sourceCenter": [
+        65.5,
+        48.9
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088352
+    },
+    {
+      "frame": 96,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_096.r16f",
+      "sha256": "918b2f996b3c6f3c4b3323ab169baaa2324f60f73b60a5a283b2bd4a35b43b48",
+      "sourceCenter": [
+        66.0,
+        48.6
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088343
+    },
+    {
+      "frame": 120,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_120.r16f",
+      "sha256": "8f61692b88fdabbca81ecfc8b1392de585e7517d049dc66061f3c9baacdef412",
+      "sourceCenter": [
+        65.5,
+        48.8
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088451
+    },
+    {
+      "frame": 144,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_144.r16f",
+      "sha256": "f61ed0a8e1316cb52da48e9a502352ed99d62c0bb533bdd536d63ff967cebf9f",
+      "sourceCenter": [
+        64.9,
+        49.7
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088849
+    },
+    {
+      "frame": 168,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_168.r16f",
+      "sha256": "e70f327e5e4f792699cfcd4de04fe83290c929d4489d1cf5bbab8842c07a1ce6",
+      "sourceCenter": [
+        66.1,
+        49.7
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088542
+    },
+    {
+      "frame": 192,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_192.r16f",
+      "sha256": "ebfbe3f0d879d5d580f4c0c965f2320f8b42de097182f7a236b77fddc353285e",
+      "sourceCenter": [
+        66.4,
+        48.1
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088641
+    },
+    {
+      "frame": 216,
+      "file": "assets/front_cb_s390_rooted_lobes/field_8/frame_216.r16f",
+      "sha256": "e82e4a7a89729c6c2a011c8cfb6d33fad0edc2250730b7c6713e3bb0d782aba1",
+      "sourceCenter": [
+        67.7,
+        46.2
+      ],
+      "newVoxelsConnected": 1.0,
+      "originalLower4Unchanged": true,
+      "occupiedHigherFraction": 0.088695
+    }
+  ]
+}

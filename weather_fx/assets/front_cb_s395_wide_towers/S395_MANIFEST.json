@@ -1,0 +1,133 @@
+{
+  "trial": "S395",
+  "art_approval": "NO",
+  "default": "OFF",
+  "provenance": "private derivative of protected original source VDB. Original Field-8 unchanged. Verify original licensing.",
+  "dimensions_xyz": [
+    128,
+    24,
+    96
+  ],
+  "frames": [
+    {
+      "frame": 48,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_048.r16f",
+      "sha256": "a55d38d0dd654e1d5f165fcf3908e302d64386b51750938aff58b3c2bc22c78f",
+      "source_center": [
+        63.08,
+        48.97
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.8239,
+      "mass": 28750.0,
+      "high_occupancy_fraction": 0.198016,
+      "dense_count": 42089
+    },
+    {
+      "frame": 72,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_072.r16f",
+      "sha256": "60dd01bd3a51e477ec4db07f2624086761821caafd9825e923f6093a9ab7fd00",
+      "source_center": [
+        65.45,
+        48.9
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.7138,
+      "mass": 28880.55,
+      "high_occupancy_fraction": 0.19713,
+      "dense_count": 42411
+    },
+    {
+      "frame": 96,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_096.r16f",
+      "sha256": "9fcc06a3435fb84db3d59ae55acaca7daca4ed793ded5c3c52b45be7acab2e17",
+      "source_center": [
+        65.92,
+        48.65
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6638,
+      "mass": 28935.19,
+      "high_occupancy_fraction": 0.196515,
+      "dense_count": 42370
+    },
+    {
+      "frame": 120,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_120.r16f",
+      "sha256": "6597ff511c5ecf5f06193da4472d1f40febfaf64bb249c44714d3d73b3d9b3a1",
+      "source_center": [
+        65.47,
+        48.74
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6509,
+      "mass": 28944.72,
+      "high_occupancy_fraction": 0.196199,
+      "dense_count": 42212
+    },
+    {
+      "frame": 144,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_144.r16f",
+      "sha256": "bdf31fef3d806fce64ff18ecd99d063c2fde25f54af76219d281d2b344586973",
+      "source_center": [
+        64.91,
+        49.69
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6651,
+      "mass": 28917.68,
+      "high_occupancy_fraction": 0.196027,
+      "dense_count": 42093
+    },
+    {
+      "frame": 168,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_168.r16f",
+      "sha256": "7d893b6eb1e1249af06bd12c62d3d65949e2cd4b2a276dc82bce51d3b85baa65",
+      "source_center": [
+        66.01,
+        49.8
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6678,
+      "mass": 28815.48,
+      "high_occupancy_fraction": 0.195276,
+      "dense_count": 41844
+    },
+    {
+      "frame": 192,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_192.r16f",
+      "sha256": "096c9d43f2b18530b9ff10dd4b27d6d79307d17b9ed5386b4135c9e89168f50d",
+      "source_center": [
+        66.34,
+        48.33
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6537,
+      "mass": 28782.61,
+      "high_occupancy_fraction": 0.194435,
+      "dense_count": 41802
+    },
+    {
+      "frame": 216,
+      "relative_file": "assets/front_cb_s395_wide_towers/field_8/frame_216.r16f",
+      "sha256": "b62e3f8907cd378bd7104155f24925c5c320d14370990ae872d6f5f428aa30a1",
+      "source_center": [
+        67.67,
+        46.42
+      ],
+      "lower4_byte_identical": true,
+      "added_voxels_connected_fraction": 1.0,
+      "height_centroid": 12.6692,
+      "mass": 28660.63,
+      "high_occupancy_fraction": 0.193197,
+      "dense_count": 41475
+    }
+  ]
+}

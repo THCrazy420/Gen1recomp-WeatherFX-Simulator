@@ -1,0 +1,64 @@
+{
+  "project": "Weather FX S170 PRIVATE source-rooted 3D mesoscale anatomy",
+  "art_status": "PENDING native visual review, NOT approved",
+  "root_positions": [
+    {
+      "raw_x": 58,
+      "raw_z": 71,
+      "x": 54.068180305814344,
+      "y": 41.10469722693831,
+      "support": 0.10926372557878494
+    },
+    {
+      "raw_x": 61,
+      "raw_z": 56,
+      "x": 55.12190013900652,
+      "y": 50.61233729485003,
+      "support": 0.09391225129365921
+    },
+    {
+      "raw_x": 67,
+      "raw_z": 19,
+      "x": 57.22933980539087,
+      "y": 74.06451612903226,
+      "support": 0.06569093465805054
+    }
+  ],
+  "predecessor_sha256": "e000a00c0da38780bee61df433877ad63238a2aeece9c0c6dbd46eee9c3e76a3",
+  "new_sha256": "700f3997a82f47378a2e755ce737acd4e17a83f34604eb41ed9ec37e735d932e",
+  "original_field8_frame_hashes_unchanged": {
+    "frame_048.r16f": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+    "frame_072.r16f": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+    "frame_096.r16f": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+    "frame_120.r16f": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+    "frame_144.r16f": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+    "frame_168.r16f": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+    "frame_192.r16f": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+    "frame_216.r16f": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f"
+  },
+  "voxels_zyx": [
+    120,
+    112,
+    112
+  ],
+  "occupancy_gt_0p1": 0.2560028698979592,
+  "parent_occupancy_gt_0p1": 0.09218816432823129,
+  "mean_density": 0.13825249671936035,
+  "parent_mean_density": 0.041802506893873215,
+  "main_component_fraction_gt_0p14": 1.0,
+  "middle_occupancy_gt_0p1": 0.3565587314471243,
+  "middle_parent_gt_0p1": 0.10293657235621521,
+  "lower_occupancy_gt_0p1": 0.22782738095238095,
+  "upper_occupancy_gt_0p1": 0.20155514128728413,
+  "source_metadata_phys_dims": [
+    443,
+    104,
+    598
+  ],
+  "gpu_atlas_shape": [
+    128,
+    96,
+    24
+  ],
+  "note": "Spatial envelope change, not global transfer function opacity/light change; dry cavities stay unfilled. Morph remains seeded through S169; one source only."
+}

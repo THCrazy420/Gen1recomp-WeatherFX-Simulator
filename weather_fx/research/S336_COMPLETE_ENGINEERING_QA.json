@@ -1,0 +1,18 @@
+{
+  "checkpoint": "S336 / 8.5.7-dev.226",
+  "private": true,
+  "off_by_default": true,
+  "visual_AAA_approved": false,
+  "GLSL_full_shader_compile": "PASS L\u00d6VE 11.5 software OpenGL",
+  "L\u00d6VE_R16F_RGBA16F_real_3D_upload_sample": "PASS",
+  "native_Yellow_0_3_20_BattleArt_1_11_0": "PASS startup and 3D paired light textures",
+  "native_Crystal_0_3_20_BattleArt_Gen2_2_1_2": "PASS startup and 3D paired light textures",
+  "Lua_parser_and_source_cache_tests": "PASS",
+  "S317_15000_ray_partition_cases": "PASS",
+  "original_VDB_frames_unchanged": 71,
+  "S326_frames_unchanged": 8,
+  "S329_frames_unchanged": 8,
+  "GPU_hardware_FPS_or_VRAM": "NOT TESTED",
+  "new_clouds_gameplay_A_B": "NOT RUN",
+  "consumer_recommended_enable": "NO"
+}

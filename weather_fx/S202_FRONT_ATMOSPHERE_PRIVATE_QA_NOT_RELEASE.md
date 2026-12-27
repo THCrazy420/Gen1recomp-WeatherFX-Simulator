@@ -1,0 +1,10 @@
+# Weather FX S202 / 8.5.7-dev.103 PRIVATE QA — NOT RELEASE READY
+
+- Corrects the 22-region weather-graph topology to 27 verified physical route corridors. Two intended Kanto/Johto border links: New Bark–Indigo and Mt. Silver–Viridian. Pokegear display coordinates/art unchanged.
+- Adds an **OFF-by-default**, region-owned 2.5D diagnostic atmosphere (`WorldAtmosphere._S202FrontFieldManualTrial=false`): low/mid/high temperature, moisture, pressure, winds, simplified transported air masses and a moving boundary; selected regional forecasts become field-derived only when manually enabled in a disposable QA copy.
+- StormCells can use true persistent source-region air temperature and shear at spawn for physically driven storm-recipe selection, with birth-time values saved/restored; no observer temperature substitution in the ON trial. Baseline S200 fallback retained when trial OFF.
+- The OFF state retains S200 StormCells save row format, experimental volumetric cloud stages and alpha unchanged. WorldAtmosphere does not advance or write save data while OFF.
+- Experimental sourceKey hash mixing de-correlates adjacent numeric serials **only when the field trial is ON**. Existing OFF world identities and storm trajectories retain the original hash.
+- Initial source tests: 187/187 Lua5.4 syntax checks; adjacency, three-altitude causal field, save round-trip, physical-regime lifetime/owner stability and recipe integration. Native tests reported separately; none of this qualifies cloud artwork.
+- Not a resolved AAA full storm model: `StormRecipeCatalog.physicalSimulation` remains `proxy_only`, high-res 3D cirrus has rejected art, 10 VDBs not synthesized into open-ended storms, renderer optics/coverage and physical hardware profiling remain unresolved. Do not publish or enable trial by default.
+- Preserve S200/dev.102, S201 research, S178 safe private and public 8.5.6 completely unchanged. Exact earlier S190–S192 artwork recovered; its original generator/density source remains missing.

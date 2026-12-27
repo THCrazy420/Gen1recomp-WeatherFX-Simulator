@@ -1,0 +1,130 @@
+{
+  "version": "S175 / 8.5.7-dev.87 PRIVATE / ART VETO",
+  "source_field": "Field8, original 443x104x598 source-rooted VDB frames",
+  "density_sha256": "323840208907f2313a4ca46e0f05d9e64cff00bac9be12364319d5745f0b34dd",
+  "phase_sha256": "c5509b4c1d922356c5e193a3e5a0b5c5f6e4193ae499dba8310cecf71399474c",
+  "all_original_71_animated_VDB_sha_unchanged": true,
+  "original_VDB_field_families": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "source_root_positions": [
+    {
+      "raw_x": 58,
+      "raw_z": 71,
+      "x": 54.068180305814344,
+      "y": 41.10469722693831,
+      "support": 0.10926372557878494
+    },
+    {
+      "raw_x": 61,
+      "raw_z": 56,
+      "x": 55.12190013900652,
+      "y": 50.61233729485003,
+      "support": 0.09391225129365921
+    },
+    {
+      "raw_x": 67,
+      "raw_z": 19,
+      "x": 57.22933980539087,
+      "y": 74.06451612903226,
+      "support": 0.06569093465805054
+    }
+  ],
+  "source_170_baseline_exact_z10_27": true,
+  "connected_component_fraction_gt_0p14": 1.0,
+  "upper_occupancy_gt_0p12": 0.09638643403790087,
+  "middle_occupancy_gt_0p12": 0.15784438775510204,
+  "eroded_voxels_gt0p1_versus_s174": 79981,
+  "new_voxels_gt0p1_versus_s174": 37394,
+  "ice_phase_max": 0.8599237203598022,
+  "towers": [
+    {
+      "root_idx": 0,
+      "source_root": [
+        54.068180305814344,
+        41.10469722693831
+      ],
+      "top": 113.0,
+      "billows": 7,
+      "trajectory": [
+        15.0,
+        -10.0
+      ]
+    },
+    {
+      "root_idx": 1,
+      "source_root": [
+        55.12190013900652,
+        50.61233729485003
+      ],
+      "top": 98.0,
+      "billows": 5,
+      "trajectory": [
+        -19.0,
+        -3.0
+      ]
+    },
+    {
+      "root_idx": 2,
+      "source_root": [
+        57.22933980539087,
+        74.06451612903226
+      ],
+      "top": 82.0,
+      "billows": 4,
+      "trajectory": [
+        10.0,
+        9.0
+      ]
+    }
+  ],
+  "anvil_feathers": [
+    {
+      "id": 0,
+      "begin": -2.0,
+      "end": 35.0,
+      "fan_offset": -0.8
+    },
+    {
+      "id": 1,
+      "begin": 1.0,
+      "end": 40.5,
+      "fan_offset": -0.47
+    },
+    {
+      "id": 2,
+      "begin": 4.0,
+      "end": 46.0,
+      "fan_offset": -0.16
+    },
+    {
+      "id": 3,
+      "begin": -2.0,
+      "end": 51.5,
+      "fan_offset": 0.21
+    },
+    {
+      "id": 4,
+      "begin": 1.0,
+      "end": 35.0,
+      "fan_offset": 0.54
+    },
+    {
+      "id": 5,
+      "begin": 4.0,
+      "end": 40.5,
+      "fan_offset": 0.8
+    }
+  ],
+  "constraints": "No added shader steps, no camera cards, no VDB source change, no weather owner, no global opacity/lighting tweak",
+  "qualification": "Only one Field8 visual trial; NOT full ten-family generator; native and visual review mandatory"
+}

@@ -1,0 +1,9 @@
+# S464 PRIVATE — fail-closed cirrus GENERATED source-to-visible-owner handoff
+
+Parent: S463 / 8.5.7-dev.335. Off-by-default switch `CinematicAtmos._S464CiPixelProofHandoffTrial=false`.
+
+S462's standard `CloudVolumeGenerator414.MAX_OWNERS=12` was previously artificially constrained to two for native QA. With seven actual persistent Ci owners prepared, native Crystal and Yellow redpp tests showed that *successful source qualification* can suppress the visible old 3D presentation while generated R16F sky material remains faint. Original fallback restoration with S461's `CiLegacyVolumeRoute=1` in both games at seven resident owner pairs made the clouds visibly return. Those were actual game screenshots but do NOT prove AAA realism or an independent lifetime-safe automatic pixel metric.
+
+S464 adds a safety gate AFTER source R16F upload+real shader acknowledgement. When manually enabled for private qualification and an accepted generated CI has no `nativePixelProof==true` receipt, it reuses the native S461 same-world 3D procedural ray march instead of giving unqualified R16F source exclusive visible ownership. All current S414 receipts explicitly say `nativePixelProof=false`; source-column occupancy is not visual proof. If in future a genuine runtime pixel-proof receipt is available and true, the generated Ci may take over. No fake 2D cards, new overlays, camera-attached cloud, world ID changes, extra draws, changes to original binary volumes, storms, other nine genera or palettes. Direct manual S461 and S463 optical research remain available with the new flag OFF. All earlier experiment defaults remain OFF. Public 8.5.6 and protected S462, S463 untouched.
+
+This is a reversible VISIBILITY SAFETY FIX, not final cirrus anatomy. Avoid claiming cloud artwork approved: current old procedural still has unnatural broad shapes and the Crystal pale rectangle, Ns/Cb storms, lighting, 128+ physical GPU performance require further work.

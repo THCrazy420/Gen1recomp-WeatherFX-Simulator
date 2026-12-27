@@ -1,0 +1,3 @@
+# S249 / dev.147 — private genuine 3D underside relief
+
+**NOT VISUALLY APPROVED.** S244 remains preferred baseline. S247 full replacement and S248 limited boundary experiments preserved. New independent 128×72×128 R16F source carries lower-face and lateral dry-air cuts (never new cloud bodies). Shader samples same modified density for sun and camera ray, preserving S241 weather colors and 128-step ceiling. New menu mode OFF by default; protected storm VDB/cirrus/cumulus artwork untouched. Evaluate in genuine Yellow/Crystal original host at matching camera and weather before any promotion. S249 introduced targeted test only; runtime GPU/performance and Director storm QA still required.

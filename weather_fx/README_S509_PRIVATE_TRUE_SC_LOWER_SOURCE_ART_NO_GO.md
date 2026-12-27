@@ -1,0 +1,7 @@
+# Weather FX S509 — true Stratocumulus density occupancy, ART NO-GO
+
+S507's underface branch is in the later ambient *sheet mode* after the S137 Sc mode-5 source has already returned its density. Thus S507's numerical/noise tests could not establish the intended actual Sc lower-silhouette effect. S508 enlarged the ray box but did not change where material actually exists. This research change addresses that code-path defect.
+
+S509 OFF by default (`CinematicAtmos._S509ScOccupiedBaseTrial=0`), 1 moderate, 2 stronger, requires existing S506 world-distance physical opacity and normal 3D S137 Sc, valid ordinary world-owned Sc (at least two members). It multiplies the actual 3D mode-5 source rho by a bounded, purely subtractive world XYZ density gate INSIDE `densityAt()`, shared between light and camera rays. Cloud owners/positions/lifecycle/coverage, storms, all other families and normal defaults are unchanged. Normal mode=0 has no impact. Not a new cloud deck or shader source. No screenspace masks, fake parallax, or global gain.
+
+WMO International Cloud Atlas says Stratocumulus can have large joined cloudy layers, with uneven/undulating base close up, while distant bases can be relatively smooth. This effect is experimental: no automatic release or AAA claim without genuine same-scene native Yellow/Crystal screenshots and a rejected-art check for both overly-flat and too-pendant cloud bases. Preserve S506 preferred optical appearance and S508 rollback. Software Mesa 12-ray images do not certify hardware 24/32/128 rays.

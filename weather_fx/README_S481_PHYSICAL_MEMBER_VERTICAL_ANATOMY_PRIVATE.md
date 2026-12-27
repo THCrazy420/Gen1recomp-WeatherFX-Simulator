@@ -1,0 +1,9 @@
+# Weather FX S481 — private, opt-in cirrus underside anatomy trial
+
+**NOT APPROVED. Public 8.5.6 unaffected.** Parent S480 (and the user-preferred S476 native appearance) are protected. S481 is a test only. All new flags OFF by default; public and other nine WMO genera untouched. S471 remains the authoritative private root.
+
+S481 tests the hypothesis that identical 13.8-unit vertical spans and near-identical per-member vertical envelopes produce horizontal cirrus underfaces. In `lib/voxel_atmos/CinematicAtmos.lua`, `_S481MemberUnderfaceTrial=0` preserves the exact S480 path. Modes 1/2 require original 3..9-member procedural cirrus and the existing S475+S476 research modes enabled explicitly. World-registered original-member location, dimensions, weight, wind, original same-owner drawing and game timestamps are conserved. Each member receives a signed smooth lower ice profile whose phase comes from its persistent 3D world center, plus a guarded upper-body density retention. The parent AABB becomes a loose safety-only optical cutoff; other cloud genera, fronts and original image sources are unaffected. No 2D overlays or camera tracking.
+
+Modes 1/2 are intended to be assessed against **actual S476 visuals**, not claimed to be complete or naturally better until matched Yellow+Crystal native 24-ray `redpp` A/B/A, exact owner and draw confirmation, original 1024x768 captures, cloud-body/flatness checks, and user approval. Physical 128+ ray GPU qualification remains separate.
+
+Safety and recovery: `WFX_S481_EXACT_REBUILD_FROM_S480_NO_ROM.zip` applies to original intact `WEATHER_FX_S480_PRIVATE_FULL_EDITABLE_NO_ROM.zip` only after its SHA verifies. It changes only this shader and manifest, adds this README and the protected rollback chain is left unchanged. No ROMs or saves included.

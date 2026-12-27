@@ -1,0 +1,9 @@
+Weather FX S133 Best-of Showcase — PRIVATE USER TEST — NOT A RELEASE
+
+Base: S117 retained engineering (includes S108 optical co-march, S113 source, S117 storm-owned precipitation dock).
+Optional comparison: genuine 24/48-layer Field8 source-VDB samples (S124 research), original S132 connected lower-volume experiment, exact shared core/shield isolation.
+Best retained mode is default. S132 and VDB variants are NOT visually approved. No host/voxel changes. No replacement of 8.5.6/S30/V10R363.
+
+Open Weather FX -> 3D FRONTS: CLOUD DECKS -> STORM CLOUD SHOWCASE to switch.
+The storm-look selector applies when a naturally present or test-staged Field8 Director-owned thunderstorm is visible. AMBIENT CLOUD FAMILY PREVIEW independently selects the slow background cloud family; it cannot force cloud coverage. It cannot force a cloud or storm to appear. Other 9 VDB fields and non-storm cloud families use the existing Weather FX renderer.
+Do not simultaneously install more than one mod with id=weather_fx. Original user-VDB redistribution rights are not cleared.

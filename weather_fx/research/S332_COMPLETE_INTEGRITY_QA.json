@@ -1,0 +1,32 @@
+{
+  "checkpoint": "S332 / 8.5.7-dev.222",
+  "prior": "S328 / 8.5.7-dev.218",
+  "baseline_existing_files": 1000,
+  "baseline_unchanged": 996,
+  "only_modified_existing": [
+    "CHANGELOG.md",
+    "lib/SourceLightingS322.lua",
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "added_files_count": 30,
+  "all_original_71_VDB_frames_byte_identical": true,
+  "S326_8_derived_lobe_frames_byte_identical": true,
+  "S329_new_3D_lobe_frames": 8,
+  "S329_new_3D_source_light_frames": 8,
+  "S329_lower_visible_coverage_gain_mean": 1.5535,
+  "minimum_parent_connectivity_at_density_0_12": 0.9982170147733062,
+  "relative_optical_phase_and_ambient": "S330 optional; VDB source transport only; shader compiles",
+  "real_Yellow_native_3D_volume_light_upload_and_release": "PASS",
+  "real_Crystal_native_3D_volume_light_upload_and_release": "PASS",
+  "real_love_RGBA16F_R16F_shader_and_sample": "PASS",
+  "source_cache_negative_reload": "PASS Lua regression",
+  "source_sample_ray_budget": "S317 15000 cases PASS",
+  "original_15_degree_cull": "UNCHANGED",
+  "opt_in_enabled_by_default": false,
+  "no_ROMS_or_saves": true,
+  "full_native_gameplay_cloud_scene_Visual_A_B": "NOT RUN",
+  "physical_GPU_FPS_VRAM": "NOT RUN",
+  "visually_AAA_approved": false,
+  "public_release_unchanged": true
+}

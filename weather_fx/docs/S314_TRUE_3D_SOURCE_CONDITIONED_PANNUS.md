@@ -1,0 +1,5 @@
+# S314 source-slice-varying pannus material (private, OFF by default)
+
+S313 native same-ray optical attribution showed that the lower eight cloud layers DO reach the screen but form an almost uniform 20–35 px low band at Field8's far-distance cameras. S314 targets 3D morphology alone. It uses unequal VDB-rooted cells from separate actual source depth slices, different physically continuous descent/drift paths, local x/z support, and a smooth vertical envelope. No change to original 24 layers, S296 sunlight/extinction, storm ID, volumetric world coordinates, ray budget, secondary Ns, sky or precipitation.
+
+The S312 exact base seam remains; all 343 older source/derived frames unchanged; all new eight files OFF by default. S313 ray diagnostics also remain OFF by default. No generic color/brightness/opacity gain, screen-space cloud cards, or per-column threshold clip. The first OFFLINE morphology is unapproved: must be evaluated with original native Yellow and Crystal and rolled back if streaks, diffuse slabs, or disconnected low fog result. Hardware GPU performance NOT qualified.

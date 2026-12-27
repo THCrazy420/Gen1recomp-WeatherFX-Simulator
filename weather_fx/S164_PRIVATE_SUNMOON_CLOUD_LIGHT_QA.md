@@ -1,0 +1,8 @@
+# S164 private lighting experiment — NOT visually approved
+
+Parent exact S162 dev.75. Two independent, OFF-by-default switches:
+
+- `CinematicAtmos._S164SameDensityLightTrial=true` only when S162 Field8 owner, texture and private volumetric anatomy stack are present. The direct-light 2-tap extinction in the shared ordered Ns+core marcher samples S162 voxel density exactly as the camera core does. Same two sample distances, world coordinates, extinction gain and directional light, no change to ray count or texture allocation. Other cloud families, Ns, source catalogue, host and BA untouched.
+- `WeatherLightingState._S164CelestialEnergyTrial=true` makes shared cloud illumination use the RAW astronomical sun/moon intensities after a NON-primary upper-deck atmospheric path, preventing regional-cloud occlusion from being applied twice to the primary cloud's illuminated surfaces; removes transmission-only daylight contribution at night. The existing ground receiver, surface shadow maps and sky model remain unmodified, pending a separate measured gate. `_cloudDirectionalLight` uses the same published channel when opt-in. No new celestial clock, second weather owner, sun/moon geometry or extra draw pass.
+
+The Sky, Sun, Moon, terrain shadows, water/ground receivers and precipitation remain separate existing consumers; this is a **narrow experiment** on two known inconsistent inputs, not proof that the entire lighting pipeline is already physically unified. Even correct lighting cannot create a visually missing giant tower or anvil. OFF preserves S162. Requires new native Yellow and Crystal A/B and GPU performance qualification before any visual approval. Never use these flags as user-facing release settings until qualified.

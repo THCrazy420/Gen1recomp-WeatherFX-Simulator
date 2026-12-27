@@ -1,0 +1,226 @@
+{
+  "checkpoint": "S326",
+  "trial_enabled_by_default": false,
+  "root_method": "geodesic nearest-parent 3D source-determined loft",
+  "original_VDB_and_S316_banks_unchanged": true,
+  "source_upper_z9_to31_bit_identical": true,
+  "visually_approved": false,
+  "records": [
+    {
+      "frame": "frame_048.r16f",
+      "source_sha256": "d204f4ffa005da293b8acbb640d280979a3b6707b9ebdab10efaf206681925d4",
+      "derived_sha256": "9a4c2405db0e9c2be293f5ac9ce78f56012cf096954fa78f7a387a15080b6bd2",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 0.9996493688639552,
+        "0.12": 0.9912023460410557,
+        "0.14": 0.9807005003573981
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        2.69,
+        3.04,
+        3.93
+      ]
+    },
+    {
+      "frame": "frame_072.r16f",
+      "source_sha256": "aa2b02cea18e4937c0042a44e3c0770ea26a8713e299697da05235b39fe0c181",
+      "derived_sha256": "d222a4f09fc10c01b35358933dd5de12aa0fc8376942f986ee1e0b75c86414be",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 0.9943376545969305,
+        "0.12": 1.0,
+        "0.14": 0.8856349406715476
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        4.99,
+        5.85,
+        6.59
+      ]
+    },
+    {
+      "frame": "frame_096.r16f",
+      "source_sha256": "728a9586c5ac41008376bc853c7b6574e92d40b7555c2270990dace0e15da5c6",
+      "derived_sha256": "bc5dd6d4c1d011625ea44c7476f3061754773fc1e03777ed62f2e75b48b659a6",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 0.998855049232883,
+        "0.12": 1.0,
+        "0.14": 1.0
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        5.68,
+        6.3,
+        6.7
+      ]
+    },
+    {
+      "frame": "frame_120.r16f",
+      "source_sha256": "23a89cf6f62fa44770f5158cd4a341b0e53ef398577345c9a05cbe565fae5b5a",
+      "derived_sha256": "5dd305cabcf914ddd859df985f6f1a547dd3f885b5794fcf523d4439d412a1fc",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 1.0,
+        "0.12": 1.0,
+        "0.14": 0.9997166336072542
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        6.17,
+        6.77,
+        7.35
+      ]
+    },
+    {
+      "frame": "frame_144.r16f",
+      "source_sha256": "38d2243f9f18ceca3ef27f1f241111324854fcde09c801b2ba735a729397d74f",
+      "derived_sha256": "fbb24502872330186916780e7a6631da10790a6c8be15d115d03698fb6dcde93",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 1.0,
+        "0.12": 1.0,
+        "0.14": 0.999721059972106
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        6.39,
+        7.08,
+        7.69
+      ]
+    },
+    {
+      "frame": "frame_168.r16f",
+      "source_sha256": "744c49587be25d8fe66981d804f2bbb5fcc285ed5a113a396bf40ab7c6e1c796",
+      "derived_sha256": "0fba8d74b7da02d82af0c9d308b6c8a2c8469c5c87cbe5ca1912b396a0bdc5c6",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 1.0,
+        "0.12": 0.9992764109985528,
+        "0.14": 1.0
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        6.49,
+        7.6,
+        8.44
+      ]
+    },
+    {
+      "frame": "frame_192.r16f",
+      "source_sha256": "3191f6c3300a9a31785fe739f2b6fef7e8a88def01b2aee142913658547ad5c5",
+      "derived_sha256": "fe365ffdd88fc039697d57a3c1b4f47f91e0118ea1badf32f8b1b2b60a4de773",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 1.0,
+        "0.12": 1.0,
+        "0.14": 1.0
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        6.61,
+        7.74,
+        8.75
+      ]
+    },
+    {
+      "frame": "frame_216.r16f",
+      "source_sha256": "3338640c512840095fd1ff77cdc6f30863f8c322cf7c11dd723a62f617625e58",
+      "derived_sha256": "f7e90e82c42a7a5a5059c3fe36d7cd879ab362a98a3fd89a7cf1e3acbb07bb06",
+      "upper_frames_z9_to31_bit_identical": true,
+      "lower_3d_lobes_z0_to5_bit_identical": true,
+      "remodeled_seam_slices": [
+        6,
+        7,
+        8
+      ],
+      "previous_connectivity": {
+        "0.1": 0.0,
+        "0.12": 0.0,
+        "0.14": 0.0
+      },
+      "new_connectivity": {
+        "0.1": 1.0,
+        "0.12": 0.9998871204424878,
+        "0.14": 0.925037278026298
+      },
+      "percentage_above_point_one_by_seam_slice": [
+        6.48,
+        7.61,
+        8.61
+      ]
+    }
+  ]
+}

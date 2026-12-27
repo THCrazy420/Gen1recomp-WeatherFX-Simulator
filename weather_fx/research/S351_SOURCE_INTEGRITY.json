@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "build": "8.5.7-dev.241/S351",
+  "source_baseline": "8.5.7-dev.236/S346",
+  "all_existing_files": 1153,
+  "unchanged_existing_files": 1150,
+  "modified_existing_files": [
+    "CHANGELOG.md",
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "missing_existing_files": [],
+  "checks": {
+    "Cs continuous veil density in physical 3D scalar field": true,
+    "Cc non-lattice path bypasses 2x2 ellipse grid": true,
+    "Ns depth depends on physical source separation": true,
+    "Flags default off": true,
+    "GPU uniforms declared": true,
+    "Expected cloud source banks and VDB assets unchanged": true,
+    "No game saves/ROM files": true
+  },
+  "build_approval": "PRIVATE/NOT VISUALLY APPROVED"
+}

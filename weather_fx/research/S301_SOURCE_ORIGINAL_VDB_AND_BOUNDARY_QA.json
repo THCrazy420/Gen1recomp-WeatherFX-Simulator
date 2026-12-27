@@ -1,0 +1,53 @@
+{
+  "version": "8.5.7-dev.191 S301",
+  "original_banks": {
+    "front_cb_vdb": 71
+  },
+  "unchanged_prior_generated_banks": {
+    "front_cb_s160_private": 1,
+    "front_cb_s162_private": 1,
+    "front_cb_s168_private": 1,
+    "front_cb_s170_private": 1,
+    "front_cb_s171_private": 1,
+    "front_cb_s172_private": 1,
+    "front_cb_s174_private": 2,
+    "front_cb_s175_private": 2,
+    "front_cb_s178_private": 1,
+    "front_cb_s290_private": 23,
+    "front_cb_s294_private": 23,
+    "front_cb_s297_private": 23,
+    "front_cb_s298_private": 23,
+    "front_cb_s299_private": 23,
+    "front_cb_s300_private": 23,
+    "front_cb_s94_private": 1,
+    "front_cb_vdb_hi48": 8
+  },
+  "new_S301_frames": {
+    "2": {
+      "frames": 8,
+      "original_voxels_lost": 0,
+      "increased_voxels_vs_S300": 2,
+      "additional_upper_condensate_integral": 0.0,
+      "max_face_density": 0.0130157470703125
+    },
+    "6": {
+      "frames": 7,
+      "original_voxels_lost": 0,
+      "increased_voxels_vs_S300": 1,
+      "additional_upper_condensate_integral": 0.0,
+      "max_face_density": 0.1953125
+    },
+    "8": {
+      "frames": 8,
+      "original_voxels_lost": 0,
+      "increased_voxels_vs_S300": 97222,
+      "additional_upper_condensate_integral": 1316.8400000000001,
+      "max_face_density": 0.0117645263671875
+    }
+  },
+  "original_source_exactly_retained_in_derived": true,
+  "trial_disabled_by_default": true,
+  "qa_type": "offline source integrity and 3D voxel shape only",
+  "hardware_GPU_qualification": false,
+  "validated": true
+}

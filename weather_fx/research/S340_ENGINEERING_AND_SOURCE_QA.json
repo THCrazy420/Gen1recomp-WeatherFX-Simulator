@@ -1,0 +1,46 @@
+{
+  "checkpoint": "S340 (S337-S339 art research, S340 QA)",
+  "integrity": {
+    "all_previous_files": 1039,
+    "altered_existing_files": [
+      "CHANGELOG.md",
+      "lib/voxel_atmos/CinematicAtmos.lua",
+      "manifest.json"
+    ],
+    "new_zenith_frames": 102,
+    "new_zenith_bytes": 30375936,
+    "sha256_frames_pass": true,
+    "unmodified_previous_cloud_densities": true,
+    "opt_in_default_off": true
+  },
+  "geometry": "unchanged",
+  "measured_source_optical_comparison": {
+    "occupied_samples": 39991,
+    "mean_zenith_column": 1.4428147077560425,
+    "mean_legacy_noon_diagonal": 0.8276686668395996,
+    "percent_occupied_gt_0_4_depth_delta": 42.63209222074967,
+    "average_absolute_delta": 0.6891626715660095,
+    "max_angle_step_sampled": 0.329080823484432,
+    "overhead_exactness_error": 0.0
+  },
+  "full_gameplay_visual_approval": false,
+  "physical_gpu_performance": "not tested",
+  "source_no_ROM": true,
+  "tests": {
+    "S337_102_zenith_volumes": "PASS original 71 plus S316 8 S326 8 S329 8 S318 7",
+    "Lua5_4_parser_renderer": "PASS",
+    "Lua5_4_parser_new_loader": "PASS",
+    "Lua5_4_pair_cache_test": "PASS 10 uploads, 4-entry LRU, atomic AB, negative read cache, release",
+    "L\u00d6VE_11_5_legacy_GLSL_compile": "PASS",
+    "L\u00d6VE_11_5_cloud_volume_GLSL_compile": "PASS",
+    "L\u00d6VE_11_5_R16F_RGBA16F_3D_upload_sample_release": "PASS; sampled density 0.151245; diagonal 2.162109; zenith 1.171875",
+    "native_Yellow_0_3_20_BA_1_11_0": "PASS startup, actual source+3D light pair upload, cache reuse and release",
+    "native_Crystal_0_3_20_BA2_2_1_2": "PASS startup, actual source+3D light pair upload, cache reuse and release",
+    "full_storm_gameplay_S340_visual": "NOT PASSED; Yellow llvmpipe storm test stopped before captured comparisons (too slow); Crystal scene not run",
+    "physical_gpu_FPS_and_VRAM": "NOT TESTED",
+    "ray_128_in_game": "NOT TESTED; 128 cap exists in protected renderer but no physical FPS",
+    "AAA_visual_approved": "NO"
+  },
+  "rom_or_save_in_artifact": false,
+  "native_qa_saves": "Golden save copies used outside mod; originals untouched"
+}

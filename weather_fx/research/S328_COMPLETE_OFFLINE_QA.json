@@ -1,0 +1,33 @@
+{
+  "checkpoint": "S328 / 8.5.7-dev.218",
+  "baseline": "S321 / dev.211",
+  "source_archive_existing_files": 884,
+  "unchanged_existing_files": 880,
+  "intended_modified_existing_files": [
+    "CHANGELOG.md",
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json",
+    "research/test_s320_and_bank_lua.lua"
+  ],
+  "missing_previous_files": [],
+  "added_files_count_before_QA_report": 115,
+  "S326_derived_lobe_frames": 8,
+  "min_S326_parent_connected_fraction_at_density_0_12": 0.9912023460410557,
+  "full_original_71_VDB_frames_preserved": true,
+  "S316_8_derived_frames_preserved": true,
+  "source_light_atlas_total_frames": 94,
+  "opt_in_features_default_off": true,
+  "15_degree_guard_unchanged": true,
+  "original_genuine_Yellow_game_mod_load_test": "PASS - experimental paths OFF",
+  "actual_Love_software_GL_GLSL_compile": "PASS",
+  "actual_Love_software_GL_R16F_3D_volume_upload": "PASS",
+  "actual_Love_software_GL_RGBA16F_3D_light_upload": "PASS",
+  "actual_Love_software_GL_texture_sample_rho": 0.238525390625,
+  "actual_Love_software_GL_texture_sample_light": 2.45703125,
+  "Lua_module_source_cache_tests": "PASS",
+  "S317_no_extra_ray_samples_15000_numerical_cases": "PASS",
+  "new_native_gameplay_visual_A_B": "NOT COMPLETED",
+  "physical_GPU_FPS_VRAM": "NOT TESTED",
+  "AAA_visual_acceptance": false,
+  "no_ROM_or_save_in_mod": true
+}

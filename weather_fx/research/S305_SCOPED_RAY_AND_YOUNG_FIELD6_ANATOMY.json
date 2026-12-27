@@ -1,0 +1,81 @@
+{
+  "frames": [
+    {
+      "sourceFrame": "frame_048.r16f",
+      "sha256": "64c8ee10e8167892d9fc4e40fb9d9379cbf5013d3d39eb556de8386809c9c9e9",
+      "density_sum": 4634.37109375,
+      "old_density_sum": 3817.83349609375,
+      "capped_young_feeder_upper_mass": 0.0006866363110020757,
+      "old_young_feeder_upper_mass": 0.0,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_072.r16f",
+      "sha256": "2dbbf0cb9748607b14d6f6f05ec54169c1fd284449a3311e71493c93ef0e2c01",
+      "density_sum": 9008.943359375,
+      "old_density_sum": 7780.6435546875,
+      "capped_young_feeder_upper_mass": 27.46504020690918,
+      "old_young_feeder_upper_mass": 17.55263328552246,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_096.r16f",
+      "sha256": "97206b335302106cfc1a98b64dc63ea57ca4aa3fe5c516eb9305aa7157f0c76c",
+      "density_sum": 12521.9560546875,
+      "old_density_sum": 11309.123046875,
+      "capped_young_feeder_upper_mass": 76.999755859375,
+      "old_young_feeder_upper_mass": 68.0073471069336,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_120.r16f",
+      "sha256": "d5e50a4dedfb23f72ff31e3ae621b793bb0cc44c78fd29c628c8ad1a629fb5b2",
+      "density_sum": 16853.732421875,
+      "old_density_sum": 15528.60546875,
+      "capped_young_feeder_upper_mass": 52.430274963378906,
+      "old_young_feeder_upper_mass": 41.70747756958008,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_144.r16f",
+      "sha256": "a43cca005727764f84775b26f1169865bd01a4ee80224693dfc3fbbcff5e5f94",
+      "density_sum": 20251.896484375,
+      "old_density_sum": 18927.181640625,
+      "capped_young_feeder_upper_mass": 58.25870895385742,
+      "old_young_feeder_upper_mass": 47.53590774536133,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_168.r16f",
+      "sha256": "e19dc7cfb219ddfb394aeb85a916fe6cab48c3d5601a19e765fde8a3c58119d1",
+      "density_sum": 22889.20703125,
+      "old_density_sum": 21611.734375,
+      "capped_young_feeder_upper_mass": 46.65818786621094,
+      "old_young_feeder_upper_mass": 37.24419021606445,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_192.r16f",
+      "sha256": "35d0ae192608030b008e8285e605904c1aad3b15697f24977dcd334d02a97260",
+      "density_sum": 24169.447265625,
+      "old_density_sum": 22881.375,
+      "capped_young_feeder_upper_mass": 71.61556243896484,
+      "old_young_feeder_upper_mass": 57.777626037597656,
+      "max_outer_density": 0.0
+    },
+    {
+      "sourceFrame": "frame_216.r16f",
+      "sha256": "825ce989d9e771293e606b1977a5fe72cbc64260484d64aab428095c149c6d9b",
+      "density_sum": 25905.421875,
+      "old_density_sum": 24601.21875,
+      "capped_young_feeder_upper_mass": 66.4554214477539,
+      "old_young_feeder_upper_mass": 58.63970947265625,
+      "max_outer_density": 0.0
+    }
+  ],
+  "source_previous": "S304 original-VDB superatlas",
+  "samples_when_trial_enabled": 128,
+  "samples_when_trial_off": "unchanged",
+  "approval": "NOT APPROVED",
+  "original_assets_preserved": true
+}

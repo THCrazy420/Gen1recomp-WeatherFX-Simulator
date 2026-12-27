@@ -1,0 +1,9 @@
+# Weather FX S482 — original-world ray/volume interval parity (PRIVATE)
+
+S481 parent preserved. OFF by default. This new checkpoint corrects **a testable intersection defect**, not the entire cloud appearance: in the S481 shader, world ray components with abs(v)<0.0005 are replaced by a signed 0.0005 before intersecting the box, so near-horizontal/near-vertical rays may falsely enter/leave a cloud's world box. S482 introduces an optional exact three-axis slab solve. Truly parallel rays are accepted only if the camera lies inside the axis slab. No camera-attached density, no 2D cards, no extra cloud instance, no weather state mutation, no new source and no changes to cloud genus grammar.
+
+Activation for private visual QA only: `CinematicAtmos._S482ExactWorldRaySlabTrial=true` from the QA driver; default false retains the original S481 uniform path. Renderer applies the same math to resident ambient, Ns and Cb bounds, but does not solve separate source occupancy/parent underface or storm-art problems. Do not enable globally or release until actual matched Yellow/Crystal native A/B/A, owner/draw receipts, same live redpp, and S476 cloud-mass comparator. This is a source-engineering experiment, not a visually-approved fix.
+
+Native tests: Gen1Recomp 0.3.20, Battle Art 1.11.0 Yellow/2.1.2 Crystal; use disposable clones of original golden saves and only original frame-buffer PNGs. The 4 GiB software-GL Crystal restriction remains. Current 12-ray procedural family gallery doesn't exercise S481 new cirrus morphology, S415 R16F, or real Ns/Cb.
+
+Research pointers: Guerilla Nubis 2015/2017/2022 regional source/height/optical binding, Epic volumetric clouds exact trace + multiple scattering, WMO genus classification and distinct anatomy, Toft et al 2016 analytic Beer integration/stochastic sample stability. None of these sources by themselves establishes current mod behavior.

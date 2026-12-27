@@ -1,0 +1,537 @@
+{
+  "version": "S312",
+  "base": "S311 8.5.7-dev.201",
+  "status": "PRIVATE OFF by default, NOT visually approved",
+  "method": "source-driven ragged pannus with explicit source-base continuity, no column clipping",
+  "preserves": "Original upper 24 slices EXACT; S311 world mapping/optics unchanged",
+  "frames": [
+    {
+      "name": "frame_048.r16f",
+      "source_sha256": "c0b4978f31d8129241f6126c1e00dbe935ced3851384b6ba5287f4dec8c289ce",
+      "output_sha256": "83cc2dc47de8a346b22bf04cf321b87f068c7e00fab8bc8d8292ffd46db2d227",
+      "root_centers": [
+        {
+          "value": 0.37890857458114624,
+          "x": 127,
+          "y": 120
+        },
+        {
+          "value": 0.3062431812286377,
+          "x": 128,
+          "y": 73
+        },
+        {
+          "value": 0.26227036118507385,
+          "x": 172,
+          "y": 174
+        },
+        {
+          "value": 0.26128828525543213,
+          "x": 202,
+          "y": 151
+        },
+        {
+          "value": 0.24547968804836273,
+          "x": 204,
+          "y": 107
+        },
+        {
+          "value": 0.22565530240535736,
+          "x": 161,
+          "y": 67
+        },
+        {
+          "value": 0.2089037150144577,
+          "x": 60,
+          "y": 86
+        }
+      ],
+      "s310_low_mass": [
+        10.062,
+        47.781,
+        65.75,
+        90.438,
+        124.375,
+        171.0,
+        235.125,
+        323.0
+      ],
+      "s312_low_mass": [
+        0.0,
+        6.9,
+        26.43,
+        69.254,
+        137.261,
+        189.304,
+        221.022,
+        158.771
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_072.r16f",
+      "source_sha256": "a9e150a60ad649f9d08763114ae98a986d4b7b17ffb3a27251eaff5aa9d16e6d",
+      "output_sha256": "75e9c2bd276bf77e0b09a3a1f5de61307ba95727238286e699cfa313fdd08b6d",
+      "root_centers": [
+        {
+          "value": 0.4754883050918579,
+          "x": 119,
+          "y": 65
+        },
+        {
+          "value": 0.4181898236274719,
+          "x": 124,
+          "y": 121
+        },
+        {
+          "value": 0.34966665506362915,
+          "x": 162,
+          "y": 68
+        },
+        {
+          "value": 0.33265221118927,
+          "x": 174,
+          "y": 174
+        },
+        {
+          "value": 0.3303990662097931,
+          "x": 207,
+          "y": 105
+        },
+        {
+          "value": 0.3068518042564392,
+          "x": 61,
+          "y": 86
+        },
+        {
+          "value": 0.27733632922172546,
+          "x": 205,
+          "y": 151
+        }
+      ],
+      "s310_low_mass": [
+        14.602,
+        67.688,
+        91.0,
+        122.312,
+        164.375,
+        220.875,
+        296.75,
+        398.25
+      ],
+      "s312_low_mass": [
+        0.0,
+        7.057,
+        34.643,
+        92.653,
+        177.457,
+        234.332,
+        263.138,
+        162.841
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_096.r16f",
+      "source_sha256": "b9363e2242d92a0f0f0033a7e563984dca6fc2a2942e3bac28fd2230ce70e226",
+      "output_sha256": "8064ffbb75f970ebe25ac66978e9a9aa09791c706c2eb323d6201d20a0db3bd3",
+      "root_centers": [
+        {
+          "value": 0.4958842992782593,
+          "x": 115,
+          "y": 85
+        },
+        {
+          "value": 0.48044300079345703,
+          "x": 164,
+          "y": 78
+        },
+        {
+          "value": 0.43496593832969666,
+          "x": 122,
+          "y": 120
+        },
+        {
+          "value": 0.3531387448310852,
+          "x": 65,
+          "y": 86
+        },
+        {
+          "value": 0.3305986523628235,
+          "x": 208,
+          "y": 106
+        },
+        {
+          "value": 0.1735261082649231,
+          "x": 209,
+          "y": 149
+        },
+        {
+          "value": 0.16968905925750732,
+          "x": 29,
+          "y": 100
+        }
+      ],
+      "s310_low_mass": [
+        16.344,
+        75.312,
+        100.688,
+        134.5,
+        179.75,
+        240.25,
+        321.25,
+        429.25
+      ],
+      "s312_low_mass": [
+        0.0,
+        8.926,
+        42.209,
+        103.887,
+        195.97,
+        258.547,
+        291.38,
+        183.883
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_120.r16f",
+      "source_sha256": "86936d051ecc239f64b5bd62eea0762c24687993fb69bf5490a19e3179da76af",
+      "output_sha256": "6b108af2ce5af926b15caedcc93f9a2a70dcaa1bf8bfb8403d10e11ed744ba44",
+      "root_centers": [
+        {
+          "value": 0.4493519365787506,
+          "x": 120,
+          "y": 76
+        },
+        {
+          "value": 0.4451689124107361,
+          "x": 120,
+          "y": 120
+        },
+        {
+          "value": 0.40541398525238037,
+          "x": 162,
+          "y": 81
+        },
+        {
+          "value": 0.3644413650035858,
+          "x": 66,
+          "y": 85
+        },
+        {
+          "value": 0.3191855847835541,
+          "x": 211,
+          "y": 105
+        },
+        {
+          "value": 0.2757222652435303,
+          "x": 193,
+          "y": 164
+        },
+        {
+          "value": 0.1834707111120224,
+          "x": 232,
+          "y": 151
+        }
+      ],
+      "s310_low_mass": [
+        16.703,
+        77.062,
+        103.188,
+        138.125,
+        184.875,
+        247.375,
+        331.0,
+        442.75
+      ],
+      "s312_low_mass": [
+        0.0,
+        9.434,
+        42.056,
+        106.483,
+        201.191,
+        268.186,
+        306.342,
+        203.781
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_144.r16f",
+      "source_sha256": "f23fe515b28ccbc19f322a625f657c68d0e58f03ddb1160e2424cd6c1e4cb9f4",
+      "output_sha256": "0e3d2f6ecd9539ddacf475c806bd167c908042742fb04d691bb540869a9faf60",
+      "root_centers": [
+        {
+          "value": 0.4560602605342865,
+          "x": 120,
+          "y": 120
+        },
+        {
+          "value": 0.43426820635795593,
+          "x": 119,
+          "y": 76
+        },
+        {
+          "value": 0.396660715341568,
+          "x": 161,
+          "y": 71
+        },
+        {
+          "value": 0.37552016973495483,
+          "x": 66,
+          "y": 83
+        },
+        {
+          "value": 0.3191855847835541,
+          "x": 211,
+          "y": 105
+        },
+        {
+          "value": 0.2757222652435303,
+          "x": 193,
+          "y": 164
+        },
+        {
+          "value": 0.2506204843521118,
+          "x": 37,
+          "y": 105
+        }
+      ],
+      "s310_low_mass": [
+        17.234,
+        79.562,
+        106.562,
+        142.625,
+        190.75,
+        255.25,
+        341.5,
+        456.5
+      ],
+      "s312_low_mass": [
+        0.0,
+        9.645,
+        40.753,
+        105.965,
+        206.907,
+        279.979,
+        321.657,
+        209.858
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_168.r16f",
+      "source_sha256": "56c5d44385b833fbdb43ba2da6e071fa25b4ddb9a8b9c89a278529bcbc4d9c6b",
+      "output_sha256": "5ecd41a7fe9235ae7db31465ccc8e25504f489b060b7fe6c928f3a618081148b",
+      "root_centers": [
+        {
+          "value": 0.45125246047973633,
+          "x": 120,
+          "y": 119
+        },
+        {
+          "value": 0.4094454348087311,
+          "x": 116,
+          "y": 76
+        },
+        {
+          "value": 0.4037283658981323,
+          "x": 160,
+          "y": 80
+        },
+        {
+          "value": 0.3687184453010559,
+          "x": 68,
+          "y": 82
+        },
+        {
+          "value": 0.27898359298706055,
+          "x": 38,
+          "y": 104
+        },
+        {
+          "value": 0.27343466877937317,
+          "x": 219,
+          "y": 104
+        },
+        {
+          "value": 0.21436144411563873,
+          "x": 223,
+          "y": 136
+        }
+      ],
+      "s310_low_mass": [
+        19.0,
+        87.875,
+        117.875,
+        158.0,
+        211.75,
+        283.5,
+        379.75,
+        508.25
+      ],
+      "s312_low_mass": [
+        0.0,
+        9.846,
+        42.381,
+        109.693,
+        212.375,
+        286.068,
+        327.645,
+        214.983
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_192.r16f",
+      "source_sha256": "e811349e7c80aa34e4d53300b9c988c80b7c66e89292e33c3793489c1f2f8c04",
+      "output_sha256": "0d20bc8ce96dbb174300110b23960d5d6da7be6a814bda3166ddafec4d73bb65",
+      "root_centers": [
+        {
+          "value": 0.4416133463382721,
+          "x": 121,
+          "y": 117
+        },
+        {
+          "value": 0.42223846912384033,
+          "x": 116,
+          "y": 76
+        },
+        {
+          "value": 0.40236204862594604,
+          "x": 163,
+          "y": 69
+        },
+        {
+          "value": 0.37234532833099365,
+          "x": 75,
+          "y": 80
+        },
+        {
+          "value": 0.3361043632030487,
+          "x": 41,
+          "y": 103
+        },
+        {
+          "value": 0.3080849349498749,
+          "x": 213,
+          "y": 105
+        },
+        {
+          "value": 0.2396973967552185,
+          "x": 225,
+          "y": 138
+        }
+      ],
+      "s310_low_mass": [
+        19.547,
+        90.188,
+        120.688,
+        161.5,
+        215.875,
+        288.75,
+        385.75,
+        515.5
+      ],
+      "s312_low_mass": [
+        0.0,
+        9.793,
+        42.981,
+        111.477,
+        215.692,
+        289.65,
+        330.716,
+        216.001
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    },
+    {
+      "name": "frame_216.r16f",
+      "source_sha256": "59eed02a1c8e138e59ac5ce8df66a5ff41f2d0b3487114242f9a0532193e000a",
+      "output_sha256": "c9747e6fde26fae029cfc68a90cee9759124284f35cc891785e0d7c1d3092fa5",
+      "root_centers": [
+        {
+          "value": 0.5490451455116272,
+          "x": 117,
+          "y": 77
+        },
+        {
+          "value": 0.43795639276504517,
+          "x": 124,
+          "y": 117
+        },
+        {
+          "value": 0.41982486844062805,
+          "x": 163,
+          "y": 69
+        },
+        {
+          "value": 0.38221070170402527,
+          "x": 41,
+          "y": 103
+        },
+        {
+          "value": 0.3666246235370636,
+          "x": 81,
+          "y": 76
+        },
+        {
+          "value": 0.29980236291885376,
+          "x": 211,
+          "y": 105
+        },
+        {
+          "value": 0.2576378285884857,
+          "x": 208,
+          "y": 149
+        }
+      ],
+      "s310_low_mass": [
+        20.266,
+        92.812,
+        123.312,
+        163.75,
+        217.375,
+        288.5,
+        383.0,
+        508.25
+      ],
+      "s312_low_mass": [
+        0.0,
+        9.998,
+        44.068,
+        113.545,
+        219.213,
+        293.914,
+        335.11,
+        215.927
+      ],
+      "z7_to_original_base_Linf": 0.0,
+      "max_horizontal_boundary_density": 0.0,
+      "original_24_slices_byte_identical": true,
+      "source_base_layer_kept_as_continuity_condition": true
+    }
+  ]
+}

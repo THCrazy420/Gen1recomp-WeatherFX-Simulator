@@ -1,0 +1,1136 @@
+{
+  "version": "S324",
+  "no_camera_dependence": true,
+  "never_modifies_source_volume": true,
+  "frame_count": 94,
+  "cases": [
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 36,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.3333333
+      ],
+      "visible_voxels": 499
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 60,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.5833333
+      ],
+      "visible_voxels": 2460
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 90,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.75
+      ],
+      "visible_voxels": 5577
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.8333333
+      ],
+      "visible_voxels": 7446
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9166667
+      ],
+      "visible_voxels": 7226
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 6909
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 192,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 7406
+    },
+    {
+      "profile": "original",
+      "field": 10,
+      "frame": 216,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 8475
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 36,
+      "bounds": [
+        0.8125,
+        1.0,
+        0.0,
+        0.3333333
+      ],
+      "visible_voxels": 119
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 60,
+      "bounds": [
+        0.96875,
+        1.0,
+        0.0,
+        0.5416667
+      ],
+      "visible_voxels": 779
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 90,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.7083333
+      ],
+      "visible_voxels": 2197
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.7916667
+      ],
+      "visible_voxels": 3625
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 180,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9166667
+      ],
+      "visible_voxels": 4682
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 240,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 4437
+    },
+    {
+      "profile": "original",
+      "field": 11,
+      "frame": 264,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 4269
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 24,
+      "bounds": [
+        0.90625,
+        0.875,
+        0.0,
+        0.25
+      ],
+      "visible_voxels": 52
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 36,
+      "bounds": [
+        0.984375,
+        1.0,
+        0.0,
+        0.375
+      ],
+      "visible_voxels": 852
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 48,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.5
+      ],
+      "visible_voxels": 2114
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 72,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.7083333
+      ],
+      "visible_voxels": 5443
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9166667
+      ],
+      "visible_voxels": 9490
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 13614
+    },
+    {
+      "profile": "original",
+      "field": 12,
+      "frame": 135,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 16048
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 24,
+      "bounds": [
+        0.828125,
+        0.9166667,
+        0.0,
+        0.25
+      ],
+      "visible_voxels": 176
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 48,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.4583333
+      ],
+      "visible_voxels": 1388
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 72,
+      "bounds": [
+        0.9375,
+        1.0,
+        0.0,
+        0.5833333
+      ],
+      "visible_voxels": 3295
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 96,
+      "bounds": [
+        0.984375,
+        1.0,
+        0.0,
+        0.7083333
+      ],
+      "visible_voxels": 5682
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 120,
+      "bounds": [
+        0.96875,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 8566
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 144,
+      "bounds": [
+        0.984375,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 11798
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 14744
+    },
+    {
+      "profile": "original",
+      "field": 2,
+      "frame": 190,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 17302
+    },
+    {
+      "profile": "original",
+      "field": 3,
+      "frame": 30,
+      "bounds": [
+        1.0,
+        0.9375,
+        0.0,
+        0.2916667
+      ],
+      "visible_voxels": 171
+    },
+    {
+      "profile": "original",
+      "field": 3,
+      "frame": 60,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.6666667
+      ],
+      "visible_voxels": 1910
+    },
+    {
+      "profile": "original",
+      "field": 3,
+      "frame": 90,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9166667
+      ],
+      "visible_voxels": 4400
+    },
+    {
+      "profile": "original",
+      "field": 3,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 6703
+    },
+    {
+      "profile": "original",
+      "field": 3,
+      "frame": 135,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 7385
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 24,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.25
+      ],
+      "visible_voxels": 250
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 36,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.375
+      ],
+      "visible_voxels": 2082
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 48,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.5
+      ],
+      "visible_voxels": 4274
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 72,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.75
+      ],
+      "visible_voxels": 8997
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 13537
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9583333
+      ],
+      "visible_voxels": 16901
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 18572
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 19054
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 192,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 19521
+    },
+    {
+      "profile": "original",
+      "field": 4,
+      "frame": 216,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 19798
+    },
+    {
+      "profile": "original",
+      "field": 5,
+      "frame": 60,
+      "bounds": [
+        1.0,
+        0.9791667,
+        0.0,
+        0.5833333
+      ],
+      "visible_voxels": 562
+    },
+    {
+      "profile": "original",
+      "field": 5,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.8333333
+      ],
+      "visible_voxels": 1653
+    },
+    {
+      "profile": "original",
+      "field": 5,
+      "frame": 180,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 1882
+    },
+    {
+      "profile": "original",
+      "field": 5,
+      "frame": 240,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 1937
+    },
+    {
+      "profile": "original",
+      "field": 5,
+      "frame": 300,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 1902
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 60,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.625
+      ],
+      "visible_voxels": 2128
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 90,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 3645
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 3589
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 150,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 3616
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 180,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 3648
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 210,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 3589
+    },
+    {
+      "profile": "original",
+      "field": 6,
+      "frame": 240,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 3486
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 48,
+      "bounds": [
+        0.953125,
+        1.0,
+        0.0,
+        0.4166667
+      ],
+      "visible_voxels": 1733
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 72,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.625
+      ],
+      "visible_voxels": 4860
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.7083333
+      ],
+      "visible_voxels": 8400
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.8333333
+      ],
+      "visible_voxels": 11887
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9166667
+      ],
+      "visible_voxels": 14699
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 17050
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 192,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 18741
+    },
+    {
+      "profile": "original",
+      "field": 8,
+      "frame": 216,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 20119
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 48,
+      "bounds": [
+        0.921875,
+        1.0,
+        0.0,
+        0.4583333
+      ],
+      "visible_voxels": 615
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 72,
+      "bounds": [
+        0.9375,
+        1.0,
+        0.0,
+        0.6666667
+      ],
+      "visible_voxels": 1875
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 3608
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 5290
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 6863
+    },
+    {
+      "profile": "original",
+      "field": 9,
+      "frame": 166,
+      "bounds": [
+        0.96875,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 7931
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 48,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 209601
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 72,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 299780
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 338202
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 382074
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 410297
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 424728
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 192,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 436818
+    },
+    {
+      "profile": "s316",
+      "field": 8,
+      "frame": 216,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 439737
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 48,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.875
+      ],
+      "visible_voxels": 222631
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 72,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 314452
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 96,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 350011
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 394171
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 144,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 421973
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 168,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 435627
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 192,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 447245
+    },
+    {
+      "profile": "s326",
+      "field": 8,
+      "frame": 216,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 449900
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 60,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.7083333
+      ],
+      "visible_voxels": 38062
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 90,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        0.9583333
+      ],
+      "visible_voxels": 54376
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 120,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 57079
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 150,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 56139
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 180,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 57278
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 210,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 58064
+    },
+    {
+      "profile": "s318",
+      "field": 6,
+      "frame": 240,
+      "bounds": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "visible_voxels": 57339
+    }
+  ]
+}

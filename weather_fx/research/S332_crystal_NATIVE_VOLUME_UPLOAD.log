@@ -1,0 +1,31 @@
+[ALSOFT] (WW) No capture backend available!
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus connection failed with org.freedesktop.DBus.Error.FileNotFound: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[info] gen2 facade: src.world.Map -> src.world.gen2.Map
+[warn] [BATTLE_ART_VOXEL_GEN2] os.getenv was removed from the mod sandbox; the environment is hidden; home-like names answer with this mod's virtual root
+[info] gen2 facade: src.core.Game -> function: 0x7f8259940200
+[warn] [BATTLE_ART_VOXEL_GEN2] Game.battleArtVoxelGen2Hotkey is not on the Gen 2 service owner; it reads nil because Game2 has no member of that name
+[info] gen2 facade: src.ui.OptionsMenu -> function: 0x7f8259944e28
+[info] gen2 facade: src.battle.BattleState -> function: 0x7f82599453c0
+[info] gen2 facade: src.world.OverworldController -> function: 0x7f8259942a50
+[info] loaded mod BATTLE_ART_VOXEL_GEN2 2.1.2
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] loaded mod weather_fx 8.5.7-dev.222
+[warn] [BATTLE_ART_VOXEL_GEN2] love.filesystem.write was removed from the mod sandbox; writes are rerouted to this mod's private compat storage; migrate to mod.storage
+[warn] [BATTLE_ART_VOXEL_GEN2] love.filesystem.getSaveDirectory was removed from the mod sandbox; paths are virtual now; everything under the returned root lands in this mod's private compat storage
+[BAV2 cache] log: /pokeport/BATTLE_ART_VOXEL_GEN2/battleart-gen2-cache.log
+[BAV2 cache 0.493] invalidate map=* Assets reset/hot reload
+[warn] [BATTLE_ART_VOXEL_GEN2] love.filesystem.append was removed from the mod sandbox; writes are rerouted to this mod's private compat storage; migrate to mod.storage
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] Weather FX mod menu: 162 options registered
+[info] [weather_fx] battle field art: chain-wrapped BattleState.draw
+[info] [weather_fx] weather_fx 8.5.7-dev.222: 30 types, 22 channels, clock=auto, battle=screen, with BATTLE_ART_VOXEL_GEN2
+[BAV2 cache 0.543] refresh map=PLAYERS_HOUSE_2F block=0,2 before=5
+[BAV2 cache 0.543] invalidate map=PLAYERS_HOUSE_2F unspecified caller; cancels queued jobs
+[BAV2 cache 0.544] refresh map=PLAYERS_HOUSE_2F block=3,0 before=2
+[BAV2 cache 0.545] invalidate map=PLAYERS_HOUSE_2F unspecified caller; cancels queued jobs
+S332_NATIVE_MOD_FOUND	crystal	true	nil	true
+[WX-S329-VOLUME] source-conditioned R16F 3D frame=8:144 source original untouched
+S332_NATIVE_REAL_FRAME_UPLOADED	crystal	1	1	1	1	3145728
+S332_NATIVE_ACTUAL_SOURCE_LIGHT_AND_RELEASE_PASS	crystal

@@ -1,0 +1,17 @@
+# S556 mixed-sky rendering
+
+## Resident shader lifetime
+
+S555 retained three specialized programs for the ordinary resident source on llvmpipe. An archived changing-sky trace contains 1,123 draws. After removing the obsolete orientation specialization, it contains nine program keys. A strict three-entry least-recently-used replay misses 220 times. Nine entries miss nine times. This replay diagnoses cache churn separately from the integrated native measurements in the QA archive. An operating-system kill during memory pressure alone cannot attribute the memory growth to a particular object.
+
+S556 retains up to nine derivatives of the SHA-qualified 445,380-byte program through the existing receiver. Unknown programs continue to use a three-entry bound. Every eviction releases the shader. Recorded changes to discrete scalar controls invalidate the key. Fractional and out-of-range controls stay live uniforms. Missing controls use the same zero defaults as S555. Branch values and GLSL pruning rules match S555. All mutable vectors, matrices and sampler objects still reach each active derivative through the existing replay. Hardware drivers continue to use their original route.
+
+## Procedural volume work
+
+The 128 × 96 × 24 R16F generator builds two ages per world owner. Several genera have provably empty horizontal layers. For cirrostratus, altostratus, stratus, nimbostratus and altocumulus, the bounds follow from the lower and upper profile equations in CloudAnatomy531 and the trilinear noise range of zero through one. Ice bounds include every actual source lobe, bounded noise displacement, tube thickness and the cirrus sheet. An outward margin accommodates numerical rounding.
+
+For eligible layers, S556 writes a complete plane of R16F zero bits directly. It credits all physical samples in aggregate qualification and leaves water mass, peak, occupancy and coverage unchanged. Detailed envelope observers retain their original per-voxel observations. Regional bank sources and the other three genera continue to use their original sampling paths. The scheduler advances the same four slices per presentation frame across world owners. Uploads still wait for both complete ages. The recipe, world identity, lifecycle, rain attachment and GPU registration retain their existing behavior.
+
+The production generator exposes its cumulative number of directly packed empty slices as `CloudVolumeGenerator414.stats().emptySlicesPacked`. This diagnoses actual use independently from timed CPU-only generation and actual GPU sampler checks. The per-genus counts are in `CloudVolumeGenerator414.emptySlicesByGenus`. Successful paired uploads now log the selected anatomy, including regional water sources and S531 generative sources. S555 labeled S531 as legacy in this one message.
+
+The QA material includes a byte comparison of 2,640 S555/S556 slices from 40 formation owners and both ages across all ten genera. Each build produced 15,528,960 R16F bytes in the comparison. Qualification counts, density sums, maxima and per-column mass also matched. A separate same-schedule CPU probe submitted 576 slices for twelve owners, filled both ages in 144 busy calls and used a mock upload destination. The native QA separately covers actual shaders, framebuffers and bound textures. Peak frame times, the native walk, memory limits and platform status are reported with the individual evidence.

@@ -1,0 +1,20 @@
+WEATHER FX 8.5.7-dev.45 / S137 ALL GENERA VOLUME EXPERIMENT
+PRIVATE TEST BUILD - NOT VISUALLY APPROVED / NOT PUBLIC
+
+Use WEATHER STYLE > 3D WEATHER or 3D FRONTS.
+Then 3D CLOUDS & FOG or 3D FRONTS: CLOUD DECKS > ALL CLOUD VOLUMES (TEST)
+> 3D DENSITY - PRIVATE TEST.
+
+This enables genuine world-space ray-marched volume density for all ten cloud
+families, even physically thin/shallow and high-ice families. The default is
+RETAINED LOOK (SAFE) because real Crystal software rendering is expensive and
+several family materials/mesoscale silhouettes remain below artwork target.
+
+2D Weather remains separate and is not converted into a 3D effect. Never
+install two Weather FX mods simultaneously. Gen1Recomp 0.3.20 and the Yellow
+1.11.0 / Crystal 2.1.2 voxel Battle Art compatibility fixtures are immutable.
+
+This build does NOT constitute acceptance of real storm-front VDB anatomy,
+long term evolution, shadows, actual GPU frame times, or redistribution rights.
+For research only. Full original private user VDB archive, game ROMs and host
+binaries are not included.

@@ -1,0 +1,2161 @@
+{
+  "pass_id": "S337",
+  "source_kind": "real original/user 3D VDB and exact chosen private source bank",
+  "method": "vertical upward density integral per voxel, R16F; source-matched world-space 3D",
+  "original_geometry_modified": false,
+  "frame_counts": {
+    "original": 71,
+    "s316": 8,
+    "s326": 8,
+    "s329": 8,
+    "s318": 7
+  },
+  "frame_count": 102,
+  "total_bytes": 30375936,
+  "camera_dependent": false,
+  "visual_approved": false,
+  "records": [
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_036.r16f",
+      "source_sha256": "1fc56deb1fc40af90f4c5d1e96613d8d180eee295f81e811b867b96cc0af490f",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_036.r16f",
+      "zenith_sha256": "59b8b8fa94e799f6e9af50481819c9503d13985dee7860aaf050db8e002b4509",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.2008056640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_060.r16f",
+      "source_sha256": "fd5f0baba10720cafd89aa673658c9cf627f23403dafc4009a7db603ee7fe9bd",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_060.r16f",
+      "zenith_sha256": "f204ea63a8b63fe3d6b4454a34192143d6404f28b3ef2078892b8a31a11a8ef2",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.334716796875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_090.r16f",
+      "source_sha256": "6d8f13c0c3c38e13ddb53e4f392414f1a5c65d4cfe6cf1d47adff863e9dcc8b7",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_090.r16f",
+      "zenith_sha256": "ceaf7e19d6f0527436a27f0ee26c145774de68ea8a9c362f518be83613196eab",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.5615234375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_120.r16f",
+      "source_sha256": "dbf129863674f7d2c77fcd33f2bf5fab88e899935a4a2abad1889fb3aa761fa5",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_120.r16f",
+      "zenith_sha256": "a5c7def8434985a0b4ece20fbd03004bee020c912a2a6f352ac615ff999958fe",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.53759765625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_144.r16f",
+      "source_sha256": "c0e5efb288c3bde188bb8f4191cd7425856d74ae6863aa7eff7e38aab75d70f7",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_144.r16f",
+      "zenith_sha256": "a445265fbf0ce8fc1d10158638cfa0e49631842efdb5503534f123591d81591f",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.80419921875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_168.r16f",
+      "source_sha256": "4141a6894cd78f349022f6a6d33d197aea3f38c7174f384bf0505df6fa78818f",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_168.r16f",
+      "zenith_sha256": "bec4d1ecc1f4dfac4d79b35eeffc0bedf787856301e480c40ea9bf3984fd1c24",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.77734375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_192.r16f",
+      "source_sha256": "53fd2b3da9b05f0f9054d4449e193811c262fa82af5c9b58c32aa27929f1edac",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_192.r16f",
+      "zenith_sha256": "31bb730bf80a118212d9ca23142f51cd4e00796e24a5e55bd52fa856cb89f93d",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.71630859375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_10/frame_216.r16f",
+      "source_sha256": "c9bd985f42d681046718ebaba677e5de2b8ca0c95905fac588747da6923cdf04",
+      "zenith": "assets/front_s337_zenith_private/original/field_10/frame_216.r16f",
+      "zenith_sha256": "ad99037b4b85fef3e996594495d015cf10c666a5fefe07eb3e1061d74f0c7002",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.7763671875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_036.r16f",
+      "source_sha256": "53b716f6bb72f898a8c501a243b887bc4e7dfa48c1fd70d9ed93ff87dbcf54dd",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_036.r16f",
+      "zenith_sha256": "034c40ddac0e274afb1cec7224c3a05935a0438c393d0129355122ece4b18589",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.2115478515625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_060.r16f",
+      "source_sha256": "3e7ddfa7838021b4c16a9858f3867a8e1d329bb77cc1058c52d293de61a5d8f6",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_060.r16f",
+      "zenith_sha256": "f45c364aec524a14ce45899de5e672b6b501c29f743fca6647d6916f3de3d4b3",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.450439453125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_090.r16f",
+      "source_sha256": "72a76baa73e74585f797fa9e7185b07b2ed492b37a356300b413e683acf91c06",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_090.r16f",
+      "zenith_sha256": "622f29fb40abdda8bf2f7861916609ec086922edda613874bea06abec282f01b",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.476806640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_120.r16f",
+      "source_sha256": "9f33157e1f328ef9f0146c55c121100bf6ee795c21445abc907523b9bd0dc572",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_120.r16f",
+      "zenith_sha256": "8a57791d7b17e793f5d01b6111ccd9895ec105644086265c758c7aefb929ddd9",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.71337890625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_180.r16f",
+      "source_sha256": "cec3accbf43030ebf0a3a9eddb12130144cae022cf9176f2ccfc38e945533717",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_180.r16f",
+      "zenith_sha256": "f8c3fe21a576b90d9ccc38669b2d979261ead02b7c964dd3686311d579a164eb",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.89599609375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_240.r16f",
+      "source_sha256": "ef54a4e2029af4a6da0283c99a32a75854686653e0d66960bf1c54c22ef0be40",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_240.r16f",
+      "zenith_sha256": "20fadef9a00533e7d4fd4d8f2c4b9454ce42d76d44f352f62c26ab5758d9f8fe",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.87353515625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_11/frame_264.r16f",
+      "source_sha256": "f39b9ba218135b8f4e8f57f3d0656f598327847d423caac4f625892e4df49863",
+      "zenith": "assets/front_s337_zenith_private/original/field_11/frame_264.r16f",
+      "zenith_sha256": "e5350cf54a024c9e73598f31b1a4c45d8303264d477fc671d0e65e5ecdb39aeb",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.841796875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_024.r16f",
+      "source_sha256": "061c531a5c5c45f4357dbaaf7229244094ed8fc550116ca3f4d78901c852baeb",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_024.r16f",
+      "zenith_sha256": "84318d579288d16ede7d70f54115da2c742cfbf2fda997332eaed71d236ac626",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.0308685302734375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_036.r16f",
+      "source_sha256": "bc203e3cc823d9edd4bba8918e346e653835a35c03ee311270e7fe7daecd7345",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_036.r16f",
+      "zenith_sha256": "cecf26ffe83fe1578d68a1eda7703bbcad6fde0bb81dd9a394a72f08c5da5abb",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.363037109375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_048.r16f",
+      "source_sha256": "090cc07bbcd8d3f874117af83e27b93becd75fffc37ea02ab419dd9f209c1947",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_048.r16f",
+      "zenith_sha256": "7981aad379c9c090d7d2c924c2202a77dcf5be99e2f864dfa7538cdfe22a762d",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.60986328125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_072.r16f",
+      "source_sha256": "58dbd5d761395ba381eeeb55d19bf7337d48b45f4cd07b467bf1c9400aca7e87",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_072.r16f",
+      "zenith_sha256": "7f5ab1d7590f1edb9cc88fdbd7ed518c713db529100bb1b954fb03cdd7e8446d",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.302734375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_096.r16f",
+      "source_sha256": "dcb1193159fc20e36d43984c419bad759de3a617bdcf996132405ad8af6c9ff3",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_096.r16f",
+      "zenith_sha256": "f100e3b652112bdc3ba75885293c2e3878afd9ac4431e8fe3898a9eea19e9dc6",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.6025390625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_120.r16f",
+      "source_sha256": "f790282ef71fa6b1917458f1576def69a2d078b9416630ed523112d781a8f956",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_120.r16f",
+      "zenith_sha256": "9e83bd37fad1039c20d59a02164fd2b590515452aac5be3bc22f3f0fb4a2eab9",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.609375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_12/frame_135.r16f",
+      "source_sha256": "4c9f2b1f8abaeddeca2d7d2a8542f393952f55974964a941374207b0aec3dd44",
+      "zenith": "assets/front_s337_zenith_private/original/field_12/frame_135.r16f",
+      "zenith_sha256": "257aac16d13c67eaecf8417e693f440312956c15b492d94f8aedad87ffe9e2aa",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.5849609375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_024.r16f",
+      "source_sha256": "ac5ed52b624421adbdfe16e597d8d2049a38df5c986aebd0f12d2360653ec881",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_024.r16f",
+      "zenith_sha256": "a51a7bd2877e775a0e34ec19ac534afa62e2aac1c6051a262f8f3f4999f26f98",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.135009765625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_048.r16f",
+      "source_sha256": "bb0e2a81743ca4b7696eaac5026449d08af4be55458e00d5bcfa088fd4dbd016",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_048.r16f",
+      "zenith_sha256": "c3c98f796c8d49902dd8461eb58c55502052d82aa1b75dd28fbb1f914889d9bc",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.6787109375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_072.r16f",
+      "source_sha256": "7b24752651b2e610b75693de6256f4c718ee14f6e8cff5c32e27290e7549e919",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_072.r16f",
+      "zenith_sha256": "01981e960eab884608e320cb47829f8ffedc142316cae7737e83458d8209134e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.083984375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_096.r16f",
+      "source_sha256": "6e4c691f4dfb0aa00e1bfcacac27677748611aa17f8ec4dfc89b447f66585617",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_096.r16f",
+      "zenith_sha256": "f8fc39ea364af8f57e1d2ad4af4e0e78a6cb53311cedf05d7a89fab5da80286b",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.1669921875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_120.r16f",
+      "source_sha256": "9d53d0c6cbba6a4180f5c0ed62fb011294d42c3c854e97c2663f31ff5f4b272d",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_120.r16f",
+      "zenith_sha256": "2a75e87ca12492259cf11f6951807d004bcee67379b4c1658db124f3e10a355a",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.2373046875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_144.r16f",
+      "source_sha256": "0383cc25d1b56ac80d209056fb78d5c115aa4615bd2197d36bafe1255fe16b06",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_144.r16f",
+      "zenith_sha256": "34bb476de852152723ce9ef1b10c819a0e88e403fafebfc325dba62c3c18b4d5",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.515625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_168.r16f",
+      "source_sha256": "7a41da7a8a0e7b6530c2850e8400f2c4aa66813e84f4d7cfefc496c5085a9ea9",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_168.r16f",
+      "zenith_sha256": "e2cb780bdf61feb6b15bf2359a31f73b3699c5843467c949c5edff94567e83d0",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.232421875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_2/frame_190.r16f",
+      "source_sha256": "969e83479b796ae42b43924aa1813c72939de3f85504c021b7e42386596a55db",
+      "zenith": "assets/front_s337_zenith_private/original/field_2/frame_190.r16f",
+      "zenith_sha256": "362773aedd6433169f201364a9a6ec1953ec16aac56554e8914bc6a79caed7c0",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.0068359375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_3/frame_030.r16f",
+      "source_sha256": "cec1e5a62925beb8c42774f7433a9e09688c2be149409f27cd55d4e33deb69da",
+      "zenith": "assets/front_s337_zenith_private/original/field_3/frame_030.r16f",
+      "zenith_sha256": "5165ae068add2e53580263a4aa8390da17b6b129c45fccf3ef87bd22c2dee3c3",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.499267578125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_3/frame_060.r16f",
+      "source_sha256": "b3c55d553cc00b70e8c1ad15f812d043c859741c7f6dac587647d4e2f0f7fbad",
+      "zenith": "assets/front_s337_zenith_private/original/field_3/frame_060.r16f",
+      "zenith_sha256": "c922f1464c4d6a6c4421aaee1c55767e1381afcb03dd86271562386208a84c43",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.6181640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_3/frame_090.r16f",
+      "source_sha256": "ecea8fed5ed7bcfe2cd9549f165fe8dfc58eccdcc02ee1cf32edb9a3f04932fa",
+      "zenith": "assets/front_s337_zenith_private/original/field_3/frame_090.r16f",
+      "zenith_sha256": "8c0f13e1998cf70d437aca6073588faba8621126bbdaf0a224068cc77f263aa9",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.896484375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_3/frame_120.r16f",
+      "source_sha256": "ebf75a27a413a41f99e8c8199e49498de4c745202b32cadbf17fcf517dc550c6",
+      "zenith": "assets/front_s337_zenith_private/original/field_3/frame_120.r16f",
+      "zenith_sha256": "5a4d7fc3d0d774871f0342118f2679a6548bbc7d59f6a623fa9798ee8d836e53",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.09765625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_3/frame_135.r16f",
+      "source_sha256": "9c2f7badc563c318009ad79038edb7c8ad8d9c8b756ccff4e0cd23434ed492ed",
+      "zenith": "assets/front_s337_zenith_private/original/field_3/frame_135.r16f",
+      "zenith_sha256": "64ef1b2283a0c81aa54450ee2a769162d6fba9378b37fd1722fcb9f323498a3e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.984375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_024.r16f",
+      "source_sha256": "0eb40ae955e34764f6518c35885718b6e1922c837348973b44d5f0b48c4968cf",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_024.r16f",
+      "zenith_sha256": "2dd49b3c820a8ec6aa61b3cbc0c0433067eb3e37d7ffab04b73ba97b56a01d0a",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.0706787109375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_036.r16f",
+      "source_sha256": "2db5d0f212f06b9e4bf31ffea2a5217b2cd7e3e6b15d60e7c6f4286529097c67",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_036.r16f",
+      "zenith_sha256": "28f531db709c26a0402d2a8a0376001623261f59758a28cb9d8623db54787aa5",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.30224609375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_048.r16f",
+      "source_sha256": "5e4c118186240d13727d3c538d8b9d5454441c0835e8c34593d989d592cf9237",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_048.r16f",
+      "zenith_sha256": "122a779b6f63d639fab7155ba4fc2ff289b5e5bec8b94ed8f846016186de47b2",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.435302734375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_072.r16f",
+      "source_sha256": "54a50512f9187d9c097b19402bfad27ddaebcafa936ef2c11dfe3c715158120b",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_072.r16f",
+      "zenith_sha256": "b4de40dad623bc197b1f70cef32033025ead2ac86bd32814ae38cd83404724e0",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.57568359375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_096.r16f",
+      "source_sha256": "a90194b5d5807921cdaad1044b762aad465cf583339d2bce84b52d081a2ceef2",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_096.r16f",
+      "zenith_sha256": "5b995f1da58ed7d173bb877a84cff91f71ca2cb7cf233a64735a888da77360e6",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.73291015625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_120.r16f",
+      "source_sha256": "772e40ff24a55fa15f725670f3f5297cdb4fb78211b55cbd2d094c94525b8754",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_120.r16f",
+      "zenith_sha256": "1d0b6a83f715dd81a018e200f5d108ee28af755805c2ca4eee4e2dac8c763894",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.69580078125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_144.r16f",
+      "source_sha256": "57fd10767a21363eddc1140d1ca00850766b55d20c1866bddff0d9e5012e8d99",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_144.r16f",
+      "zenith_sha256": "3cd9e42cc2464673926bf66a716c87c41b5f92b6d94c56af7b310bda3df83161",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.865234375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_168.r16f",
+      "source_sha256": "768c633245ffbff62884c9db8504af6832ac55d631b84902e404b7b785841240",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_168.r16f",
+      "zenith_sha256": "b9e68ad006e944b8c1a4a92f4d2dcc3bdb281f1d4013caa12fab89dbd2643709",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.86962890625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_192.r16f",
+      "source_sha256": "ff4368c0a7ae9db28c441bf86541577f0ebe4ef56d5b0d0fffa0a4bbe23aca52",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_192.r16f",
+      "zenith_sha256": "ad6a25ba641b24775c1df2e7038ee8b098327d86588f907e21093de2f0fa2f3a",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.0009765625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_4/frame_216.r16f",
+      "source_sha256": "a2f8359114500b9ae8e3072049cb3fd3e8e59a6e231319d405d82b6b6c32ad9d",
+      "zenith": "assets/front_s337_zenith_private/original/field_4/frame_216.r16f",
+      "zenith_sha256": "1e986a7f171862aad92720865ffc3874b89939fdc326efced9a6218b75ee1105",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.14453125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_5/frame_060.r16f",
+      "source_sha256": "9c5e990405789d2aaaa6a2b17304f9b26f91396f99a8c1813a9e5e527e67af8c",
+      "zenith": "assets/front_s337_zenith_private/original/field_5/frame_060.r16f",
+      "zenith_sha256": "a039762bd600c59301c93e190bda5b0c7beadabc8194b5b78ee65a245a31f105",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.51171875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_5/frame_120.r16f",
+      "source_sha256": "d7f0a9d9752ffc3481f6d9241e63c27673c1a6af87c89a33d4b84cdc86fe5986",
+      "zenith": "assets/front_s337_zenith_private/original/field_5/frame_120.r16f",
+      "zenith_sha256": "2ea0e48dfc2ea40b89f8f75db79174d3343ea91df3b611cbf98bc5197e700ede",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.724609375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_5/frame_180.r16f",
+      "source_sha256": "b99ea087091bdaf036d06c0b97dffd9b7b61aeeaad0bc7d27f96e620c5461558",
+      "zenith": "assets/front_s337_zenith_private/original/field_5/frame_180.r16f",
+      "zenith_sha256": "f1efbf22464fbd54bdd84943e953cfe834d98ed0e3ce15a2160de69ab801376e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.62548828125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_5/frame_240.r16f",
+      "source_sha256": "90b5d2e48ad17d50ae9cd28a2cf340fc8ed253514ce3628fc9667d1337ca156d",
+      "zenith": "assets/front_s337_zenith_private/original/field_5/frame_240.r16f",
+      "zenith_sha256": "3a42a8b3e43c64b074c2594a3ebe97f7421c210c514d74be8095f3e561cbcc40",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.67626953125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_5/frame_300.r16f",
+      "source_sha256": "0351969f4dbf4b33d3add5e4181449c864ecc6b404df63c9f59ebeb48b181db8",
+      "zenith": "assets/front_s337_zenith_private/original/field_5/frame_300.r16f",
+      "zenith_sha256": "6e4e0fd9893f0a9e7a2666b51b5481b954434ca2087cd889e7d2563de8b2bfc7",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.7001953125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_060.r16f",
+      "source_sha256": "9e5c1af370e4f6f0ee65f66200fc7d15b95883fe328a5627db9055511de2b2df",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_060.r16f",
+      "zenith_sha256": "0cb28262f8d7b963a533081a01526160c2ba122c886e76eedade7ad64c78ac75",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.87255859375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_090.r16f",
+      "source_sha256": "43e6dc25eba150e5c9ef201fb975d4493377d67d1e3ec205bdc28ffebd4753e4",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_090.r16f",
+      "zenith_sha256": "35e4d5e7a0841fa124c61e031a6fefbd7041a15cd29e0881c56c7e013e694dc2",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.568359375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_120.r16f",
+      "source_sha256": "979e833efd6962936af7c710cd1c3c214b91d1091e9ac15b969812800c58b2ed",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_120.r16f",
+      "zenith_sha256": "9906b93f66ba2ba3943a1b4df4396d80b8281a5b06764fdb6030048a2c863004",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.30859375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_150.r16f",
+      "source_sha256": "c121f09a68f5a00ba8245a7c3ebaf2d5795d1668bba0303e263ab15f2e383498",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_150.r16f",
+      "zenith_sha256": "eb458a7798e93869d81c6b63726a793fe2f02d65d8477da4626ebc016f7bf1e6",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.46875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_180.r16f",
+      "source_sha256": "783983fb8ca6cf73be24c7d18686e6b4c43a78e177e6dc78be126abf9818a466",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_180.r16f",
+      "zenith_sha256": "8c037568a57a37e9b8e69fb08584a2aeaaeece2524167b8f1947a67dfee6c97d",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.22265625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_210.r16f",
+      "source_sha256": "5bee8afd5ca17accce5e20c1a14d34d3733943fe7f096401b85b3bf4a841ef62",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_210.r16f",
+      "zenith_sha256": "ad1cfb058a58263d647037ae51a72a7d8491361b2f3f58f7e65284411d5db8ab",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.423828125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_6/frame_240.r16f",
+      "source_sha256": "3135bae15f12ea09e054031547e1ad50e005ff997249994cb18265073b7afc24",
+      "zenith": "assets/front_s337_zenith_private/original/field_6/frame_240.r16f",
+      "zenith_sha256": "b9b91025eb320b772fe7843299560b8c6c0b86b3ced9e2d319e5ec3594f557b4",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.3740234375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_048.r16f",
+      "source_sha256": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_048.r16f",
+      "zenith_sha256": "bfbb8f83b6dd8814fe45254147f9f3a686ae17bf97cdf6eecdd17e3c96eec160",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.2373046875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_072.r16f",
+      "source_sha256": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_072.r16f",
+      "zenith_sha256": "b778cd3a6399d5dc482c48c843c8c9ee24299202a41ed7348e26b1c8d7fff7e3",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.056640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_096.r16f",
+      "source_sha256": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_096.r16f",
+      "zenith_sha256": "36aa7ade6f32b054e5133a11cb27c7ad20c69411e92c7a9bd4006244bbba4adc",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.8876953125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_120.r16f",
+      "source_sha256": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_120.r16f",
+      "zenith_sha256": "1603b8bb8b436f2290318f7414713fa1e37afe0be3907745150335eb2c4c4619",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.56640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_144.r16f",
+      "source_sha256": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_144.r16f",
+      "zenith_sha256": "22796599d7cacc4dbffd54bdee7e2613e7798bf886ab1991f92f1a6ca98e839e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.822265625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_168.r16f",
+      "source_sha256": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_168.r16f",
+      "zenith_sha256": "c370ece82fc4426a8cd63a7797134d3315405429a2085d8eebe14d9ba4bc8cee",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.751953125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_192.r16f",
+      "source_sha256": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_192.r16f",
+      "zenith_sha256": "3e8b4d270399aeca4790045c7ae5dec05ca4d0d4897160a8add76219301f0bda",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 3.033203125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_8/frame_216.r16f",
+      "source_sha256": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f",
+      "zenith": "assets/front_s337_zenith_private/original/field_8/frame_216.r16f",
+      "zenith_sha256": "514e257e070c5e686ab1a1b5eb3ee6142d8d40c160c8a95df8f14caf36c6c515",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.92578125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_048.r16f",
+      "source_sha256": "4fe50889dde62ac685312b7d0b947c9d3af9bd4a905408ff939eeb07566c1795",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_048.r16f",
+      "zenith_sha256": "5b633a2f10ce6b9c31a50bdbbae119a85ff4b2877a43e9ffa761893d178da2a6",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 0.8173828125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_072.r16f",
+      "source_sha256": "6fde5dbb1a40c65eb191a4c07d7eeda32342ca7118d572b7b9acb0adc2560dd8",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_072.r16f",
+      "zenith_sha256": "bf63b7cf5e64d9d836f0175c59d71bb4fa357e5b5f79b14f3461206f6116bf4f",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.681640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_096.r16f",
+      "source_sha256": "c637da2716941b23bc83628418980d665e700c44635b3ccd8e8745898172c5df",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_096.r16f",
+      "zenith_sha256": "f4c455d93a62e8a2c426a6be3f0ae831bdd5337f3479ad3a09b38264b762454e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.5419921875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_120.r16f",
+      "source_sha256": "426eef530706f0370b504f41e99542b992cc9cc3945b70c3b5d09531cad94f61",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_120.r16f",
+      "zenith_sha256": "3cad629f2009e586fd9a21d38bf168afea5710f0164f7b72377aa606ec3db633",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.888671875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_144.r16f",
+      "source_sha256": "5ffc808f01ae8fb80f3c5463b7edff52c9410ea3e1b029b7a166aa3f4756f630",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_144.r16f",
+      "zenith_sha256": "819a831e07d7f960743e0a3e7488c0c0e92f4a65800f09f6585ca4c3a3e5da5f",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.9443359375,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "original",
+      "frame": "assets/front_cb_vdb/field_9/frame_166.r16f",
+      "source_sha256": "315f3eb6e88b32edf6258f32c66deef76a0222da12cb03f2208322a1c607047a",
+      "zenith": "assets/front_s337_zenith_private/original/field_9/frame_166.r16f",
+      "zenith_sha256": "70cfdba50324a66d8b55ecc55fc4b510f7da8a78157e11938d26fbc4cf2c9e2b",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 1.9873046875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_048.r16f",
+      "source_sha256": "d204f4ffa005da293b8acbb640d280979a3b6707b9ebdab10efaf206681925d4",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_048.r16f",
+      "zenith_sha256": "b023c827f1f473858e151b95cca8fc42faf1c34932e057230224ffa73b9509c8",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.42578125,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_072.r16f",
+      "source_sha256": "aa2b02cea18e4937c0042a44e3c0770ea26a8713e299697da05235b39fe0c181",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_072.r16f",
+      "zenith_sha256": "b8ea0cb6fc4c1d2a0b8a889aca7d3f681819410d56c630bc58bc0e5990400a31",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.41015625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_096.r16f",
+      "source_sha256": "728a9586c5ac41008376bc853c7b6574e92d40b7555c2270990dace0e15da5c6",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_096.r16f",
+      "zenith_sha256": "620c3ae98b465e25de7add7143db7b8bd1186ba0766e9bed4269c551c836c227",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 6.9140625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_120.r16f",
+      "source_sha256": "23a89cf6f62fa44770f5158cd4a341b0e53ef398577345c9a05cbe565fae5b5a",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_120.r16f",
+      "zenith_sha256": "181918a7dd2a4a3675a87c29cac187d5d23a0ef2550b8e9d8764eb097585cdfa",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 7.90625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_144.r16f",
+      "source_sha256": "38d2243f9f18ceca3ef27f1f241111324854fcde09c801b2ba735a729397d74f",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_144.r16f",
+      "zenith_sha256": "29db651f3f3da87970e5844449cfa5f3fc3e142fade6fe6608556c77984e1e7b",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 8.4140625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_168.r16f",
+      "source_sha256": "744c49587be25d8fe66981d804f2bbb5fcc285ed5a113a396bf40ab7c6e1c796",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_168.r16f",
+      "zenith_sha256": "cd0c3b4aa3a35d5b2cdc59eec1518eb024a952ecc37203940263edf145f16848",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 9.390625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_192.r16f",
+      "source_sha256": "3191f6c3300a9a31785fe739f2b6fef7e8a88def01b2aee142913658547ad5c5",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_192.r16f",
+      "zenith_sha256": "d93684cd45d6f7f0a3865117a130699bee8d1fa4e87d754ef3d83874baed0995",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 9.1484375,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s316",
+      "frame": "assets/front_cb_s316_private/field_8/frame_216.r16f",
+      "source_sha256": "3338640c512840095fd1ff77cdc6f30863f8c322cf7c11dd723a62f617625e58",
+      "zenith": "assets/front_s337_zenith_private/s316/field_8/frame_216.r16f",
+      "zenith_sha256": "2cc0158e780b7ee95e2a503e246b2f1187571b48c125c1fe99d4dafec3fd2300",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 11.0,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_048.r16f",
+      "source_sha256": "9a4c2405db0e9c2be293f5ac9ce78f56012cf096954fa78f7a387a15080b6bd2",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_048.r16f",
+      "zenith_sha256": "51e316e9d4e93f777fb2c83f4bb18c7280d4788485220132f0a6cfade78176b7",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.82421875,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_072.r16f",
+      "source_sha256": "d222a4f09fc10c01b35358933dd5de12aa0fc8376942f986ee1e0b75c86414be",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_072.r16f",
+      "zenith_sha256": "5ffd2c42a017cff25637dd4e9398c8e4330b093f3f488239ede1a38501a4950a",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.7578125,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_096.r16f",
+      "source_sha256": "bc5dd6d4c1d011625ea44c7476f3061754773fc1e03777ed62f2e75b48b659a6",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_096.r16f",
+      "zenith_sha256": "c009f6a4ab3c872abbdcc8f8bd25855078027a6659190d0289ce2cf04d0d4807",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 7.484375,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_120.r16f",
+      "source_sha256": "5dd305cabcf914ddd859df985f6f1a547dd3f885b5794fcf523d4439d412a1fc",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_120.r16f",
+      "zenith_sha256": "d9e4f81268b39eec665e96f41126bdefe010216db8393b25919bcd8b207ed83a",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 8.515625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_144.r16f",
+      "source_sha256": "fbb24502872330186916780e7a6631da10790a6c8be15d115d03698fb6dcde93",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_144.r16f",
+      "zenith_sha256": "bb3211302ef015433f607de665240908944899286f3f7213dd6912a37c394699",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 9.4921875,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_168.r16f",
+      "source_sha256": "0fba8d74b7da02d82af0c9d308b6c8a2c8469c5c87cbe5ca1912b396a0bdc5c6",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_168.r16f",
+      "zenith_sha256": "5dcba6b630fbee95f75ca879b452cf7a99dbff43e92f948af3081b4d598dba8a",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 10.453125,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_192.r16f",
+      "source_sha256": "fe365ffdd88fc039697d57a3c1b4f47f91e0118ea1badf32f8b1b2b60a4de773",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_192.r16f",
+      "zenith_sha256": "f91abe880e9ddffd15a2bdd8219cfc4c4a81da692304711119ced2c4bce5dcfd",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 10.15625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s326",
+      "frame": "assets/front_cb_s326_private/field_8/frame_216.r16f",
+      "source_sha256": "f7e90e82c42a7a5a5059c3fe36d7cd879ab362a98a3fd89a7cf1e3acbb07bb06",
+      "zenith": "assets/front_s337_zenith_private/s326/field_8/frame_216.r16f",
+      "zenith_sha256": "14df305984a61926140f3ed7e06988d06c63b794935f34a023af92533e0d46e5",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 11.640625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_048.r16f",
+      "source_sha256": "d1863aeb445e67a0fc8c9ac9096b8f36b48ab0b55058a919ca0d51214db7987e",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_048.r16f",
+      "zenith_sha256": "cc49f916cb6887ffa9b72adaf115f148ce67592d9694c1f4def6987505c44596",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 3.4609375,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_072.r16f",
+      "source_sha256": "9f45823f177bf134aed03ec4c8469a4962327294c1aacb6153fd21cd08a39232",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_072.r16f",
+      "zenith_sha256": "6ebc7a75a2ad94fb988e92e12e4bd7c3620b6178cad89398629fec916529d48b",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 5.390625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_096.r16f",
+      "source_sha256": "3692a42bbc2a6e2513aa39f98e4fd0daf3324199837289df35e061988c477da3",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_096.r16f",
+      "zenith_sha256": "5acbe48037418833318675398950e438c7454aac73dcaace0c129416b0ba37a9",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 8.2265625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_120.r16f",
+      "source_sha256": "7d1d56d215773c6c077cccaebe423be4011585518699903057cd03858b786ed4",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_120.r16f",
+      "zenith_sha256": "9e9172ba68e35e6c9540c695a27d95e46e785b8a6eb73f9e931957944e8cb8d3",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 9.171875,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_144.r16f",
+      "source_sha256": "9ab70c5dbf095c1c258cad24aee5fb6217f34dfd2d103c2496a599b1125681a9",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_144.r16f",
+      "zenith_sha256": "ea449a3ae7ad98673d10e269fd22bb378fd3239aaa93f882e9fdc5fe0d902f80",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 10.0625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_168.r16f",
+      "source_sha256": "f30a5cdfc827f29f6e5bb314af9e9a3ccaf461d0055d459be8955a2daa95073c",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_168.r16f",
+      "zenith_sha256": "54d2da0c502ffea22843c1af6eac9fa4ecf168740a6cb415242a33ad910054ef",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 11.0625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_192.r16f",
+      "source_sha256": "fc6b2cdf71d77c1d63f192b47bfce483966edd89e12e7ed9f6b74c9ab95853fd",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_192.r16f",
+      "zenith_sha256": "07dbe3cc65009ab8311858e557c4ff802d14caae31f202919c52c1b504a238fe",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 10.7265625,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s329",
+      "frame": "assets/front_cb_s329_private/field_8/frame_216.r16f",
+      "source_sha256": "2994a165ab1f103e1dde997b26a42d0278fcf24aac6c68b7616b3dc3f36d2e26",
+      "zenith": "assets/front_s337_zenith_private/s329/field_8/frame_216.r16f",
+      "zenith_sha256": "72ffe1d224b57f4fb794279839da503e61e44479d077ae4cda062b138f4a9d4d",
+      "source_dims": [
+        256,
+        192,
+        32
+      ],
+      "zenith_dims": [
+        128,
+        96,
+        32
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 12.3359375,
+      "top_zero": true,
+      "bytes": 786432
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_060.r16f",
+      "source_sha256": "6174cb34fa22737e945822153ba8dc3eabccabedfbd328958e5914ab360c33a9",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_060.r16f",
+      "zenith_sha256": "090147a3f9054605bcf2c2c17bdfe141915f2f53c5287d29ada3f1ff0db11d9e",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 2.466796875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_090.r16f",
+      "source_sha256": "7ffa4ab7c0b873b398e95f8e84286860a49f05c8e2d7451a47efa90d634f2e1c",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_090.r16f",
+      "zenith_sha256": "4b7e6177470975801a4c16c980bd4b32eb5789bf72e22a9891a618be84022dd4",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.06640625,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_120.r16f",
+      "source_sha256": "84a97ab19b17e1fb8cc2a5eb2614790890affd7a2ae1f77d3896738df5fabe58",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_120.r16f",
+      "zenith_sha256": "535a95df5b6ba4df67a93b634e7cdd7452346a7b053f236f29c79c1ea70963b9",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 3.814453125,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_150.r16f",
+      "source_sha256": "69cfbbc5e2afd48cd10df18663a4d43000d2028aa2d71148b98cd8b73f30514f",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_150.r16f",
+      "zenith_sha256": "6d7f7c91da8f851fef74d40cbca57a65de254c34510f6407b22453cb23f9e378",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.046875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_180.r16f",
+      "source_sha256": "41e3054693e9480c4aa1e8edd744f9bbfe576d9b84b05fe011292c3451f4bff4",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_180.r16f",
+      "zenith_sha256": "47821ba750bf34c4dff9715182800c9ef49629557a78d75fadd41fad7b4778ec",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.1796875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_210.r16f",
+      "source_sha256": "73aba00e2eca8832c250e245ca16b1ca7c6b41ad6a8f4840e57e794e36ed6995",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_210.r16f",
+      "zenith_sha256": "07ccfe4c8c9826f3dca3cd4d4831d7cb5eaaf7ef027a933579a94399c1cc6d0a",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 4.3671875,
+      "top_zero": true,
+      "bytes": 147456
+    },
+    {
+      "profile": "s318",
+      "frame": "assets/front_cb_s318_private/field_6/frame_240.r16f",
+      "source_sha256": "01e678c39a3b32ceaed2f5fe8122b8e68c4091f0d015beb352341867e6c74715",
+      "zenith": "assets/front_s337_zenith_private/s318/field_6/frame_240.r16f",
+      "zenith_sha256": "15510467c3f4533bfe244663cc8dec36220f6d2a24810adf8e8193f19c39776a",
+      "source_dims": [
+        128,
+        96,
+        24
+      ],
+      "zenith_dims": [
+        64,
+        48,
+        24
+      ],
+      "vertical_min": 0.0,
+      "vertical_max": 3.99609375,
+      "top_zero": true,
+      "bytes": 147456
+    }
+  ]
+}

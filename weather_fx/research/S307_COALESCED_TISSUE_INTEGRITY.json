@@ -1,0 +1,94 @@
+{
+  "approval": "PRIVATE SOURCE ONLY; native visual TBD",
+  "method": "original VDB donor volume 3D coalescence + source-column lower morphology",
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "sha256": "421bec9c15adb910203b67c1f1edfe34a5502224ad6aa1f9cec59f0adefd382b",
+      "s305_mass": 4634.36865234375,
+      "s306_mass": 6091.58984375,
+      "s307_mass": 5099.15673828125,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 2570.0537109375,
+      "s305_low_layer_mass": 3570.1142578125
+    },
+    {
+      "frame": "frame_072.r16f",
+      "sha256": "822606a91bd2d9d002cea9da7587a3bbabac71da419468d4fd9ba50d4271d5fc",
+      "s305_mass": 9008.947265625,
+      "s306_mass": 11377.044921875,
+      "s307_mass": 10669.7646484375,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 3913.64013671875,
+      "s305_low_layer_mass": 5110.29833984375
+    },
+    {
+      "frame": "frame_096.r16f",
+      "sha256": "fa5c239926195107d8f87cc5b664be28e9fc89365287098ddf02ba9fc91a7708",
+      "s305_mass": 12521.9560546875,
+      "s306_mass": 14665.35546875,
+      "s307_mass": 13676.7607421875,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 4612.40185546875,
+      "s305_low_layer_mass": 5859.7197265625
+    },
+    {
+      "frame": "frame_120.r16f",
+      "sha256": "d9133cad30c803c33891f93d146786a2da05199a084ee0f75e341cfcaf91fb7b",
+      "s305_mass": 16853.736328125,
+      "s306_mass": 18949.30078125,
+      "s307_mass": 17863.5234375,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 5117.283203125,
+      "s305_low_layer_mass": 6378.4267578125
+    },
+    {
+      "frame": "frame_144.r16f",
+      "sha256": "0570cd3871260045abb4901de7683d747d606f32c51a851ec8ffb8a1f3ed3852",
+      "s305_mass": 20251.90234375,
+      "s306_mass": 22350.42578125,
+      "s307_mass": 21234.087890625,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 5380.56787109375,
+      "s305_low_layer_mass": 6608.32958984375
+    },
+    {
+      "frame": "frame_168.r16f",
+      "sha256": "bfff3c9bfdd1ec7111b3efcfc011f219eb107b1e2e5962ec60c961c42ba21f02",
+      "s305_mass": 22889.21484375,
+      "s306_mass": 24786.7578125,
+      "s307_mass": 23653.4921875,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 5643.5859375,
+      "s305_low_layer_mass": 6824.69189453125
+    },
+    {
+      "frame": "frame_192.r16f",
+      "sha256": "50a3c469b5cc029b8e4b5ab52f153c19b9e92242f2cd75916ba9288accc5d82e",
+      "s305_mass": 24169.455078125,
+      "s306_mass": 25914.02734375,
+      "s307_mass": 24746.6328125,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 5596.796875,
+      "s305_low_layer_mass": 6764.8671875
+    },
+    {
+      "frame": "frame_216.r16f",
+      "sha256": "107797125ac7699f252619aebc792c58727a13ded662cc2c2c2342d6746f30ae",
+      "s305_mass": 25905.42578125,
+      "s306_mass": 27898.291015625,
+      "s307_mass": 26816.880859375,
+      "outer_boundary_max": 0.0,
+      "original_source_retained": true,
+      "low_layer_mass": 5697.72998046875,
+      "s305_low_layer_mass": 6814.970703125
+    }
+  ]
+}

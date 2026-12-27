@@ -1,0 +1,81 @@
+{
+  "checkpoint": "S398",
+  "art_approved": false,
+  "purpose": "separate updraft silhouette and natural 3D billows by proven native three-prong diagnostic",
+  "all_cloud_trials_off": true,
+  "original_vdb_preserved": true,
+  "frames": [
+    {
+      "frame": 48,
+      "sha256": "a09824bd76a17b3e1900e7c0c692bdfc45ce8e776253b76cfd5741bda658f771",
+      "light_sha256": "29c109ad293fb457b781f22b1b25da257e3a3b3c56fb19804920bc6df205f30a",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8739,
+      "mean_density": 0.086366
+    },
+    {
+      "frame": 72,
+      "sha256": "856b1aa169840a2ebb2c5fd0917d789232764aa6ad7afb2cec8c235cecab6b22",
+      "light_sha256": "03f2bbe05732ee6d5c6fcc74d626cc25930d246f2877de8df7a7639ee61be157",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8841,
+      "mean_density": 0.087536
+    },
+    {
+      "frame": 96,
+      "sha256": "d444f7bc6f52c6c910cadbea99caab39f799f693162d1082b302d5810aeba31f",
+      "light_sha256": "64503294358f4c75e0cc7c615d701de7aa5bef3326a7aa33f6046df58c6e1bb9",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8810,
+      "mean_density": 0.088137
+    },
+    {
+      "frame": 120,
+      "sha256": "b3ce6b1e656d49651a0a757780c4ad8615df274e76477973f232c98a7bb2dcbc",
+      "light_sha256": "3b0e5827f2c9909c9728e1485563f34f9a42f357d4666c9b1807a5b4ee39fb6f",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8773,
+      "mean_density": 0.088369
+    },
+    {
+      "frame": 144,
+      "sha256": "d6b45eb936e6d7f113a36252be8616361299f80e63d5c9273f93fff91acbbda8",
+      "light_sha256": "24e134d4ee3e348f6de77ade51759d87779aeb0a92a2726a67a74bff8db27a25",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8697,
+      "mean_density": 0.088319
+    },
+    {
+      "frame": 168,
+      "sha256": "665d0ff753704c151950d186c2795bbcd6a932b7a76e9cd10b7118cd4d0f8772",
+      "light_sha256": "7a5b199dd94a21c271054ab3ee96289046cc2ce3a723e324cc1b1f27c9b6873c",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8735,
+      "mean_density": 0.088547
+    },
+    {
+      "frame": 192,
+      "sha256": "ae117b7289ebd194135e7c13bc344bbec4146d3e1ed7fb0fe5e15fc2342ae8dd",
+      "light_sha256": "5c0447afc71002b1440add4f829c459bfef02af3298134efe665e1dbd7015c96",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8782,
+      "mean_density": 0.088826
+    },
+    {
+      "frame": 216,
+      "sha256": "f1895b3a90993b4f97b7897d1088af52eef5868188b76fc30f7e0387b718d0a4",
+      "light_sha256": "4722d2b8e600d20b227ca6eb5df78faebf1dbd388e3dd9d6e2490122fd734586",
+      "source_connected_share": 1.0,
+      "separate_major_turrets": 3,
+      "upper_count": 8824,
+      "mean_density": 0.089002
+    }
+  ]
+}

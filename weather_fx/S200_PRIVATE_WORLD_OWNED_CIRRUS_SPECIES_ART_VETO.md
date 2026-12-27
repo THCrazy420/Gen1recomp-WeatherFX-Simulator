@@ -1,0 +1,3 @@
+# S200 / 8.5.7-dev.102 — PRIVATE WORLD-OWNED CIRRUS WMO PHENOTYPES
+
+S199 optical path retained OFF by default. New `_S200CirrusWorldSpeciesManualTrial=false` means zero source/density/shader changes unless an explicit private QA profile enables it. S200 elects individual permanent genre subtypes from the already authoritative shared high-cloud weather subtype on stable world lattice/formation seed, without changing cloud object IDs, shaders, weather data or original S197 fields. Original S190–S192 source is still missing. ART VETO until genuine dual-game visual, continuity and performance acceptance; never distribute QA/test ROMs/goldens/host.

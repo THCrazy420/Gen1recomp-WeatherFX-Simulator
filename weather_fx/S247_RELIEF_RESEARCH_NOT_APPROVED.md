@@ -1,0 +1,3 @@
+# Weather FX S247 / dev.145 — 3D lobe/valley morphology trial
+
+**NOT VISUALLY APPROVED.** New ON-demand, OFF-by-default 128×72×128 R16F Sc/Ac true 3D cloud sources with nested unequal connected parent/child billows and deliberately carved dry-air valleys. The same rho feeds view and sunlight queries; one QA-only alternate integrated-light path controls lighting independently. Original S244 appearance is the authoritative OFF baseline. Original S246 rejected assets remain unchanged and OFF. Public 8.5.6 / protected storm VDB and original cirrus artwork unchanged. Tests must record real Gen1Recomp Yellow/Crystal matched OFF/ON/restore and multiple angles; source stats alone do not grant AAA or acceptance.

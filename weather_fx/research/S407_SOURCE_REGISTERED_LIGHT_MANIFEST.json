@@ -1,0 +1,210 @@
+{
+  "checkpoint": "S407",
+  "version": "8.5.7-dev.282",
+  "parent": "S405 / 8.5.7-dev.280",
+  "scope": "Field8 source-matched 3D solar columns for S405b only; no density or owner edits",
+  "source_atlas": "front_cb_s405b_fuller_towers",
+  "method": "S322 4 diagonal solar optical columns, 2x downsample XY, exact 24 height slices",
+  "world_registration": "same wxS288RegisteredUVW for camera extinction and light; exact physical S402 footprint 1 only",
+  "limitations": [
+    "source-space light approximation, NOT full AAA atmosphere",
+    "no new art approval",
+    "physical GPU speed not qualified by software GL",
+    "Ns shield remains unchanged and visually flat"
+  ],
+  "experiments_default_off": true,
+  "frames": [
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_048.r16f",
+      "source_sha256": "bbaf7018c1e3a6f3fa491dc65259f60d0f80f0f56ac445ff99fc45538dd76a29",
+      "frame": 48,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_048.rgba16f",
+      "light_sha256": "cf1901daabfa46be8eb63f0906d5a7440d793d22355c9ec73344ff599a44e5d2",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 51439,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        11.3984375
+      ],
+      "nonzero_light_fraction": 0.350067138671875
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_072.r16f",
+      "source_sha256": "0ea2e6121e5179bd5d4789e623244468fe59c7880af656705b1d72c9c5bce56c",
+      "frame": 72,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_072.rgba16f",
+      "light_sha256": "dcdc4ca529b6978f24d4471242ac43fed27b71a54f1caa5171b1c3e4e1fa00f9",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 57877,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        11.203125
+      ],
+      "nonzero_light_fraction": 0.3611891004774306
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_096.r16f",
+      "source_sha256": "fe08f006c5839ac75539727b8842def9cb8f5d81f0b15d75ff54cc8d4649f596",
+      "frame": 96,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_096.rgba16f",
+      "light_sha256": "97dd6cd3951b0734780a7825a41888407ed18649348a41510a3a0db23ddf96ce",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 63861,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        10.90625
+      ],
+      "nonzero_light_fraction": 0.3732944064670139
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_120.r16f",
+      "source_sha256": "fa01c442975a2407b66c498d80fd4dbc071a0a1b14511c95c60598ea9fce3656",
+      "frame": 120,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_120.rgba16f",
+      "light_sha256": "953093d68b1917dec9f5009513c5ad105b09409a8fa31207e413d0a1e3afd7d2",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 68493,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        10.8125
+      ],
+      "nonzero_light_fraction": 0.3831651475694444
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_144.r16f",
+      "source_sha256": "ba90b7bc2608f44b6569de9835f11fe612ff6071483e7b0cd485bf3e04260c7d",
+      "frame": 144,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_144.rgba16f",
+      "light_sha256": "5c5ac3b60a1ae4ccbcff08ee6c99d32c267fefa34f39efead59bddcab8c2a9d5",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 71660,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        10.859375
+      ],
+      "nonzero_light_fraction": 0.3905164930555556
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_168.r16f",
+      "source_sha256": "f75dc0890a034124193e775345458ca2a44b7eaf64826381e8cd51362193a31f",
+      "frame": 168,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_168.rgba16f",
+      "light_sha256": "d23326d4b6d2405bc62df6a9b02f64fdaa674aa610ace11a9ed67b751d84c31e",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 74363,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        11.125
+      ],
+      "nonzero_light_fraction": 0.4006856282552083
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_192.r16f",
+      "source_sha256": "fe90d07f1c16740ae96e5701ec3f2623c89189d149aca5294ce73e9195557b79",
+      "frame": 192,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_192.rgba16f",
+      "light_sha256": "aabf9f8f297640b852fa02b80e09589131819c4ae2e06922e871400a3759cc94",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 76766,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        11.5
+      ],
+      "nonzero_light_fraction": 0.4132249620225694
+    },
+    {
+      "source": "assets/front_cb_s405b_fuller_towers/field_8/frame_216.r16f",
+      "source_sha256": "9f582b43ad8ec07e57383f10228eaf020329f59f9a72d95740a9d5322eb62a44",
+      "frame": 216,
+      "light": "assets/front_s322_light_private/s405b/field_8/frame_216.rgba16f",
+      "light_sha256": "74d94fdbef24bc79cbd891a8dbb8ca67a57c565c46b7afda1b6cfaeaf8c079dd",
+      "voxels": [
+        128,
+        96,
+        24
+      ],
+      "light_voxels": [
+        64,
+        48,
+        24
+      ],
+      "source_nonzero": 79154,
+      "source_max": 0.89990234375,
+      "light_range": [
+        0.0,
+        11.578125
+      ],
+      "nonzero_light_fraction": 0.4241943359375
+    }
+  ]
+}

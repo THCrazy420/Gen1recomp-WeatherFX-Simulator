@@ -1,0 +1,36 @@
+{
+  "resolution": "96x48x96 R16F, X/Y/Z, source-space",
+  "method": "source-owned connected cellular, cloud genus specific; excludes protected VDB and cirrus assets",
+  "sources": {
+    "stratocumulus": {
+      "family": "stratocumulus",
+      "grid": [
+        96,
+        48,
+        96
+      ],
+      "mean_density": 0.29897,
+      "max_density": 0.96,
+      "occupancy_fraction_0.075": 0.46118,
+      "connected_components_26": 1,
+      "largest_connected_fraction_0.075": 1.0,
+      "sha256": "f9d69448312cd4ed9cfa654427dddbb67572654f504621b213b7f267d2dc693a",
+      "bytes": 884736
+    },
+    "altocumulus": {
+      "family": "altocumulus",
+      "grid": [
+        96,
+        48,
+        96
+      ],
+      "mean_density": 0.16222,
+      "max_density": 0.96,
+      "occupancy_fraction_0.075": 0.2857,
+      "connected_components_26": 1,
+      "largest_connected_fraction_0.075": 1.0,
+      "sha256": "09b4ee2f988e158552864c8b3b23ac2e4931ee4fd8f853e217925f7c167dfb57",
+      "bytes": 884736
+    }
+  }
+}

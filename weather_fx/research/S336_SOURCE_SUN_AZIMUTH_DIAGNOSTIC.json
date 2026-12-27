@@ -1,0 +1,64 @@
+{
+  "metric": "S322 source R vs B in cloud occupied locations, +worldForward sunshine chosen wrong until S333",
+  "threshold": 0.08,
+  "not_a_visual_metric": true,
+  "frames": [
+    {
+      "frame": "frame_048",
+      "samples": 10180,
+      "old_vs_corrected_column_abs_median": 0.15271,
+      "old_vs_corrected_column_abs_p90": 0.738818,
+      "fraction_optical_difference_over_half": 0.182711
+    },
+    {
+      "frame": "frame_072",
+      "samples": 19763,
+      "old_vs_corrected_column_abs_median": 0.249268,
+      "old_vs_corrected_column_abs_p90": 1.048315,
+      "fraction_optical_difference_over_half": 0.283864
+    },
+    {
+      "frame": "frame_096",
+      "samples": 22595,
+      "old_vs_corrected_column_abs_median": 0.334961,
+      "old_vs_corrected_column_abs_p90": 1.459961,
+      "fraction_optical_difference_over_half": 0.368533
+    },
+    {
+      "frame": "frame_120",
+      "samples": 29096,
+      "old_vs_corrected_column_abs_median": 0.415131,
+      "old_vs_corrected_column_abs_p90": 1.538086,
+      "fraction_optical_difference_over_half": 0.444597
+    },
+    {
+      "frame": "frame_144",
+      "samples": 33754,
+      "old_vs_corrected_column_abs_median": 0.455566,
+      "old_vs_corrected_column_abs_p90": 1.766113,
+      "fraction_optical_difference_over_half": 0.472803
+    },
+    {
+      "frame": "frame_168",
+      "samples": 35610,
+      "old_vs_corrected_column_abs_median": 0.521484,
+      "old_vs_corrected_column_abs_p90": 2.052734,
+      "fraction_optical_difference_over_half": 0.511233
+    },
+    {
+      "frame": "frame_192",
+      "samples": 37247,
+      "old_vs_corrected_column_abs_median": 0.553711,
+      "old_vs_corrected_column_abs_p90": 2.099998,
+      "fraction_optical_difference_over_half": 0.528311
+    },
+    {
+      "frame": "frame_216",
+      "samples": 40117,
+      "old_vs_corrected_column_abs_median": 0.509277,
+      "old_vs_corrected_column_abs_p90": 2.055176,
+      "fraction_optical_difference_over_half": 0.505521
+    }
+  ],
+  "mean_fraction_over_half": 0.412196625
+}

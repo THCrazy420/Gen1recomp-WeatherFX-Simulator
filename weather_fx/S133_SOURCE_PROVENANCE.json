@@ -1,0 +1,1237 @@
+{
+  "version": "8.5.7-dev.43-s133-best-cloud-showcase-private",
+  "protected_reference": "S117 / 8.5.7-dev.29",
+  "source_files": 306,
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "f5eaa6c9d93320e204745fbd786510c1ab4fe97ee38638598f44cecaa8957f41",
+      "bytes": 105899
+    },
+    "LICENSES/JANGAFX_CLOUDPACK_CC0_LICENSE.txt": {
+      "sha256": "64473bdcf2041c5d4f2580ffdddc15d0c20e2440bed4119d032a3ec92363a21c",
+      "bytes": 6531
+    },
+    "S102_PRIVATE_ART_STATUS.txt": {
+      "sha256": "56312a43828a60ee3791bc37be56befc0249fad269f06b17da291ff193eeeb09",
+      "bytes": 193
+    },
+    "S117_PRIVATE_ART_STATUS.txt": {
+      "sha256": "712f9cf2b1106bdd218ef8e4a785784f543598a0f82b78138c3130e33ac3367d",
+      "bytes": 245
+    },
+    "S133_SHOWCASE_PRIVATE_STATUS.txt": {
+      "sha256": "66e72a42c440a148a124c4a902476d3c764800bf2c18511b58a34f437d0b1d60",
+      "bytes": 1068
+    },
+    "assets/backgrounds/beach.png": {
+      "sha256": "965484f781ac1445f345c631bc935937f5025bdeb31082ee34db4d14bc2e83ee",
+      "bytes": 8016
+    },
+    "assets/backgrounds/beach_2.png": {
+      "sha256": "0df84f754107a92d5eb015cb43d3c9fcdfbb22017b0f82e7908cd1bf474a47ff",
+      "bytes": 8132
+    },
+    "assets/backgrounds/beach_night.png": {
+      "sha256": "3abd0b578af17d5c158386c9fa54c208dfb8e3535002e8f07b79020c0bd8c062",
+      "bytes": 8151
+    },
+    "assets/backgrounds/cave.png": {
+      "sha256": "74a4fe04a6b1334815c79902cdcbb88749290f5fc51137b1e2475a5e9c0ccca2",
+      "bytes": 9335
+    },
+    "assets/backgrounds/cave_2.png": {
+      "sha256": "c2ee5e1c54ad8b5b28a87c192f2823bc1642e8d0a3d160b488e58fafcc82dbb9",
+      "bytes": 10518
+    },
+    "assets/backgrounds/cave_night.png": {
+      "sha256": "f5f62793650b372283737285bf41080752d158b56ae40bb3e55552a21567a3c9",
+      "bytes": 9343
+    },
+    "assets/backgrounds/desert.png": {
+      "sha256": "ce361fa590dfc860837274d77de0c82c99767c18bcec69ec6ead8f6db3761ca9",
+      "bytes": 8474
+    },
+    "assets/backgrounds/desert_night.png": {
+      "sha256": "3652c5a568a2c7da8cb8e3e8479f0518c2e3452c3d045db7a9bbf1b264dab2e1",
+      "bytes": 8542
+    },
+    "assets/backgrounds/lake.png": {
+      "sha256": "2b6d3bc3259f97a48e99424737b353379d9a99a9bce86429d8c649a042fd55fd",
+      "bytes": 9960
+    },
+    "assets/backgrounds/lake_night.png": {
+      "sha256": "7643f63b4fadf12b9c30d68678133b132906015fd48f1e67537a3ee9e004e815",
+      "bytes": 16894
+    },
+    "assets/backgrounds/mountain.png": {
+      "sha256": "f7a27cc0d2cfd3e65e10e223c3e1abdfc5cb0d7dfaccf416184f5df606c0c19c",
+      "bytes": 12558
+    },
+    "assets/backgrounds/mountain_2.png": {
+      "sha256": "6854aeaf78bf231d55b6f902f347e356f96c7bad4cbc7633941431258bb24662",
+      "bytes": 12554
+    },
+    "assets/backgrounds/mountain_night.png": {
+      "sha256": "568f3fb721505be991499eb46e6c2bf943aa6b77fe1e9b80b7b285051436b4d9",
+      "bytes": 12526
+    },
+    "assets/backgrounds/ocean.png": {
+      "sha256": "61380d1f3073b97c07ef17617310817564e11ba96a32d39c2175fcbdda2bd3fc",
+      "bytes": 8390
+    },
+    "assets/backgrounds/ocean_night.png": {
+      "sha256": "e149d88f4b89a0cf5ae5794a5d5e2c9007ecfd763dda93a63cfd7ce3bfa1ef32",
+      "bytes": 8615
+    },
+    "assets/backgrounds/path.png": {
+      "sha256": "02f99e1895ab298689acfa21eb13ae88ab4e4c5c5586174bdbbdd0b5b2d12da0",
+      "bytes": 13079
+    },
+    "assets/backgrounds/path_2.png": {
+      "sha256": "dbf1dcf286044cd7d590d38d73409caf0dc9a2b060794adfa8bd334df0941bff",
+      "bytes": 13094
+    },
+    "assets/backgrounds/path_night.png": {
+      "sha256": "cc080143790cf6e796904df6e3b22cb474f102e5779de751bccc13dd2f78eeae",
+      "bytes": 17131
+    },
+    "assets/backgrounds/snow.png": {
+      "sha256": "35923431c94a2656c72d98b2623c4f3ad273a811c0d5e633cd91812f0f0e7325",
+      "bytes": 8916
+    },
+    "assets/backgrounds/snow_night.png": {
+      "sha256": "f3974b4e82f553ea7c382171d7c244c46d137ea95a73326df9181a8f0e408c9f",
+      "bytes": 10754
+    },
+    "assets/backgrounds/tall_grass.png": {
+      "sha256": "fb6da12572824ded5733611f72656a08561e2fce69411b37a8be5401897b5213",
+      "bytes": 15879
+    },
+    "assets/backgrounds/tall_grass_night.png": {
+      "sha256": "5c311c8461358b46b1c1e9b5a0af2c56a4dc1bf3fb8e286feb683ddfd207d5b7",
+      "bytes": 16401
+    },
+    "assets/backgrounds/underwater.png": {
+      "sha256": "617dac003efde22da862a0233c297f880f253f58fd599c01697899823c1f7f6c",
+      "bytes": 23394
+    },
+    "assets/front_cb_s94_private/field8_anatomy.r16f": {
+      "sha256": "6ac526e9c0d56fbc011f91de2efdc0d1ba5da31cc397dc4ab6e9105db26ce3c7",
+      "bytes": 3010560
+    },
+    "assets/front_cb_vdb/field_10/frame_036.r16f": {
+      "sha256": "1fc56deb1fc40af90f4c5d1e96613d8d180eee295f81e811b867b96cc0af490f",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_060.r16f": {
+      "sha256": "fd5f0baba10720cafd89aa673658c9cf627f23403dafc4009a7db603ee7fe9bd",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_090.r16f": {
+      "sha256": "6d8f13c0c3c38e13ddb53e4f392414f1a5c65d4cfe6cf1d47adff863e9dcc8b7",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_120.r16f": {
+      "sha256": "dbf129863674f7d2c77fcd33f2bf5fab88e899935a4a2abad1889fb3aa761fa5",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_144.r16f": {
+      "sha256": "c0e5efb288c3bde188bb8f4191cd7425856d74ae6863aa7eff7e38aab75d70f7",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_168.r16f": {
+      "sha256": "4141a6894cd78f349022f6a6d33d197aea3f38c7174f384bf0505df6fa78818f",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_192.r16f": {
+      "sha256": "53fd2b3da9b05f0f9054d4449e193811c262fa82af5c9b58c32aa27929f1edac",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_10/frame_216.r16f": {
+      "sha256": "c9bd985f42d681046718ebaba677e5de2b8ca0c95905fac588747da6923cdf04",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_036.r16f": {
+      "sha256": "53b716f6bb72f898a8c501a243b887bc4e7dfa48c1fd70d9ed93ff87dbcf54dd",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_060.r16f": {
+      "sha256": "3e7ddfa7838021b4c16a9858f3867a8e1d329bb77cc1058c52d293de61a5d8f6",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_090.r16f": {
+      "sha256": "72a76baa73e74585f797fa9e7185b07b2ed492b37a356300b413e683acf91c06",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_120.r16f": {
+      "sha256": "9f33157e1f328ef9f0146c55c121100bf6ee795c21445abc907523b9bd0dc572",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_180.r16f": {
+      "sha256": "cec3accbf43030ebf0a3a9eddb12130144cae022cf9176f2ccfc38e945533717",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_240.r16f": {
+      "sha256": "ef54a4e2029af4a6da0283c99a32a75854686653e0d66960bf1c54c22ef0be40",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_11/frame_264.r16f": {
+      "sha256": "f39b9ba218135b8f4e8f57f3d0656f598327847d423caac4f625892e4df49863",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_024.r16f": {
+      "sha256": "061c531a5c5c45f4357dbaaf7229244094ed8fc550116ca3f4d78901c852baeb",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_036.r16f": {
+      "sha256": "bc203e3cc823d9edd4bba8918e346e653835a35c03ee311270e7fe7daecd7345",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_048.r16f": {
+      "sha256": "090cc07bbcd8d3f874117af83e27b93becd75fffc37ea02ab419dd9f209c1947",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_072.r16f": {
+      "sha256": "58dbd5d761395ba381eeeb55d19bf7337d48b45f4cd07b467bf1c9400aca7e87",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_096.r16f": {
+      "sha256": "dcb1193159fc20e36d43984c419bad759de3a617bdcf996132405ad8af6c9ff3",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_120.r16f": {
+      "sha256": "f790282ef71fa6b1917458f1576def69a2d078b9416630ed523112d781a8f956",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_12/frame_135.r16f": {
+      "sha256": "4c9f2b1f8abaeddeca2d7d2a8542f393952f55974964a941374207b0aec3dd44",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_024.r16f": {
+      "sha256": "ac5ed52b624421adbdfe16e597d8d2049a38df5c986aebd0f12d2360653ec881",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_048.r16f": {
+      "sha256": "bb0e2a81743ca4b7696eaac5026449d08af4be55458e00d5bcfa088fd4dbd016",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_072.r16f": {
+      "sha256": "7b24752651b2e610b75693de6256f4c718ee14f6e8cff5c32e27290e7549e919",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_096.r16f": {
+      "sha256": "6e4c691f4dfb0aa00e1bfcacac27677748611aa17f8ec4dfc89b447f66585617",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_120.r16f": {
+      "sha256": "9d53d0c6cbba6a4180f5c0ed62fb011294d42c3c854e97c2663f31ff5f4b272d",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_144.r16f": {
+      "sha256": "0383cc25d1b56ac80d209056fb78d5c115aa4615bd2197d36bafe1255fe16b06",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_168.r16f": {
+      "sha256": "7a41da7a8a0e7b6530c2850e8400f2c4aa66813e84f4d7cfefc496c5085a9ea9",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_2/frame_190.r16f": {
+      "sha256": "969e83479b796ae42b43924aa1813c72939de3f85504c021b7e42386596a55db",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_3/frame_030.r16f": {
+      "sha256": "cec1e5a62925beb8c42774f7433a9e09688c2be149409f27cd55d4e33deb69da",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_3/frame_060.r16f": {
+      "sha256": "b3c55d553cc00b70e8c1ad15f812d043c859741c7f6dac587647d4e2f0f7fbad",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_3/frame_090.r16f": {
+      "sha256": "ecea8fed5ed7bcfe2cd9549f165fe8dfc58eccdcc02ee1cf32edb9a3f04932fa",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_3/frame_120.r16f": {
+      "sha256": "ebf75a27a413a41f99e8c8199e49498de4c745202b32cadbf17fcf517dc550c6",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_3/frame_135.r16f": {
+      "sha256": "9c2f7badc563c318009ad79038edb7c8ad8d9c8b756ccff4e0cd23434ed492ed",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_024.r16f": {
+      "sha256": "0eb40ae955e34764f6518c35885718b6e1922c837348973b44d5f0b48c4968cf",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_036.r16f": {
+      "sha256": "2db5d0f212f06b9e4bf31ffea2a5217b2cd7e3e6b15d60e7c6f4286529097c67",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_048.r16f": {
+      "sha256": "5e4c118186240d13727d3c538d8b9d5454441c0835e8c34593d989d592cf9237",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_072.r16f": {
+      "sha256": "54a50512f9187d9c097b19402bfad27ddaebcafa936ef2c11dfe3c715158120b",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_096.r16f": {
+      "sha256": "a90194b5d5807921cdaad1044b762aad465cf583339d2bce84b52d081a2ceef2",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_120.r16f": {
+      "sha256": "772e40ff24a55fa15f725670f3f5297cdb4fb78211b55cbd2d094c94525b8754",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_144.r16f": {
+      "sha256": "57fd10767a21363eddc1140d1ca00850766b55d20c1866bddff0d9e5012e8d99",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_168.r16f": {
+      "sha256": "768c633245ffbff62884c9db8504af6832ac55d631b84902e404b7b785841240",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_192.r16f": {
+      "sha256": "ff4368c0a7ae9db28c441bf86541577f0ebe4ef56d5b0d0fffa0a4bbe23aca52",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_4/frame_216.r16f": {
+      "sha256": "a2f8359114500b9ae8e3072049cb3fd3e8e59a6e231319d405d82b6b6c32ad9d",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_5/frame_060.r16f": {
+      "sha256": "9c5e990405789d2aaaa6a2b17304f9b26f91396f99a8c1813a9e5e527e67af8c",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_5/frame_120.r16f": {
+      "sha256": "d7f0a9d9752ffc3481f6d9241e63c27673c1a6af87c89a33d4b84cdc86fe5986",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_5/frame_180.r16f": {
+      "sha256": "b99ea087091bdaf036d06c0b97dffd9b7b61aeeaad0bc7d27f96e620c5461558",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_5/frame_240.r16f": {
+      "sha256": "90b5d2e48ad17d50ae9cd28a2cf340fc8ed253514ce3628fc9667d1337ca156d",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_5/frame_300.r16f": {
+      "sha256": "0351969f4dbf4b33d3add5e4181449c864ecc6b404df63c9f59ebeb48b181db8",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_060.r16f": {
+      "sha256": "9e5c1af370e4f6f0ee65f66200fc7d15b95883fe328a5627db9055511de2b2df",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_090.r16f": {
+      "sha256": "43e6dc25eba150e5c9ef201fb975d4493377d67d1e3ec205bdc28ffebd4753e4",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_120.r16f": {
+      "sha256": "979e833efd6962936af7c710cd1c3c214b91d1091e9ac15b969812800c58b2ed",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_150.r16f": {
+      "sha256": "c121f09a68f5a00ba8245a7c3ebaf2d5795d1668bba0303e263ab15f2e383498",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_180.r16f": {
+      "sha256": "783983fb8ca6cf73be24c7d18686e6b4c43a78e177e6dc78be126abf9818a466",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_210.r16f": {
+      "sha256": "5bee8afd5ca17accce5e20c1a14d34d3733943fe7f096401b85b3bf4a841ef62",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_6/frame_240.r16f": {
+      "sha256": "3135bae15f12ea09e054031547e1ad50e005ff997249994cb18265073b7afc24",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_048.r16f": {
+      "sha256": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_072.r16f": {
+      "sha256": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_096.r16f": {
+      "sha256": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_120.r16f": {
+      "sha256": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_144.r16f": {
+      "sha256": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_168.r16f": {
+      "sha256": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_192.r16f": {
+      "sha256": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_8/frame_216.r16f": {
+      "sha256": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_048.r16f": {
+      "sha256": "4fe50889dde62ac685312b7d0b947c9d3af9bd4a905408ff939eeb07566c1795",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_072.r16f": {
+      "sha256": "6fde5dbb1a40c65eb191a4c07d7eeda32342ca7118d572b7b9acb0adc2560dd8",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_096.r16f": {
+      "sha256": "c637da2716941b23bc83628418980d665e700c44635b3ccd8e8745898172c5df",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_120.r16f": {
+      "sha256": "426eef530706f0370b504f41e99542b992cc9cc3945b70c3b5d09531cad94f61",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_144.r16f": {
+      "sha256": "5ffc808f01ae8fb80f3c5463b7edff52c9410ea3e1b029b7a166aa3f4756f630",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb/field_9/frame_166.r16f": {
+      "sha256": "315f3eb6e88b32edf6258f32c66deef76a0222da12cb03f2208322a1c607047a",
+      "bytes": 589824
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_048.r16f": {
+      "sha256": "21a77e2f61ae1b881b117d79572c716903796ead8867bdc73b8f2d717c7ab79b",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_072.r16f": {
+      "sha256": "41f3e75e7a21328321c4ca24043f0107484b5c425666957a6fa71aba4a6c8e6d",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_096.r16f": {
+      "sha256": "e39e506e9af0e3ff544e0eddba41e935f4972637bc8ef2f76cdce899fe7a8886",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_120.r16f": {
+      "sha256": "b290cefda0dbedec6b6c3443f4425e5da974c9cdde449dd080e32510042e7e57",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_144.r16f": {
+      "sha256": "15ca4562e98225f5f5adb84fe89b211f8a4d94630eda62e1dc612b08ee8de348",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_168.r16f": {
+      "sha256": "2618e8193c0fc4dc56716407ebb91fafbf7d52819c9a9f037b7e95f1adcaa80d",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_192.r16f": {
+      "sha256": "de6c1169bb4f947e2e53ea760df00bcc95af8181ac24c2578f8df42fab76d8e5",
+      "bytes": 1179648
+    },
+    "assets/front_cb_vdb_hi48/field_8/frame_216.r16f": {
+      "sha256": "875d94882fe977fb60c6d44c93d58f7de77696692c3efaf9ad46598b17fae5bd",
+      "bytes": 1179648
+    },
+    "assets/front_cc0_cloudpack_s103/field8_optically_calibrated_01_03_09.r16f": {
+      "sha256": "0345dd8a80365cfff6f723ceb70627c4dfa15647aff900298c4004061a67922e",
+      "bytes": 3010560
+    },
+    "assets/front_cc0_cloudpack_s113/field8_cc0_reauthored_wmo_cb_connected.r16f": {
+      "sha256": "640296b6848e3184482573792a04bb669e6687d56136786ab3316786c2f58517",
+      "bytes": 3010560
+    },
+    "assets/front_ns_s132_private/field8_condensate_root_96x96x64.r16f": {
+      "sha256": "59e936d6e0303d989a44226968589d85b921b5dffed52bc41ebf0a5c41a98013",
+      "bytes": 1179648
+    },
+    "assets/sounds/blizzard_wind.ogg": {
+      "sha256": "444410a2be67618930b40514bc459120774143357a2c91cb71ccf4cfb6e6e67e",
+      "bytes": 288194
+    },
+    "assets/sounds/hail_loop.ogg": {
+      "sha256": "a0eff96aa89482ac3666fb43b3957c257d7757bb080680b35fdf164ecab1ea6b",
+      "bytes": 1492486
+    },
+    "assets/sounds/heavy_storm.ogg": {
+      "sha256": "fa854a913bf3852824a6b689c62abde376771d892595c08111f007bfcdece14b",
+      "bytes": 770402
+    },
+    "assets/sounds/rain.ogg": {
+      "sha256": "994afe4ffba84c2c2bbab8080dae8b09e7d9d04fa0b5671033aeca6d1e3ddb14",
+      "bytes": 785177
+    },
+    "assets/sounds/rain_heavy.ogg": {
+      "sha256": "86eaadeb0b12a1c3e0608c585e7d7691bfc505b5213732fe4c56337007253c9d",
+      "bytes": 610009
+    },
+    "assets/sounds/sleet_hail_rain.ogg": {
+      "sha256": "b564ef4433f6b93d2b76a650863044ec59076c351927189ef0d0ded0aa01c034",
+      "bytes": 246092
+    },
+    "assets/sounds/storm.ogg": {
+      "sha256": "23da5700c48d700f31ab5956b56ac02c0ab5361c8e67f658a1c49d2ea946dfe4",
+      "bytes": 769429
+    },
+    "assets/sounds/thunder_clap.mp3": {
+      "sha256": "51b7b8fe3d2550bd8c1459213c720870e0fa90faf0850f41465d13037b7bfde5",
+      "bytes": 229041
+    },
+    "assets/sounds/thunder_roll.mp3": {
+      "sha256": "2cdc2246c2740da40cb6a5c8984f79fdc4c9ca7dd310766af75ddf9592d03033",
+      "bytes": 1920768
+    },
+    "assets/sounds/thunder_zapdos.mp3": {
+      "sha256": "24da8f8532489dd3a616de28e3d04d2ac9e08a77900e54cce8e33bd3567c6935",
+      "bytes": 174707
+    },
+    "assets/sounds/wind.mp3": {
+      "sha256": "2351722d774c15b9e732befdea533dd02d4a1d10bf3987547d4bbc5d84c489f7",
+      "bytes": 257462
+    },
+    "assets/sounds/wind_desert.mp3": {
+      "sha256": "7c236d85885ce5375333a070eae240efc2d3603dea0eaa8ba70c796dae38b108",
+      "bytes": 1036538
+    },
+    "assets/sounds/wind_desert_1.ogg": {
+      "sha256": "7b747fdb6a03fbb29191b93928033dc46934fd237422a8299ad73a489b042a43",
+      "bytes": 490467
+    },
+    "assets/sounds/wind_desert_2.ogg": {
+      "sha256": "724536622ea861af8fff0f98af4866c087c077a4fdd86154160b31f05a509a09",
+      "bytes": 552644
+    },
+    "compat/kanto/dramatic_shape_1_7.lua": {
+      "sha256": "b464539994feb5d50e0c379a4b59ff19eb929403f14483677b9a4edef77edfe2",
+      "bytes": 9580
+    },
+    "compat/kanto/patches/1.7/Sky.patch": {
+      "sha256": "4bd7989a612f7f3e0a9c6a76fabd58654fe0036b29469608da9ae109194b9513",
+      "bytes": 9403
+    },
+    "compat/kanto/patches/1.7/Voxel3D.patch": {
+      "sha256": "83c60036c71c4a2461f902bee8ba1480b8fe025d469e63fc9ad7b77e7f8f02c9",
+      "bytes": 12265
+    },
+    "compat/kanto/patches/1.7/VoxelScene.patch": {
+      "sha256": "0ece57c449ae4bbeb923b9d359ac9e97e71428dbc8328569713df11f360146dd",
+      "bytes": 6128
+    },
+    "compat/patches/1.7/Sky.patch": {
+      "sha256": "4bd7989a612f7f3e0a9c6a76fabd58654fe0036b29469608da9ae109194b9513",
+      "bytes": 9403
+    },
+    "compat/patches/1.7/Voxel3D.patch": {
+      "sha256": "83c60036c71c4a2461f902bee8ba1480b8fe025d469e63fc9ad7b77e7f8f02c9",
+      "bytes": 12265
+    },
+    "compat/patches/1.7/VoxelScene.patch": {
+      "sha256": "0ece57c449ae4bbeb923b9d359ac9e97e71428dbc8328569713df11f360146dd",
+      "bytes": 6128
+    },
+    "lib/AccumulationGeometry.lua": {
+      "sha256": "4f498097b85d9963d525bfd2e9d433e15a2979cfccafbd54c84d3a3ec611f44b",
+      "bytes": 1160
+    },
+    "lib/AcousticModel.lua": {
+      "sha256": "e27c3ef28400fec1a3a6f27c45e527356d8b94a89696923392f5912b879b7741",
+      "bytes": 3768
+    },
+    "lib/AtmosphereModel.lua": {
+      "sha256": "e999799a113f3687dca347fbe6683a90559231555a6daf3a4310a549dff30682",
+      "bytes": 4779
+    },
+    "lib/Audio.lua": {
+      "sha256": "75625f3bfaf08f6e8fbd64ebba43a1f4d87fbb963c4a61ca35b244871d5e8389",
+      "bytes": 95479
+    },
+    "lib/Aurora.lua": {
+      "sha256": "3714606dfaa79da4c04a0187d72665129d6565133c33855e60479ce01ed2af7b",
+      "bytes": 14895
+    },
+    "lib/Backgrounds.lua": {
+      "sha256": "867c05a1990944b7e63cb7a1f6e10da8209f9e165a946163f73d3a0d48d6e85f",
+      "bytes": 11754
+    },
+    "lib/Battle.lua": {
+      "sha256": "ef1f76641bdb549ac6acd29185fa6f035f1fdd8d687a303683f4ca6062d5d6ff",
+      "bytes": 71958
+    },
+    "lib/BattleDraw.lua": {
+      "sha256": "776c0a5a4b8a8d9eb4c47a48d14a037d30c9592c4282fd9e695ff263a775a939",
+      "bytes": 20661
+    },
+    "lib/BattleField.lua": {
+      "sha256": "150db230f39a37b2731d2d35d3509928ad9934830516bf0b91b8e456354ccb70",
+      "bytes": 10514
+    },
+    "lib/Benchmark.lua": {
+      "sha256": "4a1b6f9718f7bfad0090d60d5b3be4c6bf3c512fd94f20e5a01f2d5df74d2457",
+      "bytes": 18153
+    },
+    "lib/BinaryStreamMesh.lua": {
+      "sha256": "44102a54201cfcdd304fdbece1cef5fa6ce14eea5c16c5d3ba1036f42e2a99c2",
+      "bytes": 6476
+    },
+    "lib/BuildingLight.lua": {
+      "sha256": "1d0d34e4810207f53cd5b2751e38542eb61c7102a26b482c387cf1bb2b92dcaa",
+      "bytes": 17313
+    },
+    "lib/CELESTIAL_ARCHITECTURE.md": {
+      "sha256": "91767957118c737f2e585c208c7dea4071f995ff6475a616320fe9ab2b3192ae",
+      "bytes": 4337
+    },
+    "lib/CelestialBodies.lua": {
+      "sha256": "0859a68e5d89386b76da42773a1159cd29bacf9177d5b3069fee4e99260d551d",
+      "bytes": 18495
+    },
+    "lib/CelestialEngine.lua": {
+      "sha256": "f3a9705ced946f2bb01f17e44df3bdccbe20ee41ed59c261766b023b4662fbba",
+      "bytes": 30980
+    },
+    "lib/CelestialRenderer2.lua": {
+      "sha256": "ef87195b708161d3e16fb6522829692e336a6f79228e12ced0d28a72298be431",
+      "bytes": 3561
+    },
+    "lib/CelestialSim.lua": {
+      "sha256": "ac85bcdf3707cf83133611ae33b417b43c08f6511668bdaa8c91bd701d0e3d3d",
+      "bytes": 28636
+    },
+    "lib/CelestialStarField.lua": {
+      "sha256": "836605b5a88dca96282f0852a87b5535283711147b5564d06af843de42508b4b",
+      "bytes": 13269
+    },
+    "lib/ChunkSim.lua": {
+      "sha256": "678e99c22d58e61ea37b24f2c67abc4ff28e00a431d19352dd7eab9d01881dc8",
+      "bytes": 2604
+    },
+    "lib/CloudArchitecture.lua": {
+      "sha256": "79ad48546dda3996acf9f9ffbefdb02a09421e555122b5c5c3b9c74f19cae065",
+      "bytes": 61320
+    },
+    "lib/CloudField.lua": {
+      "sha256": "51108276a7e73227b70b7e27f58872a48cf2ee6d5ed9d6f078f30c2ddcddaece",
+      "bytes": 4570
+    },
+    "lib/CloudShapeGenome.lua": {
+      "sha256": "9854a6fed19a5060781a15bba3e0e389d1b1d2b83ed968f598a49ac96769cfd5",
+      "bytes": 80948
+    },
+    "lib/Compat.lua": {
+      "sha256": "edd16ea94e70f2cd74eb886aa933df230f68e5135707b52d323ca4a5cf84b958",
+      "bytes": 1392
+    },
+    "lib/Config.lua": {
+      "sha256": "7d53b80a8ccc0154b2fa97c21366077b294ac6377fdb9193e823cf894ee169ce",
+      "bytes": 39559
+    },
+    "lib/ConnectedWater.lua": {
+      "sha256": "41017db7d3155ab8a6232334a09081e356e914c264fe89e1e76371a88286384e",
+      "bytes": 93000
+    },
+    "lib/Constellations.lua": {
+      "sha256": "6ca70ad8dfdd1e13804fabef7bb98a41193320d6ca96c6a10954e617a1db4bf1",
+      "bytes": 194528
+    },
+    "lib/DebugHUD.lua": {
+      "sha256": "9807f6b09001f2c0f431cb9f8733dbbb4bb662ce58d4f0ba2e59252b62487e4a",
+      "bytes": 8286
+    },
+    "lib/DistantFrontPrecip.lua": {
+      "sha256": "2467e14ccb46ae10e8974f6ea7061854818aea6f142df9d6aebe2f1a24d944e2",
+      "bytes": 10688
+    },
+    "lib/DistantWeather.lua": {
+      "sha256": "f34a4ad64479230beea51e96bd7dbfb70253156b84bbe35be9d4eb17497912e6",
+      "bytes": 15137
+    },
+    "lib/DramalessAtmos.lua": {
+      "sha256": "b6a8182a803cea5cdb90237b66e9327b2bdeddb88544eb8fd699c7f6225f05b2",
+      "bytes": 141482
+    },
+    "lib/Draw.lua": {
+      "sha256": "402de13ceec9fb00be34ad382ea5828fedcf49e523dd3e60612f03692e84ddc6",
+      "bytes": 60316
+    },
+    "lib/DynamicLighting.lua": {
+      "sha256": "a6854407506571a7e79d8df2363b911b58865397a61d6cbcd7e683a43a169b8d",
+      "bytes": 1636
+    },
+    "lib/ENVIRONMENT_ENGINE_6.md": {
+      "sha256": "1a14a5ad3784e927d75974a318b2a28f648619ac9897ef8e9b58b37b0774e2a1",
+      "bytes": 1146
+    },
+    "lib/EcosystemEngine.lua": {
+      "sha256": "9cf5bd0c837a82b70bd0bf555c4b003f5c69c1ea02a37176fd767daafb98744b",
+      "bytes": 3167
+    },
+    "lib/Encounters.lua": {
+      "sha256": "c8f2cce77a68df899497edb12b123e4f9d2bacc8bc9b020267d758fa84e872e0",
+      "bytes": 28739
+    },
+    "lib/EngineHealth.lua": {
+      "sha256": "4b4e283db103630c06967b51e197394f15aeb49321d6426734c3778a41590a9b",
+      "bytes": 1032
+    },
+    "lib/EngineRuntime.lua": {
+      "sha256": "304bf1ad351eac94b3937dc33ca2f160d4c76b7ed2c3074c723f5cf000e725a4",
+      "bytes": 35122
+    },
+    "lib/EnvironmentBehavior.lua": {
+      "sha256": "1758b2439985e79e423d612ea7aebfadfa644d131a9abf4ee7a493072bb79440",
+      "bytes": 1899
+    },
+    "lib/EnvironmentPersistence.lua": {
+      "sha256": "22fe5fd724a93fa02464525f07239e8ae84328bdb02a93d908cf440d74fd1b12",
+      "bytes": 703
+    },
+    "lib/EnvironmentSDK.lua": {
+      "sha256": "8388404b97e996aad3d54612e9f7f4f5da6c44f60bc4760e8e81ed1438d7bf04",
+      "bytes": 3740
+    },
+    "lib/EnvironmentSurface.lua": {
+      "sha256": "1d06dd8ee63f901fe6cab10ebc07041677b311d60e3beac18c1018dd4b2a2d48",
+      "bytes": 21676
+    },
+    "lib/EnvironmentalEvents.lua": {
+      "sha256": "3fb926bc913f29be21811a5d4181343238137fa79f75b685df56645479f1236e",
+      "bytes": 1946
+    },
+    "lib/FlatWorldInteraction.lua": {
+      "sha256": "74e5dfbe1dbbd57139ac1cf406b8c23e09101876c6840a19188fb609061d669d",
+      "bytes": 11725
+    },
+    "lib/Fog.lua": {
+      "sha256": "1ab02d1cb03213379a350852507e228dfc565173f863cd4d935088a70c957d6f",
+      "bytes": 17164
+    },
+    "lib/Follower.lua": {
+      "sha256": "85f586b82df227915132772d35bd7c0aafee6f42ecd26800dea60ed29db85f87",
+      "bytes": 4469
+    },
+    "lib/ForecastEngine.lua": {
+      "sha256": "1dcdc3b93af7ecaaf9b5dc03f221af8806129c87b1beafffb2dce1e4826dcfe2",
+      "bytes": 1861
+    },
+    "lib/FrameSnapshot.lua": {
+      "sha256": "b6a89a48ee8450428983db19ac6757a09b50c230b7de71e6ebedf3ed52da9acd",
+      "bytes": 8263
+    },
+    "lib/FrontVisuals.lua": {
+      "sha256": "f15c274c868cc2356420ac164718c21308b599c71c1a5f59a9a40fd7f075fc2e",
+      "bytes": 11383
+    },
+    "lib/Fronts.lua": {
+      "sha256": "143f51bb07afc9aecd674c387778a43bdf874b50cff97d911d5a7f0917d35255",
+      "bytes": 22051
+    },
+    "lib/Funnel.lua": {
+      "sha256": "5d772f3f8a4691462cd4724574f7105d97e7cb729c66fed320a9fe9abb6fc0a9",
+      "bytes": 10289
+    },
+    "lib/GPUFoamPrototype.lua": {
+      "sha256": "b4c938704ad036bdbd60a5e96d05d220614b7142e8cddbaaa10d3c6694de5156",
+      "bytes": 2632
+    },
+    "lib/GPUWaterDeform.lua": {
+      "sha256": "332014897f46e415edef6b9eb32749c523ea02c2b3d4c9a141dea8292f1a664a",
+      "bytes": 5704
+    },
+    "lib/GPUWeatherEngine.lua": {
+      "sha256": "c3cdfd3e34d9131101375b0a82e1f1af44f7f5cad033c5697b65eaa14651b29d",
+      "bytes": 2307
+    },
+    "lib/Gen3BattleVisual.lua": {
+      "sha256": "64bad10b64787971e95a6b62536ad42af45067ea714535177810506aad457230",
+      "bytes": 6120
+    },
+    "lib/Gen3FieldPresent.lua": {
+      "sha256": "b296b06a29d5bb367c42dff895ec7aa4ea48ccfb29b23c22c7cf5eb73745f5f8",
+      "bytes": 2004
+    },
+    "lib/Gen3NativeFieldPresentation.lua": {
+      "sha256": "36a5c28e8faad007617dcb4832c26334708c6cabd6cf90732481217f3e8f4eca",
+      "bytes": 2448
+    },
+    "lib/Gen3VoxelSceneWitness.lua": {
+      "sha256": "2ed93db5a7f387c66345937d3dceb3ffc5e40ffbf10b1ab56fc4107b95883436",
+      "bytes": 3577
+    },
+    "lib/Harden.lua": {
+      "sha256": "d3ffa90393ab5fa481d9bddc76e4cf34bb97387a774cc3ac5c43a27f4d21b928",
+      "bytes": 1496
+    },
+    "lib/HostAdapter.lua": {
+      "sha256": "eb21c30871322b9005e15d7d5cbe9969058780603eee8d8f068c9256894701fb",
+      "bytes": 3037
+    },
+    "lib/HostCelestialOwnership.lua": {
+      "sha256": "235e5818bd84c6d678c7f2fc8f67683dc781aba2a9f53c5fa35f909b42527765",
+      "bytes": 6775
+    },
+    "lib/HostRuntime.lua": {
+      "sha256": "bbe125a37bc0aba019727e97ffa5d648e99f5e7e7703b2418d054833ad6d420f",
+      "bytes": 7614
+    },
+    "lib/Hydrology.lua": {
+      "sha256": "8ce10f4e4e6b1931b916cfb63e81d46e3bf1c05ce3b587377038b90fa7fd9c3e",
+      "bytes": 4692
+    },
+    "lib/InstanceSeedBuffer.lua": {
+      "sha256": "baaa5ce175f60c2fde2ae90ab0a13ff30bc0d8fa495ef72e9a15681643b59c2e",
+      "bytes": 1889
+    },
+    "lib/Interop.lua": {
+      "sha256": "e5d3db14d8e1ed37563d263967f8f772caff61a7ed578c02a58ce9eac10ee55b",
+      "bytes": 5200
+    },
+    "lib/Ladder.lua": {
+      "sha256": "cc226b99bd8d74d108dcb68b0124fdfa6fd310ed9a9f262e790c045dafcdbb82",
+      "bytes": 4626
+    },
+    "lib/LeafPhysics.lua": {
+      "sha256": "e91b268a64e38970bff26b801163af294732ef9ea63645d7dd06107dba3159f6",
+      "bytes": 26723
+    },
+    "lib/Legendary.lua": {
+      "sha256": "4ddd9e48b307aa266d3f9fec61c56f6934db5b949a7f8c309dd7bf22c6b012c5",
+      "bytes": 10575
+    },
+    "lib/LightProbeGrid.lua": {
+      "sha256": "6d85e3200d031643c1652427313269468b45cf03405e867506555115605b61cf",
+      "bytes": 1287
+    },
+    "lib/Lightning.lua": {
+      "sha256": "3e0e92280f6c06f86fb02eaacf8891d3323a3e180744a3237c6872abfcac84ba",
+      "bytes": 16409
+    },
+    "lib/LivingWorld.lua": {
+      "sha256": "1a2e4155dfede386a160ae3875d4f8dde68180a54a2aee24aba48e20fb4e1dcf",
+      "bytes": 20425
+    },
+    "lib/LivingWorld2D.lua": {
+      "sha256": "552cd07434ffbee60e46d58551669e29c226d209d7b6b469d55970493193179d",
+      "bytes": 10991
+    },
+    "lib/MaterialSystem.lua": {
+      "sha256": "61c8cfe995757ff0252f665c3870daede3c92c4f1efa510e105706f0f9a68a7a",
+      "bytes": 2265
+    },
+    "lib/MesoscaleField.lua": {
+      "sha256": "6342354a6dcedfcf55a37c37098fe85fbf8fe8942cf29d48ed01f947455c97cb",
+      "bytes": 10973
+    },
+    "lib/Microclimate.lua": {
+      "sha256": "487bc8bd6d71168786c8a9bc413be6ef02e490e3c3b9b84808e93951b8d0cdbe",
+      "bytes": 6985
+    },
+    "lib/NightSky.lua": {
+      "sha256": "2722733a48417feae580f2c6898ae0f51db9e6ecae632d79f3b7945e8bb59db7",
+      "bytes": 127872
+    },
+    "lib/NpcLightning2D.lua": {
+      "sha256": "92ea21eba3f0f66d33a5f6206cbefd51df80713f3f9fd011d63b6cffd3b4ea09",
+      "bytes": 13569
+    },
+    "lib/ObjectPool.lua": {
+      "sha256": "53fe3ed712d46d0844c206a2b075701d2cd807ddebf0db5d2fbc5c5ba2e59afd",
+      "bytes": 1569
+    },
+    "lib/ParticleBatcher.lua": {
+      "sha256": "8916807fd6b94dcbedfa88d41506782651f7bee246737da87322e3958459bdb7",
+      "bytes": 2606
+    },
+    "lib/Particles.lua": {
+      "sha256": "bcf1502ba3bda774223085352e6301653836883aa2b92f6e1d90b97e986ee42c",
+      "bytes": 40510
+    },
+    "lib/PerformanceGovernor.lua": {
+      "sha256": "45de8175c6a11cd1875473de8a766140f4f3e1d7f8d0cf9689449994f6911782",
+      "bytes": 7698
+    },
+    "lib/Pokegear.lua": {
+      "sha256": "5b91f62a260432aaabe167db4ce0acdaf127dd497298f43c5d03fa65564c2b79",
+      "bytes": 20403
+    },
+    "lib/PostStormAtmosphere.lua": {
+      "sha256": "b329e4a31dbb03d9b986d77a8c80d8dd7a11c9c44afbb718a221eb3b64295d8e",
+      "bytes": 1375
+    },
+    "lib/PredictiveBudget.lua": {
+      "sha256": "b09b42fff13334831da895cb092aace9845068de1fce4e81440cc95b29a5705d",
+      "bytes": 1217
+    },
+    "lib/ProceduralPrecipField.lua": {
+      "sha256": "15618176e415817cc2ac31d1d3a27fd7d629e85559b3e65b7c66e763b98c359d",
+      "bytes": 34147
+    },
+    "lib/ProceduralSnowField.lua": {
+      "sha256": "e5a9c5b384698d004444c99cfff5ba4ad53cc4e062d48d5250319fd44e0dd7c1",
+      "bytes": 49811
+    },
+    "lib/Psystorm.lua": {
+      "sha256": "8cd93a3c81a24000130f84f7d04dc0b8d26ac2d2ae01343913cb212ceacdec8b",
+      "bytes": 4387
+    },
+    "lib/Quality.lua": {
+      "sha256": "19d9f305a6e5369c8c22836defcd8f89b54ea9ffdc108d34d306fe2a1207ad15",
+      "bytes": 11074
+    },
+    "lib/Rainbow.lua": {
+      "sha256": "ca622cfa72a193eb9c3a7374ca2e6491817ef772c745d37e5e4bff21de02567f",
+      "bytes": 4112
+    },
+    "lib/RenderGraph.lua": {
+      "sha256": "1877deadc204a45ed3bf1885ad56c7db07ef51b863ca3190f7579852cf2763b7",
+      "bytes": 5613
+    },
+    "lib/RendererOwnership.lua": {
+      "sha256": "7c0815ddeac660cc29eaf66ddfa01bb88c75d3ae6509df665173d4348c228774",
+      "bytes": 3200
+    },
+    "lib/ResourceWarmup.lua": {
+      "sha256": "b83fef902d8447b00fae1bebcd5dd8c51f5d6dcced85cc6aabdd7f576933d4b0",
+      "bytes": 5090
+    },
+    "lib/RippleInstancer.lua": {
+      "sha256": "a680f9783896ba515bbc023f3c1992eea4a8b212f806e51fbb92f6920efce8da",
+      "bytes": 7363
+    },
+    "lib/RuntimeLifecycle.lua": {
+      "sha256": "5582f0eb8ef60f6e300419f51fb40ae9f41eeb1239051b3224dc8b9a2dd1e76f",
+      "bytes": 4087
+    },
+    "lib/SafeCall.lua": {
+      "sha256": "0b2cc7dc936b4ed7f560110f2aa47adc16d234d344d3ea4b531d08459734e700",
+      "bytes": 2735
+    },
+    "lib/Scene.lua": {
+      "sha256": "e1edad46d85f6e39ecf1e88c97400bae6b976cc5a3a97b6548bec133196c396c",
+      "bytes": 31594
+    },
+    "lib/Seasons.lua": {
+      "sha256": "034ff9e6d85e230791239aef66e17b68ebe585c7d09df28d19cf69ee3bdf62ee",
+      "bytes": 18550
+    },
+    "lib/Settings.lua": {
+      "sha256": "96c9388df2de21fc9846536b8692c824003bc407fd3471f3eef311a206a25b11",
+      "bytes": 161706
+    },
+    "lib/SettingsMenu.lua": {
+      "sha256": "4a9f6f025afcc303a35bf8d670692a186ff6f2f782fdb3491622abe15ae2d285",
+      "bytes": 24592
+    },
+    "lib/SevereWeather.lua": {
+      "sha256": "568a3042251bd609c8fc62ee01006f06741577aae0abde24dc5eaf96077ce060",
+      "bytes": 1655
+    },
+    "lib/SmoothSky.lua": {
+      "sha256": "b2cbef4e0d1a2cf958c5c044006a1c346c0a7567ffde353e3bc15ef0df0e0d1b",
+      "bytes": 15723
+    },
+    "lib/SnowPack.lua": {
+      "sha256": "9b149b95c12415428e0dd524acfeacfdad6d40ca52356b4306e6a302e5b5bc29",
+      "bytes": 50939
+    },
+    "lib/SnowSurfacePaint.lua": {
+      "sha256": "f0fd05abd5b93ba642cc74495fc96aa12cccc1c105ea8f723fe7d1fe1f95d20a",
+      "bytes": 24874
+    },
+    "lib/SpatialIndex.lua": {
+      "sha256": "2672158582d1732efb45551c030b64a7e6124a423ce8eca3d37c01ac06ed2ca5",
+      "bytes": 4641
+    },
+    "lib/StormCells.lua": {
+      "sha256": "34fdaed182fcad1f62fcb815c52cb4c65bc27f5b893bd35ecd2452d75081f9e6",
+      "bytes": 38271
+    },
+    "lib/StrikeRegistry.lua": {
+      "sha256": "1b7e4ef095e7f4bf4fc2815df65d0d87518bb34a3e6674f6747b906f263fb3c4",
+      "bytes": 3337
+    },
+    "lib/SurfaceTrails.lua": {
+      "sha256": "05629bfee052f1b36e12af8d98665ffae50940e68a440f255361f1212ef0aa9d",
+      "bytes": 5042
+    },
+    "lib/SurfaceVisualState.lua": {
+      "sha256": "cb6da0643f9cb3de3451685625df00f9993015c39acb1883004f08b80bbc15be",
+      "bytes": 1569
+    },
+    "lib/SurfaceVisuals.lua": {
+      "sha256": "4cc1976659b12f6e4b71f52cf5db6fd2fa739405e12f73606a498150be9ecc20",
+      "bytes": 1822
+    },
+    "lib/SynopticTransition.lua": {
+      "sha256": "6b7c3ea8ad86f241e5b75e37f7d9c10a857f6c857b9eec36cd54df2d882d8f08",
+      "bytes": 8192
+    },
+    "lib/SystemProfiler.lua": {
+      "sha256": "adc8dc89446486e13e825d9888b95144f83e30d05fdaf268b0b263836f91cc04",
+      "bytes": 2939
+    },
+    "lib/TerrainPhysics.lua": {
+      "sha256": "ae6a51fad770d323717fffa7991c18e66bd4d6ec2ec8c5a1808fe350a41d89e6",
+      "bytes": 1166
+    },
+    "lib/TimeOfDay.lua": {
+      "sha256": "5f067018d691610b0a1eb40cc28bfbf5f540fe98ed9762b4c153aec52a027e9a",
+      "bytes": 23008
+    },
+    "lib/Tornado.lua": {
+      "sha256": "3f82aa9a31bfcf2c61daa2047193bfae04e33f30fcccaf146da4f07bfe83098b",
+      "bytes": 68605
+    },
+    "lib/Types.lua": {
+      "sha256": "dff5a227bd8ffca2a9bac6ffa285823d70399cedbe5e52a3f4800b8f6d7c390a",
+      "bytes": 25148
+    },
+    "lib/UnifiedLighting.lua": {
+      "sha256": "1c4543f586ade76e7ee055989e0035bc6143615e24b78579946ab32148c07d6f",
+      "bytes": 1494
+    },
+    "lib/VolumetricRenderer.lua": {
+      "sha256": "9d4f80c6b7d4a7c6ee1e85a2d8fa3ccaf0cc73e3229f8c9b8cd61f8ed7792563",
+      "bytes": 1605
+    },
+    "lib/VolumetricWeather.lua": {
+      "sha256": "9627c6277334347d3e7f9a7c62ef9655179e61ec30af24ddebba3cbbf989c7da",
+      "bytes": 4056
+    },
+    "lib/VoxelAtmosBridge.lua": {
+      "sha256": "60506c09f890aa979f6a10d09f0ea5dcc0298db42cbde25c86f39f9972c53e28",
+      "bytes": 5498
+    },
+    "lib/WeatherAlerts.lua": {
+      "sha256": "8d17bcce63925281aff073664c5aa036d4c59899d5202912e1db94d29d3dd007",
+      "bytes": 1567
+    },
+    "lib/WeatherDirector.lua": {
+      "sha256": "c3cb302af2e182e2f1a6257fb50942c2c0ba5286259a1ff14b5e9826813ff86a",
+      "bytes": 9937
+    },
+    "lib/WeatherHistory.lua": {
+      "sha256": "1eeb2c3e5687ab92ba7e2aad9d26727be8d6a96c7ba05ad39ef539a612ebb7c7",
+      "bytes": 4624
+    },
+    "lib/WeatherLOD.lua": {
+      "sha256": "5504d7b9dd06a0d7af8e32da6d58e2ca0176025ea340934676f7cdb11cea3572",
+      "bytes": 1696
+    },
+    "lib/WeatherLifecycle.lua": {
+      "sha256": "0d1940b111dcb45978f6d447b276156aecf96e63a11fc26e233934b967eb7a9d",
+      "bytes": 4079
+    },
+    "lib/WeatherLightingState.lua": {
+      "sha256": "8515b6f79613cd7d8d68c8f7face8d64bdcb06d3c13a53f759e42e5310e908f6",
+      "bytes": 22912
+    },
+    "lib/WeatherPluginRegistry.lua": {
+      "sha256": "9ab9990e4d95dae89a496d3f14a24570873f698afc9a763a9dbf3fa3278d43b7",
+      "bytes": 1041
+    },
+    "lib/WeatherPresets.lua": {
+      "sha256": "eedabc6c29766e40299b940509655027e1b71a3148e8f2ea7dcff5d789f37826",
+      "bytes": 1653
+    },
+    "lib/WeatherReplay.lua": {
+      "sha256": "5a5aa8298cf0a2a1fc0cf93347b0841bafb64af807a70baf7890dec97512482f",
+      "bytes": 5457
+    },
+    "lib/WeatherShadowMap.lua": {
+      "sha256": "bd1232a87d5896d83d5615785f8dd1ac421867cfabb64c5d4b0574583a79cdd6",
+      "bytes": 28284
+    },
+    "lib/WeatherSimulation.lua": {
+      "sha256": "24f5d397066bbf91900087c2ed017e9d81b2f08ae0a27b26953d301e84c78130",
+      "bytes": 7717
+    },
+    "lib/WeatherState.lua": {
+      "sha256": "7a529cf87ffcc763097d8ea15d31c165d1ee8bb1bfeabd54560bddcccebb5e35",
+      "bytes": 79931
+    },
+    "lib/WeatherWorldInteraction.lua": {
+      "sha256": "46322169e916a3e9784adc2890bb6cb064c806da6b1c188093c2f25e40fbeaf7",
+      "bytes": 7992
+    },
+    "lib/WeatherWorldSpace.lua": {
+      "sha256": "2c080ced658495eea17d0701d983d4854d2df2ed1537ec26d0b04c284e12b16d",
+      "bytes": 3758
+    },
+    "lib/WindEngine.lua": {
+      "sha256": "237bd41265e87efb577e4c8917290a72a45f8b9c1401295ccaf53eb51a38091a",
+      "bytes": 10005
+    },
+    "lib/WindFlow.lua": {
+      "sha256": "dcc4c33278e01d7eab6b8e1e2b8144fd1418e9dbd6120624e0343823b224e0ea",
+      "bytes": 3744
+    },
+    "lib/WindPlayer.lua": {
+      "sha256": "8f047248c685eb2657a313c5a635db7354cc7de673dc5460b15c2ba9081e598b",
+      "bytes": 3693
+    },
+    "lib/WorkloadRouter.lua": {
+      "sha256": "a4b429b68ed7403650150dbc29d16ee8215430bda9c6370ac39d970d3c937ab7",
+      "bytes": 2697
+    },
+    "lib/WorldClimate.lua": {
+      "sha256": "90adb7317314e4825425947f8f097223278868904f6fab58b6a89069cc8cbe8b",
+      "bytes": 7208
+    },
+    "lib/WorldEvent2D.lua": {
+      "sha256": "fb20cbe8d647ad518881997fe2c0bfdf531b05501c1b1f5cbb4233fba3078c43",
+      "bytes": 4488
+    },
+    "lib/WorldEventDirector.lua": {
+      "sha256": "d421894c77113748ef143459472de5bdb5e84705c25ab6a331f578e1e978f3ef",
+      "bytes": 9736
+    },
+    "lib/WorldStreamer.lua": {
+      "sha256": "5695d51302dd0f970d64eee2ccbf7d5a2d7f870fd65a4cbf65da4d3ba26d50df",
+      "bytes": 1623
+    },
+    "lib/voxel_atmos/CinematicAtmos.lua": {
+      "sha256": "64f8847d26c9566f0f722c17d95a58c7955b424ed1efff61afcb9131e57473ff",
+      "bytes": 987536
+    },
+    "lib/voxel_atmos/ConnectedWater3D.lua": {
+      "sha256": "fdb877725e2b47457d1d6f398338d9a800efb826ba2763352e125e9f890f24d7",
+      "bytes": 196059
+    },
+    "lib/voxel_atmos/DistantWorld.lua": {
+      "sha256": "e3a502e70792ac6fb37a443c1d4e1dfba7bffb7ed3d18ef785230c759b199e85",
+      "bytes": 3171
+    },
+    "lib/voxel_atmos/FrontAtmospherics3D.lua": {
+      "sha256": "9f7dcdf8ea99ce90ef489a7ac4badc7cac58a35b49458ef8d5d9142a182ba205",
+      "bytes": 29822
+    },
+    "lib/voxel_atmos/FrontCloudEvolution.lua": {
+      "sha256": "b8e4708dfe1e16273be4e9049d1cfe9dab1955859f990f5fedc4c98ffc118c28",
+      "bytes": 6981
+    },
+    "lib/voxel_atmos/FrontVolumeCatalog.lua": {
+      "sha256": "b3c4541da3ccbd81caa9084088580ba5b6afc1f0c97c099066447a2813116ffc",
+      "bytes": 14931
+    },
+    "lib/voxel_atmos/GustFront.lua": {
+      "sha256": "2543847a08e3a4b684e2738a636e6291e693d86db75e3805df9897ae1f653e89",
+      "bytes": 4087
+    },
+    "lib/voxel_atmos/HorizonApron.lua": {
+      "sha256": "6557bd5d61cfb2985e1b78c47c9ecf007ef93256b9f8549f4dd3e90af6ef9dff",
+      "bytes": 6479
+    },
+    "lib/voxel_atmos/LICENSE-kanto-dynamic-weather": {
+      "sha256": "9eb0c8648a0745964cdec9acc80371805ee6dc1927e984f5358b75ac3da5887a",
+      "bytes": 1260
+    },
+    "lib/voxel_atmos/LivingWorld3D.lua": {
+      "sha256": "ec03be3d4af9dd10802272dd315178fe319f1e97a553a6ae20a836b050dd34f8",
+      "bytes": 13466
+    },
+    "lib/voxel_atmos/NOTICE.md": {
+      "sha256": "36dcee49cfdca2b4c121e83f0ca4f744fc79c73b03449af2d4b6aad9d055e462",
+      "bytes": 927
+    },
+    "lib/voxel_atmos/NpcLightning.lua": {
+      "sha256": "8e7c81b01c3bbb31f2946ec2bc8936077f3e545aa6fde3361c7f9046f69ff1b3",
+      "bytes": 35880
+    },
+    "lib/voxel_atmos/Rainbow3D.lua": {
+      "sha256": "8223600e95129c6bd37d53b26766844f88ae831965cf2ce0a47b7fa0b7d467fd",
+      "bytes": 5769
+    },
+    "lib/voxel_atmos/StormAnatomyVolume.lua": {
+      "sha256": "641f39c9e3ecd8f8677d55f0b8927b54eea234a63a9613a03dabfd7419e52393",
+      "bytes": 1104
+    },
+    "lib/voxel_atmos/StormCondensateS132.lua": {
+      "sha256": "64fab007b564a5d7998a98f9db787965aa0bb98c904032950153ab9dddc132dd",
+      "bytes": 958
+    },
+    "lib/voxel_atmos/SurfaceRealism3D.lua": {
+      "sha256": "d63c689f018e5dd78f48d32203ecd8ac8ae22f79ea65426243dc82ece13f0769",
+      "bytes": 22249
+    },
+    "lib/voxel_atmos/Tornado3D.lua": {
+      "sha256": "089be33c5219e9a6efa39bb9c3a6550d8eedb1a4e8182f4c993ed670cea7a6ac",
+      "bytes": 38539
+    },
+    "lib/voxel_atmos/Tornado3DClassic.lua": {
+      "sha256": "009e4fd1a627220e22902d2fa45ee37db769ed6e68424f1e632fba59cf463673",
+      "bytes": 15732
+    },
+    "lib/voxel_atmos/TornadoLeafVortex.lua": {
+      "sha256": "0b422a83c07e95c212afde394288ba6e55ed4fc846450696f6edc0f73ff59e72",
+      "bytes": 3685
+    },
+    "lib/voxel_atmos/UserCbFieldData.lua": {
+      "sha256": "97d866e930cc9548184d64007a7abfc4c2089c5110e3d29afcc1a91d046c87b8",
+      "bytes": 792
+    },
+    "lib/voxel_atmos/WeatherSetting.lua": {
+      "sha256": "39b7c1e4671610c40b06105a1fe21204ae41990dd61d4f8606a7728da460863d",
+      "bytes": 2852
+    },
+    "lib/voxel_atmos/WorldCelestialLighting.lua": {
+      "sha256": "8025b9972ff724fd595ea0111fcd3f7d125ac8c035b790d387e5b5b09bff87b3",
+      "bytes": 21715
+    },
+    "lib/voxel_atmos/WorldEvent3D.lua": {
+      "sha256": "12b2e49a7d0ce2c09d02a6433255a77e47c57734556b9dbf43c4af0ccbc890b6",
+      "bytes": 16579
+    },
+    "lib/voxel_atmos/WorldInteractionPrecip.lua": {
+      "sha256": "e73399fc2d5242737e3e75735560b2c2299f5afb67df2279fb6462889c32b596",
+      "bytes": 8396
+    },
+    "lib/voxel_atmos/WorldLighting.lua": {
+      "sha256": "242ce7744b269b6c4719b64d84ff34f8e60a83e9e08c1a56b91d8b6202c9a9f5",
+      "bytes": 7641
+    },
+    "lib/voxel_atmos/WorldLightning.lua": {
+      "sha256": "b9f3fec0e57415b3255f8eb57f934d91fefc678eec84b7647990d658bccbd1fe",
+      "bytes": 36875
+    },
+    "lib/voxel_atmos/WorldPrecip.lua": {
+      "sha256": "a5df8eb65ecc3eedaf398c2947ff3ef96114d183333ff6f7c3f00caa939b144d",
+      "bytes": 284563
+    },
+    "lib/voxel_atmos/stubs/ForestAtmos.lua": {
+      "sha256": "7e25c1bf6a10d11d7cc04063b06afe18a2573997d0b0f3f15383dc946ce4d010",
+      "bytes": 1250
+    },
+    "lib/voxel_atmos/stubs/Mat4.lua": {
+      "sha256": "3afae42bbd1048a6138bbc26751adfc5550028c700e83f6943d2b831ae96c115",
+      "bytes": 1970
+    },
+    "lib/voxel_atmos/stubs/SpriteBillboards.lua": {
+      "sha256": "eccd4f7df1b48cbc84e2f749f922e8579156a1a9eeb763e146a10618f65ea101",
+      "bytes": 116
+    },
+    "lib/voxel_atmos/stubs/TerrainAtlas.lua": {
+      "sha256": "7af8ea28e0205936a991dca8e74bb330a6f57cd48ce2d35dcb4757bb95a2b112",
+      "bytes": 109
+    },
+    "lib/voxel_atmos/stubs/TileShape.lua": {
+      "sha256": "6b6294ec413d91d454bd1d53a69dc479e28706778624501737d1b42f4678442d",
+      "bytes": 192
+    },
+    "main.lua": {
+      "sha256": "76c2db55cb486bda33cd2d5672eeb1877225c7697b0f87ef05f7e0fd51ef1aeb",
+      "bytes": 68270
+    },
+    "manifest.json": {
+      "sha256": "b46ffdbe015c2bdc279edcb0943b50156548d68402bd65250a03dab9f19c6009",
+      "bytes": 1632
+    }
+  },
+  "original_71_vdb_byte_identical": true,
+  "S113_core_byte_identical": true,
+  "S132_root_byte_identical": true,
+  "host_modified": false,
+  "art_approved": false,
+  "notes": "All 8 hi48 textures are exactly copied from verified S124; source-guided optional switches only."
+}

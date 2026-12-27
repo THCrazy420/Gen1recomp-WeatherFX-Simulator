@@ -1,0 +1,9 @@
+# Weather FX S484 — private research-first conservative generated-source ray interval
+
+Only affects genuine S415 generated R16F ordinary clouds when explicitly enabled alongside S415; default OFF. Original uploaded R16F bytes unchanged for every cloud family/age. The interval is computed from the UNION of both actual quantized nonzero texture supports, padded by one neighbouring voxel centre and clipped to the original physical world AABB. When S417 source remapping is active this experiment stays OFF. Original cloud world owners, identity, shader density, optical transfer, sun/shadow source, front Field8 storms, cards and public 8.5.6 remain unchanged.
+
+Research before code: GPU Gems Ch39 sampling rate & compositing, Guerrilla Nubis³ signed distance acceleration (design inspiration only; this is NOT an SDF), Unreal conservative-density empty-space skipping. This is a bounding-interval prototype, NOT Nubis-quality and NOT evidence of improved 3D cloud art. It cannot restore source material absent from the 128x96x24 texture, and does not solve weak cirrus anatomical connectivity.
+
+Private flag: CinematicAtmos._S484ConservativeGeneratedIntervalTrial=false. Source helper CloudVolumeEnvelope483.conservativeRayBounds requires both complete sampled ages and both GPU textures resident. The per-render shader flag is explicitly zeroed on every owner, and only enabled when both new shader uniforms acknowledge.
+
+Acceptance: source byte parity 10 families×2 ages, bounds correctly contain every nonzero source voxel with trilinear padding, ray-box randomized CPU tests, LuaJIT compile, actual GPU shader/native Yellow+Crystal independent redpp A/B/A plus side/up/above multi-cloud shots before approval. Rejected changes should be kept OFF. Protect S483 immediate rollback and S476 visual reference; no ROMs or saves in mod ZIP.

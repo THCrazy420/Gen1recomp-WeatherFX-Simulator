@@ -1,0 +1,193 @@
+{
+  "version": "8.5.7-dev.202 S312",
+  "base": "8.5.7-dev.201 S311",
+  "experimental": true,
+  "trials_off_by_default": true,
+  "baseline_sha256": "71a726deb389dc04d4a67b08c5f37e0aab1316ccc9245e485c9adc6214e841a0",
+  "source_existing_files": 808,
+  "byte_identical_old_files": 806,
+  "changed_existing_files": [
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "original_and_derived_r16f_byte_identical": 343,
+  "new_3d_frames": 8,
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.172637939453125,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 241.80447387695312,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1067.7021484375,
+      "lower_density_sum_after": 808.9429321289062,
+      "positive_lower_components": 10,
+      "largest_lower_components": [
+        3940,
+        3026,
+        1502,
+        996,
+        555,
+        364
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "83cc2dc47de8a346b22bf04cf321b87f068c7e00fab8bc8d8292ffd46db2d227"
+    },
+    {
+      "frame": "frame_072.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.2022705078125,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 316.1053466796875,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1375.7919921875,
+      "lower_density_sum_after": 972.1220703125,
+      "positive_lower_components": 9,
+      "largest_lower_components": [
+        3352,
+        1970,
+        1771,
+        1647,
+        1584,
+        1288
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "75e9c2bd276bf77e0b09a3a1f5de61307ba95727238286e699cfa313fdd08b6d"
+    },
+    {
+      "frame": "frame_096.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.19378662109375,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 335.316650390625,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1497.2470703125,
+      "lower_density_sum_after": 1084.802490234375,
+      "positive_lower_components": 15,
+      "largest_lower_components": [
+        6209,
+        2020,
+        1448,
+        1211,
+        480,
+        365
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "8064ffbb75f970ebe25ac66978e9a9aa09791c706c2eb323d6201d20a0db3bd3"
+    },
+    {
+      "frame": "frame_120.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.192779541015625,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 330.4281005859375,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1541.1409912109375,
+      "lower_density_sum_after": 1137.4735107421875,
+      "positive_lower_components": 8,
+      "largest_lower_components": [
+        5481,
+        3490,
+        2058,
+        2006,
+        1297,
+        484
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "6b108af2ce5af926b15caedcc93f9a2a70dcaa1bf8bfb8403d10e11ed744ba44"
+    },
+    {
+      "frame": "frame_144.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.17529296875,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 338.81005859375,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1589.9093017578125,
+      "lower_density_sum_after": 1174.7647705078125,
+      "positive_lower_components": 7,
+      "largest_lower_components": [
+        5374,
+        3320,
+        2825,
+        2058,
+        1882,
+        214
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "0e3d2f6ecd9539ddacf475c806bd167c908042742fb04d691bb540869a9faf60"
+    },
+    {
+      "frame": "frame_168.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.17572021484375,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 369.9602355957031,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1766.072021484375,
+      "lower_density_sum_after": 1202.9906005859375,
+      "positive_lower_components": 14,
+      "largest_lower_components": [
+        3032,
+        2768,
+        2604,
+        2547,
+        2086,
+        1277
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "5ecd41a7fe9235ae7db31465ccc8e25504f489b060b7fe6c928f3a618081148b"
+    },
+    {
+      "frame": "frame_192.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.169647216796875,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 381.98858642578125,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1797.5260009765625,
+      "lower_density_sum_after": 1216.309814453125,
+      "positive_lower_components": 10,
+      "largest_lower_components": [
+        5508,
+        3165,
+        2395,
+        2240,
+        1874,
+        455
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "0d20bc8ce96dbb174300110b23960d5d6da7be6a814bda3166ddafec4d73bb65"
+    },
+    {
+      "frame": "frame_216.r16f",
+      "original_voxels_changed": 0,
+      "prior_derived_frames_changed": 0,
+      "source_base_join_max_before": 0.1971435546875,
+      "source_base_join_max_after": 0.0,
+      "source_base_join_sum_before": 378.66912841796875,
+      "source_base_join_sum_after": 0.0,
+      "lower_density_sum_before": 1797.39599609375,
+      "lower_density_sum_after": 1231.7769775390625,
+      "positive_lower_components": 10,
+      "largest_lower_components": [
+        5338,
+        2499,
+        2282,
+        1578,
+        1542,
+        1218
+      ],
+      "max_boundary_density": 0.0,
+      "sha256": "c9747e6fde26fae029cfc68a90cee9759124284f35cc891785e0d7c1d3092fa5"
+    }
+  ]
+}

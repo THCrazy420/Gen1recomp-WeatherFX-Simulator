@@ -1,0 +1,40 @@
+{
+  "status": "PRIVATE TEST ONLY; NEVER DEFAULT OR AAA APPROVED",
+  "method": "Real 3D through-air channels and lower-face pockets using S249 source input, subtractive density only",
+  "results": [
+    {
+      "family": "stratocumulus",
+      "dim": [
+        128,
+        72,
+        128
+      ],
+      "sha256": "af4501a6fa49133061e6ded98787439565845fb0a2b26c80c093833781e0be4c",
+      "filename": "S250_stratocumulus_open_channels_128x72x128.r16f",
+      "features": 9,
+      "carried_connected_fraction": 1.0,
+      "through_fraction_gt07": 0.12502670288085938,
+      "under_fraction_gt07": 0.10776072535021551,
+      "mean_channel": 0.15755751729011536,
+      "num_connected_components": 1,
+      "bytes": 2359296
+    },
+    {
+      "family": "altocumulus",
+      "dim": [
+        128,
+        72,
+        128
+      ],
+      "sha256": "1ca61860a9b0f1302022c776e9b3dba224aeadc9edc400ed825ac0c071cdbe8b",
+      "filename": "S250_altocumulus_open_channels_128x72x128.r16f",
+      "features": 11,
+      "carried_connected_fraction": 1.0,
+      "through_fraction_gt07": 0.08837890625,
+      "under_fraction_gt07": 0.07515532394935345,
+      "mean_channel": 0.12800008058547974,
+      "num_connected_components": 1,
+      "bytes": 2359296
+    }
+  ]
+}

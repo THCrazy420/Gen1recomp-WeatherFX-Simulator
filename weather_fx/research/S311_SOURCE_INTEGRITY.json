@@ -1,0 +1,35 @@
+{
+  "from": "S310 / 8.5.7-dev.200",
+  "new": "S311 / 8.5.7-dev.201",
+  "source_files_s310": 801,
+  "source_files_s311": 808,
+  "unchanged_previous_files": 799,
+  "changed_previous_files": [
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "new_files": [
+    "docs/S311_NATIVE_VERDICT_AND_CONTINUATION.md",
+    "docs/S311_ORIGINAL_HEIGHT_SHEAR_REGISTRATION_PRIVATE.md",
+    "research/S311_SOURCE_INTEGRITY.json",
+    "research/S311_WIND_COORDINATE_CPU_ORACLE.json",
+    "research/qa_s311_crystal.lua",
+    "research/qa_s311_yellow.lua",
+    "research/test_s311_world_height_registration.py"
+  ],
+  "existing_r16f_frames_byte_identical": 343,
+  "source_data_s310_new_layers_untouched": true,
+  "cpu_oracle": {
+    "test": "S311 CPU mirror \u2014 original physical height preserves wind motion",
+    "samples": 40000,
+    "added_basal_samples": 2489,
+    "max_original_S309_vs_S311_xz_UV_error": 0.0,
+    "max_original_S309_vs_S311_windY_error": 0.0,
+    "max_expected_S311_extended_v_texture_mapping_error": 3.3306690738754696e-16,
+    "max_old_S310_vs_original_xz_UV_drift": 0.17868752122484066,
+    "note": "CPU scalar oracle, NOT native GPU or visually accepted screenshot validation",
+    "pass": true
+  },
+  "normal_shader_default_off": true,
+  "note": "Native visual results documented separately; no AAA approval."
+}

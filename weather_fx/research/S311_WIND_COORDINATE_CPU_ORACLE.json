@@ -1,0 +1,11 @@
+{
+  "test": "S311 CPU mirror \u2014 original physical height preserves wind motion",
+  "samples": 40000,
+  "added_basal_samples": 2489,
+  "max_original_S309_vs_S311_xz_UV_error": 0.0,
+  "max_original_S309_vs_S311_windY_error": 0.0,
+  "max_expected_S311_extended_v_texture_mapping_error": 3.3306690738754696e-16,
+  "max_old_S310_vs_original_xz_UV_drift": 0.17868752122484066,
+  "note": "CPU scalar oracle, NOT native GPU or visually accepted screenshot validation",
+  "pass": true
+}

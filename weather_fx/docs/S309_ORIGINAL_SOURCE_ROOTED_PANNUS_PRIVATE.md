@@ -1,0 +1,5 @@
+# S309 PRIVATE research — OFF by default
+
+Tests meteorologically informed true **three-dimensional pannus** beneath source-supported mature cumulonimbus condensate, rather than destroying its relatively level condensation base. The builder chooses nonuniform support maxima from original S308 Field 8 3D source, uses 3D transport of its own material downward/downshear, limits the result near real roots and atlas bounds, and never column-clips densities. There are 8 new private R16F frames, 256x192x24. All old assets unchanged. Every existing mode remains off unless manually selected. Native Yellow/Crystal multi-angle original framebuffer comparison required; offline topology only is not approval.
+
+Published meteorology: WMO International Cloud Atlas cumulonimbus https://cloudatlas.wmo.int/en/observation-of-clouds-from-aircraft-descriptions-cumulonimbus.html ; World Meteorological Organization pannus https://cloudatlas.wmo.int/en/explanatory-remarks-and-special-clouds-cumulonimbus.html ; Guerrilla SIGGRAPH 2023 Nubis³ https://www.guerrilla-games.com/read/nubis-cubed .

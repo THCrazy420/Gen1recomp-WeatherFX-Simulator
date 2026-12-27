@@ -1,0 +1,7 @@
+# S437 private experimental real-3D cumulonimbus morphology (OFF)
+
+Parent S436 / 8.5.7-dev.311. This pass addresses the source-verified exterior images showing three horizontally flat tiered mushroom anvils and periodic 3D banding. It does NOT introduce artificial overlay clouds, billboards, camera-following assets or second compositing pass. It changes only the original world-owned S429 daughter cloud density when `_S437NaturalAnvilTrial=true` AND source-verified original S404 Field8, S425/S426 S429/S431 S427, same Ns/Cb S430 source all qualify. All OFF-state code paths retain S436's source geometry and density exactly. Original S436 source archive/QA are protected.
+
+In the existing shader's S431 fixed world-space root+anvil quadrature, a new `wxS437OneCell(worldXYZ, cell)` replaces the S429 density function. It models asymmetric incommensurate 3D ridges, three vertically offset connected turret bulbs, per-cell spatial phase, and a convex/tapering upper anvil where top slopes DOWN while underside rises toward the source-defined edge. Conservatively stays inside original S431 root/anvil clips. It does not modify cloud storm IDs, owner, camera, density textures, source VDB, weather clock, or player local cloud state.
+
+Limitations: theoretical improved anatomy requires genuine native Yellow+Crystal A/B visual proof; 12 software ray captures cannot qualify 128+ ray GPU timing, natural evolution, or AAA approval.

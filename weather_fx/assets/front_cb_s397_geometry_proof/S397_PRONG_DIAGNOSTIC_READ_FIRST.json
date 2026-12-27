@@ -1,0 +1,57 @@
+{
+  "art": false,
+  "noncloud_diagnostic": true,
+  "not_production": true,
+  "source_owner": "Field8 existing StormCell",
+  "three_connected_3D_prongs": true,
+  "frames": [
+    {
+      "frame": 48,
+      "sha256": "14e02ec12840bd03e7db216f1aadf9a88e0c8d1e7ee9f565526f0e9f432cf2e7",
+      "connected": 1.0,
+      "mean_density": 0.08887
+    },
+    {
+      "frame": 72,
+      "sha256": "0584f8feb02d3d22ad05fa7cf1e2df6d7d8b3ea7adbcba423970a6d5a5e0cfa2",
+      "connected": 1.0,
+      "mean_density": 0.08976
+    },
+    {
+      "frame": 96,
+      "sha256": "10718368518589d6fc5b1b685e93951b6cb7ccd3d4fe61fe3f9946d3f5579691",
+      "connected": 1.0,
+      "mean_density": 0.09028
+    },
+    {
+      "frame": 120,
+      "sha256": "bd031e5380ccae413bc370d540a7db2cc883f128b4d9d7c09aa2cd6e5c424496",
+      "connected": 1.0,
+      "mean_density": 0.09052
+    },
+    {
+      "frame": 144,
+      "sha256": "6b8a98ea857e0ec995a7a0d49dc9c077be89a47d207f1e1f6a2e6e255fb68f8c",
+      "connected": 1.0,
+      "mean_density": 0.0905
+    },
+    {
+      "frame": 168,
+      "sha256": "da1d0a635cf270265464e442412df4a5bb41654eef5edf829392cac7eab0f47f",
+      "connected": 1.0,
+      "mean_density": 0.09055
+    },
+    {
+      "frame": 192,
+      "sha256": "78c9d88aa92b68492ade11acf778c368a7ebac27a66b69c0b6b84eb196a88079",
+      "connected": 1.0,
+      "mean_density": 0.09087
+    },
+    {
+      "frame": 216,
+      "sha256": "efb7f42348f2a4b8eab6f0582406d85835a97e3447c4b2bb03d0c32b0590df9c",
+      "connected": 1.0,
+      "mean_density": 0.09082
+    }
+  ]
+}

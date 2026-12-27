@@ -1,0 +1,150 @@
+{
+  "checkpoint": "S397",
+  "family": "cumulonimbus",
+  "default_enabled": false,
+  "art_approved": false,
+  "provenance": "Source-derived original Field8; original VDB unchanged, local noise authored independently, not copied from external games.",
+  "technical_design": "finite root-attached 3D cloud / multi-turret, weather owner and renderer shared, no 2D cards",
+  "source_dimensions_xyz": [
+    128,
+    24,
+    96
+  ],
+  "source_light_dimensions_xyz": [
+    64,
+    24,
+    48
+  ],
+  "frame_times": [
+    48,
+    72,
+    96,
+    120,
+    144,
+    168,
+    192,
+    216
+  ],
+  "frames": [
+    {
+      "frame": 48,
+      "source_sha256": "6764fcc5e81043e12d940b0031cf7d6d873c3cb0003a51b1cea2cccbd3d4a9a5",
+      "light_sha256": "d9dc4bd8ad1a71c2b73b7507d88af41df5484934da400717fa6f5dcefef4546e",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 46038,
+      "height_midmass": 13.837,
+      "upper_voxels": 18193,
+      "total_mass": 36924.32,
+      "center": [
+        63.08,
+        48.97
+      ]
+    },
+    {
+      "frame": 72,
+      "source_sha256": "3710756de9a30b94a76e89f593f30828a031ec8f12354e83772eb270bf4c0817",
+      "light_sha256": "0dc5ad9ffe3f0e5ce497197703bbb2e016335333ba81dd42e05d74bc1d10fa7c",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 46163,
+      "height_midmass": 13.724,
+      "upper_voxels": 18032,
+      "total_mass": 37241.06,
+      "center": [
+        65.45,
+        48.9
+      ]
+    },
+    {
+      "frame": 96,
+      "source_sha256": "35b4f9d497f27ac51177f6fbdf3f013c19bc33d3ff780a7867ce1461084f1f87",
+      "light_sha256": "871980ae79e570ce2fcb12fc36f6b75fc7534982e53d09e457b01d6b4de40a3a",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 46129,
+      "height_midmass": 13.671,
+      "upper_voxels": 17937,
+      "total_mass": 37376.76,
+      "center": [
+        65.92,
+        48.65
+      ]
+    },
+    {
+      "frame": 120,
+      "source_sha256": "ebee472a2e66f02a4345bb35a1b16b7c4e3af5a78fc6501bb3276c099429fb53",
+      "light_sha256": "0b63cee68a67965040ae008210cd1501c89b3a88e8c8359aa9022f25ef0ca5a0",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 45972,
+      "height_midmass": 13.671,
+      "upper_voxels": 17939,
+      "total_mass": 37366.51,
+      "center": [
+        65.47,
+        48.74
+      ]
+    },
+    {
+      "frame": 144,
+      "source_sha256": "b004d5a1dcb56d7aca6e3b41c2e654c0b8aab376d6f35347b4534911dc4cc580",
+      "light_sha256": "a13dadf5653478dce51e76ad2aadd28224bb61dd6e1a8cb00281fcf083d3b1b3",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 45848,
+      "height_midmass": 13.707,
+      "upper_voxels": 18092,
+      "total_mass": 37283.54,
+      "center": [
+        64.91,
+        49.69
+      ]
+    },
+    {
+      "frame": 168,
+      "source_sha256": "05ca65bbd43fe8b308b6c9de47153f083751439cb1488ed6ff401b89b44a8888",
+      "light_sha256": "e50df114e2ada334aa8aa0ab9f4bf543ac6025d9b8f43e7d6a716e1f15e7336b",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 45826,
+      "height_midmass": 13.71,
+      "upper_voxels": 18062,
+      "total_mass": 37262.16,
+      "center": [
+        66.01,
+        49.8
+      ]
+    },
+    {
+      "frame": 192,
+      "source_sha256": "d65894cfbabfd9b11e31a15ba1a70f6bd634197de4cdd53eb3ac967c9c904047",
+      "light_sha256": "fa98e4e951210cfa9bb031e0ab676f68c8c4be443bba6c77c914213652378c7d",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 45899,
+      "height_midmass": 13.685,
+      "upper_voxels": 18000,
+      "total_mass": 37385.68,
+      "center": [
+        66.34,
+        48.33
+      ]
+    },
+    {
+      "frame": 216,
+      "source_sha256": "a57181c593e5a806ece37672620927080d1e99fb8e388d1b6d5fa1064496b85a",
+      "light_sha256": "2450088dd9274fb612e3ab524bb2648e5d4b335d557d639ff7662b9a53ecfd3c",
+      "connected_added_ratio": 1.0,
+      "edge_max": 0.0,
+      "dense_voxels": 45858,
+      "height_midmass": 13.668,
+      "upper_voxels": 17828,
+      "total_mass": 37393.91,
+      "center": [
+        67.67,
+        46.42
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "coded_version": "S315 / 8.5.7-dev.205",
+  "status": "EXPERIMENTAL OFF, NATIVE VERIFIED, STRICT CONNECTIVITY QA NOT ALL PASS, VISUAL ART REJECTED/PENDING",
+  "baseline": "S314 / 8.5.7-dev.204",
+  "original_file_count": 839,
+  "before_receipt_s315_file_count": 851,
+  "existing_changed": [
+    "CHANGELOG.md",
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "added_files": [
+    "assets/front_cb_s315_private/field_8/frame_048.r16f",
+    "assets/front_cb_s315_private/field_8/frame_072.r16f",
+    "assets/front_cb_s315_private/field_8/frame_096.r16f",
+    "assets/front_cb_s315_private/field_8/frame_120.r16f",
+    "assets/front_cb_s315_private/field_8/frame_144.r16f",
+    "assets/front_cb_s315_private/field_8/frame_168.r16f",
+    "assets/front_cb_s315_private/field_8/frame_192.r16f",
+    "assets/front_cb_s315_private/field_8/frame_216.r16f",
+    "docs/S315_SOURCE_ROOTED_FINGER_TRIAL_NOT_ART_APPROVED.md",
+    "lib/SourceConditioningS315.lua",
+    "research/S315_SOURCE_INTEGRITY.json",
+    "research/build_s315_rooted_3d_fingers.py"
+  ],
+  "removed_files": [],
+  "original_VDB_24_slices_identical": true,
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "source_sha256": "83cc2dc47de8a346b22bf04cf321b87f068c7e00fab8bc8d8292ffd46db2d227",
+      "s315_sha256": "6713d3d45c1c8505d218a345a015c65004c83fa501d9e96d8135451088c521eb",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 1.7881393432617188e-07,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.988252,
+          "lower_voxels_thresholded": 16428
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.99278,
+          "lower_voxels_thresholded": 13297
+        }
+      }
+    },
+    {
+      "frame": "frame_072.r16f",
+      "source_sha256": "75e9c2bd276bf77e0b09a3a1f5de61307ba95727238286e699cfa313fdd08b6d",
+      "s315_sha256": "7c921e6d3b41ad550806b647d5f12bd28047fec98c113613281c792a04985284",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.992299,
+          "lower_voxels_thresholded": 26360
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.846297,
+          "lower_voxels_thresholded": 22036
+        }
+      }
+    },
+    {
+      "frame": "frame_096.r16f",
+      "source_sha256": "8064ffbb75f970ebe25ac66978e9a9aa09791c706c2eb323d6201d20a0db3bd3",
+      "s315_sha256": "3bbed81a6e72b508edefe74dc895d431630381b0822082dc926f48d87fbff623",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 1.0,
+          "lower_voxels_thresholded": 27767
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.99788,
+          "lower_voxels_thresholded": 23112
+        }
+      }
+    },
+    {
+      "frame": "frame_120.r16f",
+      "source_sha256": "6b108af2ce5af926b15caedcc93f9a2a70dcaa1bf8bfb8403d10e11ed744ba44",
+      "s315_sha256": "c1aa5e757743fa5508c9f12e63daa3de7f9004e2e1739ee09df951640e89fe15",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.999734,
+          "lower_voxels_thresholded": 33803
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.99873,
+          "lower_voxels_thresholded": 28350
+        }
+      }
+    },
+    {
+      "frame": "frame_144.r16f",
+      "source_sha256": "0e3d2f6ecd9539ddacf475c806bd167c908042742fb04d691bb540869a9faf60",
+      "s315_sha256": "fe8f4bc9399802eeaf2fbf76c353f0812b577d8868237c41b1bbf438544aa964",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.999943,
+          "lower_voxels_thresholded": 35342
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 1.0,
+          "lower_voxels_thresholded": 29953
+        }
+      }
+    },
+    {
+      "frame": "frame_168.r16f",
+      "source_sha256": "5ecd41a7fe9235ae7db31465ccc8e25504f489b060b7fe6c928f3a618081148b",
+      "s315_sha256": "6dc8759892713cbc762d00048b444355fbe1ad6bdcaa1ded0466f406204b8465",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.997883,
+          "lower_voxels_thresholded": 33064
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 1.0,
+          "lower_voxels_thresholded": 28251
+        }
+      }
+    },
+    {
+      "frame": "frame_192.r16f",
+      "source_sha256": "0d20bc8ce96dbb174300110b23960d5d6da7be6a814bda3166ddafec4d73bb65",
+      "s315_sha256": "e3491615c4ea1080b4e0eade68ac4c1a134dee63beadb539ccf6a4053f9c746e",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.994522,
+          "lower_voxels_thresholded": 32856
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.998466,
+          "lower_voxels_thresholded": 28035
+        }
+      }
+    },
+    {
+      "frame": "frame_216.r16f",
+      "source_sha256": "c9747e6fde26fae029cfc68a90cee9759124284f35cc891785e0d7c1d3092fa5",
+      "s315_sha256": "215f582e9ad416a286edf46fdfb6d3eeab0b830af7ef4d842110a57e3f85e73a",
+      "upper_24_slices_byte_identical": true,
+      "seam_exact": true,
+      "boundaries_max": 0.0,
+      "connectivity": {
+        "0.018": {
+          "lower_fraction_connected_to_parent": 0.995701,
+          "lower_voxels_thresholded": 33034
+        },
+        "0.025": {
+          "lower_fraction_connected_to_parent": 0.999965,
+          "lower_voxels_thresholded": 28179
+        }
+      }
+    }
+  ],
+  "strict_connectivity_gate": "FAIL",
+  "strict_connectivity_failed_frames": [
+    "frame_072.r16f"
+  ],
+  "visual_conclusion": "Mere narrow lower fringe compared with S314 in captured Yellow/Crystal views; no AAA promotion. Crystal front frame partially clipped.",
+  "native_method": "Gen1Recomp 0.3.20 L\u00d6VE host with Xvfb/software OpenGL, original Yellow/Crystal cartridge inputs were used only in local tests; NEVER in packages. Golden QA copies only.",
+  "native_qa": [
+    {
+      "game": "yellow",
+      "battle_art": "1.11.0",
+      "native_test_pass": true,
+      "tested_field": 8,
+      "tested_original_source_frames": [
+        192,
+        216
+      ],
+      "new_native_screenshots": 21,
+      "loader_errors": 0,
+      "screenshots_sha256": {
+        "yellow_S300_FIELD8_ALL_OFF.png": "e7c41ffb99e50196387e6d1f55d82f411a809b7b8310d700c63cf3be183ae6ac",
+        "yellow_S300_FIELD8_BACK.png": "d83bbe8e769bec4625c176ee9abbae387118b6ed05572a4179edb849dcac5e05",
+        "yellow_S300_FIELD8_FRONT.png": "23ad0d2bf98c11e34c6ac709ea7628eb7143286de6b833c5cd636200e5e3d624",
+        "yellow_S300_FIELD8_S309_RESTORED.png": "6514283cf5c110f71e6b41c5706a00d90ce8c7c717087296f0ad76f1f74ec273",
+        "yellow_S300_FIELD8_S310_RESTORED.png": "754fd6b88e610f96ac173cbbe179aefd7d744f34e7bdee4b0c6790bf7b145588",
+        "yellow_S300_FIELD8_S312_DISABLED_RESTORE_S311.png": "1ac975a0cf5fd368ba01013ee4be0768dd91aee00664950af9e57390b54087eb",
+        "yellow_S300_FIELD8_S313_LOWER_LUMA_FRONT.png": "58dae6ddb1453099e8b0794a4c28e994881fb8f527a2e887e7194c8da3eaa996",
+        "yellow_S300_FIELD8_S313_LOWER_LUMA_UP.png": "309cfd15ad21c5b55344ec59e43df955c1b78f4f8ec6be3746c8b3cb0f2e452f",
+        "yellow_S300_FIELD8_S313_LOWER_TAU_FRONT.png": "c5001a56f6c2fe21270067b91a8c3f8124745e62797ed927b311750ad27f4851",
+        "yellow_S300_FIELD8_S313_LOWER_TAU_UP.png": "9bdf51a2e8e7e8f463dcc0cd6988ddb2635cd05fa34599312819ce38ffdca56e",
+        "yellow_S300_FIELD8_S313_NORMAL_RESTORED.png": "b7100e85877a10c4607447a3328bedc46abcb337a3acbd8a79a9aee97c1efdf9",
+        "yellow_S300_FIELD8_S313_REAL_LIT_BASELINE.png": "65ed3b29963650f47c7496a1aab68edcbb49a58084f84ec14034d0dfccc49962",
+        "yellow_S300_FIELD8_S313_SOURCE_PROVENANCE.png": "1fdc3a7f2d9191020d1f58ce10161129cd5d3c289281f92daf4b21f3324ad616",
+        "yellow_S300_FIELD8_S314_COMPARATOR_FRONT.png": "c7def6cd57f8800460e648070cfef1a43eb75cc593132858d694e2fc7a25c8b2",
+        "yellow_S300_FIELD8_S315_FRONT.png": "0c01d82d8c8b9890c0cac4f12e7a67a3621b13dc0d2e388867a67debd050f968",
+        "yellow_S300_FIELD8_S315_LOWER_LUMA_FRONT.png": "d3e6ac797654b95250d351224b7963bc2e809a42a04bc31a74c7528975bf7a89",
+        "yellow_S300_FIELD8_S315_LOWER_TAU_FRONT.png": "cd61f4cf4b74f9d7049bb6cfca000d0c8745c8a0316abc29ceccd14cd9267889",
+        "yellow_S300_FIELD8_S315_LOWVIEW.png": "9675ef68d6090002e367eaf82dab84ad39f48e6fcec5738e9f1e122b2b00faa4",
+        "yellow_S300_FIELD8_S315_SIDE.png": "616cc3eb62a310173210cf2bdb5d01b12264022345eafb727f235176c08f6f88",
+        "yellow_S300_FIELD8_S315_SWITCHED_OFF_S312_MATCH.png": "7c85eb302da618c1abf135e8aa7343a2532f8d5645e0d275a59feef8cefe6778",
+        "yellow_S300_FIELD8_S315_UP.png": "44989e61f4f1fcaa3054085b6f81bfdf896016e2324ea3003a1232569464e1f4"
+      }
+    },
+    {
+      "game": "crystal",
+      "battle_art": "2.1.2",
+      "native_test_pass": true,
+      "tested_field": 8,
+      "tested_original_source_frames": [
+        192,
+        216
+      ],
+      "new_native_screenshots": 21,
+      "loader_errors": 0,
+      "screenshots_sha256": {
+        "crystal_S300_FIELD8_ALL_OFF.png": "2f2e1ffc13b049faccdaa74b05db1052fe52646326a55960274737235bd60706",
+        "crystal_S300_FIELD8_BACK.png": "98e6e47a3ff925ebe595879f42791ea62d6257746e72a47be8e8a2f84bed4e6d",
+        "crystal_S300_FIELD8_FRONT.png": "8bec0a8a34a4fe3c3bf0909b139277880dc660fdf1d4c9aa77b476f10c391168",
+        "crystal_S300_FIELD8_S309_RESTORED.png": "eaef5d92e5c28e4bfa91cc54c5ecb4d100f08db93b1f627b37244ca49c255918",
+        "crystal_S300_FIELD8_S310_RESTORED.png": "361fd7ad16920809b3ce296e1d27431d6b132e2227d83893a0acd1de7bef304f",
+        "crystal_S300_FIELD8_S312_DISABLED_RESTORE_S311.png": "bc3a16d02f416f4ebf6fff7b511d538fc63f86572fde0a672ed5cdfc880d918b",
+        "crystal_S300_FIELD8_S313_LOWER_LUMA_FRONT.png": "9fbe63c49cdb78727d4d40052d6179e8ea57fbde03fe87205b2aabd47f573176",
+        "crystal_S300_FIELD8_S313_LOWER_LUMA_UP.png": "cd28867515aece4eeaf43e2445f05da12b62b7fb6c54bec8598c183f2f815072",
+        "crystal_S300_FIELD8_S313_LOWER_TAU_FRONT.png": "9090da95c08f711ceeda27d22e465db805af2b4b0a4dc52e71780bc9711ce1f0",
+        "crystal_S300_FIELD8_S313_LOWER_TAU_UP.png": "4bcabc093223bc330180620842745a3b6a5e759038ea9f3edd380dd7818bf6c4",
+        "crystal_S300_FIELD8_S313_NORMAL_RESTORED.png": "467914abe00a8b8b991157e484d24cd05ad1523317dda437147828919d8bae42",
+        "crystal_S300_FIELD8_S313_REAL_LIT_BASELINE.png": "2a226b62e2dbb25d5bfb3ea48226dcf5fdf01d1e45a14d8404d703415d7c33cb",
+        "crystal_S300_FIELD8_S313_SOURCE_PROVENANCE.png": "b39e29e2ae53c54cdf6be1c49dee9b0874bfff9384f43b249a2d6ffdf915a799",
+        "crystal_S300_FIELD8_S314_COMPARATOR_FRONT.png": "ada4f90e16dd71170d546b2d62ae3b191997a962637145f697e422dfc7da89cc",
+        "crystal_S300_FIELD8_S315_FRONT.png": "cfeb2d8baad2ee84a6141546697a35a98e059ea4d2f542ac8c59f353ea919f8b",
+        "crystal_S300_FIELD8_S315_LOWER_LUMA_FRONT.png": "537de0552238ab53dd5c7e7b3be49bee1bfb27487c7201182b2bcbad413551fd",
+        "crystal_S300_FIELD8_S315_LOWER_TAU_FRONT.png": "760f2427c58ae8818e15d088a6b33bf4c88acc7dc7f67611659a56c92ae1b8c9",
+        "crystal_S300_FIELD8_S315_LOWVIEW.png": "e03fe3bcfbe3c076e3bb54dc165ad16fa7dccd97dc759d3bff329849e0346b97",
+        "crystal_S300_FIELD8_S315_SIDE.png": "64720dfdeac8c6b3600bc8323a8f215a93307fde030ce14697a8e4e6e30ff26a",
+        "crystal_S300_FIELD8_S315_SWITCHED_OFF_S312_MATCH.png": "4eb7f55f4b20d125e32b3939ed0069565452a6ef1a7b22dde62017079348cc31",
+        "crystal_S300_FIELD8_S315_UP.png": "a62c982631db0f298d68bafb530da175f23dd18933418c2fb92079488f9c4c98"
+      }
+    }
+  ],
+  "gpu_performance_qualified": false,
+  "protected": "S282 preferred, S312 verified rollback, S313 diagnostics, S314 verified baseline, public 8.5.6"
+}

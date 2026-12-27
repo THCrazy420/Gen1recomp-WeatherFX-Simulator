@@ -1,0 +1,7 @@
+[ALSOFT] (WW) No capture backend available!
+[ALSOFT] (WW) pthread_setschedparam failed: Operation not permitted (1)
+[ALSOFT] (WW) D-Bus connection failed with org.freedesktop.DBus.Error.FileNotFound: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+S331_NATIVE_GLSL_PASS
+S331_NATIVE_3D_UPLOAD_PASS	256	192	32	128	96	32
+S331_NATIVE_REAL_TEXTURE_SAMPLE	0.1512451171875	2.162109375	0	1
+S331_NATIVE_REAL_VOLUME_GPU_QA_PASS

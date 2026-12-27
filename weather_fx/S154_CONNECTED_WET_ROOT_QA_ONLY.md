@@ -1,0 +1,7 @@
+# S154 — source-registered swept 3D wet root, PRIVATE / ART UNAPPROVED
+
+Hypothesis: S152B broad lower Ns shelf originates from low horizontal carrier not conditioned on original source voxel footprint, while real dense original VDB supports the root at world Y≈168 and S113 prototype supports around Y≈179; both raw source fields are empty at the rain center in the S153 registration. A sloping, depth-varying 3D liquid volume beginning inside source core, following original S88 root/feeder and StormCells rain coordinate can reduce the visually detached planar disk.
+
+Opt-in for exact Field8 staged QA: CinematicAtmos._S149MaterialTrial=2; _S150AnatomyTrial=true; _S152BasalContour=true; _S152RootRainBridge=true; _S154ConnectedRootTrial=true. Default is OFF, previous branch unchanged. Geometry only. Shader references real Field8 S113 and VDB raw trilinear source at the EXACT XZ-column above each sample to gate unowned root cloud; source subtraction of core optical overlap, extinction, sky direct light, ambient, phase and rain sampler remain unchanged. The trial is NOT CFD or cloud-resolving simulation.
+
+Stop / veto if a tube, floating lobe, gap, hard edge, source-loss, rain-detached curtain, camera-linked changes or native performance regressions appear. Do not promote based only on connected voxel counts. Compare native Yellow/Crystal same world XYZ / same times / repeated near/outside/side/rear/FPV/360/horizon under fixed Advanced colors. No host or voxel renderer changes.

@@ -1,0 +1,41 @@
+{
+  "status": "S247 RESEARCH ONLY; OFF DEFAULT; NOT VISUALLY APPROVED",
+  "format": "R16F x-fastest, then y, then z; normalized [-1,+1] XYZ",
+  "method": "3D union of unequal parent/child ellipsoidal lobe SDFs plus open-to-air carved valleys; world-XYZ macro/meso/micro erosions constrained to contours",
+  "sources": [
+    {
+      "family": "stratocumulus",
+      "shape": [
+        128,
+        72,
+        128
+      ],
+      "bytes": 2359296,
+      "sha256": "e08cb648ed77003c5772e1947436c824d59c29a18e4e380fff4bf0ca9a40cc12",
+      "mean_density": 0.26789,
+      "occupancy_0085": 0.3177,
+      "components": 1,
+      "largest_connected_fraction": 1.0,
+      "lobe_count": 87,
+      "carved_valleys": 12,
+      "file": "S247_stratocumulus_lobes_valleys_128x72x128.r16f"
+    },
+    {
+      "family": "altocumulus",
+      "shape": [
+        128,
+        72,
+        128
+      ],
+      "bytes": 2359296,
+      "sha256": "e18a4188419fe436cb8120f3be28ecb71e164cb433be771863259d4bdbbea323",
+      "mean_density": 0.13295,
+      "occupancy_0085": 0.17045,
+      "components": 1,
+      "largest_connected_fraction": 1.0,
+      "lobe_count": 97,
+      "carved_valleys": 8,
+      "file": "S247_altocumulus_lobes_valleys_128x72x128.r16f"
+    }
+  ]
+}

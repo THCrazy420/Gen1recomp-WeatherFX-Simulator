@@ -1,0 +1,30 @@
+{
+  "version": "8.5.7-dev.203 / S313",
+  "experimental": true,
+  "trials_off_at_boot": true,
+  "source_files": 824,
+  "prior_S312_source_files": 823,
+  "byte_identical_earlier_files": 821,
+  "modified_existing": [
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "new_files": [
+    "docs/S313_NATIVE_LOWER_CLOUD_OPTICS_DIAGNOSTIC.md"
+  ],
+  "removed_files": [],
+  "unchanged_r16f": 351,
+  "native_passes": {
+    "yellow": 13,
+    "crystal": 13
+  },
+  "original_Gen1Recomp": "0.3.20",
+  "software_rendering_only": true,
+  "hardware_gpu_perf_proven": false,
+  "native_source_fields": [
+    192,
+    216
+  ],
+  "art_signoff": false,
+  "no_rom": true
+}

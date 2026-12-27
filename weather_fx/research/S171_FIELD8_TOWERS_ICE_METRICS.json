@@ -1,0 +1,130 @@
+{
+  "version": "S171 / 8.5.7-dev.83 PRIVATE Field8 experiment, ART UNAPPROVED",
+  "status": "OFF by default; no cloud artwork acceptance claimed",
+  "input_s170_sha256": "700f3997a82f47378a2e755ce737acd4e17a83f34604eb41ed9ec37e735d932e",
+  "output_sha256": "dd6fdb24dad516df10774efa7fae25f33ddff14f19d0d38d0943a02a383ba09b",
+  "field8_original_hashes_unchanged": {
+    "frame_048.r16f": "440f40c16381096ad6c1620b8476d1b7978ab82067ccdbddd4579043bb15db9a",
+    "frame_072.r16f": "b0745e08baadff8bda615a879611dd168f369a82d94e4f3fa8f8948d651a2750",
+    "frame_096.r16f": "76a49e974eefa447fc4f2f83e0e15f2a72c646ffb85a5347e709985d61e3fada",
+    "frame_120.r16f": "d9a828ae3b6b10486256168a23ecb5261c020d286295bf8b8fe8d2e5563603e4",
+    "frame_144.r16f": "ca923e969123f64e4a791ed46e5a3794013ab2bbca74ed79ecc41c68bd7c0e39",
+    "frame_168.r16f": "1ac5d6eadc7285efce6b62fb3ba6e7bd59139b14fadd7c41a67e2b35c2410fd2",
+    "frame_192.r16f": "f645dbdd051a85d6653c0a8fe128434290e825d32995310e93a65e6ff4abdd9c",
+    "frame_216.r16f": "3fbc837374d18e91aebe24bb5fbc34bb053446b50f45d6d274cd17d224f3da5f"
+  },
+  "original_metadata_3d_dims": [
+    443,
+    104,
+    598
+  ],
+  "atlas_zyx": [
+    120,
+    112,
+    112
+  ],
+  "roots_source": [
+    {
+      "raw_x": 58,
+      "raw_z": 71,
+      "x": 54.068180305814344,
+      "y": 41.10469722693831,
+      "support": 0.10926372557878494
+    },
+    {
+      "raw_x": 61,
+      "raw_z": 56,
+      "x": 55.12190013900652,
+      "y": 50.61233729485003,
+      "support": 0.09391225129365921
+    },
+    {
+      "raw_x": 67,
+      "raw_z": 19,
+      "x": 57.22933980539087,
+      "y": 74.06451612903226,
+      "support": 0.06569093465805054
+    }
+  ],
+  "wet_tower_head_voxels": [
+    19532,
+    16517,
+    8974
+  ],
+  "filled_occupancy_gt_0p1": 0.1912547831632653,
+  "s170_filled_occupancy_gt_0p1": 0.2559995482568027,
+  "lower_occupancy": 0.2489895567602041,
+  "upper_occupancy": 0.09885204081632654,
+  "upper_occupancy_old": 0.21569276147959185,
+  "changed_voxels_gt_0p065": 206680,
+  "removed_gt_0p075": 190581,
+  "added_gt_0p075": 7933,
+  "main_component_fraction_gt_0p14": 1.0,
+  "components": 1,
+  "filaments": [
+    {
+      "rail": 0,
+      "start": 4.5,
+      "finish": 34.5,
+      "fan": -0.89,
+      "width": "variable"
+    },
+    {
+      "rail": 1,
+      "start": 7.2,
+      "finish": 40.9,
+      "fan": -0.66,
+      "width": "variable"
+    },
+    {
+      "rail": 2,
+      "start": 9.9,
+      "finish": 43.3,
+      "fan": -0.46,
+      "width": "variable"
+    },
+    {
+      "rail": 3,
+      "start": 4.5,
+      "finish": 49.7,
+      "fan": -0.25,
+      "width": "variable"
+    },
+    {
+      "rail": 4,
+      "start": 7.2,
+      "finish": 34.5,
+      "fan": -0.06,
+      "width": "variable"
+    },
+    {
+      "rail": 5,
+      "start": 9.9,
+      "finish": 40.9,
+      "fan": 0.16,
+      "width": "variable"
+    },
+    {
+      "rail": 6,
+      "start": 4.5,
+      "finish": 43.3,
+      "fan": 0.38,
+      "width": "variable"
+    },
+    {
+      "rail": 7,
+      "start": 7.2,
+      "finish": 49.7,
+      "fan": 0.59,
+      "width": "variable"
+    },
+    {
+      "rail": 8,
+      "start": 9.9,
+      "finish": 34.5,
+      "fan": 0.82,
+      "width": "variable"
+    }
+  ],
+  "notes": "Only occupied-space anatomy changes. Same S168 registered live VDB density, S169 seed warp, S170 wet-body base, unchanged shader/lighting and StormCells."
+}

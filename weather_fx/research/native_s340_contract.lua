@@ -1,0 +1,37 @@
+-- S340 actual Gen1Recomp Yellow/Crystal GPU resource contract. Not a visual art pass.
+local function wait(n)for i=1,n do coroutine.yield() end end
+return function(G)
+ wait(15)
+ local game=assert(G.gameId or os.getenv('POKEPORT_VERSION'))
+ local mod=assert(G.mods.mods.weather_fx)
+ local dep=assert(G.mods.mods[game=='crystal' and 'BATTLE_ART_VOXEL_GEN2' or 'BATTLE_ART_VOXEL_FORK'])
+ assert(mod.enabled and not mod.failed and dep.enabled and not dep.failed,'mod/dependency failed')
+ local W=assert(G.mods.exports.weather_fx.lib)
+ local Cin=assert(W.require('DramalessAtmos')._cin)
+ for _,name in ipairs({'_S337VerticalSunVolumeTrial',
+   '_S338AngularSolarTransportTrial','_S339ZenithSkyAccessTrial'}) do
+  assert(Cin[name]==false,'new optical experiment enabled by default '..name)
+ end
+ local source=assert(W.require('SourceConditioningS329'))
+ local catalog=assert(W.require('DramalessAtmos')._ns.require('FrontVolumeCatalog'))
+ local sun=assert(W.require('SourceLightingS322'))
+ local zen=assert(W.require('SourceZenithS337'))
+ local a,b=zen.getPair(8,144,168,'s329')
+ assert(a and b,'native S337 R16F zenith volume unavailable')
+ assert(a:getWidth()==128 and a:getHeight()==96 and a:getDepth()==32)
+ assert(b:getWidth()==128 and b:getHeight()==96 and b:getDepth()==32)
+ assert(zen.stats().resident==2 and zen.stats().errors==0)
+ assert(zen.stats().bytes==2*128*96*32*2)
+ local dir1,dir2=sun.getPair(8,144,168,'s329')
+ assert(dir1 and dir2 and dir1:getDepth()==32)
+ local rho=assert(source.get(catalog,8,144))
+ assert(rho:getWidth()==256 and rho:getHeight()==192 and rho:getDepth()==32)
+ local c,d=zen.getPair(8,144,168,'s329')
+ assert(c==a and d==b and zen.stats().loads==2,'S337 native zenith caching failed')
+ print('S340_NATIVE_FULL_3D_TRIPLE_LIGHT_PASS',game,zen.stats().bytes,sun.stats().bytes)
+ assert(zen.releaseAll()==2 and zen.stats().bytes==0)
+ assert(sun.releaseAll()==2 and sun.stats().bytes==0)
+ assert(source.releaseAll()==1)
+ print('S340_NATIVE_TEXTURE_RESOURCE_ROLLBACK_PASS',game)
+ love.event.quit(0)
+end

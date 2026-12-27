@@ -1,0 +1,18 @@
+{
+  "checkpoint": "S336",
+  "coded_version": "8.5.7-dev.226",
+  "changes": [
+    "uniforms",
+    "registered-azimuth",
+    "metric-beer",
+    "source-optical-slope",
+    "private-flags",
+    "atomic-light-pair",
+    "uniform-reset"
+  ],
+  "source_VDB_files_rewritten": 0,
+  "new_experimental_textures": 0,
+  "new_extra_texture_fetches_when_off": 0,
+  "gating": "all off by default",
+  "visual_approval": false
+}

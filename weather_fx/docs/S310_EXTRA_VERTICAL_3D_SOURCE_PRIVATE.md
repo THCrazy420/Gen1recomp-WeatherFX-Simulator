@@ -1,0 +1,5 @@
+# Weather FX S310 — extra physical 3D cloud space beneath original source
+
+**Private, explicitly OFF by default; NOT visually approved.** Source volumes are 256×192×32; for each frame the first eight layers are additional source-anchored low cloud fragments, and remaining 24 layers are a **byte-identical copy of S309**. Relative X/Z and original source world Y coordinates must not move. Analytic mapping old sample `(z+0.5)/24` to `(z+8.5)/32` verified in CPU ledger. A modified core ray clip is enabled only when the genuine S310 GPU volume successfully loads. The old renderer, S309, S308, S305, S282 and public 8.5.6 remain protected. The current outer storm AABB may limit visible low fragments; inspect original Yellow and Crystal native buffers before making quality claims.
+
+Original WMO cloud-anatomy reference: https://cloudatlas.wmo.int/en/explanatory-remarks-and-special-clouds-cumulonimbus.html ; source-first voxel rendering reference: https://www.guerrilla-games.com/read/nubis-cubed . No proprietary code used.

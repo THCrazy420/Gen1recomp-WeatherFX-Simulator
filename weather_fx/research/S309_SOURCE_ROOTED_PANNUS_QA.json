@@ -1,0 +1,456 @@
+{
+  "version": "S309",
+  "status": "OFF by default; native visual test required",
+  "method": "local 3D VDB advection + nonperiodic root maxima / no per-column clipping / original source preserved",
+  "frames": [
+    {
+      "frame": "frame_048.r16f",
+      "sha256": "f83ea0dba4c4c3912779105d36bcbad45f344d4100ff7c58f148a1c4bcf34bf0",
+      "inherited_sha256": "3b2dd2639bd19a5d915ee2ac74793db301099fa277d4ba5f39039b5efc541d52",
+      "additional_density_mass": 43.474334716796875,
+      "lower_additional_mass": 43.47433853149414,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 126,
+          "y": 120,
+          "support": 0.30049771070480347
+        },
+        {
+          "x": 128,
+          "y": 73,
+          "support": 0.25579798221588135
+        },
+        {
+          "x": 172,
+          "y": 174,
+          "support": 0.2495245784521103
+        },
+        {
+          "x": 203,
+          "y": 151,
+          "support": 0.2421308308839798
+        },
+        {
+          "x": 204,
+          "y": 107,
+          "support": 0.2367369532585144
+        },
+        {
+          "x": 231,
+          "y": 94,
+          "support": 0.18390095233917236
+        },
+        {
+          "x": 159,
+          "y": 68,
+          "support": 0.13733620941638947
+        },
+        {
+          "x": 60,
+          "y": 87,
+          "support": 0.12156423181295395
+        }
+      ],
+      "added_active_voxels": 2389
+    },
+    {
+      "frame": "frame_072.r16f",
+      "sha256": "e8db82776e11a8a339b680358c226185c87dc1fc7b89d3ec14fe0c28d2f23590",
+      "inherited_sha256": "639b134a88576d4befa7a71a9e31991bd36c3496a7a466873b0d93aca7b83fda",
+      "additional_density_mass": 285.27276611328125,
+      "lower_additional_mass": 285.27276611328125,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 119,
+          "y": 65,
+          "support": 0.41395246982574463
+        },
+        {
+          "x": 125,
+          "y": 121,
+          "support": 0.3683789372444153
+        },
+        {
+          "x": 162,
+          "y": 68,
+          "support": 0.2978334128856659
+        },
+        {
+          "x": 61,
+          "y": 86,
+          "support": 0.287110298871994
+        },
+        {
+          "x": 175,
+          "y": 173,
+          "support": 0.26732757687568665
+        },
+        {
+          "x": 207,
+          "y": 105,
+          "support": 0.26634496450424194
+        },
+        {
+          "x": 205,
+          "y": 151,
+          "support": 0.22928032279014587
+        }
+      ],
+      "added_active_voxels": 8029
+    },
+    {
+      "frame": "frame_096.r16f",
+      "sha256": "50428b97a232d46f01a20133e54b2aec752169d6c21c4a00873265c8e1e7e697",
+      "inherited_sha256": "8f6284382199d796bdf2c015bc0da9f443d969891c69dcf97ee420792e2cce3e",
+      "additional_density_mass": 476.2919006347656,
+      "lower_additional_mass": 476.2919616699219,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 116,
+          "y": 84,
+          "support": 0.46211376786231995
+        },
+        {
+          "x": 164,
+          "y": 78,
+          "support": 0.4402708113193512
+        },
+        {
+          "x": 122,
+          "y": 120,
+          "support": 0.4007452726364136
+        },
+        {
+          "x": 65,
+          "y": 86,
+          "support": 0.33208179473876953
+        },
+        {
+          "x": 209,
+          "y": 105,
+          "support": 0.27399739623069763
+        },
+        {
+          "x": 176,
+          "y": 174,
+          "support": 0.24097105860710144
+        },
+        {
+          "x": 209,
+          "y": 149,
+          "support": 0.16479423642158508
+        },
+        {
+          "x": 29,
+          "y": 101,
+          "support": 0.15411421656608582
+        },
+        {
+          "x": 235,
+          "y": 150,
+          "support": 0.1466435045003891
+        }
+      ],
+      "added_active_voxels": 12656
+    },
+    {
+      "frame": "frame_120.r16f",
+      "sha256": "dca997e29b9717f5973c6201a28e90d5197cdcb9d853f5b88cb29e2c4555ce65",
+      "inherited_sha256": "2e13a2a6e557d3f3ddb702a3f4ab16e7e4d62b9cba2bd9484f7aecce71838e95",
+      "additional_density_mass": 513.328369140625,
+      "lower_additional_mass": 513.328369140625,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 120,
+          "y": 76,
+          "support": 0.4378994405269623
+        },
+        {
+          "x": 161,
+          "y": 72,
+          "support": 0.41499632596969604
+        },
+        {
+          "x": 120,
+          "y": 118,
+          "support": 0.4115062355995178
+        },
+        {
+          "x": 66,
+          "y": 85,
+          "support": 0.355866014957428
+        },
+        {
+          "x": 211,
+          "y": 105,
+          "support": 0.26248201727867126
+        },
+        {
+          "x": 194,
+          "y": 164,
+          "support": 0.23672132194042206
+        },
+        {
+          "x": 176,
+          "y": 175,
+          "support": 0.2285137176513672
+        },
+        {
+          "x": 38,
+          "y": 104,
+          "support": 0.18357370793819427
+        },
+        {
+          "x": 232,
+          "y": 151,
+          "support": 0.17088963091373444
+        }
+      ],
+      "added_active_voxels": 13640
+    },
+    {
+      "frame": "frame_144.r16f",
+      "sha256": "28628ac1b734ddbb28fe39f16e66f81f66c28f8f942d323ef8345125b1ae1871",
+      "inherited_sha256": "4181fa27f91a959e54d4e98544c444ff8ce8b9c65314d1676169fa96e9a1c6df",
+      "additional_density_mass": 568.5453491210938,
+      "lower_additional_mass": 568.5454711914062,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 161,
+          "y": 73,
+          "support": 0.4334137439727783
+        },
+        {
+          "x": 120,
+          "y": 119,
+          "support": 0.42233195900917053
+        },
+        {
+          "x": 119,
+          "y": 76,
+          "support": 0.4068947732448578
+        },
+        {
+          "x": 67,
+          "y": 83,
+          "support": 0.36496901512145996
+        },
+        {
+          "x": 211,
+          "y": 105,
+          "support": 0.26248201727867126
+        },
+        {
+          "x": 194,
+          "y": 164,
+          "support": 0.23672132194042206
+        },
+        {
+          "x": 176,
+          "y": 175,
+          "support": 0.2285137176513672
+        },
+        {
+          "x": 38,
+          "y": 105,
+          "support": 0.2264382243156433
+        },
+        {
+          "x": 232,
+          "y": 151,
+          "support": 0.17088963091373444
+        }
+      ],
+      "added_active_voxels": 15287
+    },
+    {
+      "frame": "frame_168.r16f",
+      "sha256": "ece70c577f284a1302b48b1383fcd463c7722f125453f33e4ea81437d83be333",
+      "inherited_sha256": "d034a1e4b7644e2d3cc558e445b3a68f1bb7bc3217a45034434c8f7343d905dc",
+      "additional_density_mass": 517.61279296875,
+      "lower_additional_mass": 517.61279296875,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 162,
+          "y": 72,
+          "support": 0.4459882974624634
+        },
+        {
+          "x": 121,
+          "y": 119,
+          "support": 0.416544646024704
+        },
+        {
+          "x": 117,
+          "y": 77,
+          "support": 0.3868652582168579
+        },
+        {
+          "x": 69,
+          "y": 82,
+          "support": 0.366066575050354
+        },
+        {
+          "x": 177,
+          "y": 174,
+          "support": 0.2617017924785614
+        },
+        {
+          "x": 39,
+          "y": 103,
+          "support": 0.25552114844322205
+        },
+        {
+          "x": 220,
+          "y": 103,
+          "support": 0.24799798429012299
+        },
+        {
+          "x": 223,
+          "y": 136,
+          "support": 0.2054729014635086
+        },
+        {
+          "x": 33,
+          "y": 79,
+          "support": 0.16422471404075623
+        }
+      ],
+      "added_active_voxels": 14883
+    },
+    {
+      "frame": "frame_192.r16f",
+      "sha256": "33ca1f563049998e790fbd85a727281de5c40201d6d223ad2f833f325564b60b",
+      "inherited_sha256": "31064642ca93bb3caabfe7a711ffa3ce6360b50751327aeba4b9bae226e03966",
+      "additional_density_mass": 537.0835571289062,
+      "lower_additional_mass": 537.0835571289062,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 121,
+          "y": 117,
+          "support": 0.4311136305332184
+        },
+        {
+          "x": 116,
+          "y": 76,
+          "support": 0.39889076352119446
+        },
+        {
+          "x": 163,
+          "y": 71,
+          "support": 0.39158371090888977
+        },
+        {
+          "x": 75,
+          "y": 81,
+          "support": 0.37148186564445496
+        },
+        {
+          "x": 42,
+          "y": 103,
+          "support": 0.3014563024044037
+        },
+        {
+          "x": 214,
+          "y": 105,
+          "support": 0.2558957636356354
+        },
+        {
+          "x": 176,
+          "y": 174,
+          "support": 0.25209835171699524
+        },
+        {
+          "x": 225,
+          "y": 138,
+          "support": 0.21812966465950012
+        },
+        {
+          "x": 37,
+          "y": 79,
+          "support": 0.16963130235671997
+        }
+      ],
+      "added_active_voxels": 15363
+    },
+    {
+      "frame": "frame_216.r16f",
+      "sha256": "07bcea04ae89b02336dce2ce87454b2517f73af86a9771d50041e673133a6e7c",
+      "inherited_sha256": "c830449f5802a22aa8ebf615e0c4a417d01daa35e9ee0c10b70ad7a3faf40d6e",
+      "additional_density_mass": 633.1524047851562,
+      "lower_additional_mass": 633.1524047851562,
+      "upper_additional_mass": 0.0,
+      "atlas_boundary_max": 0.0,
+      "original_unchanged": true,
+      "frame_root_peaks": [
+        {
+          "x": 116,
+          "y": 74,
+          "support": 0.5402716398239136
+        },
+        {
+          "x": 124,
+          "y": 115,
+          "support": 0.4156084954738617
+        },
+        {
+          "x": 164,
+          "y": 70,
+          "support": 0.39399299025535583
+        },
+        {
+          "x": 81,
+          "y": 77,
+          "support": 0.3617100417613983
+        },
+        {
+          "x": 42,
+          "y": 102,
+          "support": 0.32830122113227844
+        },
+        {
+          "x": 175,
+          "y": 174,
+          "support": 0.24975262582302094
+        },
+        {
+          "x": 211,
+          "y": 105,
+          "support": 0.2493017166852951
+        },
+        {
+          "x": 208,
+          "y": 149,
+          "support": 0.21942134201526642
+        },
+        {
+          "x": 225,
+          "y": 140,
+          "support": 0.20576627552509308
+        }
+      ],
+      "added_active_voxels": 17671
+    }
+  ]
+}

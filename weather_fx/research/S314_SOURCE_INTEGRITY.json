@@ -1,0 +1,32 @@
+{
+  "version": "8.5.7-dev.204 S314",
+  "base": "S313 / dev.203",
+  "private_off_by_default": true,
+  "original_and_earlier_351_r16f_unchanged": true,
+  "source_files": 838,
+  "old_files_unchanged": 823,
+  "existing_edits": [
+    "lib/voxel_atmos/CinematicAtmos.lua",
+    "manifest.json"
+  ],
+  "added_files": [
+    "assets/front_cb_s314_private/field_8/frame_048.r16f",
+    "assets/front_cb_s314_private/field_8/frame_072.r16f",
+    "assets/front_cb_s314_private/field_8/frame_096.r16f",
+    "assets/front_cb_s314_private/field_8/frame_120.r16f",
+    "assets/front_cb_s314_private/field_8/frame_144.r16f",
+    "assets/front_cb_s314_private/field_8/frame_168.r16f",
+    "assets/front_cb_s314_private/field_8/frame_192.r16f",
+    "assets/front_cb_s314_private/field_8/frame_216.r16f",
+    "docs/S314_TRUE_3D_SOURCE_CONDITIONED_PANNUS.md",
+    "lib/SourceConditioningS314.lua",
+    "research/S314_8_FRAME_SOURCE_AND_BOUNDARY_QA.json",
+    "research/S314_SOURCE_ROOTED_PANNUS_LEDGER.json",
+    "research/build_s314_visible_pannus.py"
+  ],
+  "legacy_removed": [],
+  "new_field8_3d_layers": 8,
+  "visual_art_user_approval": false,
+  "hardware_GPU_qualification": false,
+  "ROM_included": false
+}

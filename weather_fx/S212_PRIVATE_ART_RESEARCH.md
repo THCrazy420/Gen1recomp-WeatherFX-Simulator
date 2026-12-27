@@ -1,0 +1,1 @@
+S212 Private research. Reserve true 3D distant (>=720 world units) Cu macro bank and keep nearest small owners. No density/shader/optical changes. Test world-anchored LOD threshold/cross-fades before any promotion. OFF by default. This is not AAA approved. Public 8.5.6 and S204 untouched.

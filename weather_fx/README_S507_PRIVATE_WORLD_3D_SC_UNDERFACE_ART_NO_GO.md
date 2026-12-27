@@ -1,0 +1,7 @@
+# Weather FX S507 / 8.5.7-dev.377 PRIVATE Source Experiment — ART NO-GO
+
+The OFF-default Stratocumulus world-space lower condensation isosurface trial has modes 1 (gentle) and 2 (strong). It modifies source density only and requires S506 physical opacity to be ON in research QA; cirrostratus, other genera, fronts, source identities and weather owners remain unchanged. Default trial value 0. Public 8.5.6 unaffected.
+
+Source syntax: 377/377 LuaJIT PASS; 600,000 scope/ownership assertions PASS. Genuine Gen1Recomp 0.3.20 Yellow+Crystal using redpp and correct BA forks captured six native 640x480 images per game, with original Director regime2 stages after 225 simulated seconds (NOT natural weather elapsed). Matched native pass 6/6 in both; one initial Crystal compilation hit 4GiB Mesa software-render memory limit (FAILED attempt retained); a clean retry passed all six. Native shader send failures=0. The source runs do not qualify 24/32/128-ray hardware.
+
+Visual judgement: NOT approved. World-space lower cloud edge changes are slight (few pixels in forward view) and inadequate to fix ruler-flat stratocumulus. The problem includes shallow ~58-unit cloud Y extent spanning >2000 units horizontally and/or view-space geometry projection; actual source cloud bounds and density occupancy require research and fixed-camera A/B rather than opacity boosts or flat cards. S506 remains preferred rendered reference. Preserve full protected S503, S502/S501/S499, S476 art reference, and original 303+24+6 QA, no ROMs/saves in mod.
