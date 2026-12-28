@@ -11,8 +11,14 @@ end
 local raw,texture
 function M.material()
   if texture then return texture end
-  raw=assert(V.mod:read('assets/organized_storms/structure548.rgba'))
-  assert(#raw==size*size*4,'invalid S548 structure map')
+  local bytes=assert(V.mod:read('assets/organized_storms/structure548.rgba'))
+  -- The launcher packs .rgba files with zlib. Manual installs keep raw pixels.
+  if #bytes~=size*size*4 then
+    local ok,decoded=pcall(love.data.decompress,'string','zlib',bytes)
+    assert(ok and #decoded==size*size*4,'invalid S548 structure map')
+    bytes=decoded
+  end
+  raw=bytes
   local image=love.image.newImageData(size,size,'rgba8',raw)
   texture=love.graphics.newImage(image,{mipmaps=false,linear=true})
   image:release()
