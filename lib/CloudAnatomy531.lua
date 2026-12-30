@@ -1046,20 +1046,24 @@ local function bankAt(r,x,y,z,phase,kind,u,w,macro,meso,micro)
     local across=z*r._s673Cos-x*r._s673Sin
     local shelter=(1-x*x)*(1-z*z)
     if shelter<=.065 then return 0 end
-    local ribbon=noise(r,along*.74+.22*across,-.93+.12*y,across+.055*phase,4.7)-.5
+    -- S714. A dry channel in a thick layer should remain visible through
+    -- its full depth. Keep the same lattice and slow its crosswind drift
+    -- slightly so the sharper boundary moves smoothly between ages.
+    local lowSheet=kind=='stratus' or kind=='altostratus'
+    local ribbon=noise(r,along*.74+.22*across,-.93+(lowSheet and .04 or .12)*y,
+      across+(lowSheet and .049 or .055)*phase,4.7)-.5
     local fetch=along+.32*ribbon+.13*(meso-.5)
     local cross=across-.18*along*along+.19*(macro-.5)
     local reach=.84-.73*fetch*fetch-1.17*cross*cross
     local access,rim
-    if kind=='stratus' or kind=='altostratus' then
-      -- S698. Keep the core saturated and vary the water margin through
-      -- the full depth of the layer. A trough shared by the vertical
-      -- samples survives integration through a thick low deck. Round the
-      -- outer sampling guard independently of the sheared cloud edge.
+    if lowSheet then
+      -- The bank opens on one end of its seeded shear axis. Wet lobes
+      -- keep their core while drier ribbons cut the opposite shoulder.
+      -- Preserve the .068 cap used to reject empty columns in plainSlab696.
       feed=1.96*ribbon+.50*(macro-.5)+.32*(meso-.5)+.17*(micro-.5)
-      access=reach+.078+feed*(1.70-1.23*shelter)
+      access=reach+.142+feed*(2.85-2.45*shelter)-.86*along*across*across
       local guard=shelter-.64*x*x*z*z
-      rim=smooth((guard-.138+min(.068,.37*ribbon+.18*(meso-.5)+.08*(micro-.5)))/.17)
+      rim=smooth((guard-.138+min(.068,1.08*ribbon+.10*(meso-.5)+.04*(micro-.5)+.065))/.148)
     else
       local mix=.81*ribbon+.45*(macro-.5)+.28*(meso-.5)+.16*(micro-.5)
       access=reach+mix*(.39+.61*smooth((.68-reach)*2))

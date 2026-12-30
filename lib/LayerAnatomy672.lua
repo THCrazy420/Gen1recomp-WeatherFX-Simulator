@@ -252,8 +252,18 @@ local function column(p,x,z,t,reuse)
     -- S698. Use the existing shear and humidity field to shape a
     -- continuous edge profile. Its transverse recesses are shared by
     -- every section of the column, including separated decks.
-    local span=.96-.79*r*r-1.12*h*h+.64*roll+.42*eddy+.22*grain
-    local taper=.87-x*x-z*z+.33*x*x*z*z+min(.049,.110*grain+.084*eddy+.069*broad)
+    local span,margin
+    if p.family=='cirrostratus' or p.broken then
+      span=.96-.79*r*r-1.12*h*h+.64*roll+.42*eddy+.22*grain
+      margin=.110*grain+.084*eddy+.069*broad
+    else
+      -- S714. Let the wind rolls bend the outline itself. Widen the
+      -- trailing cross section while keeping broad dry inlets aligned
+      -- through all sections. The earlier empty-column limit still holds.
+      span=1.108-.79*r*r-(1.12+.82*a)*h*h+1.04*roll+.49*eddy+.18*grain
+      margin=.33*roll+.14*eddy+.30*broad+.014
+    end
+    local taper=.87-x*x-z*z+.33*x*x*z*z+min(.049,margin)
     edge=smooth(taper/.166)*smooth((span+.055)/.40)
   else
     edge=smooth(min((.961-max(abs(x),abs(z)))/.175,

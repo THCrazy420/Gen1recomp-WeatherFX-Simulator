@@ -9,6 +9,12 @@ local frame='float frontN=frontVolume*nim;'
 -- Outside this rounded support even a saturated lobe has zero density.
 -- Keep the separate convective material and its shelf fully reachable.
 local edge='float frontEdgeN=wxNoise2(vec2(frontU*2.25,frontV*1.72)+vec2(19.3+ph*.021,-7.7-ph*.017));'
+local origin=[=[vec2 frontRel=wp.xz-volumeCenter.xz;
+    float crossHalf=max(1.0,frontHalfExtent.x);
+    float alongHalf=max(1.0,frontHalfExtent.y);
+    float frontU=dot(frontRel,frontCross)/crossHalf;
+    float frontV=dot(frontRel,frontDir)/alongHalf;]=]
+local macro='float macroField=wxNoise2(cloudXZ*0.42+vec2(ph*0.037,-ph*0.051));'
 local outside=[=[
       if (frontVolume==1. && nim==1. && frontConvective==0.) {
         vec2 q698=vec2(frontU*frontU,frontV*frontV);
@@ -24,17 +30,18 @@ local field=[=[
     vec2 frame689=mix(q.xz,vec2(frontU,frontV),frontN);
     vec2 sq689=frame689*frame689;
     float radius689=sqrt(sq689.x+sq689.y-.52*min(1.0,sq689.x*sq689.y));
-    // Bend the rain margin with its own fine condensation field. Below
-    // .424 even the largest retreat stays inside the .62 breakup onset.
-    // The shelf still needs the broad sample in convective systems.
     bool rain713=frontN==1. && frontConvective==0. &&
         frontS88Core.w<.5 && frontFlankEnvelope==0.;
-    float frontEdgeN=.5;
-    if (!rain713 || radius689>.424) {
-      vec2 flow713=vec2(frontU*2.12+frontV*.83,frontV*1.59-frontU*.65)+vec2(19.3+ph*.021,-7.7-ph*.017);
-      if (rain713) flow713+=vec2(.51*(sheetDetail-.5)-.24*(frontBreak-.5),
-                                  .47*(frontBreak-.5)+.29*(sheetDetail-.5));
-      frontEdgeN=wxNoise2(flow713);
+    float frontEdgeN;
+    if (rain713) {
+      // In the rain field reuse the advected lobe and sheet samples.
+      // Shear the leading rolls with moisture instead of paying for
+      // a separate four-corner noise lookup at every incident tap.
+      float roll714=13.61*frontU+4.77*frontV+ph*.145
+          +3.40*(sheetMeso-.5)-1.84*(frontBreak-.5)+2.20*(frontLobe-.5);
+      frontEdgeN=.5+.32*sin(roll714)+.36*(frontLobe-.5);
+    } else {
+      frontEdgeN=wxNoise2(vec2(frontU*2.12+frontV*.83,frontV*1.59-frontU*.65)+vec2(19.3+ph*.021,-7.7-ph*.017));
     }
     float broad698=mix(.36*clipEdgeWave,1.04*(frontEdgeN-.5),frontN);
     float moisture689=.88*(sheetMeso-.5)+.59*(sheetDetail-.5)
@@ -45,13 +52,29 @@ local field=[=[
     // S712. On the advancing side, moist lobes hold together. In the
     // wake, entrainment opens deeper, irregular bays along the very same
     // breaks that thin the sheet. Only the front uses this asymmetry.
-    // With a maximum retreat coefficient of .46 the inner .55 stays
-    // saturated. No displacement can bring back a rejected column.
+    // The convective shelf retains its original .46 maximum retreat.
     float drying712=moisture689-.54*(frontBreak-.5)+.08*frame689.y;
-    float bays712=1.-smoothstep(-.59,.175,drying712);
-    float retreat712=(.415-.045*clamp(frame689.y,-1.,1.))*bays712;
+    float retreat712;
+    if (rain713) {
+      // Narrow feeder bands alternate with deeper dry notches. The
+      // maximum inward displacement is bounded, so the core stays solid.
+      float bays714=1.-smoothstep(-.80,.125,drying712+.38*(frontEdgeN-.5));
+      retreat712=(.635-.065*frame689.y)*bays714;
+    } else {
+      float bays712=1.-smoothstep(-.59,.175,drying712);
+      retreat712=(.415-.045*clamp(frame689.y,-1.,1.))*bays712;
+    }
     float frontMetric=radius689*(1.0+retreat712);
     if (rain713 && frontMetric>=.995) return 0.;
+    // Carry the same lobes up into the visible crown and down into the
+    // ragged rain base. Also used by the integrated column profiles.
+    float drop714=0.;
+    if (rain713) {
+      float rim714=smoothstep(.52,.89,radius689);
+      frontLobe=mix(frontLobe,frontEdgeN,rim714*.73);
+      frontBreak=clamp(frontBreak+rim714*(.68*(frontBreak-.5)+.40*(sheetDetail-.5)),0.,1.);
+      drop714=.16*rim714*clamp(.54+.92*(.5-frontBreak)+.66*(.5-frontLobe),0.,1.);
+    }
     float frontSupport=1.0-smoothstep(.843,.995,frontMetric);
     if (layer689) {
       clipMetric=radius689*(1.0+.225*recess689);
@@ -112,11 +135,30 @@ function M.compile(source)
   -- Respect explicit experimental supports when their branch survived
   -- pruning. Generated density and member clouds have their own envelope.
   if source:find(explicit,1,true) then s=replace(s,explicit,explicit..' layer689=false;') end
-  s=replace(s,edge,outside)
+  -- Reject empty corners before the macro sample and warp. Move only
+  -- within the procedural fallback, after all generated volume returns.
+  s=replace(s,origin,'')
+  s=replace(s,edge,'')
+  s=replace(s,macro,origin..outside..'    '..macro)
   s=replace(s,box,'')
   s=replace(s,frame,frame..'\n'..field)
   s=replace(s,'float frontOuter=smoothstep(0.56,0.93,max(abs(frontU),abs(frontV)));',
     'float frontOuter=smoothstep(.62,.99,frontMetric);')
+  -- Draw the same dry channels in elevation. The integrated shield
+  -- normalizes the two profiles with these displaced endpoints. Even
+  -- at .16 recession the upper fade (.53) is above full density (.50),
+  -- and the lower top (.54) stays above its own fade (.52).
+  if source:find('float s599UpperTop=',1,true) then
+    s=replace(s,'float s599LowerTop=.70+.13*frontLobe;',
+      'float s599LowerTop=.70+.13*frontLobe-drop714;')
+    s=replace(s,'float s599UpperFade=.69+.13*frontBreak;',
+      'float s599UpperFade=.69+.13*frontBreak-drop714;')
+    s=replace(s,'float s599UpperTop=.90+.09*frontLobe;',
+      'float s599UpperTop=.90+.09*frontLobe-drop714;')
+  else
+    local top='float top=topBase+topAmp*topWave+frontN*((frontBreak-0.5)*0.24+(frontLobe-0.5)*0.14);'
+    s=replace(s,top,top..'\n    top-=.74*drop714;')
+  end
   return directLight(replace(s,shelfBox,shelf)) or source
 end
 return M

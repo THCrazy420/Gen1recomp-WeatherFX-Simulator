@@ -1,8 +1,8 @@
-# Weather FX S713 for Gen1Recomp
+# Weather FX S714 for Gen1Recomp
 
-S713 is a full, editable private preview. Watch the advancing edge of a rain bank as it passes between you and the sun. Small folds in the edge follow the existing moisture field. In heavy rain the brightest rims roll off more gently. Thick storm clouds scatter less light into their shadowed interiors.
+S714 is a full, editable private preview. In 3D Fronts, look along the horizon as a rain bank arrives. Wind-shaped folds trace its sides and dry air lowers parts of the upper edge. The low and middle cloud layers also keep more of their irregular outlines when viewed from below.
 
-Choose 3D Fronts in Weather FX. The sky starts clear on the existing minimum launch profile. Let a storm develop and compare the sunlit and shaded sides. There are no new settings. This build includes the previous 2D and ordinary 3D updates. Visual approval and Windows handheld tests remain open.
+Launch settings remain at minimum with a clear sky. Let the weather develop. No new switch is required. This build includes the previous 2D and ordinary 3D updates. Visual approval and Windows handheld tests remain open.
 
 ## Install
 

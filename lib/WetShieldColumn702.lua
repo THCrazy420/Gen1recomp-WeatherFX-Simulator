@@ -42,16 +42,24 @@ function M.compile(s)
   local kernel=s:sub(profile,finish-1)
   local relief=assert(kernel:match('float relief636=([^;]+);'))
   local height=kernel:gsub('float relief636=.-;','')
+  -- Neither vertical endpoint changes between the view and zenith
+  -- samples. Store their common water budget and the crown recession
+  -- instead, keeping this local column at thirteen scalar fields.
+  local budget='float s599Budget=clamp((min(.30,top)-max(-.44,bot))/.74,0.0,1.0);'
+  anchor('float drop714=0.;',body)
+  anchor(budget,profile)
+  local i,j=assert(height:find(budget,1,true))
+  height=height:sub(1,i-1)..height:sub(j+1)
   s=table.concat({s:sub(1,start-1),[[
   struct WetColumn702 {
-    float amplitude,top,bot,macroField,sheetMeso,sheetDetail,frontBreak,frontLobe;
+    float amplitude,budget,drop714,macroField,sheetMeso,sheetDetail,frontBreak,frontLobe;
     float a604,b604,broad604,mid604,relief636;
   };
   bool wetPlane702(vec3 wp,out WetColumn702 p) {
 ]],horizontal,[[
     if(plan<=0.0) return false;
-]],s:sub(medium,en-1),warp,[[
-    p=WetColumn702(plan*internal*familyDepth,top,bot,macroField,sheetMeso,
+]],s:sub(medium,en-1),warp,budget,[[
+    p=WetColumn702(plan*internal*familyDepth,s599Budget,drop714,macroField,sheetMeso,
         sheetDetail,frontBreak,frontLobe,a604,b604,broad604,mid604,
         ]],relief,[[);
     return true;
@@ -60,7 +68,8 @@ function M.compile(s)
     float span=max(8.0,frontLowTop-frontLowBase);
     float base=frontLowBase-span*.08;
     float h604=clamp((y-base)/max(1.0,frontLowTop+span*1.10-base),0.0,1.0);
-    float top=p.top,bot=p.bot,macroField=p.macroField,sheetMeso=p.sheetMeso;
+    float s599Budget=p.budget,drop714=p.drop714;
+    float macroField=p.macroField,sheetMeso=p.sheetMeso;
     float sheetDetail=p.sheetDetail,frontBreak=p.frontBreak,frontLobe=p.frontLobe;
     float a604=p.a604,b604=p.b604,broad604=p.broad604,mid604=p.mid604,relief636=p.relief636;
 ]],height,[[
@@ -84,6 +93,10 @@ function M.compile(s)
     local i,j=anchor(a)
     s=s:sub(1,i-1)..b..s:sub(j+1)
   end
+  -- M.eligible has already checked these uniforms and the renderer
+  -- uses a separate :col702 key. Fold the unused flank and convective
+  -- paths out of every lighting tap, including their old edge noise.
+  replace('uniform float frontFlankEnvelope;','const float frontFlankEnvelope=0.0;')
   replace('uniform float frontConvective;','const float frontConvective=0.0;')
   replace('bool s594Eligible=frontVolume>0.5 && nim>0.5 &&\n      frontConvective<=0.01 && frontS88Core.w<0.5;', 'const bool s594Eligible=true;')
   replace('float dA=densityAt(wpA,towerDA,s528StageA);',

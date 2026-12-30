@@ -1,3 +1,10 @@
+## 8.5.7-dev.583 / S714 — Distant rain and low cloud outlines
+
+- Let dry channels cut through the depth of generated stratus and altostratus. Carry the change into the optional layered generator.
+- Reuse existing moisture and wind data to bend ordinary rain edges. Let the upper surface recede in drier areas while protecting the wet core.
+- Reject empty corners before evaluating the rain texture. Reuse the column water budget and crown height in the integrated lighting path.
+- Preserve cloud ownership, storm speed, ray settings, clear start, minimum launch settings, Recommended Auto choices and experimental defaults. Private preview pending visual and Windows testing.
+
 ## 8.5.7-dev.582 / S713 — Approaching storm light and edges
 
 - Shape the rain margin with existing condensation and breakup samples. Skip the broad edge sample in the protected interior and reject empty margins before shading.
