@@ -483,9 +483,18 @@ local function eyeShaderGet()
   local ok, sh = V.safeCall(love.graphics.newShader, [[
 #ifdef VERTEX
   extern mat4 vp;
+  extern vec3 actorEye;
+  extern float actorPull;
   attribute vec4 EyeTint;
   varying vec4 vCol;
-  vec4 position(mat4 t, vec4 v) { vCol=EyeTint; return vp*vec4(v.xyz,1.0); }
+  vec4 position(mat4 t, vec4 v) {
+    vCol=EyeTint;
+    // Match the character card's depth without moving its projected pixels.
+    vec3 ray = actorEye - v.xyz;
+    float distanceToEye = max(length(ray), 0.001);
+    float pull = clamp(actorPull, 0.0, max(distanceToEye - 1.0, 0.0));
+    return vp * vec4(v.xyz + ray * (pull / distanceToEye), 1.0);
+  }
 #endif
 #ifdef PIXEL
   varying vec4 vCol;
@@ -494,6 +503,27 @@ local function eyeShaderGet()
 ]])
   eyeShader = (ok and sh) or false
   return eyeShader or nil
+end
+
+-- The companion pulls each opaque character toward the camera for
+-- occlusion. A reaction left at the original depth hides behind its owner.
+-- Resolve the live bias only for an active hit. Older hosts can omit pull.
+local function reactionPull(VS)
+  if type(VS.pull) ~= "function" then return 0 end
+  local ok, state = pcall(V.require, "VoxelState")
+  local angle = ok and type(state) == "table" and tonumber(state.angle)
+  if not angle or angle ~= angle then return 0 end
+  local valid, value = pcall(VS.pull, max(angle, 0.05))
+  if valid and type(value) == "number" and value > 0 and value < math.huge then return value end
+  return 0
+end
+
+local function bindReaction(sh, voxel, pull)
+  if not V.safeCall(sh.send, sh, "vp", "row", voxel.vp) then
+    V.safeCall(sh.send, sh, "vp", voxel.vp)
+  end
+  local ok = V.safeCall(sh.send, sh, "actorEye", voxel.eye)
+  V.safeCall(sh.send, sh, "actorPull", ok and pull or 0)
 end
 
 local function pushEyeQuad(cx, cy, cz, rx, rz, halfW, halfH)
@@ -506,7 +536,7 @@ local function pushEyeQuad(cx, cy, cz, rx, rz, halfW, halfH)
   push(lx,cy-halfH,lz); push(hx,cy+halfH,hz); push(lx,cy+halfH,lz)
 end
 
-local function drawEyes(Voxel3D, list)
+local function drawEyes(Voxel3D,list,pull)
   if not (Voxel3D and Voxel3D.eye and Voxel3D.vp) then return false end
   for i=#eyeVerts,1,-1 do eyeVerts[i]=nil end
   local ex, ez = Voxel3D.eye[1] or 0, Voxel3D.eye[3] or 0
@@ -550,8 +580,7 @@ local function drawEyes(Voxel3D, list)
   local began = false
   if Voxel3D.beginEffect then began = Voxel3D.beginEffect(sh) end
   if not began then V.safeCall(love.graphics.setShader, sh) end
-  V.safeCall(sh.send, sh, "vp", "row", Voxel3D.vp)
-  V.safeCall(sh.send, sh, "vp", Voxel3D.vp)
+  bindReaction(sh,Voxel3D,pull)
   V.safeCall(love.graphics.setColor,1,1,1,1)
   V.safeCall(love.graphics.draw, eyeMesh)
   if Voxel3D.endEffect then V.safeCall(Voxel3D.endEffect) else V.safeCall(love.graphics.setShader) end
@@ -572,7 +601,7 @@ local function skeletonQuad(baseX,baseZ,frontX,frontZ,rx,rz,ax,ay,bx,by,width,al
   skeletonPush(p1[1],p1[2],p1[3],alpha);skeletonPush(p2[1],p2[2],p2[3],alpha);skeletonPush(p3[1],p3[2],p3[3],alpha)
   skeletonPush(p1[1],p1[2],p1[3],alpha);skeletonPush(p3[1],p3[2],p3[3],alpha);skeletonPush(p4[1],p4[2],p4[3],alpha)
 end
-local function drawSkeleton(Voxel3D,list)
+local function drawSkeleton(Voxel3D,list,pull)
   if not (Voxel3D and Voxel3D.eye and Voxel3D.vp and love and love.graphics and love.graphics.newMesh) then return false end
   for i=#skeletonVerts,1,-1 do skeletonVerts[i]=nil end
   local ex,ez=Voxel3D.eye[1] or 0,Voxel3D.eye[3] or 0
@@ -607,11 +636,7 @@ local function drawSkeleton(Voxel3D,list)
   local sh=eyeShaderGet();if not sh then return false end
   V.safeCall(love.graphics.setBlendMode,"alpha","alphamultiply");V.safeCall(love.graphics.setDepthMode,"lequal",false)
   local began=false;if Voxel3D.beginEffect then began=Voxel3D.beginEffect(sh) end;if not began then V.safeCall(love.graphics.setShader,sh) end
-  -- Match the eye/smoke compatibility path: some voxel hosts accept the
-  -- explicit row-major form while others only populate this shader uniform via
-  -- the default matrix send.  Trying both is fail-open and prevents an invisible
-  -- skeleton with a valid mesh.
-  V.safeCall(sh.send,sh,"vp","row",Voxel3D.vp);V.safeCall(sh.send,sh,"vp",Voxel3D.vp)
+  bindReaction(sh,Voxel3D,pull)
   V.safeCall(love.graphics.setColor,1,1,1,1);V.safeCall(love.graphics.draw,skeletonMesh)
   if Voxel3D.endEffect then V.safeCall(Voxel3D.endEffect) else V.safeCall(love.graphics.setShader) end
   V.safeCall(love.graphics.setDepthMode,"lequal",true);return true
@@ -625,7 +650,7 @@ local function pushSmokeQuad(cx,cy,cz,rx,rz,half,a,r,g,b)
   push(lx,cy-half,lz);push(hx,cy+half,hz);push(lx,cy+half,lz)
 end
 
-local function drawSmoke(Voxel3D,list)
+local function drawSmoke(Voxel3D,list,pull)
   if not (Voxel3D and Voxel3D.eye and Voxel3D.vp and love and love.graphics and love.graphics.newMesh) then return false end
   for i=#smokeVerts,1,-1 do smokeVerts[i]=nil end
   local ex,ez=Voxel3D.eye[1] or 0,Voxel3D.eye[3] or 0
@@ -670,7 +695,7 @@ local function drawSmoke(Voxel3D,list)
   local sh=eyeShaderGet(); if not sh then return false end
   V.safeCall(love.graphics.setBlendMode,"alpha","alphamultiply"); V.safeCall(love.graphics.setDepthMode,"lequal",false)
   local began=false; if Voxel3D.beginEffect then began=Voxel3D.beginEffect(sh) end; if not began then V.safeCall(love.graphics.setShader,sh) end
-  V.safeCall(sh.send,sh,"vp","row",Voxel3D.vp); V.safeCall(sh.send,sh,"vp",Voxel3D.vp); V.safeCall(love.graphics.setColor,1,1,1,1); V.safeCall(love.graphics.draw,smokeMesh)
+  bindReaction(sh,Voxel3D,pull); V.safeCall(love.graphics.setColor,1,1,1,1); V.safeCall(love.graphics.draw,smokeMesh)
   if Voxel3D.endEffect then V.safeCall(Voxel3D.endEffect) else V.safeCall(love.graphics.setShader) end
   V.safeCall(love.graphics.setDepthMode,"lequal",true)
   return true
@@ -719,9 +744,10 @@ function N.draw(Voxel3D)
   if flattened then V.safeCall(Voxel3D.flatten, nil) end
   V.safeCall(love.graphics.setDepthMode, "lequal", true)
   if not ok then return false end
-  drawSkeleton(Voxel3D,active)
-  drawEyes(Voxel3D,active)
-  drawSmoke(Voxel3D,active)
+  local pull=reactionPull(VS)
+  drawSkeleton(Voxel3D,active,pull)
+  drawEyes(Voxel3D,active,pull)
+  drawSmoke(Voxel3D,active,pull)
   return true
 end
 
