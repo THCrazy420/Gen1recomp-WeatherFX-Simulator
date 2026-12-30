@@ -1,3 +1,7 @@
+## 8.5.9 — Weather FX Simulator
+
+- First Simulator update after the 8.5.8 handoff from MrKrisSatan. The mod ID, saved options, renderer, audio and assets stay the same. Future updates use this repository.
+
 ## 8.5.8 — Weather FX update handoff
 
 - Keep Weather FX's existing ID and use Weather FX Simulator for subsequent launcher checks.

@@ -1,7 +1,7 @@
 {
   "id": "weather_fx",
   "name": "Weather FX Simulator",
-  "version": "8.5.8",
+  "version": "8.5.9",
   "api": 2,
   "games": [
     "all"
