@@ -52,8 +52,7 @@ local function emitBird(push,x,y,z,dx,dz,member,t,bank,r,g,b,a)
     point(.40*s,sign*span*.52,lift+.25*s,1.24);point(-1.15*s,sign*span,lift*2.0-.45*s,.75);point(-.8*s,sign*span*.48,lift,1)
   end
 end
-local function emitInsect(push,x,y,z,theta,m,t,r,g,b,a,direct)
-  local dx,dz=cos(theta),sin(theta)
+local function emitInsect(push,x,y,z,dx,dz,m,t,r,g,b,a,direct)
   local s=.75*m.size
   local wing=.55+.45*sin(t*12*m.rate+m.phase)
   local function point(f,side,up,tone)
@@ -95,8 +94,13 @@ function F.emit(voxel,map,push)
           local phase=t*(birds and .18 or .34)+group.phase
           local extentX=min(d.rx*.38,birds and 175 or 65)
           local extentZ=min(d.rz*.38,birds and 170 or 63)
-          local along=group.along*extentX+cos(phase)*(birds and 22 or 3)
-          local across=group.cross*extentZ+sin(phase)*(birds and 17 or 3)
+          local cs,sn=cos(phase),sin(phase)
+          local along=group.along*extentX+cs*(birds and 22 or 3)
+          local across=group.cross*extentZ+sn*(birds and 17 or 3)
+          -- Ground velocity is cell translation plus the moving group
+          -- centre. Face along that track instead of the local orbit alone.
+          local speed=(cell.speed or 0)-sn*(birds and 3.96 or 1.02)
+          local lateral=cs*(birds and 3.06 or 1.02)
           local gx=x+d.vx*along-d.vz*across;local gz=z+d.vz*along+d.vx*across
           local gy=ground(mapObject,scene,gx,gz)+(birds and 39+group.height*27 or 11+group.height*11)
           local distance=sqrt((gx-eye[1])^2+(gz-eye[3])^2+(gy-eye[2])^2)
@@ -105,23 +109,31 @@ function F.emit(voxel,map,push)
             last.groups=last.groups+1
             for j=1,#group do
               local m=group[j]
-              local a,c,up,theta
+              local a,c,up,forward,side
               if birds then
                 local curve=phase-m.along*.85
-                a=m.along*41+sin(curve)*5
-                c=m.cross*19+sin(curve*.87+m.along)*6
-                up=m.up*11+sin(curve+m.cross)*3
-                theta=math.atan2(17*cos(curve),-22*sin(curve))+.12*m.cross
+                -- Stagger the outside birds back into loose chevrons.
+                -- Lag steering along the line, with coherent bank and lift.
+                local sweep=curve*.87+m.along
+                a=m.along*26-abs(m.cross)*24+sin(curve)*5
+                c=m.cross*30+sin(sweep)*6
+                up=m.up*10+sin(curve+m.cross)*3
+                forward=speed+.9*cos(curve)
+                side=lateral+.9396*cos(sweep)
               else
                 local move=t*m.rate+m.phase
                 a=m.along*13+cos(move)*3.3;c=m.cross*9+sin(move*1.29)*2.8
-                up=m.up*8+sin(move*.89)*2.4;theta=math.atan2(3.6*cos(move*1.29),-3.3*sin(move))
+                up=m.up*8+sin(move*.89)*2.4
+                forward=speed-3.3*m.rate*sin(move)
+                side=lateral+3.612*m.rate*cos(move*1.29)
               end
               local px,pz=gx+d.vx*a-d.vz*c,gz+d.vz*a+d.vx*c
               local py=gy+up
-              local dx,dz=d.vx*cos(theta)-d.vz*sin(theta),d.vz*cos(theta)+d.vx*sin(theta)
+              local len=sqrt(forward*forward+side*side)
+              if len<.001 then forward,side,len=1,0,1 end
+              local dx,dz=(d.vx*forward-d.vz*side)/len,(d.vz*forward+d.vx*side)/len
               if birds then emitBird(push,px,py,pz,dx,dz,m,t,.25*sin(phase-m.along),r,g,b,fade)
-              else emitInsect(push,px,py,pz,math.atan2(dz,dx),m,t,r,g,b,fade,sun+.45*moon) end
+              else emitInsect(push,px,py,pz,dx,dz,m,t,r,g,b,fade,sun+.45*moon) end
               if not last.firstX then last.firstX,last.firstY,last.firstZ=px,py,pz end
               last.members=last.members+1
             end

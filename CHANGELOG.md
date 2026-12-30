@@ -1,3 +1,10 @@
+## 8.5.7-dev.586 / S717 — Night storms, precipitation and sound
+
+- Reuse compatible procedural and generated layer programs with a live cloud family selector. Keep both half-float ages in the same format at ordinary single-light budgets. Preserve high-ray and dual-light packing, probes, explicit fallbacks and existing tornado geometry.
+- Apply contour edits in one pass to reduce temporary shader strings. Skip cold weather fields outside the view, reuse roof calculations and page wet particle seeds without changing the particle quota.
+- Anchor Psychic Storm and Haunted Mist motion to the storm. Soften edges on dust, ash and haze. Add turning snow crystals and sheared virga. Align flocks and swarms with their actual paths.
+- Correct duplicate indoor damping and wind-dependent sand transitions. Vary spindrift and canopy rain, keep wind streams through quick reversals and avoid redundant weather queries in the mixer.
+
 ## 8.5.7-dev.585 / S716 — Dragonstorm rendering, tornado motion and thunder
 
 - Reuse consecutive core records and avoid empty shelf, fan and connecting ice calculations in regional storms. Keep full density sampling, edge detail, illumination and shadow settings.

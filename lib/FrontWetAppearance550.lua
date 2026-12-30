@@ -26,25 +26,40 @@ local function clamp(n,a,b)return math.max(a,math.min(n,b)) end
 -- S574: estimate the wet column's roof from the current matching drawn
 -- low-deck envelope, not from the observer or a new weather sample. This is
 -- a descriptor-envelope approximation, not an inversion of shader density.
-local function columnRoof(region,x,z,fallback)
-  if not region or not region.members then return fallback,0 end
-  local sum,weight=0,0
+-- Prepare the same exact member bounds once per 40 x 40 field rebuild.
+-- Scratch rows contain only numbers and never retain a cloud or a region.
+local members={}
+local function prepareRoof(region)
+  if not region or not region.members then return 0 end
   local base,top=region.lowBase,region.lowTop
-  if not (base and top and top>base and base>2) then return fallback,0 end
+  if not (base and top and top>base and base>2) then return 0 end
+  local n=0
   for _,m in ipairs(region.members) do
-    local dx,dz=x-m.cx,z-m.cz
+    n=n+1
+    local row=members[n]
+    if not row then row={};members[n]=row end
     local rx,rz=math.max(30,m.spanX*.65),math.max(30,m.spanZ*.65)
+    row.ra=math.max(math.abs(region.fx or 0)*rx+math.abs(region.fz or 1)*rz,(region.alongHalf or 0)*.85,30)
+    row.rc=math.max(math.abs(region.crx or -1)*rx+math.abs(region.crz or 0)*rz,30)
+    local mb,mt=m._frontDeckBase or base,m._frontDeckTop or top
+    row.lo,row.hi,row.opacity=mb,mt,clamp(m.fadeAlpha or 1,0,1)
+    row.cx,row.cz,row.cy=m.cx,m.cz,m.cy or (mb+mt)*.5
+    row.half=math.max(1,math.min((mt-mb)*.48,(m.spanY or (mt-mb))*.5))
+    row.offset=math.max(1,row.half*.25)
+  end
+  return n
+end
+local function sampleRoof(region,x,z,fallback,n)
+  local sum,weight=0,0
+  for i=1,n do
+    local m=members[i]
+    local dx,dz=x-m.cx,z-m.cz
     local along=dx*(region.fx or 0)+dz*(region.fz or 1)
     local cross=dx*(region.crx or -1)+dz*(region.crz or 0)
-    local ra=math.max(math.abs(region.fx or 0)*rx+math.abs(region.fz or 1)*rz,(region.alongHalf or 0)*.85,30)
-    local rc=math.max(math.abs(region.crx or -1)*rx+math.abs(region.crz or 0)*rz,30)
-    local q=(along/ra)^2+(cross/rc)^2
+    local q=(along/m.ra)^2+(cross/m.rc)^2
     if q<1 then
-      local w=(1-q)^2*clamp(m.fadeAlpha or 1,0,1)
-      local mb=m._frontDeckBase or base
-      local mt=m._frontDeckTop or top
-      local half=math.max(1,math.min((mt-mb)*.48,(m.spanY or (mt-mb))*.5))
-      local h=clamp((m.cy or (mb+mt)*.5)-half*math.sqrt(1-q)+math.max(1,half*.25),mb,mt)
+      local w=(1-q)^2*m.opacity
+      local h=clamp(m.cy-m.half*math.sqrt(1-q)+m.offset,m.lo,m.hi)
       sum=sum+w*h;weight=weight+w
     end
   end
@@ -54,8 +69,10 @@ local function columnRoof(region,x,z,fallback)
   local t=clamp(weight/.10,0,1);t=t*t*(3-2*t)
   return fallback+(sum/weight-fallback)*t,t
 end
-M.columnRoof574=columnRoof
-local function fieldFor(cell,a,x0,z0,roof,region,maturity)
+function M.columnRoof574(region,x,z,fallback)
+  return sampleRoof(region,x,z,fallback,prepareRoof(region))
+end
+local function cachedField(cell,a,x0,z0,roof,region)
   local entry=fields[cell]
   local owned=region~=nil
   -- S592/593: do not reuse a stale scalar/drawn roof across a source-frame
@@ -64,10 +81,15 @@ local function fieldFor(cell,a,x0,z0,roof,region,maturity)
   local signature=f and string.format('%s:%.5f:%.5f:%.5f:%.5f',f.key,
     region.cx-x0,region.cz-z0,region.alongHalf,region.crossHalf) or nil
   if entry and entry.signature592==signature and entry.seed==a.cloudSeed and entry.owned==owned and math.abs(entry.baseRoof-roof)<.5 and cell.age>=entry.age and cell.age-entry.age<1.5 then return entry end
+  return nil,signature,entry
+end
+local function buildField(cell,a,x0,z0,roof,region,maturity,signature,entry)
+  local owned=region~=nil
   local data=love.image.newImageData(size,size,'rgba8')
   local tmp={}
   local sample=Cells.wetFieldInto702 or Cells.influenceInto
   local count,peak=0,0
+  local n=prepareRoof(region)
   local heights=owned and {};local minRoof,maxRoof,supported=math.huge,roof,0
   for j=0,size-1 do
     local z=(2*(j+.5)/size-1)*extent*a.rz
@@ -79,7 +101,7 @@ local function fieldFor(cell,a,x0,z0,roof,region,maturity)
       -- coordinates and the temporary height array in that path.
       local h,w=roof,0
       if owned then
-        h,w=columnRoof(region,x0+a.vx*x-a.vz*z,z0+a.vz*x+a.vx*z,roof)
+        h,w=sampleRoof(region,x0+a.vx*x-a.vz*z,z0+a.vz*x+a.vx*z,roof,n)
         heights[#heights+1]=h;maxRoof=math.max(maxRoof,h)
       end
       if wet>.008 then minRoof=math.min(minRoof,h);if w>.01 then supported=supported+1 end end
@@ -287,7 +309,12 @@ vec4 position(mat4 unused,vec4 corner){
   // Seed the landing point in the authoritative ground flux. Fall towards
   // that point instead of advecting the ground footprint downwind again.
   pos+=heading*((useRoof574?-cy:drop)*drift*water.w);
-  if(material>.5&&material<1.5) pos+=crossAxis*(1.2+.6*b)*sin(phase)*water.w;
+  // Use the same tumble for lateral drift and the projected flake face.
+  float flutter=0.;
+  if(material>.5&&material<1.5) {
+    flutter=sin(phase);
+    pos+=crossAxis*(1.2+.6*b)*flutter*water.w;
+  }
   vec2 toEye=pos-eye.xz;float distance=length(toEye);
   if(distance<=24. || distance>=particleRange) return vec4(2.,0.,0.,1.);
   vec2 side=vec2(-toEye.y,toEye.x)/max(1.,distance);
@@ -306,7 +333,7 @@ vec4 position(mat4 unused,vec4 corner){
   if(material>1.5)keep*=.10+.9*clamp(f.b/max(.012,f.r),0.,1.);
   vec2 size;
   if(material<.5)size=vec2(.14+.16*c,.73+motion.y*(.71+1.46*c));
-  else if(material<1.5)size=vec2(.34+.41*c,.28+.35*c);
+  else if(material<1.5)size=vec2(.34+.41*c,(.28+.35*c)*(.86+.38*flutter));
   else size=vec2(.24+.20*c,.2+.23*c);
   vec2 tilt=heading*(material<.5 ? motion.x*size.y : drift*size.y*.23)*water.w;
   vec3 p=vec3(pos.x,cy,pos.y);
@@ -324,7 +351,10 @@ vec4 position(mat4 unused,vec4 corner){
 vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc){
   vec2 q=localUV;float shape;
   if(material<.5)shape=(1.-smoothstep(.25,1.,abs(q.x)))*(1.-smoothstep(.65,1.,abs(q.y)));
-  else if(material<1.5)shape=1.-smoothstep(.12,1.,dot(q,q));
+  else if(material<1.5){
+    vec2 facet=abs(q);
+    shape=1.-smoothstep(.12,1.,max(facet.x,.50*facet.x+.866*facet.y));
+  }
   else shape=1.-smoothstep(.72,1.,max(abs(q.x)*.82+abs(q.y)*.68,abs(q.y)));
   float facet=material>1.5?(1.+.28*glint*step(q.x+.41*q.y,-.17)):1.;
   return vec4(min(vec3(.98),illumination*facet),alpha*shape)*color;
@@ -364,11 +394,15 @@ local function makeDepth()
   return love.graphics.newShader(source)
 end
 local function makeParticles()
-  local seeds,cap=Seeds.get()
-  assert(seeds and tonumber(cap),'front particle instancing unavailable')
   local p=love.graphics.newShader(resolved)
   local drops,page=Seeds.cardPage(verts,indices)
   if not drops then drops=makeQuad() end
+  -- The shader already expands each instance into a page of 64 cards.
+  -- Match the immutable seed allocation to the actual instance count.
+  local seeds,cap
+  if Seeds.pageSeeds then seeds,cap=Seeds.pageSeeds(page) end
+  if not seeds then seeds,cap=Seeds.get() end
+  assert(seeds and tonumber(cap),'front particle instancing unavailable')
   drops:attachAttribute('InstanceSeed',seeds,'perinstance')
   gfx.resolved,gfx.page,gfx.cap=p,page,cap
   return drops
@@ -421,9 +455,6 @@ local function drawOne(voxel,mapId,roofFor,curve,rays,lamp,a,c,entry,quota)
   local roof,region=roofFor(a)
   if not(x and z and roof and roof>2) then return false end
   if M.qaLegacyRoof574 then region=nil end
-  local field=fieldFor(c,a,x,z,roof,region,maturity)
-  local useRoof=region~=nil and field.roofImage~=nil and field.supported>0
-  if useRoof then roof=field.maxRoof end
   local axes={extent*a.rx,extent*a.rz}
   local g=love.graphics
   local target=g.getCanvas()
@@ -433,9 +464,22 @@ local function drawOne(voxel,mapId,roofFor,curve,rays,lamp,a,c,entry,quota)
   if target and target.getDimensions then w,h=target:getDimensions()
   elseif not target then w,h=g.getDimensions() end
   local center,heading={x,z},{a.vx,a.vz}
+  -- Reject guaranteed misses before any field rebuild or texture upload.
+  -- Use the exact scissor on cache hits. On rebuild, the highest deck
+  -- encloses all columns. A near-plane ambiguity always allows the draw.
+  local field,signature,prior=cachedField(c,a,x,z,roof,region)
+  local boundTop=roof
+  if region then
+    if field then
+      if field.roofImage and field.supported>0 then boundTop=field.maxRoof end
+    else boundTop=math.max(roof,region.lowTop or 0) end
+  end
   local box=w and h and Rays.screenBounds(voxel.eye,rays,{center=center,forward=heading,cross={-a.vz,a.vx},
-    radii=axes,height={.8,roof}},w,h)
+    radii=axes,height={.8,boundTop}},w,h)
   if box and (box[3]<=0 or box[4]<=0) then return false end
+  if not field then field=buildField(c,a,x,z,roof,region,maturity,signature,prior) end
+  local useRoof=region~=nil and field.roofImage~=nil and field.supported>0
+  if useRoof then roof=field.maxRoof end
   entry.columns=field.count;entry.peak=field.peak;entry.roof=roof
   entry.roofMode574=useRoof and 'drawn-envelope' or 'scalar-fallback'
   entry.roofMin574=useRoof and field.minRoof or roof

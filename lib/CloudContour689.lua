@@ -91,24 +91,40 @@ local shelf=[=[float arcusCenterV=.80-.37*retreat712+.05*(frontEdgeN-.5);
     float arcusPlan=(1.0-smoothstep(.69,1.03,arcusAlong))
       *(1.0-smoothstep(.86,1.0,frontMetric))*frontN*frontConvective;]=]
 
-local function replace(s,a,b)
-  if not s then return end
-  local i,j=s:find(a,1,true)
-  if not i or s:find(a,j+1,true) then return end
-  return s:sub(1,i-1)..b..s:sub(j+1)
+-- Compile once from the original byte offsets. Each replacement used to
+-- intern the entire shader again. Reject ambiguous or overlapping edits.
+local function patch(list,source,anchor,value)
+  local a,b=source:find(anchor,1,true)
+  if not a or source:find(anchor,b+1,true) then return false end
+  list[#list+1]={a,b,value}
+  return true
+end
+local function byOffset(a,b) return a[1]<b[1] end
+local function apply(source,list)
+  table.sort(list,byOffset)
+  local parts,start={},1
+  for i=1,#list do
+    local e=list[i]
+    if e[1]<start then return source end
+    parts[#parts+1]=source:sub(start,e[1]-1)
+    parts[#parts+1]=e[3]
+    start=e[2]+1
+  end
+  parts[#parts+1]=source:sub(start)
+  return table.concat(parts)
 end
 
 -- A warm palette encodes the *colour* of direct light even when its
 -- intensity is zero. On the standard rain path use the measured strength,
 -- with forward scattering concentrated at the lit rim. Leave ambient sky,
 -- separate towers and optical diagnostics alone.
-local function directLight(s)
+local function directLight(s,list)
   local base='vec3 outC=mix(cloudCool,cloudWarm,warmMix);'
   local rim='outC += cloudWarm*(0.018+0.035*shadeH)*(1.0-materialMeanD)*directStrength;'
-  if not s or not s:find(rim,1,true) or not s:find(base,1,true) then return s end
+  if not s or not s:find(rim,1,true) or not s:find(base,1,true) then return end
   local detached=s:find('uniform float frontNativeDetachedOnly;',1,true) and
     '\n#ifdef WX_S16_SOURCE_VOLUME\n        && frontNativeDetachedOnly<.5\n#endif\n' or ''
-  local a=replace(s,base,[[
+  local added=patch(list,s,base,[[
     float rim713=1.;
     if (frontVolume>.5 && nim>.5 && frontConvective==0. &&
         frontS88Core.w<.5 && frontS100ProbeMode<.5]]..detached..[[) {
@@ -117,7 +133,7 @@ local function directLight(s)
       warmMix*=clamp(directStrength,0.,1.)*(.72+.28*rim713);
     }
     ]]..base)
-  return replace(a,rim,'outC += cloudWarm*(0.018+0.035*shadeH)*(1.0-materialMeanD)*directStrength*rim713;') or s
+  if added and not patch(list,s,rim,'outC += cloudWarm*(0.018+0.035*shadeH)*(1.0-materialMeanD)*directStrength*rim713;') then list[#list]=nil end
 end
 
 function M.compile(source)
@@ -129,36 +145,40 @@ function M.compile(source)
       or not source:find('float frontBreak=wxNoise2(',1,true)
       or not source:find('float support=1.0-smoothstep(0.78,clipOuter,clipMetric);',1,true)
       or not source:find(box,1,true) then return source end
+  local list={}
+  local function edit(anchor,value) return patch(list,source,anchor,value) end
   local clip='float clipMetric=max(abs(q.x),abs(q.z));'
   local explicit='clipMetric=mix(s501Square,s501Rounded,alt);'
-  local s=replace(source,clip,clip..'\n    bool layer689=frontVolume<.5 && volumeMode<3.5;')
+  if not edit(clip,clip..'\n    bool layer689=frontVolume<.5 && volumeMode<3.5;') then return source end
   -- Respect explicit experimental supports when their branch survived
   -- pruning. Generated density and member clouds have their own envelope.
-  if source:find(explicit,1,true) then s=replace(s,explicit,explicit..' layer689=false;') end
+  if source:find(explicit,1,true) and not edit(explicit,explicit..' layer689=false;') then return source end
   -- Reject empty corners before the macro sample and warp. Move only
   -- within the procedural fallback, after all generated volume returns.
-  s=replace(s,origin,'')
-  s=replace(s,edge,'')
-  s=replace(s,macro,origin..outside..'    '..macro)
-  s=replace(s,box,'')
-  s=replace(s,frame,frame..'\n'..field)
-  s=replace(s,'float frontOuter=smoothstep(0.56,0.93,max(abs(frontU),abs(frontV)));',
-    'float frontOuter=smoothstep(.62,.99,frontMetric);')
+  if not edit(origin,'') then return source end
+  if not edit(edge,'') then return source end
+  if not edit(macro,origin..outside..'    '..macro) then return source end
+  if not edit(box,'') then return source end
+  if not edit(frame,frame..'\n'..field) then return source end
+  if not edit('float frontOuter=smoothstep(0.56,0.93,max(abs(frontU),abs(frontV)));',
+    'float frontOuter=smoothstep(.62,.99,frontMetric);') then return source end
   -- Draw the same dry channels in elevation. The integrated shield
   -- normalizes the two profiles with these displaced endpoints. Even
   -- at .16 recession the upper fade (.53) is above full density (.50),
   -- and the lower top (.54) stays above its own fade (.52).
   if source:find('float s599UpperTop=',1,true) then
-    s=replace(s,'float s599LowerTop=.70+.13*frontLobe;',
-      'float s599LowerTop=.70+.13*frontLobe-drop714;')
-    s=replace(s,'float s599UpperFade=.69+.13*frontBreak;',
-      'float s599UpperFade=.69+.13*frontBreak-drop714;')
-    s=replace(s,'float s599UpperTop=.90+.09*frontLobe;',
-      'float s599UpperTop=.90+.09*frontLobe-drop714;')
+    if not edit('float s599LowerTop=.70+.13*frontLobe;',
+      'float s599LowerTop=.70+.13*frontLobe-drop714;') then return source end
+    if not edit('float s599UpperFade=.69+.13*frontBreak;',
+      'float s599UpperFade=.69+.13*frontBreak-drop714;') then return source end
+    if not edit('float s599UpperTop=.90+.09*frontLobe;',
+      'float s599UpperTop=.90+.09*frontLobe-drop714;') then return source end
   else
     local top='float top=topBase+topAmp*topWave+frontN*((frontBreak-0.5)*0.24+(frontLobe-0.5)*0.14);'
-    s=replace(s,top,top..'\n    top-=.74*drop714;')
+    if not edit(top,top..'\n    top-=.74*drop714;') then return source end
   end
-  return directLight(replace(s,shelfBox,shelf)) or source
+  if not edit(shelfBox,shelf) then return source end
+  directLight(source,list)
+  return apply(source,list)
 end
 return M

@@ -312,6 +312,32 @@ local function generated697(rec)
     and k(rec,'s535PhysicalRayAuditMode')==0 and k(rec,'s198CirrusTraceMode')==0
     and k(rec,'s459CiSourcePixelProbe')==0
 end
+-- S717. The same verified sheet can enter the view as two different
+-- families. Only the ordinary pass has this common storage contract.
+-- Keep probes, dual lighting, fixed masters and eroding materials separate.
+local function bank717(rec,dual,carrier,erosion,frontDecay)
+  if dual or carrier or erosion or frontDecay or rec.fixed or rec.split674 or rec.trace696 or
+     not (rec.order675 and rec.edgeControl688 and rec.index.volumeMode and rec.uniforms.volumeMode)
+     or not (rec.bindingOnly or rec.compact674) then return end
+  local k=M.selector
+  local mode=k(rec,'volumeMode')
+  if mode~=5 and groups674[mode]~='layer' then return end
+  if k(rec,'frontVolume')~=0 or k(rec,'frontNativeDetachedOnly')~=0 or
+     k(rec,'frontS100ProbeMode')~=0 or k(rec,'s533OpticalProbe')~=0 or
+     k(rec,'s535PhysicalRayAuditMode')~=0 or k(rec,'s198CirrusTraceMode')~=0 or
+     k(rec,'s459CiSourcePixelProbe')~=0 or k(rec,'frontS105Mode')~=0 or
+     k(rec,'frontS96LightGate')~=0 then return end
+  if k(rec,'s415AmbientGeneratedValid')==0 then
+    if mode<=3 and rec.contour689 then return 'sheet717' end
+    return
+  end
+  if k(rec,'s415AmbientGeneratedValid')~=1 or k(rec,'s533IncidentTransportTrial')~=4 or
+     k(rec,'s534NoDoubleWeatherToneTrial')~=1 or k(rec,'s228AllCloudSunShading')~=1 or
+     rec.noPair692 or rec.empty690~=V.require('CloudRange687').compile691 then return end
+  -- These draws all use independent R16F ages. Never lend a program to
+  -- an RG16F source retained from another lighting configuration.
+  if not rec.entry692 and rec.sharedAges717 then return 'deck717' end
+end
 local function group674(rec,dual)
   local k=M.selector
   if rec.fixed or rec.split674 or not rec.index.volumeMode or not rec.uniforms.volumeMode then return end
@@ -377,10 +403,11 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   local march638=wet638==true and pockets637
   local column702=march638 and dual=='wet' and not frontDecay and not carrier and
     M.selector(rec,'frontS105Mode')==0 and V.require('WetShieldColumn702').eligible(rec.uniforms)
-  local group=group674(rec,dual)
+  local group=bank717(rec,dual,carrier,erosion,frontDecay) or group674(rec,dual)
   if group then
     local i=rec.index.volumeMode
-    base=base:sub(1,i-1)..'*'..base:sub(i+1)..':'..group..'674'
+    local suffix=(group=='deck717' or group=='sheet717') and group or group..'674'
+    base=base:sub(1,i-1)..'*'..base:sub(i+1)..':'..suffix
   end
   -- A packed Sc source has a distinct physical storage layout. Never
   -- lend its shader to an R16F pair, even during projected-light gaps.
@@ -576,7 +603,7 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   if group then
     -- Leave the selector live in both the GLSL and the pruning pass.
     constants.volumeMode=nil
-    if group=='layer' then
+    if group=='layer' or group=='deck717' then
       source=source:gsub('if %(abs%(volumeMode%-4%.0%)<%.25 || abs%(volumeMode%-6%.0%)<%.25%) {','if (false) {')
     end
   end
@@ -589,7 +616,7 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   if rec.bindingOnly or rec.compact674 then
     -- Only this exact, reflected and versioned material receives lexical pruning.
     local prune=V.require('ResidentSourcePrune555')
-    local shortened,range690=prune(text,constants,early693 and 'finish')
+    local shortened,range690=prune(text,constants,early693 and 'finish',group)
     local coverage=V.require('AmbientRayCarrier607').compile686(shortened)
     projected694=coverage~=shortened
     local function compileProgram(code)
@@ -630,7 +657,7 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
       constants.s415AmbientGeneratedValid==1 and constants.frontS100ProbeMode==0 and
       (group=='thermal' or mode==4 or mode==6 or (mode==5 and sc642))
     local live=dynamic and V.require('CloudRadiance571').liveEdge688(ranged) or ranged
-    local procedural=rec.contour689 and mode and mode<=3 and
+    local procedural=group=='sheet717' or rec.contour689 and mode and mode<=3 and
       ((constants.frontVolume==1 and mode==2) or
        (constants.frontVolume==0 and constants.s415AmbientGeneratedValid==0))
     local shaped=procedural and rec.contour689(live) or live
@@ -677,8 +704,17 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
       if valid then ok,program=build(code) end
       if not (ok and program) then M.columnFailure702=tostring(valid and program or code) end
     end
-    if not pair692 and not (ok and program) then ok,program=build(bounded) end
+    local exact717=(group~='sheet717' or shaped~=live) and
+      (group~='deck717' or (bounded:find('uniform vec3 wxCrop691;',1,true) and
+       bounded:find('float scLightGain=',1,true)))
+    if exact717 and not pair692 and not (ok and program) then ok,program=build(bounded) end
     if retry696 then return retry696 end
+    -- A rejected shared program must retry the original per-family path
+    -- before any fallback can remove the contour or texture remap.
+    if (group=='sheet717' or group=='deck717') and not ok then
+      rec.split674=true
+      return variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638,sc642Requested,projection,noSmooth)
+    end
     if not ok and bounded~=shaped then
       M.emptyFailure690=tostring(program)
       ok,program=build(shaped)

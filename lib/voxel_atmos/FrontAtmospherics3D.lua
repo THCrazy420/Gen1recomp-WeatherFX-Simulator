@@ -45,6 +45,16 @@ float materialNoise(vec3 p){
   float d=mix(fieldHash(i+vec3(0,1,1)),fieldHash(i+vec3(1)),f.x);
   return mix(mix(a,b,f.y),mix(c,d,f.y),f.z);
 }
+// The coarse volume retains trilinear continuity. Two fine scales
+// project along different oblique planes to avoid extruded noise while
+// saving eight lattice hashes per dry fragment.
+float detailNoise(vec2 p){
+  vec3 i=vec3(floor(p),.73);
+  vec2 f=fract(p);f=f*f*(3.-2.*f);
+  float a=mix(fieldHash(i),fieldHash(i+vec3(1,0,0)),f.x);
+  float b=mix(fieldHash(i+vec3(0,1,0)),fieldHash(i+vec3(1,1,0)),f.x);
+  return mix(a,b,f.y);
+}
 vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
   float u=vUV.x;float v=vUV.y;
   float edge=smoothstep(0.0,.10,u)*(1.0-smoothstep(.90,1.0,u));
@@ -55,7 +65,7 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
     // world plane. Low frequencies break the top of each bank.
     vec2 airXZ=vWorld.xz+airOrigin550;
     float ridge=0.46+0.13*sin(airXZ.x*.017+airXZ.y*.014)
-                     +0.07*sin(airXZ.x*.033-airXZ.y*.025+time*.05);
+                     +0.11*sin(airXZ.x*.033-airXZ.y*.025+time*.05);
     float height=clamp(v,0.0,1.0);
     float ground=smoothstep(0.002,.12,height);
     float body=1.0-smoothstep(ridge*.32,ridge+.27,height);
@@ -66,9 +76,9 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
       body*=exp(-height*3.9);
       grain=.60+.40*sin(airXZ.x*.037-airXZ.y*.021+time*.50+3.0*height);
     }else if(vKind>23.5 && vKind<24.5){
-      body*=.62+.38*sin(u*7.5+airXZ.y*.024+time*.035);
+      body*=.60+.40*sin(u*7.5+airXZ.y*.024+time*.052+ridge*5.-height*4.);
     }else if(vKind>24.5){
-      body=mix(body,1.0-smoothstep(.38,.96,height),.42);
+      body=mix(body,1.0-smoothstep(.38,.96,height+.38*(ridge-.46)),.42);
     }
     a=vAlpha*lateral*ground*body*grain;
   }else if(vKind>15.5){
@@ -76,22 +86,32 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
   }else if(vKind>9.5){
     vec2 uv=vUV*2.-1.;
     vec3 p=vec3(vWorld.x+airOrigin550.x,vWorld.y,vWorld.z+airOrigin550.y)*vec3(.034,.066,.029);
-    // Advect through the existing noise field without a fourth sample.
-    if(vKind>14.5) p.y-=time*.41;
-    else if(vKind>13.5) p.x+=time*.083;
+    // Each cell owns its clock. A local weather change must not restart
+    // airborne material. Ash settles while dust lofts and grit tumbles.
+    float age=vColor.a;
+    if(vKind>14.5) p.y+=age*.49;
+    else if(vKind>13.5) p.x+=age*.083;
+    else if(vKind>12.5) p.z-=age*.031;
+    else if(vKind>11.5) p.y+=age*.19;
+    else if(vKind>10.5) p.y-=age*.14;
+    else p.y-=age*.22;
     float warp=sin(p.x*.61-p.z*.48+sin(p.y*.31))*.62+sin(p.z*.89+p.y*.47)*.38;
     float clump=.50+.23*sin(p.x*.71+p.z*.60+warp*2.)+.17*sin(p.y*1.16-p.z*.86+warp)+.10*sin(dot(p,vec3(1.92,1.21,-1.67)));
-    float rim=1.-smoothstep(.41,1.,length(vec2(uv.x,uv.y*.98))+.17*(.50-clump));
-    float noise=.52*materialNoise(p*1.9)+.31*materialNoise(p*4.3)+.17*materialNoise(p*9.4);
+    // Avoid the former oval stamp and preserve an exact transparent
+    // perimeter even where the turbulent crest crosses a card edge.
+    float rim=edge*vert*(1.-smoothstep(.31,1.,abs(uv.x)+.24*(.50-clump)+.13*warp));
+    float noise=.52*materialNoise(p*1.9)
+              +.31*detailNoise((p.xy+p.z*vec2(.64,-.78))*4.3)
+              +.17*detailNoise((p.zy+p.x*vec2(-.83,.55))*9.4);
     clump=.38*clump+.62*noise;
     float density=smoothstep(.18,.78,clump);
     if(vKind<10.5){ // Ground-hugging mineral wall, rough crest and dense foot
-      density=(.49+.51*density)*(1.-smoothstep(.40,.98,v+.14*warp));
+      density=(.57+.43*density)*(1.-smoothstep(.31,.91,v+.18*warp+.32*(.5-noise)));
     }else if(vKind<11.5){ // Lofted fines separate into turbulent upper lobes
-      density=(.20+.80*density)*smoothstep(-.12,.34,v);
+      density=(.20+.80*density)*smoothstep(-.12,.30,v)*(1.-smoothstep(.56,.98,v+.18*warp));
     }else if(vKind<12.5){ // Cool ash with narrow descending filaments
       float fil=.5+.5*sin(p.x*1.7+p.z*1.3+.48*sin(p.y*.59));
-      density=(.32+.68*density)*(.53+.47*fil);
+      density=(.28+.72*density)*(.39+.61*fil)*(1.-smoothstep(.64,1.,v+.15*warp));
     }else if(vKind<13.5){ // Stagnant aerosol with a contained inversion top
       density=(.66+.34*density)*(1.-smoothstep(.55,.90,v+.055*warp));
     }else if(vKind<14.5){ // Ghost banks: two low, drifting, irregular lobes
@@ -99,7 +119,8 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
       float wisp=1.-smoothstep(.025,.25,abs(v-spine));
       float low=1.-smoothstep(.08,.53,v+.15*warp);
       density=(.17+.83*density)*(.72*low+.52*wisp);
-      return vec4(vColor.rgb+vec3(.044,.14,.16)*wisp*noise,vAlpha*edge*vert*rim*density)*color;
+      vec3 ghost=mix(vec3(.18,.065,.29),vec3(.055,.34,.32),noise);
+      return vec4(vColor.rgb*(.69+.41*noise)+ghost*wisp,vAlpha*rim*density)*color;
     }else{
       // A narrow, charged edge follows a broader folded sheet. Use
       // local height and world air phase, never screen coordinates.
@@ -107,14 +128,15 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
       float body=1.-smoothstep(.076,.72,abs(fold));
       float core=1.-smoothstep(.015,.103,abs(fold+.12*warp));
       float lift=smoothstep(.03,.42,v)*(1.-smoothstep(.64,1.,v+.11*warp));
-      float filaments=.5+.5*sin(14.*fold+3.1*warp+.5*p.y);
-      float ion=lift*(.29*body+.64*core+.20*filaments*body);
+      float filaments=.5+.5*sin(23.*fold+2.1*warp+.81*p.y);
+      float ion=lift*(.25*body+.72*core+.44*filaments*body);
       vec3 glow=mix(vec3(.31,.12,.68),vec3(.27,.79,.95),smoothstep(.39,.89,v+.14*warp));
       vec3 field=vColor.rgb*(.68+.36*noise)+glow*ion;
       float fog=.36*density+body*(.17+.37*density)+.23*ion;
-      return vec4(min(field,vec3(1.)),min(.82,vAlpha*edge*vert*rim*fog))*color;
+      return vec4(min(field,vec3(1.)),min(.82,vAlpha*rim*fog*lift))*color;
     }
-    a=vAlpha*rim*density*(.51+.91*noise);
+    float shade=.74+.38*noise+.13*v;
+    return vec4(vColor.rgb*shade,min(.95,vAlpha*rim*density*(.51+.91*noise)))*color;
   }else if(vKind<0.5){
     // Front rims/clearing/dry-sector cues must read like atmospheric depth,
     // never as a rectangular billboard. Concentrate opacity through a soft
@@ -124,12 +146,12 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
     a=vAlpha*edge*ribbon*breakup;
   }else if(vKind>0.5 && vKind<1.5){
     float taper=smoothstep(.12,.42,v)*(1.0-smoothstep(.76,.98,v));
-    float streak=.48+.52*sin(vWorld.x*.071+vWorld.z*.053+u*41.0-time*.42);
-    a=vAlpha*edge*taper*(.18+.82*smoothstep(.18,.86,streak));
+    float streak=.48+.52*sin(dot(vWorld.xz+airOrigin550,vec2(.071,.053))+u*4.4+2.7*v+time*.42);
+    a=vAlpha*edge*taper*(.37+.63*smoothstep(.14,.91,streak));
   }else if(vKind>1.5 && vKind<2.5){
     float taper=smoothstep(.10,.38,v)*(1.0-smoothstep(.72,.98,v));
-    float flake=.5+.5*sin(vWorld.x*.117-vWorld.z*.091+u*63.0+time*.16);
-    a=vAlpha*edge*taper*(.30+.70*smoothstep(.28,.76,flake));
+    float flake=.5+.5*sin(dot(vWorld.xz+airOrigin550,vec2(.117,-.091))+u*5.1+4.7*v+time*.41);
+    a=vAlpha*edge*taper*(.36+.64*smoothstep(.21,.82,flake));
   }else if(vKind>2.5 && vKind<3.5){
     vec2 p=(vUV-.5)*2.0;float d=length(vec2(p.x,p.y*.82));
     a=vAlpha*(1.0-smoothstep(.42,1.0,d));
@@ -396,7 +418,7 @@ local function detail()
   return scale*quality,optics and quality or 0,shapes and quality or 0,realism
 end
 local function addVirga(n,a,cx,cz,px,pz,tx,tz,top,span,kind,amount,scale)
-  if amount<=.01 then return n,0 end
+  if amount<=.01 or scale<=0 then return n,0 end
   local count=max(3,floor((kind==1 and 12 or 9)*scale+.5));local width=max(80,min(780,(tonumber(a.rz) or 360)*.72));local bottom=max(14,top-span*(.78+.12*scale))
   for j=1,count do
     local h=((tonumber(a.visualSeed) or .5)*17.0+j*1.61803398875)%1
@@ -405,7 +427,14 @@ local function addVirga(n,a,cx,cz,px,pz,tx,tz,top,span,kind,amount,scale)
     local x=cx+px*off-tx*behind;local z=cz+pz*off-tz*behind;local half=max(1.0,width/count*.07)
     local localBottom=bottom+span*(.03+.20*h2)
     local localAlpha=amount*(.10+.15*scale)*(.72+.28*h)
-    n=plane(n,x,top,z,px,pz,half,localBottom,top,kind,localAlpha,kind==1 and .60 or .86,kind==1 and .69 or .91,kind==1 and .78 or .98)
+    -- Falling ice drifts further in the direction of travel. Let the
+    -- lower ends fan and feather as they evaporate below the deck.
+    local drift=(top-localBottom)*(kind==1 and .21 or .51)*(.58+.7*h)
+    local lx,lz=x+tx*drift,z+tz*drift
+    local foot=half*(1.22+.54*h2)
+    n=quad(n,lx-px*foot,localBottom,lz-pz*foot,lx+px*foot,localBottom,lz+pz*foot,
+      x+px*half,top,z+pz*half,x-px*half,top,z-pz*half,
+      kind,localAlpha,kind==1 and .60 or .86,kind==1 and .69 or .91,kind==1 and .78 or .98,1)
   end
   return n,count
 end
@@ -451,8 +480,10 @@ local function build(Voxel3D,frame,map,write)
       if dry>.01 then local side=(tonumber(a.vDrySide) or 1);n=plane(n,cx+px*side*width*.25,top,cz+pz*side*width*.25,px,pz,width*.18,y0-4,y1-2,0,dry*.045,.76,.81,.83);st.atmos=st.atmos+1 end
       local haze=max(clamp(a.vWarmHaze or 0,0,1),clamp(a.vColdHaze or 0,0,1))*scale
       if haze>.015 then local warmH=(a.vWarmHaze or 0)>(a.vColdHaze or 0);n=plane(n,cx+tx*22,top-span*.2,cz+tz*22,px,pz,width*.55,max(10,y0-span*.7),y0+6,7,haze*.042,warmH and .80 or .65,warmH and .74 or .75,warmH and .62 or .82);st.atmos=st.atmos+1 end
-      local before=n;n,st.virga=addVirga(n,a,cx,cz,px,pz,tx,tz,top-4,span+26,1,clamp(a.vRainVirga or 0,0,1),scale);if n>before then end
-      local oldv=st.virga;local added;n,added=addVirga(n,a,cx,cz,px,pz,tx,tz,top-2,span+22,2,clamp(a.vSnowVirga or 0,0,1),scale);st.virga=oldv+added
+      local rainCount,snowCount
+      n,rainCount=addVirga(n,a,cx,cz,px,pz,tx,tz,top-4,span+26,1,clamp(a.vRainVirga or 0,0,1),scale)
+      n,snowCount=addVirga(n,a,cx,cz,px,pz,tx,tz,top-2,span+22,2,clamp(a.vSnowVirga or 0,0,1),scale)
+      st.virga=st.virga+rainCount+snowCount
       -- Fallstreak holes use the SAME deterministic front seed as cloud erosion.
       -- These few translucent wisps merely make the falling ice visible; they do
       -- not enter WorldPrecip/EnvironmentSurface and therefore cannot accumulate.
@@ -546,7 +577,7 @@ function A.draw(Voxel3D,frame,map)
   V.safeCall(love.graphics.setBlendMode,"alpha","alphamultiply");V.safeCall(love.graphics.setDepthMode,"lequal",false)
   if not Voxel3D.beginEffect(sh) then return false end
   V.safeCall(sh.send,sh,"vp","row",Voxel3D.vp);V.safeCall(sh.send,sh,"time",tonumber(frame and frame.time) or 0)
-  if (_FrontAirAppearance550 and (_FrontAirAppearance550.last.vertices or 0)>0) or (st.dryVertices550 or 0)>0 then
+  if st.dryVertices550>0 or st.virga>0 or st.atmos>0 then
     _WorldSpace=cached("WeatherWorldSpace",_WorldSpace)
     local x,z=0,0
     if _WorldSpace and _WorldSpace.currentOrigin then x,z=_WorldSpace.currentOrigin() end

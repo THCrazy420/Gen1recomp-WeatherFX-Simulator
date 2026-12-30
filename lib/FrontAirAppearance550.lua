@@ -57,7 +57,7 @@ end
 local function scatter(l,k,diffuse,glow)
   return min(1,l.fogColor[k]*diffuse+l.skyAmbientColor[k]*.16+l.directSunColor[k]*glow)
 end
-local function addBank(n,write,p,x,z,dx,dz,w,y0,h,alpha,r,g,b)
+local function addBank(n,write,p,x,z,dx,dz,w,y0,h,alpha,r,g,b,signed)
   -- Three parallel depth slices per bank. Rotating the view leaves their world
   -- positions and axis fixed. Two differently oriented banks can overlap.
   local px,pz=-dz,dx
@@ -66,8 +66,13 @@ local function addBank(n,write,p,x,z,dx,dz,w,y0,h,alpha,r,g,b)
     local sw=w*(1-.16*math.abs(i))
     local ax,az=cx-px*sw,cz-pz*sw
     local bx,bz=cx+px*sw,cz+pz*sw
-    local opacity=alpha*(i==0 and .52 or .31)
-    n=write(n,ax,y0,az,bx,y0,bz,bx,y0+h,bz,ax,y0+h,az,p.kind,opacity,r,g,b,1)
+    -- A plane can fill the entire screen immediately before the camera
+    -- crosses it. Hand off to the adjacent slices before that point.
+    local fade=smooth(math.abs(signed+i*w*.21)/14)
+    local opacity=alpha*(i==0 and .52 or .31)*fade
+    if opacity>.0001 then
+      n=write(n,ax,y0,az,bx,y0,bz,bx,y0+h,bz,ax,y0+h,az,p.kind,opacity,r,g,b,1)
+    end
   end
   return n
 end
@@ -132,7 +137,7 @@ function A.emit(voxel,frame,map,detail,write,n)
           local diffuse=.29+.53*sun+.27*moon
           local glow=moisture and (.11+.13*sunward)*sun or (.32+.43*sunward)*sun
           local lx,lz=Space.toLocal(x,z,mapId)
-          n=addBank(n,write,p,lx,lz,nx,nz,size,-3,p.height*(.79+.32*weight),opacity,scatter(l,1,diffuse,glow),scatter(l,2,diffuse,glow),scatter(l,3,diffuse,glow))
+          n=addBank(n,write,p,lx,lz,nx,nz,size,-3,p.height*(.79+.32*weight),opacity,scatter(l,1,diffuse,glow),scatter(l,2,diffuse,glow),scatter(l,3,diffuse,glow),dx*nx+dz*nz)
           st.banks=st.banks+1
         end
       end

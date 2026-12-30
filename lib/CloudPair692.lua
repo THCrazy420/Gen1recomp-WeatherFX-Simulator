@@ -17,7 +17,24 @@ function M.configure(cin,shader)
   g.skipCrop692=not eligible
   -- S646 snapshots the original CPU pair. Its S654 transfer program
   -- uses separate staged textures, never the GPU parent texture.
-  g.pair692=eligible and not r.noPair692 and M or nil
+  -- A format switch from R16F to RG16F can cause a second driver
+  -- specialization even with the same linked shader. At ordinary ray
+  -- counts, keep both ages in the layer format. The total voxel bytes,
+  -- chronological interpolation and trilinear filters are identical.
+  -- High ray counts and dual lighting retain the single-fetch path.
+  local shared=false
+  if eligible and r.edgeControl688 and not r.fixed and not r.split674 and
+      cin._S632DualCelestialTrial==false and cin._S642ScIncidentTrial==false then
+    local rays=cin._S236AllCloudRayStepsManual
+    if rays==nil then
+      local settings=V.peek and V.peek('Settings')
+      if settings and settings.get then rays=settings.get('allCloudRaySamplesResearch') end
+    end
+    local count=tonumber(rays)
+    shared=count==12 or count==24
+  end
+  if r then r.sharedAges717=shared end
+  g.pair692=eligible and not shared and not r.noPair692 and M or nil
 end
 
 -- S693. A compact Sc row has three 16-voxel blocks. Keep each half

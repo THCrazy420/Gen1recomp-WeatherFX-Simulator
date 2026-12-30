@@ -167,7 +167,7 @@ end
 -- S693. On verified generated materials, discard the same inactive code
 -- before editing the ambient lighting and lifecycle branches. Those edits
 -- use the retained generated block. Strip any new comments afterward.
-local function prune(source,constants,stage693)
+local function prune(source,constants,stage693,group)
   if source:find('/*',1,true) then source=source:gsub('/%*.-%*/',' ') end
   source=source:gsub('//[^\n]*','')
   local generated=stage693=='finish'
@@ -184,7 +184,7 @@ local function prune(source,constants,stage693)
   local sheet699=constants.frontVolume==0 and constants.s415AmbientGeneratedValid==0
     and constants.frontNativeDetachedOnly==0 and constants.frontS100ProbeMode==0
     and constants.frontS105Mode==0 and constants.frontS96LightGate==0
-    and (constants.volumeMode==0 or constants.volumeMode==1 or constants.volumeMode==3)
+    and (group=='sheet717' or constants.volumeMode==0 or constants.volumeMode==1 or constants.volumeMode==3)
   -- These modes have neither an ordinary Cb nor a distant Cu
   -- aggregate. This also holds for the physical nimbostratus shader.
   local deck699=sheet699 or (constants.frontVolume==1 and constants.volumeMode==2

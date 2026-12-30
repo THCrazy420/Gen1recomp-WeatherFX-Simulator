@@ -104,6 +104,8 @@ Audio.BEDS = {
   PRIMAL_RAIN = { file = "heavy_storm", gain = 1.0 },
   PSYSTORM    = { file = "storm",       gain = 0.65 },
   DRAGONSTORM = { file = "storm",       gain = 0.8 },
+  FREEZING_RAIN = { file = "rain_heavy", gain = 0.60 },
+  VERDANT_RAIN = { file = "rain", gain = 0.45 },
   -- THUNDERSNOW: EXPLICITLY NO BED.
   --
   -- `false` means "this weather is deliberately silent", as distinct from nil,
@@ -115,11 +117,7 @@ Audio.BEDS = {
   -- separate bug stopped the bed a frame after it started; fixing that in
   -- 4.30.28 made it audible and it sounded like rain.
   --
-  -- There is no snow bed to swap in (assets/sounds has rain, rain_heavy,
-  -- storm, heavy_storm and wind, and nothing else), and that is fine: snow is
-  -- close to silent, and THUNDERSNOW carries gust = 0.9, so the WIND layer
-  -- gives it a voice. Thunder is a one-shot gated by strikeWeatherId() and is
-  -- entirely independent of the bed, so the claps are unaffected.
+  -- Wind, spindrift and independent thunder still follow their own channels.
   THUNDERSNOW = false,
   -- Clear / non-rain: no bed (wind layer may still run from gust)
   CLEAR       = nil,
@@ -229,7 +227,47 @@ Audio.THUNDER_DURATION = {
 }
 
 local _AcousticModel=nil
+local outside717={}
+local room717={}
+
+-- AcousticModel already applies an indoor gain for its non-mixer consumers.
+-- Preserve the outdoor material/shelter mix at the door. Only contextGain
+-- applies the user's indoor volume here. Blend back to live values as the
+-- slower environmental sampler reacquires the outside air.
+local function sampleAcoustics717(dt)
+  if _AcousticModel==nil then
+    local ok,m=pcall(V.require,"AcousticModel")
+    _AcousticModel=(ok and m) or false
+  end
+  local q
+  if _AcousticModel and _AcousticModel.peek then
+    local ok,v=pcall(_AcousticModel.peek)
+    if ok then q=v end
+  end
+  room717.model=q
+  if not (q and q.rainGain and q.windGain and q.thunderGain) then
+    room717.rain,room717.wind,room717.thunder=nil,nil,nil
+    return
+  end
+  local inside=Scene.now.indoors or q.indoors
+  if inside then
+    outside717.hold=1
+    room717.rain=outside717.rain or 1
+    room717.wind=outside717.wind or 1
+    room717.thunder=outside717.thunder or 1
+  else
+    local hold=math.max(0,(outside717.hold or 0)-dt*.35)
+    outside717.hold=hold
+    if hold==0 then
+      outside717.rain,outside717.wind,outside717.thunder=q.rainGain,q.windGain,q.thunderGain
+    end
+    room717.rain=q.rainGain+hold*((outside717.rain or 1)-q.rainGain)
+    room717.wind=q.windGain+hold*((outside717.wind or 1)-q.windGain)
+    room717.thunder=q.thunderGain+hold*((outside717.thunder or 1)-q.thunderGain)
+  end
+end
 local function acousticGain(kind)
+  if room717[kind] then return room717[kind] end
   if _AcousticModel==nil then local ok,m=pcall(V.require,"AcousticModel"); _AcousticModel=(ok and m) or false end
   if _AcousticModel and _AcousticModel.gain then local ok,v=pcall(_AcousticModel.gain,kind); if ok then return tonumber(v) or 1 end end
   return 1
@@ -283,8 +321,7 @@ Audio.WIND = { file = "wind", gain = 0.6 }
 Audio.BLIZZARD_WIND = { file = "blizzard_wind", gain = 0.72, fallback = { "wind" }, stream = true }
 
 -- Sandstorm is not one endlessly looping clip. Desert Wind 1 + 2 form a
--- sequenced pair: either can start, either can follow either (including a
--- repeat), and the next voice overlaps the outgoing one. Overall gain still
+-- sequenced pair: either can start, the next differs, and the next voice overlaps the outgoing one. Overall gain still
 -- follows the live WindEngine envelope. At weak/front-edge wind we may allow a
 -- genuine calm valley before the next recording; strong sandstorm wind stays
 -- nearly continuous. The historical wind_desert MP3 is kept as fallback and is
@@ -336,7 +373,7 @@ local function setVolumeIfChanged(src, owner, vol)
   if not (src and src.setVolume) then return end
   vol=math.max(0,math.min(1,tonumber(vol) or 0))
   local last=owner and owner._lastVolume
-  if last==nil or math.abs(last-vol)>=0.0015 then src:setVolume(vol); if owner then owner._lastVolume=vol end end
+  if last==nil or (vol==0 and last~=0) or math.abs(last-vol)>=0.0015 then src:setVolume(vol); if owner then owner._lastVolume=vol end end
 end
 local function setPitchIfChanged(src, owner, pitch)
   if not (src and src.setPitch) then return end
@@ -398,16 +435,14 @@ local function applyIndoorFilter(src, kind, mix, cap)
   -- to the proven indoor occlusion curve at a doorway. No extra sound source is
   -- created, so this cannot double the rain bed or invent rain in dry weather.
   if kind == "rain" then
-    local materialHigh=1
-    if _AcousticModel and _AcousticModel.peek then
-      local ok,q=pcall(_AcousticModel.peek);if ok and q then materialHigh=tonumber(q.rainTextureHighGain) or 1 end
-    end
+    local q=room717.model
+    local materialHigh=q and audioCfg().materialResponse~=false and tonumber(q.rainTextureHighGain) or 1
     local outdoorHigh=1-(1-math.max(.58,math.min(1,materialHigh)))*(1-mix)
-    high=math.min(high,outdoorHigh)
+    high=outdoorHigh*high
   end
   if cap then
     -- A wall still attenuates the treble remaining after atmospheric absorption.
-    high=kind=="thunder" and high*clamp01(cap) or math.min(high,clamp01(cap))
+    high=high*clamp01(cap)
   end
   if high >= .998 then
     if state == "clear" then return true end
@@ -448,7 +483,8 @@ function Audio.windFileFor(def)
     if id=="BLIZZARD" or id=="WHITEOUT" or id=="THUNDERSNOW" then
       return Audio.BLIZZARD_WIND.file
     end
-    if def.sandy then return "__sand_sequence__" end
+    -- Fine suspended ash lacks the grit impacts of a sand wall.
+    if def.sandy and id~="ASHFALL" then return "__sand_sequence__" end
   end
   return Audio.WIND.file
 end
@@ -712,6 +748,7 @@ end
 -- Independent streaming voice used by the Sandstorm sequencer. We intentionally
 -- do not cache a Source object here: sequential voices must own independent
 -- decoder cursors so an overlap never seeks/restarts the outgoing clip.
+-- Byte-only hosts clone a non-playing template instead of sharing playback.
 local function freshSource(name,kind,skipReady)
   kind=kind or "stream"
   local key=voiceKey(name,kind)
@@ -719,11 +756,13 @@ local function freshSource(name,kind,skipReady)
     local prepared=takePrepared(readyFresh,key)
     if prepared then return prepared end
   end
+  if cache[key] or failed[key] then return sourceFor(name,kind,true) end
   for _,path in ipairs(candidatePaths(name)) do
     local src=makeSourceFromPath(path,kind)
     if src then return src end
   end
-  return nil
+  -- Byte-only installs still need independent streaming cursors.
+  return sourceFor(name,kind,true)
 end
 
 local function sourceForSpec(file,fallback,kind)
@@ -773,6 +812,8 @@ Audio.prewarmVoice=prewarmVoice
 local stopSource
 
 function Audio.invalidate()
+  outside717,room717={},{}
+  Audio._windPitch715,Audio._flow717,Audio._ice717=nil,nil,nil
   -- invalidate is a hard engine/resource reset. Collect every owned Source
   -- first because active voices, cache templates and prewarmed voices may
   -- overlap by reference on constrained backends. Retire each object once.
@@ -840,9 +881,10 @@ local function styleIsFronts()
   return false
 end
 
-local function frontWindEnvelope(dt,strength)
+local function frontWindEnvelope(dt,strength,fronts)
   local f=Audio.frontWindLull
-  if not styleIsFronts() then
+  if fronts==nil then fronts=styleIsFronts() end
+  if not fronts then
     f.mode="wind";f.timer=6.0;f.target=1
     f.env=math.min(1,(f.env or 1)+dt*2.5)
     return f.env
@@ -862,6 +904,9 @@ local function frontWindEnvelope(dt,strength)
       f.timer=3.5+strength*8.0+audioRandom()*5.5
     end
   end
+  -- In strong shear the wind softens between gusts but does not cut
+  -- completely to silence while rain and snow are still blowing sideways.
+  if f.mode=="lull" then f.target=.56*smooth01((strength-.12)/.68) end
   local speed=f.target>f.env and 1.9 or 1.35
   if f.env<f.target then f.env=math.min(f.target,f.env+dt*speed)
   elseif f.env>f.target then f.env=math.max(f.target,f.env-dt*speed) end
@@ -873,6 +918,7 @@ local function stopSandVoice(v)
   if not v then return end
   if v.src then stopSource(v.src) end
   v.src,v.file,v.level,v.elapsed,v.duration=nil,nil,0,0,nil
+  v._lastPitch,v._lastVolume,v.nextClip,v.fade=nil,nil,nil,nil
 end
 
 local function resetSandWind()
@@ -891,11 +937,12 @@ audioRandom = function()
   return math.random()
 end
 
-local function pickSandClip()
+local function pickSandClip(previous)
   local clips=Audio.SAND_WIND.clips or {}
   if #clips==0 then return nil end
   local idx=math.floor(audioRandom()*#clips)+1
   if idx>#clips then idx=#clips end
+  if #clips>1 and clips[idx].file==previous then idx=idx%#clips+1 end
   return clips[idx],idx
 end
 
@@ -912,15 +959,26 @@ local function startSandVoice(slot,clip)
   end
   if not src then return false end
   slot.src,slot.file,slot.level,slot.elapsed,slot.duration=src,actual,0,0,tonumber(clip.duration) or 30
-  pcall(function()
+  if src.getDuration then
+    local ok,seconds=pcall(src.getDuration,src,"seconds")
+    if ok and seconds and seconds>0 then slot.duration=seconds end
+  end
+  local ok,playing=pcall(function()
     src:setLooping(false)
     src:setVolume(0)
-    src:play()
+    return src:play()
   end)
+  if not ok or playing==false then stopSandVoice(slot);return false end
   return true
 end
 
--- Two-voice sequence: random 1/2 ordering, smooth overlap, and wind-strength
+local function sandLevel717(v,pitch,vol,indoor)
+  applyIndoorFilter(v.src,"wind",indoor)
+  setPitchIfChanged(v.src,v,pitch)
+  setVolumeIfChanged(v.src,v,vol*v.level)
+end
+
+-- Two-voice sequence: random first clip, smooth overlap, and wind-strength
 -- authority. At full Sandstorm strength clips overlap continuously. At weak
 -- front edges a completed clip may yield to a genuine calm valley before the
 -- next one starts, up to ~4.8 s, matching the Director's natural-lull rule.
@@ -928,11 +986,10 @@ local function updateSandWind(dt,want,pitch,master,indoorMix,frontMode)
   local sw=Audio.sandWind
   local cfg=Audio.SAND_WIND
   want=math.max(0,math.min(1,tonumber(want) or 0))
-  if want<=0.002 then
-    resetSandWind();return
-  end
-
   local a=sw.voices[sw.active]
+  -- Keep the decoder clock running through a passing lull. Resetting the
+  -- sequence each time restarts the same opening and reopens the stream.
+  if want<=.002 and not a.src and sw.lull<=0 then return end
   if not a.src and sw.lull<=0 then
     local clip=pickSandClip()
     if not startSandVoice(a,clip) then return end
@@ -946,12 +1003,18 @@ local function updateSandWind(dt,want,pitch,master,indoorMix,frontMode)
     return
   end
 
-  if a.src then a.elapsed=(a.elapsed or 0)+dt end
+  -- The decoder advances at playback pitch. Counting wall seconds instead
+  -- cut the ending off slow clips and left a gap after fast ones.
+  local travel=dt*math.max(.25,pitch or 1)
+  if a.src then a.elapsed=(a.elapsed or 0)+travel end
   local strength=want
   local xf=(cfg.crossfadeMin or 1.25)+((cfg.crossfadeMax or 2.8)-(cfg.crossfadeMin or 1.25))*strength
   local remaining=(a.duration or 30)-(a.elapsed or 0)
-  if a.file and remaining<8.0 and not hasPrepared(readyFresh,a.file,"stream") then
-    prewarmVoice(a.file,"stream",true,true)
+  if a.file and remaining<8 and not a.nextClip then
+    a.nextClip=pickSandClip(a.file)
+    if a.nextClip and not hasPrepared(readyFresh,a.nextClip.file,"stream") then
+      prewarmVoice(a.nextClip.file,"stream",true,true)
+    end
   end
   local other=sw.active==1 and 2 or 1
   local b=sw.voices[other]
@@ -960,32 +1023,29 @@ local function updateSandWind(dt,want,pitch,master,indoorMix,frontMode)
   -- front-edge wind is allowed to finish cleanly and breathe before restarting.
   local weak=frontMode and strength<0.30
   if not weak and remaining<=xf and not b.src then
-    startSandVoice(b,pickSandClip())
-    sw.next=other
+    if startSandVoice(b,a.nextClip or pickSandClip(a.file)) then
+      sw.next=other
+      a.fade=math.max(.01,remaining)
+    end
   end
 
   sw.master=math.min(1,(tonumber(sw.master) or 0)+dt/0.55)
   local baseVol=math.min(1,strength*master*acousticGain("wind"))
   sw.lastBaseVol=baseVol;sw.lastPitch=pitch or 1
   if b.src then
-    b.elapsed=(b.elapsed or 0)+dt
-    local u=math.max(0,math.min(1,(xf-math.max(0,remaining))/math.max(.01,xf)))
-    a.level=1-u;b.level=u
+    b.elapsed=(b.elapsed or 0)+travel
+    -- Equal power prevents a 3 dB dip between independent recordings.
+    -- Hold the crossfade span even if a new gust arrives underneath it.
+    local u=clamp01(1-remaining/(a.fade or xf))
+    a.level=math.sqrt(1-u);b.level=math.sqrt(u)
   else
     a.level=1
   end
-
-  local function apply(v)
-    if not v.src then return end
-    pcall(function()
-      applyIndoorFilter(v.src,"wind",indoorMix)
-      if v.src.setPitch then v.src:setPitch(pitch or 1) end
-      v.src:setVolume(math.min(1,baseVol*(v.level or 0)*(sw.master or 1)))
-    end)
-  end
-  apply(a);apply(b)
+  if a.src then pcall(sandLevel717,a,pitch or 1,baseVol*sw.master,indoorMix) end
+  if b.src then pcall(sandLevel717,b,pitch or 1,baseVol*sw.master,indoorMix) end
 
   if remaining<=0 then
+    local pending=a.nextClip
     stopSandVoice(a)
     if b.src then
       sw.active=other;sw.next=nil
@@ -997,7 +1057,7 @@ local function updateSandWind(dt,want,pitch,master,indoorMix,frontMode)
         local scale=math.max(0,math.min(1,(0.30-strength)/0.30))
         sw.lull=0.35+audioRandom()*math.max(0,maxL*scale-0.35)
       else
-        startSandVoice(a,pickSandClip())
+        startSandVoice(a,pending or pickSandClip())
       end
     end
   end
@@ -1009,17 +1069,13 @@ local function fadeSandWindOut(dt,master,indoorMix)
   if not sw then return end
   local has=false
   for i=1,2 do if sw.voices[i] and sw.voices[i].src then has=true end end
-  if not has then return end
+  if not has then sw.lull=0;return end
   sw.master=math.max(0,(tonumber(sw.master) or 1)-dt/0.55)
   local base=math.min(1,(tonumber(sw.lastBaseVol) or 0))
   for i=1,2 do
     local v=sw.voices[i]
     if v and v.src then
-      pcall(function()
-        applyIndoorFilter(v.src,"wind",indoorMix)
-        if v.src.setPitch then v.src:setPitch(sw.lastPitch or 1) end
-        v.src:setVolume(math.min(1,base*(v.level or 0)*(sw.master or 0)))
-      end)
+      pcall(sandLevel717,v,sw.lastPitch or 1,base*sw.master,indoorMix)
     end
   end
   if sw.master<=0.0001 then resetSandWind() end
@@ -1031,8 +1087,8 @@ local function moveWindToTail()
   if not (w and w.src) then return end
   local t=Audio.windTail
   if t and t.src then stopSource(t.src) end
-  Audio.windTail={src=w.src,file=w.file,requested=w.requested,level=tonumber(w.level) or 0,_lastPitch=w._lastPitch,_lastVolume=w._lastVolume}
-  w.src,w.file,w.requested,w.level,w._lastPitch,w._lastVolume=nil,nil,nil,0,nil,nil
+  Audio.windTail={src=w.src,file=w.file,requested=w.requested,level=tonumber(w.level) or 0,_lastPitch=w._lastPitch,_lastVolume=w._lastVolume,high717=w.high717}
+  w.src,w.file,w.requested,w.level,w._lastPitch,w._lastVolume,w.high717=nil,nil,nil,0,nil,nil,nil
 end
 
 local function updateWindTail(dt,master,indoorMix)
@@ -1040,7 +1096,7 @@ local function updateWindTail(dt,master,indoorMix)
   if not (t and t.src) then return end
   t.level=math.max(0,(tonumber(t.level) or 0)-dt/0.55)
   pcall(function()
-    applyIndoorFilter(t.src,"wind",indoorMix)
+    applyIndoorFilter(t.src,"wind",indoorMix,t.high717)
     setVolumeIfChanged(t.src,t,math.min(1,(t.level or 0)*master*acousticGain("wind")))
   end)
   if t.level<=0.0001 then
@@ -1128,17 +1184,16 @@ end
 -- is still active and Config.audio.indoors is the attenuation for hearing it
 -- through a building. Outdoors use eased live channels; indoors use the static
 -- current-weather definition.
-function Audio.channelForContext(key)
-  local live = 0
-  pcall(function() live = tonumber(State.channel(key)) or 0 end)
-  if not (Scene.now and Scene.now.indoors) then return live end
-  local outside = nil
-  pcall(function()
-    local cur = State.current and State.current()
-    if cur then outside = tonumber(Types.channel(cur, key)) end
-  end)
-  if outside ~= nil then return math.max(0, outside) end
-  return live
+function Audio.channelForContext(key,current)
+  if Scene.now and Scene.now.indoors then
+    current=current or (State.current and State.current())
+    if current then
+      local ok,outside=pcall(Types.channel,current,key)
+      if ok and tonumber(outside) then return math.max(0,tonumber(outside)) end
+    end
+  end
+  local ok,live=pcall(State.channel,key)
+  return ok and tonumber(live) or 0
 end
 
 -- Thunder used to have a hard 45% volume floor. Indoors that defeated the
@@ -1192,6 +1247,21 @@ local function streamLoop703()
   return style=="2d" or style=="3d" or style=="front3d"
 end
 
+-- Director.audioPlan returns a fresh table per call. Only its immutable
+-- file choices are consumed here. Strength, source and serial remain dynamic.
+local files717={}
+local function plan717(id)
+  local WD=weatherDirector()
+  if not (WD and WD.audioPlan and id) then return nil end
+  if files717[id]==nil then
+    local ok,plan=pcall(WD.audioPlan,id,1)
+    if not ok then return nil end
+    if plan and plan.primary and plan.primary[1] then
+      files717[id]={kind=plan.kind,file=plan.primary[1],fallback=plan.originals}
+    else files717[id]=false end
+  end
+  return files717[id]
+end
 local function prewarmWeatherFamily(id,def)
   if not id then return end
   id=tostring(id):upper()
@@ -1202,20 +1272,14 @@ local function prewarmWeatherFamily(id,def)
   if bed and bed.file then
     local file,kind=bed.file,((bed.stream==true or streamLoop703()) and "stream" or "static")
     if styleIsFronts() then
-      local WD=weatherDirector()
-      if WD and WD.audioPlan then
-        local ok,plan=pcall(WD.audioPlan,id,1)
-        if ok and type(plan)=="table" and plan.kind=="bed" and type(plan.primary)=="table" and plan.primary[1] then
-          file=plan.primary[1]
-          if file=="sleet_hail_rain" or file=="hail_loop" or file=="heavy_storm" then kind="stream" end
-        end
-      end
+      local plan=plan717(id)
+      if plan and plan.kind=="bed" then file=plan.file end
     end
     prewarmVoice(file,kind,false)
   end
 
   local gust=tonumber(Types.channel(def,"gust")) or 0
-  if gust>0.05 then
+  if gust>0.05 and audioCfg().wind~=false then
     local wf=Audio.windFileFor(def)
     if wf=="__sand_sequence__" then
       for _,clip in ipairs((Audio.SAND_WIND and Audio.SAND_WIND.clips) or {}) do prewarmVoice(clip.file,"stream",true) end
@@ -1225,14 +1289,15 @@ local function prewarmWeatherFamily(id,def)
     end
   end
 
-  if strikeWeatherId(id) then
+  if strikeWeatherId(id) and audioCfg().thunder~=false and (tonumber(audioCfg().thunderGain) or 1)>0
+      and Settings.get("lightning")~="off" then
     prewarmVoice("thunder_clap","static",false)
     if (tonumber(Types.channel(def,"rain")) or 0)>0.02 then prewarmVoice("thunder_roll",streamLoop703() and "stream" or "static",false) end
   end
 end
 
-function Audio.prewarmForWeather(currentId,targetId,currentDef)
-  if Audio.masterGain()<=0 then
+function Audio.prewarmForWeather(currentId,targetId,currentDef,knownMaster)
+  if (knownMaster or Audio.masterGain())<=0 then
     Audio._prewarmStats.skippedOff=(Audio._prewarmStats.skippedOff or 0)+1
     -- Do not memoize while disabled: OFF -> ON must warm the still-current weather.
     return false
@@ -1649,7 +1714,7 @@ Audio.resolveStrikeEvents = resolveStrikeEvents
 
 local function stopSlot(slot)
   if not slot then return end
-  slot.air715=nil
+  slot.air715,slot.pitch717,slot.high717=nil,nil,nil
   stopSource(slot.src)
   slot.file, slot.requested, slot.src, slot.level, slot.target, slot._lastVolume, slot._lastPitch, slot._playCheck = nil, nil, nil, 0, nil, nil, nil, 0
 end
@@ -1678,6 +1743,8 @@ end
 -- Full stop, one-shots included. For leaving the world entirely -- a save
 -- load, the title screen -- where a clap left ringing would be wrong.
 function Audio.stopAllBeds()
+  outside717,room717={},{}
+  Audio._windPitch715,Audio._flow717=nil,nil
   Audio.stopBedsOnly()
   clearPreparedAudio(); Audio._prewarmSignature=nil
   if Audio._oneshots then
@@ -1889,6 +1956,16 @@ Audio.processScheduledThunder = processScheduledThunder
 
 -- One streamed foreground texture. Cross weather identities only at
 -- silence. A nearby funnel has priority over all general ambience.
+local function incoming717(focus)
+  local W=windEngine()
+  if focus>.008 and W and W.direction and Scene.now.visible=="world" then
+    local x,z=W.direction()
+    local side,forward=pan715(x,z)
+    if forward then return -side*focus,-forward*focus end
+  end
+  return 0,0
+end
+
 local function detailTarget715(id,rain,snow,thunderOn,thunderGain)
   local wind=audioCfg().wind~=false
   local d=Audio.detail715
@@ -1914,13 +1991,17 @@ local function detailTarget715(id,rain,snow,thunderOn,thunderGain)
         +flash*.31+drive*.46)
     local side,forward=pan715(d.dx,d.dz)
     local focus=drive*.73
-    return "wx_corona",power*(.17+.38*charge)*thunderGain,
-      (psy and 1.04 or .77)+charge*.08+.018*drift,"thunder",side*focus,.62+.36*charge,
+    -- Along the Dragon cell's frozen flank the crackle recedes under snow.
+    local ice=psy and 0 or Audio._ice717 or 0
+    return "wx_corona",power*(.17+.38*charge)*thunderGain*(1-.38*ice),
+      (psy and 1.04 or .77)+charge*.08+.018*drift-.065*ice,"thunder",side*focus,
+      (.62+.36*charge)*(1-.32*ice),
       (forward or 0)*focus
   end
   if wind and (id=="SWARM" or id=="FLOCKSTORM") then
     local bugs=id=="SWARM"
-    local lift=.58+.26*math.sin(t*.76)+.16*math.sin(t*1.91)
+    local flow=Audio._flow717 or 0
+    local lift=clamp01(.48+.21*flow+.23*math.sin(t*.76+flow)+.16*math.sin(t*1.91))
     local side,forward=0,nil
     local W=windEngine()
     if W and W.direction then
@@ -1935,13 +2016,24 @@ local function detailTarget715(id,rain,snow,thunderOn,thunderGain)
       (bugs and 1.02 or .89)+.07*lift,"wind",side,.88,forward
   end
   if snow>.035 and (id=="SNOW_LIGHT" or id=="BLIZZARD" or id=="THUNDERSNOW" or id=="SLEET") then
-    return "wx_spindrift",.49*clamp01(snow)*(.85+.15*math.sin(.64*t)),.91+.12*clamp01(snow),"rain",0,.90
+    -- Snow channels span 1.35 (sleet) to 9 (electrified whiteout).
+    -- A falling flake is much quieter than a wind-driven sheet of grains.
+    local flow=Audio._flow717 or 0
+    local density=clamp01(snow/5.5)
+    local drift=density*(.18+.44*flow)
+    local side,forward=incoming717(.80*flow)
+    return "wx_spindrift",drift,.84+.13*density+.12*flow,"rain",side,.62+.34*flow,forward
   end
-  if rain>.03 and (not Settings.surfaceWeatherAudioOn or Settings.surfaceWeatherAudioOn()) then
-    local q=_AcousticModel and _AcousticModel.peek and _AcousticModel.peek()
+  if rain>.03 and audioCfg().materialResponse~=false
+      and (not Settings.surfaceWeatherAudioOn or Settings.surfaceWeatherAudioOn()) then
+    local q=room717.model
     local cover=math.max(id=="VERDANT_RAIN" and .81 or 0,q and q.canopy or 0)
     if cover>(d.file=="wx_canopy" and .12 or .20) then
-      return "wx_canopy",.64*clamp01(rain*1.7)*cover,1.04-.11*clamp01(rain),"rain",0,1
+      local flow=Audio._flow717 or 0
+      local side,forward=incoming717(math.min(.55,flow*1.45))
+      local beat=math.sin(.78*t+.75*math.sin(t*.37))
+      local gain=.64*clamp01(rain*1.7)*cover*(.92+.08*beat+.12*flow)
+      return "wx_canopy",gain,1.04-.11*clamp01(rain)+.055*flow+.017*beat,"rain",side,1,forward
     end
   end
 end
@@ -1990,6 +2082,34 @@ local function updateDetail715(dt,id,master,indoor,rain,snow,thunderOn,thunderGa
   pcall(setPitchIfChanged,d.src,d,d.smoothPitch)
   applyIndoorFilter(d.src,kind,indoor,d.smoothHigh)
   pcall(setVolumeIfChanged,d.src,d,d.level*master*acousticGain(kind))
+end
+
+-- Protected, reusable source operations. Stereo beds already have a diffuse
+-- sound field. Only the mono precipitation detail takes a world bearing.
+local function rainLevel717(slot,dt,master,indoor,range,pitch)
+  local src=slot.src
+  local vol=math.min(1,slot.level*master*acousticGain("rain"))
+  local k=1-math.exp(-dt*4)
+  if slot.target>0 then
+    slot.air715=blend716(slot.air715 or range,range,k)
+    slot.pitch717=blend716(slot.pitch717 or pitch,pitch,k)
+  end
+  local air=slot.air715 or 0
+  applyIndoorFilter(src,"rain",indoor,1-.84*air)
+  setPitchIfChanged(src,slot,(slot.pitch717 or pitch)-.055*air)
+  setVolumeIfChanged(src,slot,vol)
+  slot._playCheck=(slot._playCheck or 0)+dt
+  if slot.target>0 and vol>.01 and slot._playCheck>=.1 then
+    slot._playCheck=0
+    if src.isPlaying and not src:isPlaying() then src:play() end
+  end
+end
+
+local function windLevel717(w,dt,master,indoor,pitch,high)
+  w.high717=blend716(w.high717 or high,high,1-math.exp(-dt*5))
+  applyIndoorFilter(w.src,"wind",indoor,w.high717)
+  setPitchIfChanged(w.src,w,pitch)
+  setVolumeIfChanged(w.src,w,w.level*master*acousticGain("wind"))
 end
 
 function Audio.update(dt)
@@ -2071,7 +2191,9 @@ function Audio.update(dt)
   end
 
   -- Prepare known audio before any audible bed/wind/thunder decision this frame.
-  Audio.prewarmForWeather(wxId,targetWxId,current)
+  Audio.prewarmForWeather(wxId,targetWxId,current,master)
+  sampleAcoustics717(dt)
+  local fronts=styleIsFronts()
 
   -- Bed identity follows the source/target WEATHER family, while gain follows
   -- the continuous precipitation channels below. This lets rain audio emerge
@@ -2080,20 +2202,12 @@ function Audio.update(dt)
   local wantFile, wantGain = nil, 0
   -- Continuous rain bed: rain-family weather with an audible precipitation context.
   -- Multi-layer 60s seamless beds remove audible loop pauses.
-  local rainCh = Audio.channelForContext("rain")
-  local snowCh = Audio.channelForContext("snow")
-  local hailCh = Audio.channelForContext("hail")
-  -- The same snow-only blind spot as nudgeFromVisual above. rainFamilyId()
-  -- answers true for THUNDERSNOW -- correctly, it wants the `storm` bed -- but
-  -- this gate also demanded a RAIN channel, and THUNDERSNOW has none. So the
-  -- bed span up and was cut a frame later, which is the second half of "the
-  -- sound stops after a few seconds".
-  --
-  -- The question is whether precipitation is falling, not whether RAIN is. Rain
-  -- still drives density and gain when it is the one present, so rain weathers
-  -- are unchanged.
-  local precipCh = rainCh
-  if snowCh > precipCh then precipCh = snowCh end
+  local rainCh = Audio.channelForContext("rain",current)
+  local snowCh = Audio.channelForContext("snow",current)
+  local hailCh = Audio.channelForContext("hail",current)
+  -- The rain recording follows liquid and pellet flux. Leftover snow
+  -- during a handoff cannot start a wet bed or force it to full volume.
+  local precipCh=rainCh
   if hailCh > precipCh then precipCh = hailCh end
 
   -- A finite storm front owns its rain bed by PHYSICAL distance, not by the
@@ -2104,7 +2218,7 @@ function Audio.update(dt)
   -- local eased channel cannot briefly reassert a full-volume bed behind a
   -- receding front.
   local frontRain=nil
-  if styleIsFronts() then
+  if fronts then
     local DW=distantWeather()
     if DW and DW.rainAudio then
       local ok,q=pcall(DW.rainAudio)
@@ -2187,21 +2301,13 @@ function Audio.update(dt)
     -- Today the supplied Sleet/Hail recordings are primary and the original
     -- Weather FX rain beds remain in the plan as fallbacks; future uploaded
     -- sounds can extend the same pool without another mixer rewrite.
-    if bed and styleIsFronts() then
-      local WD=weatherDirector()
-      if WD and WD.audioPlan then
-        local ok,plan=pcall(WD.audioPlan,bedWxId,math.min(1,precipCh))
-        if ok and type(plan)=="table" and plan.kind=="bed" and type(plan.primary)=="table" and plan.primary[1] then
-          local b={}
-          for k,v in pairs(bed) do b[k]=v end
-          b.file=plan.primary[1];b.fallback=plan.originals or bed.fallback
-          bed=b
-        end
-      end
-    end
     if bed and bed.file then
-      wantFile = bed.file
-      wantFallback=bed.fallback
+      local plan=fronts and plan717(bedWxId)
+      if plan and plan.kind=="bed" then
+        wantFile,wantFallback=plan.file,plan.fallback or bed.fallback
+      else
+        wantFile,wantFallback=bed.file,bed.fallback
+      end
       wantStream=bed.stream==true or streamLoop703()
       if frontOwnsRain then
         -- Distance is the only spatial attenuation for a front rain bed. At or
@@ -2210,8 +2316,10 @@ function Audio.update(dt)
         -- can the target begin to decrease.
         wantGain = (bed.gain or 0.6) * frontGain
       else
-        local dens = math.max(0.35, precipCh)
-        wantGain = (bed.gain or 0.6) * 0.8 * math.min(1.2, 0.5 + dens * 0.65)
+        -- A tiny live channel used to wake the bed at 58% of authored gain.
+        local onset=smooth01((precipCh-.02)/.26)
+        wantGain=(bed.gain or .6)*.8*math.min(1.2,.5+precipCh*.65)*onset
+        if wantGain<.001 then wantFile=nil end
       end
     end
   else
@@ -2296,6 +2404,13 @@ function Audio.update(dt)
   end
 
   local seconds = 0.30
+  local range=frontOwnsRain and smooth01((tonumber(frontRain.edge) or 0)/1150) or 0
+  local wet=frontOwnsRain and frontGain or clamp01(precipCh)
+  local bedPitch=.974+.035*wet+.025*(Audio._flow717 or 0)
+  if bedWxId=="FREEZING_RAIN" then bedPitch=bedPitch+.062
+  elseif bedWxId=="HAIL" then bedPitch=bedPitch+.045*clamp01(hailCh)
+  elseif bedWxId=="SLEET" then bedPitch=bedPitch-.036*clamp01(snowCh)
+  elseif bedWxId=="DRAGONSTORM" or bedWxId=="HEAVY_RAIN" then bedPitch=bedPitch-.045 end
   for i = 1, 2 do
     local slot = Audio.slots[i]
     if slot and slot.file then
@@ -2307,31 +2422,7 @@ function Audio.update(dt)
       elseif slot.level > target then
         slot.level = math.max(target, slot.level - step)
       end
-      if slot.src then
-        pcall(function()
-          local vol = math.min(1, (slot.level or 0) * master * acousticGain("rain"))
-          -- The leading bank arrives as a filtered wash. Resolve sharp
-          -- transients only as the physical rain footprint approaches.
-          local range=frontOwnsRain and smooth01((tonumber(frontRain.edge) or 0)/1150) or 0
-          slot.air715=(slot.air715 or range)+(range-(slot.air715 or range))*(1-math.exp(-dt*4))
-          applyIndoorFilter(slot.src, "rain", indoorMix,1-.84*slot.air715)
-          setPitchIfChanged(slot.src,slot,.98+.035*clamp01(rainCh)-.055*slot.air715)
-          setVolumeIfChanged(slot.src,slot,vol)
-          -- OpenAL/Love playback-state queries cross the Lua/native boundary.
-          -- Poll at 10 Hz instead of every rendered frame; looping is set once
-          -- when the source is created and never depends on game pause state.
-          slot._playCheck=(slot._playCheck or 0)+dt
-          if target > 0 and vol > 0.01 and slot._playCheck>=.10 then
-            slot._playCheck=slot._playCheck-.10
-            local playing = true
-            if slot.src.isPlaying then playing = slot.src:isPlaying() end
-            if not playing then
-              if slot.src.seek then pcall(function() slot.src:seek(0) end) end
-              slot.src:play()
-            end
-          end
-        end)
-      end
+      if slot.src then pcall(rainLevel717,slot,dt,master,indoorMix,range,bedPitch) end
       if target <= 0 and (slot.level or 0) <= 0.0001 then stopSlot(slot) end
     end
   end
@@ -2342,11 +2433,13 @@ function Audio.update(dt)
     local windOk=master>0
     local windCfg=audioCfg()
     if windCfg and windCfg.wind==false then windOk=false end
-    local windActive,windPitch=false,1.0
+    local windActive,windPitch,windHigh=false,1.0,1
+    local flow=0
+    Audio._ice717=0
     local gust,procedural=0,0
     local windDef=current
     if windOk then
-      gust=Audio.channelForContext("gust")
+      gust=Audio.channelForContext("gust",current)
       if gust>0.05 then
         windActive=true
         procedural=1.0
@@ -2359,7 +2452,14 @@ function Audio.update(dt)
             p=tonumber(ws.pitch) or 1
           end
         end
+        flow=clamp01(math.min(1,gust)*procedural)
         local base=math.max(.82,math.min(1.08,p))
+        -- Low airborne load softens hiss. Deep squalls have more low body,
+        -- while abrasive ash gusts are much softer than sand blasts.
+        windHigh=.66+.34*math.sqrt(flow)
+        if wxId=="DRAGONSTORM" or wxId=="BRAWL_WIND" then base=base*.91
+        elseif wxId=="ASHFALL" or wxId=="SMOG" then base=base*.95;windHigh=windHigh*.73
+        elseif wxId=="GALE" then base=base*1.04 end
         Audio._windPitch715=(Audio._windPitch715 or base)+(base-(Audio._windPitch715 or base))*(1-math.exp(-dt*5))
         windPitch=Audio._windPitch715
         if syn and targetWxId and (tonumber(syn.windU) or 0)>0.35 and Types.get then
@@ -2374,20 +2474,15 @@ function Audio.update(dt)
         -- Fronts mode adds a separate natural gust/lull scheduler on top of the
         -- physical WindEngine. Plain 2D/3D keep their existing continuous wind
         -- behavior; only the recording identities are replaced there.
-        local liveStrength=math.max(0,math.min(1,math.min(1,gust)*procedural))
-        want=want*frontWindEnvelope(dt,liveStrength)
+        local envelope=frontWindEnvelope(dt,flow,fronts)
+        want=want*envelope
+        flow=flow*envelope
 
         -- Let the Weather Director choose the best available Fronts recording.
         -- The data-only plan keeps original sounds in the fallback pool.
-        if styleIsFronts() then
-          local WD=weatherDirector()
-          if WD and WD.audioPlan then
-            local ok,plan=pcall(WD.audioPlan,windDef and windDef.id or wxId,liveStrength)
-            if ok and type(plan)=="table" and plan.kind=="wind"
-                and type(plan.primary)=="table" and plan.primary[1] then
-              wFile=plan.primary[1]
-            end
-          end
+        if fronts then
+          local plan=plan717(windDef and windDef.id or wxId)
+          if plan and plan.kind=="wind" then wFile=plan.file end
         end
         -- The frozen flank carries wind-driven snow. Keep the existing wind
         -- voice and crossfade tail; leave the rain bed on its own spatial gain.
@@ -2396,6 +2491,7 @@ function Audio.update(dt)
           if passage then
             local holding=Audio.wind.requested==Audio.BLIZZARD_WIND.file
             local snowMargin=holding and .02 or .07
+            Audio._ice717=clamp01(passage.snowFlux-passage.rainFlux)
             if passage.snowFlux>snowMargin+math.max(passage.rainFlux,passage.gritFlux) then
               wFile=Audio.BLIZZARD_WIND.file
             end
@@ -2404,21 +2500,34 @@ function Audio.update(dt)
       end
     end
 
+    Audio._flow717=windActive and blend716(Audio._flow717 or flow,flow,1-math.exp(-dt*5)) or 0
     local w=Audio.wind
-    if not windActive then
+    if not windOk then
+      if w.src then stopSlot(w) end
+      if Audio.windTail.src then stopSlot(Audio.windTail) end
+      local sw=Audio.sandWind
+      if sw.voices[1].src or sw.voices[2].src or sw.lull>0 then resetSandWind() end
+    elseif not windActive then
       if w and w.src then moveWindToTail() end
       fadeSandWindOut(dt,master,indoorMix)
     elseif wFile=="__sand_sequence__" then
       -- Sandstorm has its own two-voice sequential mixer. It still receives the
       -- exact same live wind-strength envelope as particles/cloud advection.
       if w and w.src then moveWindToTail() end
-      updateSandWind(dt,want,windPitch,master,indoorMix,styleIsFronts())
+      updateSandWind(dt,want,windPitch,master,indoorMix,fronts)
     else
       if Audio.sandWind and ((Audio.sandWind.voices[1] and Audio.sandWind.voices[1].src)
           or (Audio.sandWind.voices[2] and Audio.sandWind.voices[2].src) or (Audio.sandWind.lull or 0)>0) then
         fadeSandWindOut(dt,master,indoorMix)
       end
       local requested=wFile
+      -- A short excursion over the freezing boundary may reverse while the
+      -- previous voice is still fading. Restore its cursor without decoding
+      -- a third copy of the same wind recording.
+      if Audio.windTail.src and Audio.windTail.requested==requested then
+        Audio.wind,Audio.windTail=Audio.windTail,w
+        w=Audio.wind
+      end
       if w.src and w.requested and requested and w.requested~=requested then
         moveWindToTail()
       elseif w.src and (not w.requested) and w.file and requested and w.file~=requested then
@@ -2446,13 +2555,7 @@ function Audio.update(dt)
       local step=dt/0.35
       if (w.level or 0)<want then w.level=math.min(want,(w.level or 0)+step)
       elseif (w.level or 0)>want then w.level=math.max(want,(w.level or 0)-step) end
-      if w.src then
-        pcall(function()
-          applyIndoorFilter(w.src,"wind",indoorMix)
-          setPitchIfChanged(w.src,w,windPitch)
-          setVolumeIfChanged(w.src,w,math.min(1,(w.level or 0)*master*acousticGain("wind")))
-        end)
-      end
+      if w.src then pcall(windLevel717,w,dt,master,indoorMix,windPitch,windHigh) end
     end
     updateWindTail(dt,master,indoorMix)
   end
@@ -2482,7 +2585,12 @@ function Audio.update(dt)
   if (tonumber(a.thunderGain) or 1)<=0 or userThunder<=0 then
     thunderOn=false
   end
-  updateDetail715(dt,wxId,master,indoorMix,rainCh,snowCh,thunderOn,userThunder*(tonumber(a.thunderGain) or 1))
+  -- The distant wash has no local impacts beyond the wet footprint.
+  local drops=rainCh
+  if frontOwnsRain then
+    drops=frontRain.inside and math.min(rainCh,frontGain) or 0
+  end
+  updateDetail715(dt,wxId,master,indoorMix,drops,snowCh,thunderOn,userThunder*(tonumber(a.thunderGain) or 1))
   if not thunderOn and (#Audio._oneshots>0 or #Audio._scheduledThunder>0 or #Audio._pendingStrikeEvents>0) then
     for _,src in ipairs(Audio._oneshots) do stopSource(src) end
     Audio._oneshots={}
@@ -2511,7 +2619,7 @@ function Audio.update(dt)
   -- weather. A clear map can therefore hear a storm several maps away. These
   -- events use the exact same speed-of-sound delay, attenuation and indoor
   -- filtering as local world bolts, but never create a duplicate local strike.
-  local remoteFronts=styleIsFronts()
+  local remoteFronts=fronts
   if not remoteFronts and Audio._remotePlaying716 then
     for i=#Audio._oneshots,1,-1 do
       local src=Audio._oneshots[i]

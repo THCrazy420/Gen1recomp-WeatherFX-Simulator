@@ -283,6 +283,14 @@ function M.compile691(source,mode,group)
   if mode==4 or mode==5 or group=='thermal' then return source end
   local s=M.compile690(source)
   if s==source or mode==6 or s:find('wxCrop691',1,true) then return s end
+  -- The ordinary Sc path used a full texture without empty-slice
+  -- rejection. Leave its exact unit cube even when the previous family
+  -- supplied a narrower bound. check691 resets the lookup transform.
+  if group=='deck717' then
+    s=replace(s,'vec2 empty690=s416AmbientLifecycleEnvelope.y>=0.?',
+      'vec2 empty690=volumeMode!=5. && s416AmbientLifecycleEnvelope.y>=0.?')
+    if not s then return source end
+  end
   local anchor='uniform vec2 wxEmpty690;'
   local mapped=replace(s,anchor,anchor..'\n  uniform vec3 wxCrop691;')
   -- Transform only the lookup. The canonical coordinate still controls
