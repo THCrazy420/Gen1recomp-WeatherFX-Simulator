@@ -2022,7 +2022,7 @@ function Atmos.install()
   safe(function()
     local settings=V.require("Settings")
     if cin.prewarmCloudResources and settings.weatherStyle()=="3d" and settings.get("clouds")=="on" then
-      cin.prewarmCloudResources()
+      cin.prewarmCloudResources(true)
     end
   end)
 

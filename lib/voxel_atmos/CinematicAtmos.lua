@@ -5689,7 +5689,7 @@ function CinematicAtmos._appendFusedCumulusPrimary(c,frame,verts,rows,indices,co
   end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 then
       local d=pdata and pdata[k]
       local zrel=tonumber(d and d[3]) or 0
@@ -5754,7 +5754,7 @@ function CinematicAtmos._appendFusedAltocumulusPrimary(c,frame,verts,rows,indice
   end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 then
       local d=pdata and pdata[k]
       local zrel=tonumber(d and d[3]) or 0
@@ -5819,7 +5819,7 @@ function CinematicAtmos._appendFusedStratocumulusPrimary(c,frame,verts,rows,indi
   end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 then
       local d=pdata and pdata[k]
       local zrel=tonumber(d and d[3]) or 0
@@ -5879,7 +5879,7 @@ function CinematicAtmos._appendFusedStratiformPrimary(c,frame,verts,rows,indices
   for b=1,3 do local r=bands[b];r.n,r.w,r.x,r.y,r.z=0,0,0,0,0;r.minX,r.maxX,r.minY,r.maxY=1e30,-1e30,1e30,-1e30;r.trans,r.maxAlpha,r.drift,r.rate=1,0,0,0 end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 then
       local d=pdata and pdata[k];local zrel=tonumber(d and d[3]) or 0;local b=(zrel<-.11 and 1) or (zrel>.11 and 3) or 2;local r=bands[b]
       local w=max(.002,alpha)*(.88+.12*min(2.5,max(.55,hw/max(.001,hh))))
@@ -20663,7 +20663,7 @@ function CinematicAtmos._appendFusedCirrocumulusPrimary(c,frame,verts,rows,indic
   end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 then
       local d=pdata and pdata[k];local zrel=tonumber(d and d[3]) or 0
       local b=(zrel<-.10 and 1) or (zrel>.10 and 3) or 2;local r=bands[b]
@@ -20713,7 +20713,7 @@ function CinematicAtmos._appendFusedCumulonimbusPrimary(c,frame,verts,rows,indic
   end
   local any=false
   for si=1,puffs do
-    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+    local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
     if cx and alpha and alpha>.001 and CinematicAtmos._primaryCloudDeepStormPuff(c,k) then
       local d=pdata and pdata[k];local zrel=tonumber(d and d[3]) or 0
       local b=(zrel<-.13 and 1) or (zrel>.13 and 3) or 2;local r=bands[b]
@@ -20898,7 +20898,7 @@ local function buildParticleVertices(Voxel3D, frame, clouds, direct)
           if not fusedSheet then
             local puffs=CinematicAtmos._cloudPuffBudget(frame,c)
             for si=1,puffs do
-              local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si)
+              local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k=CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
               if cx and alpha and alpha>.004 then
                 local shaderAlpha=CinematicAtmos._primaryCloudDeepStormPuff(c,k) and -alpha or alpha
                 q,vcount=CinematicAtmos._emitParticleQuad(verts,rows,indices,corners,q,vcount,
@@ -20956,7 +20956,7 @@ local function buildParticleVertices(Voxel3D, frame, clouds, direct)
           q,vcount,fusedDeep=CinematicAtmos._appendFusedCumulonimbusPrimary(c,frame,verts,rows,indices,corners,q,vcount)
           local puffs=CinematicAtmos._cloudPuffBudget(frame,c)
           for si=1,puffs do
-            local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k = CinematicAtmos._primaryCloudPuff(c,frame,si)
+            local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k = CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
             local deep=CinematicAtmos._primaryCloudDeepStormPuff(c,k)
             local keep=true
             if frontBody and not accessory then
@@ -20977,7 +20977,7 @@ local function buildParticleVertices(Voxel3D, frame, clouds, direct)
       else
         local puffs=CinematicAtmos._cloudPuffBudget(frame,c)
         for si=1,puffs do
-          local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k = CinematicAtmos._primaryCloudPuff(c,frame,si)
+          local cx,cy,cz,hw,hh,alpha,phase,drift,rate,k = CinematicAtmos._primaryCloudPuff(c,frame,si,indices==nil and si>1)
           if cx and alpha and alpha>.004 then
             local shaderAlpha=CinematicAtmos._primaryCloudDeepStormPuff(c,k) and -alpha or alpha
             q,vcount=CinematicAtmos._emitParticleQuad(verts,rows,indices,corners,q,vcount,
@@ -26639,6 +26639,12 @@ CinematicAtmos._cloudPuffPriorityGeneric=CinematicAtmos._cloudPuffPriorityGeneri
 CinematicAtmos._cloudPuffPriorityCumulus=CinematicAtmos._cloudPuffPriorityCumulus or {1,3,5,6,10,14,19,8,12,16,2,4,7,9,11,13,15,17,18}
 CinematicAtmos._cloudPuffPriorityCbFill=CinematicAtmos._cloudPuffPriorityCbFill or {3,7,12,15,19,14,17,10,13,16,18,2,4,6,8}
 
+-- Reusable numeric scratch for greedy sheet selection. Every remaining slot
+-- is initialized on the first step, including multi-seed Sc selections.
+-- Only newly accepted neighbors can lower a remaining slot's distance.
+CinematicAtmos._puffNearest711={}
+CinematicAtmos._puffTie711={}
+
 function CinematicAtmos._cloudPuffSelection(c,budget)
   c=c or {}
   local family=tostring(c.cloudType or c.family or "cumulus")
@@ -27006,11 +27012,15 @@ function CinematicAtmos._cloudPuffSelection(c,budget)
         -- sparse floor; denser lower/mid sheets can establish continuity from
         -- one seed then grow through nearest connected neighbors.
         local earlyNeed=(family=="cirrostratus") and 3 or 2
+        local distances,tie=CinematicAtmos._puffNearest711,CinematicAtmos._puffTie711
+        local processed=0
         while #out<19 do
           local bestK,bestScore=nil,1e9
           for kk=1,19 do if not used[kk] and pdata[kk] then
-            local q=pdata[kk];local nearest=1e9
-            for jj=1,#out do
+            local q=pdata[kk]
+            if processed==0 then tie[kk]=hash2(ix0,iz0,3343+kk*31)*.008 end
+            local nearest=processed==0 and 1e9 or distances[kk]
+            for jj=processed+1,#out do
               local r=pdata[out[jj]]
               if r then
                 local dx=(tonumber(q[1]) or 0)-(tonumber(r[1]) or 0)
@@ -27019,12 +27029,14 @@ function CinematicAtmos._cloudPuffSelection(c,budget)
                 nearest=min(nearest,sqrt(dx*dx+dz*dz+dy*dy))
               end
             end
+            distances[kk]=nearest
             local a=max(.001,tonumber(q[6]) or 0)
             local alphaPenalty=(#out<earlyNeed) and .10*(1-a) or .035*(1-a)
-            local score=nearest+alphaPenalty-hash2(ix0,iz0,3343+kk*31)*.008
+            local score=nearest+alphaPenalty-tie[kk]
             if score<bestScore then bestK,bestScore=kk,score end
           end end
           if not bestK then break end
+          processed=#out
           add(bestK)
         end
       end
@@ -27086,11 +27098,15 @@ function CinematicAtmos._cloudPuffSelection(c,budget)
         end
         if first then add(first) end
       end
+      local distances,tie=CinematicAtmos._puffNearest711,CinematicAtmos._puffTie711
+      local processed=0
       while #out<19 do
         local bestK,bestScore=nil,1e9
         for kk=1,19 do if not used[kk] and pdata[kk] then
-          local q=pdata[kk];local nearest=1e9
-          for jj=1,#out do
+          local q=pdata[kk]
+          if processed==0 then tie[kk]=hash2(ix0,iz0,2141+kk*31)*.010 end
+          local nearest=processed==0 and 1e9 or distances[kk]
+          for jj=processed+1,#out do
             local r=pdata[out[jj]]
             if r then
               local dx=(tonumber(q[1]) or 0)-(tonumber(r[1]) or 0)
@@ -27099,16 +27115,18 @@ function CinematicAtmos._cloudPuffSelection(c,budget)
               nearest=min(nearest,sqrt(dx*dx+dz*dz+dy*dy))
             end
           end
+          distances[kk]=nearest
           local a=tonumber(q[6]) or 0
           local penalty=(a<.12) and .72 or 0
           -- Defer the other broad q==0 supports behind connected smaller
           -- scallops at the eight-puff floor. They are not removed; once the
           -- local edge graph fills, or at richer budgets, they enter normally.
           local supportPenalty=(kk<=cells and #out<8) and .24 or 0
-          local score=nearest+penalty+supportPenalty-hash2(ix0,iz0,2141+kk*31)*.010
+          local score=nearest+penalty+supportPenalty-tie[kk]
           if score<bestScore then bestK,bestScore=kk,score end
         end end
         if not bestK then break end
+        processed=#out
         add(bestK)
       end
     end
@@ -27838,7 +27856,7 @@ end
 -- diagnostics/fallback respected family anatomy but the normally-successful
 -- primary path rebuilt generic M2 lobes.  Returned values are world-space and
 -- allocation-free; callers choose only the transport/shader.
-function CinematicAtmos._primaryCloudPuff(c,frame,si)
+function CinematicAtmos._primaryCloudPuff(c,frame,si,continuation)
   c=c or {};frame=frame or {level=1}
   -- V10R234 ownership closure. When the single StormCell scalar volume is
   -- healthy, its A channel is the authoritative high-ice/anvil canopy. The
@@ -27850,12 +27868,18 @@ function CinematicAtmos._primaryCloudPuff(c,frame,si)
       and CinematicAtmos._frontStratiformVolumeActive==true then
     return nil
   end
-  local puffs=CinematicAtmos._cloudPuffBudget(frame,c)
+  -- Direct standard 3D only. The first sample still calls the normal budget
+  -- after the outer loop, preserving a second LOD step on large depth jumps.
+  -- Its resolved catalogue and permutation last only for this uninterrupted
+  -- loop. A new draw, handoff or active morph must resolve its own state.
+  local reuse=continuation and not c._frontCloud and not c._puffMorphActive
+      and not c._ambientLineageHandoff and c._puffSelection and c._puffData
+  local puffs=reuse and c.renderPuffs or CinematicAtmos._cloudPuffBudget(frame,c)
   si=floor(tonumber(si) or 0)
   if si<1 or si>puffs then return nil end
-  local selection=CinematicAtmos._cloudPuffSelection(c,puffs)
+  local selection=reuse and c._puffSelection or CinematicAtmos._cloudPuffSelection(c,puffs)
   local k=selection[si] or si
-  local pdata=CinematicAtmos._cloudPuffData(c);local d=pdata and pdata[k]
+  local pdata=reuse or CinematicAtmos._cloudPuffData(c);local d=pdata and pdata[k]
   if not d then return nil end
   local sx,sy,sz=max(12,tonumber(c.spanX) or 70),max(8,tonumber(c.spanY) or 24),max(12,tonumber(c.spanZ) or 45)
   local bx,by,bz,lifeAlpha,lifeScale=CinematicAtmos._cloudPuffLifecycle(c,k)
@@ -27930,8 +27954,23 @@ end
 -- Compile/cache common cloud resources once when the 3D atmosphere is installed,
 -- not on the first severe front or during a connected-map transition. No 2D
 -- caller invokes this path, so the super-lite 2D mode remains asleep.
-function CinematicAtmos.prewarmCloudResources()
+function CinematicAtmos.prewarmCloudResources(primaryOnly)
   if not (love and love.graphics) then return false,"no-graphics" end
+  -- The ordinary renderer submits instanced rows first. Its rejected-draw
+  -- path already expands those rows and constructs both fallbacks lazily.
+  -- Avoid building three unused programs and a second stream on good hosts.
+  -- Keep the ray path warm for sunny frames and preserve full warmup on
+  -- older drivers, forced legacy mode, block clouds and explicit full calls.
+  if primaryOnly and not CinematicAtmos._forceLegacyParticlePath
+      and CinematicAtmos._cloudBankStyle()~="blocky" then
+    CinematicAtmos._warmRequest("cloud.primary_instancer")
+    if CinematicAtmos._ensureParticleInstancer(1) then
+      local ray=rayShader()
+      CinematicAtmos._primaryCloudPrewarm={shader=false,instanced=true}
+      CinematicAtmos._resourceState="READY"
+      return true,ray~=nil,true,false,true
+    end
+  end
   CinematicAtmos._warmRequest("cloud.fallback_instancer");CinematicAtmos._warmRequest("cloud.fallback_shader")
   CinematicAtmos._warmRequest("cloud.primary_instancer");CinematicAtmos._warmRequest("cloud.primary_shader")
   local okInst=CinematicAtmos._ensureCloudInstancer(1)

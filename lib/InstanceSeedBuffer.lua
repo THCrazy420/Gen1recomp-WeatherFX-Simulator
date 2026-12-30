@@ -1,4 +1,4 @@
--- Weather FX 8.0.2: one shared static per-instance ID buffer.
+-- Weather FX: shared static per-instance ID buffers.
 --
 -- LÖVE 11 can expose per-instance Mesh attributes even on some drivers that do
 -- not provide GLSL3/love_InstanceID.  Procedural weather renderers attach this
@@ -18,16 +18,19 @@ local function supportedGraphics()
   return true
 end
 
+local function create(count)
+  local rows={}
+  for i=1,count do rows[i]={i-1} end
+  local mok,m=pcall(love.graphics.newMesh,{{'InstanceSeed','float',1}},rows,nil,'static')
+  if mok and m then state.builds=state.builds+1;return m end
+end
+
 function B.get()
   if state.failed then return nil,state.reason end
   if state.mesh then return state.mesh,state.capacity end
   local ok,reason=supportedGraphics(); if not ok then state.reason=reason; return nil,reason end
-  local rows={}
-  for i=1,state.capacity do rows[i]={i-1} end
-  local mok,m=pcall(love.graphics.newMesh,{{'InstanceSeed','float',1}},rows,nil,'static')
-  rows=nil
-  if not mok or not m then state.failed=true;state.reason='instance seed mesh creation failed';return nil,state.reason end
-  state.mesh=m;state.builds=state.builds+1
+  state.mesh=create(state.capacity)
+  if not state.mesh then state.failed=true;state.reason='instance seed mesh creation failed';return nil,state.reason end
   return state.mesh,state.capacity
 end
 
@@ -36,8 +39,7 @@ function B.capacity() return state.capacity end
 
 -- Many drivers run tiny four-vertex instances with poor lane occupancy.
 -- Use the unused Z coordinate of the billboard to address a static page of
--- cards. Keep the original topology and winding within each card. The ID
--- attribute still comes from the original shared immutable buffer.
+-- cards. Keep the original topology and winding within each card.
 local PAGE=64
 local function submit(m,page)
   local n=page[2]
@@ -49,6 +51,16 @@ local function submit(m,page)
     page.limit=limit
   end
   love.graphics.drawInstanced(m,math.ceil(n/PAGE))
+end
+-- Only our paged submit path can promise one hardware instance per 64
+-- cards. Keep the 8192-card batch and all shader IDs unchanged. If a full
+-- buffer already exists, let the caller reuse it instead of building two.
+function B.pageSeeds(page)
+  if not page or page.submit~=submit or page[1]~=PAGE or state.mesh or state.failed then return nil end
+  if not state.pageMesh and supportedGraphics() then
+    state.pageMesh=create(math.ceil(state.capacity/PAGE))
+  end
+  return state.pageMesh,state.capacity
 end
 local function cardMesh(corners,indices,size)
   local rows,map={},{}
@@ -71,7 +83,8 @@ end
 
 function B.invalidate()
   if state.mesh and state.mesh.release then pcall(state.mesh.release,state.mesh) end
-  state.mesh=nil;state.failed=false;state.reason=nil
+  if state.pageMesh and state.pageMesh.release then pcall(state.pageMesh.release,state.pageMesh) end
+  state.pageMesh=nil;state.mesh=nil;state.failed=false;state.reason=nil
 end
-function B.stats() return {capacity=state.capacity,built=state.mesh~=nil,failed=state.failed,reason=state.reason,builds=state.builds} end
+function B.stats() return {capacity=state.capacity,built=state.mesh~=nil or state.pageMesh~=nil,failed=state.failed,reason=state.reason,builds=state.builds} end
 return B

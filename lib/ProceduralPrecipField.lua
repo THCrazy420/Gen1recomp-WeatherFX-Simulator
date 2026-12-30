@@ -572,7 +572,26 @@ local function ensure(kind,plain)
       state.base,state.page=m,{1,0}
     end
   end
-  if not state.seed then local okB,B=pcall(V.require,'InstanceSeedBuffer');local sm,cap=nil,0;if okB and B and B.get then sm,cap=B.get() end;if not sm then state.reason='instance seed buffer unavailable';return false end;local aok=pcall(state.base.attachAttribute,state.base,'InstanceSeed',sm,'perinstance');if not aok then state.failed=true;state.reason='instance seed attach failed';return false end;state.seed,state.seedCap=sm,tonumber(cap)or 8192 end
+  if not state.seed then
+    local okB,B=pcall(V.require,'InstanceSeedBuffer')
+    local function attach(mesh)
+      local ok,result=pcall(state.base.attachAttribute,state.base,'InstanceSeed',mesh,'perinstance')
+      return ok and result~=false
+    end
+    local sm,cap
+    -- A uniform 3D field uses the compact page IDs only when the original
+    -- 64-card mesh is active. Keep the full buffer as the compatibility path.
+    if plain and okB and B and B.pageSeeds then
+      sm,cap=B.pageSeeds(state.page)
+      if sm and not attach(sm) then sm=nil end
+    end
+    if not sm then
+      if okB and B and B.get then sm,cap=B.get() end
+      if not sm then state.reason='instance seed buffer unavailable';return false end
+      if not attach(sm) then state.failed=true;state.reason='instance seed attach failed';return false end
+    end
+    state.seed,state.seedCap=sm,tonumber(cap) or 8192
+  end
   if not state.shader then
     state.shader,state.pair680,state.plain684=compileProgram(g,pair,plain)
     if not state.shader then state.failed=true;state.reason='procedural precip shader failed';return false end

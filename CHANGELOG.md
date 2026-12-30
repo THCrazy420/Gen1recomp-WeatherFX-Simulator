@@ -1,3 +1,10 @@
+## 8.5.7-dev.580 / S711 — Cloud setup and rain at map crossings
+
+- Reuse stable puff data within a standard 3D draw and update nearest distances incrementally while ordering cloud sheets.
+- Warm the primary instanced path first. Keep compatibility shaders available on demand. Use 128 seed rows for 8,192 precipitation cards on the paged uniform path.
+- Size ordinary water arrays on supported hosts. Rebind rain rings only to the same surviving water cells on a connected map change, and support all 64 rings on fallback meshes.
+- Includes the S710 ZIP texture compatibility fix. No changes to quality budgets, settings, 3D Fronts tuning, the game or the voxel companion. This private preview still needs Windows handheld and visual checks.
+
 ## 8.5.7-dev.579 / S710 — Water geometry on return visits
 
 - Keep up to 32 verified water layouts in a bounded cache on ordinary voxel maps. Reuse detached vertex rows at compatible handoffs and release graphics resources indoors.

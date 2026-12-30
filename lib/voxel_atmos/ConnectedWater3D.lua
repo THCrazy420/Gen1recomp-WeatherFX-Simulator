@@ -2288,6 +2288,17 @@ localWaveHeightForBody=function(b,x,z,h,detail)
 end
 C._localWaveHeightForBody=localWaveHeightForBody
 
+-- Only reserve contiguous arrays of known size on the ordinary mesh path.
+-- Hosts without LuaJIT's table.new still build identical growing arrays.
+function C._array711(n)
+  if C._reserve711==nil then
+    local ok,fn=pcall(require,"table.new")
+    C._reserve711=ok and type(fn)=="function" and fn or false
+  end
+  if C._reserve711 and n>0 and n<=262144 then return C._reserve711(n,0) end
+  return {}
+end
+
 -- Stationary vertices sample the same shoreline fetch for the lifetime of
 -- their topology. Cache only that multiplier. Tide, train phase, motion and
 -- the actual height remain live, and moving foam always samples its own XZ.
@@ -2301,7 +2312,7 @@ local function surfaceScales(e,b,detail)
       and f.minX==b.minGX and f.maxX==b.maxGX and f.minZ==b.minGZ and f.maxZ==b.maxGZ then
     return f.values
   end
-  e.fetch={body=b,detail=detail,sampler=cw.openWaterFactorAt,values={},
+  e.fetch={body=b,detail=detail,sampler=cw.openWaterFactorAt,values=C._ordinary705 and C._array711(#e.coords/2) or {},
     kind=b.kind,waveKind=b.waveKind,islands=b._fetchIslandDist,
     near=b._fetchNear,full=b._fetchFull,tile=cw.TILE,
     minX=b.minGX,maxX=b.maxGX,minZ=b.minGZ,maxZ=b.maxGZ}
@@ -2358,7 +2369,7 @@ local function rememberLayout705(b,step,size,edges,coords,pins,indices)
       break
     end
   end
-  local cells,edge={},{}
+  local cells,edge=C._array711(#b.cells*2),C._array711(#edges*4)
   for i,c in ipairs(b.cells) do cells[2*i-1],cells[2*i]=c.gx,c.gz end
   for i,r in ipairs(edges) do
     local j=i*4
@@ -2385,8 +2396,8 @@ local function denseSurface707(cells,size,step,edges,coords,indices)
   local pitch=(x1-x0+1)*n+3
   local count=pitch*((z1-z0+1)*n+3)
   if count>262144 or count>#cells*n*n*6 then return end
-  local grid={}
-  for i=1,count do grid[i]=false end
+  local grid=C._array711(count)
+  if not C._reserve711 then for i=1,count do grid[i]=false end end
   local vertices=0
   local function add(k,x,z)
     vertices=vertices+1
@@ -2417,7 +2428,7 @@ local function denseSurface707(cells,size,step,edges,coords,indices)
       end
     end
   end
-  local pins,queue={},{}
+  local pins,queue=C._array711(vertices),{}
   for i=1,vertices do pins[i]=1 end
   local tail=0
   local function mark(k,p)
@@ -2467,6 +2478,7 @@ local function fillSurface707(rows,coords,count)
       end
     end
   end
+  if count>=64 and C._reserve711 then rows=C._array711(count) end
   local source=pool and pool[#pool]
   local pos=source and #source or 0
   for i=1,count do
@@ -2536,6 +2548,10 @@ local function surfaceEntryForBody(b,V3)
     coords,pins,indices=source.coords,source.pins,source.indices
     rows=fillSurface707(rows,coords,#pins)
   elseif reusable then
+    if cellSize==8 or cellSize==16 then
+      local n=cellSize/step
+      indices=C._array711(#b.cells*n*n*6)
+    end
     pins=denseSurface707(b.cells,cellSize,step,edges,coords,indices)
     if pins then
       rows=fillSurface707(rows,coords,#pins)
@@ -3776,7 +3792,6 @@ function C.prepare(original)
 end
 
 local function ensureRippleMesh(V3,cap)
-  cap=cap or (48*12*6)
   local stream=dynamicStream("_rippleStream",V3,cap,256)
   if stream and stream.meshObject then local m=stream:meshObject();if m then C.rippleMesh=m;return m end end
   if C.rippleMesh then return C.rippleMesh end
@@ -3796,7 +3811,7 @@ end
 local RIPPLE_SEG=12
 local RIPPLE_UNIT={}
 for i=0,RIPPLE_SEG do local a=i/RIPPLE_SEG*TAU;RIPPLE_UNIT[i]={cos(a),sin(a)} end
-function C._buildRippleRows(rings)
+function C._buildRippleRows(rings,keepRows)
   local rows=C._rippleRows;local n=0;local seg=RIPPLE_SEG
   for _,r in ipairs(rings or {}) do
     local b=r.body
@@ -3813,15 +3828,21 @@ function C._buildRippleRows(rings)
       end
     end
   end
-  for i=#rows,n+1,-1 do rows[i]=nil end
+  -- The uploader consumes only the live prefix. A storm can lose and
+  -- replace several rings per frame, each with 72 rows. Bound the spare
+  -- rows to the rain budget and keep the public helper exact by default.
+  local keep=keepRows and max(n,64*seg*6) or n
+  for i=#rows,keep+1,-1 do rows[i]=nil end
   return rows,n
 end
 
 local function drawRipples(CW,V3)
   local rings=CW and CW.rippleState and CW.rippleState() or nil;if not rings or #rings==0 then return end
-  local rows,n=C._buildRippleRows(rings)
+  local rows,n=C._buildRippleRows(rings,C._ordinary705)
   if n>0 then
-    local mesh=ensureRippleMesh(V3);local tex=mesh and imageFrom("ripple");if not (mesh and tex) then return end
+    -- The simulation allows 64 simultaneous rings. The old 48-ring
+    -- fallback silently refused the whole draw during heavy rain.
+    local mesh=ensureRippleMesh(V3,64*RIPPLE_SEG*6);local tex=mesh and imageFrom("ripple");if not (mesh and tex) then return end
     local ok=false;local stream=C._rippleStream
     if stream and stream.meshObject and stream:meshObject()==mesh then
       local uploaded,mode=stream:upload(rows,n)
@@ -4705,6 +4726,7 @@ function C.invalidate(reason)
   if C._rippleStream and C._rippleStream.release then hostTry(C._rippleStream.release,C._rippleStream);C.rippleMesh=nil
   elseif C.rippleMesh and C.rippleMesh.release then hostTry(C.rippleMesh.release,C.rippleMesh) end
   C._rippleStream=nil;C._rippleStreamUnavailable=nil;C.rippleMesh=nil;C._rippleUploadMode=nil
+  if not retain then C._rippleRows={} end
   -- The foam mesh contains no body identity. A compatible wet-to-wet
   -- handoff may reuse its storage, never its count or draw permission.
   local keepFoam=retain and C._ordinary705 and C._foamPlanes708

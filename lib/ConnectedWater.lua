@@ -1251,6 +1251,46 @@ local function prepareCells710(regions)
   return entries
 end
 
+-- Ripple coordinates refer to the current map root. On a connected crossing
+-- keep a live impact only if its exact authored water cell is still present.
+-- Probe just the occupied cells, without indexing the whole incoming coast.
+local function rebaseRipples711(regions,by,bodyBy)
+  local rings=W.ripples
+  if #rings==0 then return end
+  local tile,n=W.TILE,0
+  for i=1,#rings do
+    local r=rings[i]
+    local from=cellKey(floor(r.x/tile),floor(r.z/tile))
+    local old=W._cellByWorld and W._cellByWorld[from]
+    if old and W.bodyByCell[from]==r.body then
+      local target,owner
+      local id=mapIdentity(old.map)
+      for _,region in ipairs(regions) do
+        if mapIdentity(region.map)==id then
+          local gx,gz=worldCell(region.ox,region.oz,old.cx,old.cz)
+          local key=cellKey(gx,gz)
+          local c=by[key]
+          if c and c.identity==old.identity then
+            -- Two copies of a map can expose one identity in two places.
+            if target and target~=c then target=nil;break end
+            target,owner=c,bodyBy[key]
+          end
+        end
+      end
+      if target and owner and not owner.loadBearing then
+        local q=W._cellState[target.identity]
+        if (tonumber(q and q.ice) or owner.ice or 0)<=W.FULLY_THAWED_EPS then
+          r.x=r.x+(target.gx-old.gx)*tile
+          r.z=r.z+(target.gz-old.gz)*tile
+          r.body=owner
+          n=n+1;rings[n]=r
+        end
+      end
+    end
+  end
+  for i=#rings,n+1,-1 do rings[i]=nil end
+end
+
 function W.observeVoxel(state,hostTileShape)
   if hostTileShape and type(hostTileShape)=="table" then W._hostTileShape=hostTileShape end
   if type(state)~="table" or not state.map then W.observed=false;W.observationAge=1e9;return false end
@@ -1414,6 +1454,7 @@ function W.observeVoxel(state,hostTileShape)
     end
   end
   if record then saveLayout703(record) end
+  if ordinary then rebaseRipples711(regions,by,bodyBy) end
   W.bodies,W.bodyByCell,W.bodyByMapCell=bodies,bodyBy,bodyByMap
   -- The overlap-resolved index constructed above already contains every cell.
   W._cellByWorld=by
@@ -2441,6 +2482,8 @@ end
 
 function W.invalidate()
   atlas703,layouts703,observation707={},{},nil
+  W._state,W._rippleAcc=nil,nil
+  W._fishPopulationMap,W._fishPopulationCount=nil,0
   rememberBodies();W.bodies={};W.voidBodies={};W.hostBodies={};W.renderBodies={};W.outerSea=nil;W.bodyByCell={};W.bodyByMapCell={};W._cellByWorld={};W._voidByCell={};W._hostByTile={};W.ripples={};W.observed=false;W.observationAge=1e9;W.player=nil;W.playerBody=nil;W._topologyKey=nil;W._edgeSea=nil;W.topologySerial=(tonumber(W.topologySerial) or 0)+1
 end
 return W
