@@ -135,6 +135,20 @@ function M.compile(s,kind,mode,ambientMode)
             }
           }
 ]]
+  -- S713. On the integrated rain path the ray and both incoming
+  -- directions are constant for the entire view march. Evaluate their
+  -- phase functions once. Keep all shadow columns and extinction intact.
+  if mode==33 or mode==34 then
+    local mark='float s236ExecutedViewSteps=0.0;'
+    local before=replace(s,mark,[[
+    const float g713=.38;
+    vec2 cosines713=clamp(vec2(dot(ray,s632SunDir),dot(ray,s632MoonDir)),-1.,1.);
+    vec2 hg713=(1.-g713*g713)/pow(max(vec2(.04),vec2(1.+g713*g713)-2.*g713*cosines713),vec2(1.5));
+    ]]..mark)
+    local after=region(code,'              float mu632=', '              lightC598+=rgb632*',
+      '              float hg632=body632==0?hg713.x:hg713.y;\n')
+    if before and after then s,code=before,after end
+  end
   return region(s,'          vec3 light598=normalize(frontS96LightDir','          float stepA598=',code)
  elseif kind=='ambient' then
   -- Preserve old view extinction, actual source density, and display transfer.

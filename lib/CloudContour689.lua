@@ -8,13 +8,13 @@ local box=[=[float frontMetric=max(abs(frontU)/(0.91+0.10*(frontEdgeN-0.5)),abs(
 local frame='float frontN=frontVolume*nim;'
 -- Outside this rounded support even a saturated lobe has zero density.
 -- Keep the separate convective material and its shelf fully reachable.
-local edge='float frontEdgeN=wxNoise2'
+local edge='float frontEdgeN=wxNoise2(vec2(frontU*2.25,frontV*1.72)+vec2(19.3+ph*.021,-7.7-ph*.017));'
 local outside=[=[
       if (frontVolume==1. && nim==1. && frontConvective==0.) {
         vec2 q698=vec2(frontU*frontU,frontV*frontV);
         if (q698.x+q698.y-.52*min(1.,q698.x*q698.y)>=1.) return 0.;
       }
-      float frontEdgeN=wxNoise2]=]
+]=]
 local field=[=[
     // S698. Use the sampled moisture as a placement mask for a soft
     // boundary band. All fields have already been sampled for this layer.
@@ -24,6 +24,18 @@ local field=[=[
     vec2 frame689=mix(q.xz,vec2(frontU,frontV),frontN);
     vec2 sq689=frame689*frame689;
     float radius689=sqrt(sq689.x+sq689.y-.52*min(1.0,sq689.x*sq689.y));
+    // Bend the rain margin with its own fine condensation field. Below
+    // .424 even the largest retreat stays inside the .62 breakup onset.
+    // The shelf still needs the broad sample in convective systems.
+    bool rain713=frontN==1. && frontConvective==0. &&
+        frontS88Core.w<.5 && frontFlankEnvelope==0.;
+    float frontEdgeN=.5;
+    if (!rain713 || radius689>.424) {
+      vec2 flow713=vec2(frontU*2.12+frontV*.83,frontV*1.59-frontU*.65)+vec2(19.3+ph*.021,-7.7-ph*.017);
+      if (rain713) flow713+=vec2(.51*(sheetDetail-.5)-.24*(frontBreak-.5),
+                                  .47*(frontBreak-.5)+.29*(sheetDetail-.5));
+      frontEdgeN=wxNoise2(flow713);
+    }
     float broad698=mix(.36*clipEdgeWave,1.04*(frontEdgeN-.5),frontN);
     float moisture689=.88*(sheetMeso-.5)+.59*(sheetDetail-.5)
         +.57*(macroField-.5)+broad698+.52*(frontLobe-.5);
@@ -39,6 +51,7 @@ local field=[=[
     float bays712=1.-smoothstep(-.59,.175,drying712);
     float retreat712=(.415-.045*clamp(frame689.y,-1.,1.))*bays712;
     float frontMetric=radius689*(1.0+retreat712);
+    if (rain713 && frontMetric>=.995) return 0.;
     float frontSupport=1.0-smoothstep(.843,.995,frontMetric);
     if (layer689) {
       clipMetric=radius689*(1.0+.225*recess689);
@@ -62,6 +75,28 @@ local function replace(s,a,b)
   return s:sub(1,i-1)..b..s:sub(j+1)
 end
 
+-- A warm palette encodes the *colour* of direct light even when its
+-- intensity is zero. On the standard rain path use the measured strength,
+-- with forward scattering concentrated at the lit rim. Leave ambient sky,
+-- separate towers and optical diagnostics alone.
+local function directLight(s)
+  local base='vec3 outC=mix(cloudCool,cloudWarm,warmMix);'
+  local rim='outC += cloudWarm*(0.018+0.035*shadeH)*(1.0-materialMeanD)*directStrength;'
+  if not s or not s:find(rim,1,true) or not s:find(base,1,true) then return s end
+  local detached=s:find('uniform float frontNativeDetachedOnly;',1,true) and
+    '\n#ifdef WX_S16_SOURCE_VOLUME\n        && frontNativeDetachedOnly<.5\n#endif\n' or ''
+  local a=replace(s,base,[[
+    float rim713=1.;
+    if (frontVolume>.5 && nim>.5 && frontConvective==0. &&
+        frontS88Core.w<.5 && frontS100ProbeMode<.5]]..detached..[[) {
+      float mu713=clamp(dot(ray,frontS96LightDir),0.,1.);
+      rim713=mu713*mu713;
+      warmMix*=clamp(directStrength,0.,1.)*(.72+.28*rim713);
+    }
+    ]]..base)
+  return replace(a,rim,'outC += cloudWarm*(0.018+0.035*shadeH)*(1.0-materialMeanD)*directStrength*rim713;') or s
+end
+
 function M.compile(source)
   local catalog=source:find('#define WX_S16_SOURCE_VOLUME 1',1,true)
   local fallback=source:find('const float s507ScUnderfaceReliefTrial=0.0;',1,true)
@@ -78,14 +113,10 @@ function M.compile(source)
   -- pruning. Generated density and member clouds have their own envelope.
   if source:find(explicit,1,true) then s=replace(s,explicit,explicit..' layer689=false;') end
   s=replace(s,edge,outside)
-  -- Turn the coarse lattice away from the frontal axes. The same
-  -- broad sample feeds the rain margin and the arcus beneath it.
-  s=replace(s,'vec2(frontU*2.25,frontV*1.72)',
-    'vec2(frontU*2.12+frontV*.83,frontV*1.59-frontU*.65)')
   s=replace(s,box,'')
   s=replace(s,frame,frame..'\n'..field)
   s=replace(s,'float frontOuter=smoothstep(0.56,0.93,max(abs(frontU),abs(frontV)));',
     'float frontOuter=smoothstep(.62,.99,frontMetric);')
-  return replace(s,shelfBox,shelf) or source
+  return directLight(replace(s,shelfBox,shelf)) or source
 end
 return M

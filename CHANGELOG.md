@@ -1,3 +1,11 @@
+## 8.5.7-dev.582 / S713 — Approaching storm light and edges
+
+- Shape the rain margin with existing condensation and breakup samples. Skip the broad edge sample in the protected interior and reject empty margins before shading.
+- Stop warm light leaking into unlit standard rain. Tie the bright rim to direct intensity and the camera ray's alignment with the light.
+- In integrated rain, compress bright highlights before display conversion. Compute the sun and moon phase functions once per view ray in modes 33 and 34.
+- Concentrate organized storm scattering toward the light and reduce the diffuse tail beneath thick cloud. Keep the existing cloud volume, step settings and light sample budget.
+- Preserve the clear start, minimum launch profile, Recommended Auto selections and experimental defaults. Private preview pending visual and Windows testing.
+
 ## 8.5.7-dev.581 / S712 — Rain margins and cloud depth
 
 - Use the motion of the weather system and the existing moisture field to shape the rain bank. Keep the wet interior connected and align the shelf with the changing edge.

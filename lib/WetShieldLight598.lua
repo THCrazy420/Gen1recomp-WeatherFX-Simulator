@@ -73,6 +73,14 @@ function M.compile(s,mode,opt)
  end
  return replace(s,last,[[    if (s594Eligible && s598Weight>0.000001) {
       vec3 integrated598=s598Radiance/max(.000001,s598Weight);
+      // Roll off exposed rims once after integration. A common linear
+      // scale keeps the illuminant's hue when one channel exceeds white.
+      // Unit slope at the knee, no lift to deep shadow or moonlight.
+      float peak713=max(integrated598.r,max(integrated598.g,integrated598.b));
+      if (peak713>.68) {
+        float excess713=peak713-.68;
+        integrated598*=(.68+.32*excess713/(.32+excess713))/peak713;
+      }
 #ifndef LOVE_GAMMA_CORRECT
       integrated598=linearToGammaPrecise(max(integrated598,vec3(0.0)));
 #endif

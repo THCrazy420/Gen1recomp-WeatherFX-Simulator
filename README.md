@@ -1,8 +1,8 @@
-# Weather FX S712 for Gen1Recomp
+# Weather FX S713 for Gen1Recomp
 
-S712 is a full, editable preview of 3D Fronts. Wind and humidity shape the rain margin. Low and mid-level layers thin through their depth where the air dries. This build also corrects storm density and directional lighting. Visual review and Windows handheld tests remain open.
+S713 is a full, editable private preview. Watch the advancing edge of a rain bank as it passes between you and the sun. Small folds in the edge follow the existing moisture field. In heavy rain the brightest rims roll off more gently. Thick storm clouds scatter less light into their shadowed interiors.
 
-Choose 3D Fronts in Weather FX. Start with the existing minimum launch profile and clear sky. Let a weather system develop and watch its edge as it approaches. No new switches are required. This build also includes the earlier 2D and ordinary 3D updates.
+Choose 3D Fronts in Weather FX. The sky starts clear on the existing minimum launch profile. Let a storm develop and compare the sunlit and shaded sides. There are no new settings. This build includes the previous 2D and ordinary 3D updates. Visual approval and Windows handheld tests remain open.
 
 ## Install
 

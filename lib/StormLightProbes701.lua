@@ -31,8 +31,17 @@ function M.apply(s)
 ]],'')
     s=swap(s,'vec3 source,float edgeLight) {','vec3 source,float w) {')
     s=swap(s,'    float tau=min(16.,lightTau(p,boxDir(dir)));','    '..delta..'\n'..[[    vec3 local701=boxDir(dir);
-    float edgeLight=clamp(1.+1.65*(w-rho(p+delta*local701)),.64,1.35);
-    float tau=min(16.,lightTau(p,local701));]])
+    float tau=min(16.,lightTau(p,local701));
+    // Edge modulation changes the direct term by at most
+    // .70 * 2.061 * .36 * exp(-7) < .00048 times the source.
+    float edgeLight=1.;
+    if(tau<7.) edgeLight=clamp(1.+1.65*(w-rho(p+delta*local701)),.64,1.35);]])
+    -- Return some diffuse tail energy to forward scattering. At zero
+    -- optical depth and neutral relief the angular mean stays 1.394
+    -- before the common .70 scale (g=.41, capped HG mean .97735).
+    s=swap(s,[[    return .70*source*((.61+.39*min(2.5,phase))*exp(-tau)*edgeLight
+        +.31*exp(-.36*tau)+.105*exp(-.11*tau));]],[[    return .70*source*((.530444+.51*min(3.,phase))*exp(-tau)*edgeLight
+        +.29*exp(-.36*tau)+.075*exp(-.11*tau));]])
     -- A single scatter site also shares the probe loop between the sun
     -- and moon. Keep the two contributions in the original order. The
     -- cutoff below must agree with the original scatter guard.
