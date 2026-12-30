@@ -695,7 +695,9 @@ function N.draw(Voxel3D)
   V.safeCall(love.graphics.setDepthMode, "lequal", false)
   local flattened = false
   local ok = V.safeCall(function()
-    if type(Voxel3D.lighting)=="function" then Voxel3D.lighting(false) end
+    -- A full flatten replaces the final lit colour, including fog and
+    -- weather. Keep the scene shader bound for both flash and char. A
+    -- lighting toggle here builds a second world shader on the first hit.
     for _, d in ipairs(active) do
       local age=tonumber(d._wxEffect and d._wxEffect.age) or 9
       local flash=age<=FLASH_SECONDS and floor(age/FLASH_STEP)%2==0
@@ -710,7 +712,6 @@ function N.draw(Voxel3D)
     end
   end)
   if flattened then V.safeCall(Voxel3D.flatten, nil) end
-  if type(Voxel3D.lighting)=="function" then V.safeCall(Voxel3D.lighting,true) end
   V.safeCall(love.graphics.setDepthMode, "lequal", true)
   if not ok then return false end
   drawSkeleton(Voxel3D,active)
