@@ -692,12 +692,17 @@ function N.draw(Voxel3D)
   end
   if #active == 0 then return false end
 
-  V.safeCall(love.graphics.setDepthMode, "lequal", false)
+  -- The opaque silhouette uses the same depth state as the actor pass.
+  -- A read-only variant can trigger a costly first-use driver compile.
+  -- Transparent glints and smoke still use their own read-only passes.
+  V.safeCall(love.graphics.setDepthMode, "lequal", true)
   local flattened = false
   local ok = V.safeCall(function()
     -- A full flatten replaces the final lit colour, including fog and
-    -- weather. Keep the scene shader bound for both flash and char. A
-    -- lighting toggle here builds a second world shader on the first hit.
+    -- weather. Rebind the scene after the preceding effects so the sprite
+    -- uses its world transform. Switching lighting off here would build
+    -- a second world shader on the first hit.
+    if type(Voxel3D.lighting)=="function" then Voxel3D.lighting(true) end
     for _, d in ipairs(active) do
       local age=tonumber(d._wxEffect and d._wxEffect.age) or 9
       local flash=age<=FLASH_SECONDS and floor(age/FLASH_STEP)%2==0
