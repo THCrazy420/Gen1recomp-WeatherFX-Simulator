@@ -681,6 +681,28 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   end
 end
 
+-- WeatherLightingState eases Cartesian components. Keep optical distances
+-- and phase angles independent of the resulting vector length. S536 has
+-- already replaced both local S533 diffuse buffers, so reuse those here
+-- without editing the shared sky state or allocating per storm.
+local function lightDirection(dir,incident)
+  local x,y,z=tonumber(dir[1]),tonumber(dir[2]),tonumber(dir[3])
+  local length2=x and y and z and (x*x+y*y+z*z) or 0
+  if math.abs(length2-1)<=1e-7 then return dir end
+  local out=incident.diffuseRGB
+  if length2>1e-12 and length2<math.huge then
+    local inv=1/sqrt(length2)
+    out[1],out[2],out[3]=x*inv,y*inv,z*inv
+  else
+    -- Opposing directions can cancel at a clock cut. A directionless
+    -- source contributes no direct light, including to rain and terrain.
+    out[1],out[2],out[3]=0,1,0
+    local rgb=incident.directRGB
+    rgb[1],rgb[2],rgb[3]=0,0,0
+  end
+  return out
+end
+
 function M.draw(voxel,mapId)
   local result={draws=0,visible=0,owners={},claimed={},docks={},omitted=M.qaOmit==true}
   M.last=result
@@ -691,7 +713,8 @@ function M.draw(voxel,mapId)
   local s=Incident.resolve(st,'sun');local m=Incident.resolve(st,'moon')
   local k=s and Sky.correct(st,s)
   if not(s and m and k) then return result end
-  local lights={sunRGB=s.directRGB,moonRGB=m.directRGB,sky=k.diffuseRGB,sunDir=st.sunDirection,moonDir=st.moonDirection,
+  local lights={sunRGB=s.directRGB,moonRGB=m.directRGB,sky=k.diffuseRGB,
+    sunDir=lightDirection(st.sunDirection,s),moonDir=lightDirection(st.moonDirection,m),
     exposure=clamp(tonumber(st.skyExposure) or 1,.35,1.6),visibility=12000*clamp(tonumber(st.atmosphericVisibility) or 1,.30,1)}
   if M.stormAppearanceMode=='on' and V.require('Settings').get('s553StormLightFoot')=='on' then
     canopy553=canopy553 or V.require('StormCanopyLight553')

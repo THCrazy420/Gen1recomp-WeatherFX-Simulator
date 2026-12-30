@@ -30,7 +30,15 @@ local field=[=[
     // The broad shoulders receive a lighter taper. Dry inlets erode
     // farther into the deck, without cutting holes through the center.
     float recess689=1.-smoothstep(-.53,.24,moisture689);
-    float frontMetric=radius689*(1.0+.325*recess689);
+    // S712. On the advancing side, moist lobes hold together. In the
+    // wake, entrainment opens deeper, irregular bays along the very same
+    // breaks that thin the sheet. Only the front uses this asymmetry.
+    // With a maximum retreat coefficient of .46 the inner .55 stays
+    // saturated. No displacement can bring back a rejected column.
+    float drying712=moisture689-.54*(frontBreak-.5)+.08*frame689.y;
+    float bays712=1.-smoothstep(-.59,.175,drying712);
+    float retreat712=(.415-.045*clamp(frame689.y,-1.,1.))*bays712;
+    float frontMetric=radius689*(1.0+retreat712);
     float frontSupport=1.0-smoothstep(.843,.995,frontMetric);
     if (layer689) {
       clipMetric=radius689*(1.0+.225*recess689);
@@ -42,7 +50,7 @@ local shelfBox=[=[float arcusCenterV=0.80+0.05*(frontEdgeN-0.5);
     float arcusCross=abs(frontU)/(0.90+0.06*(frontEdgeN-0.5));
     float arcusPlan=(1.0-smoothstep(0.76,1.03,max(arcusAlong,arcusCross)))
       *frontN*frontConvective;]=]
-local shelf=[=[float arcusCenterV=.80-.12*recess689+.05*(frontEdgeN-.5);
+local shelf=[=[float arcusCenterV=.80-.37*retreat712+.05*(frontEdgeN-.5);
     float arcusAlong=abs(frontV-arcusCenterV)/(.24+.04*frontEdgeN);
     float arcusPlan=(1.0-smoothstep(.69,1.03,arcusAlong))
       *(1.0-smoothstep(.86,1.0,frontMetric))*frontN*frontConvective;]=]
@@ -60,6 +68,7 @@ function M.compile(source)
   if not (catalog or fallback)
       or source:find('frame689',1,true)
       or not source:find('float sheetDetail=wxNoise2(',1,true)
+      or not source:find('float frontBreak=wxNoise2(',1,true)
       or not source:find('float support=1.0-smoothstep(0.78,clipOuter,clipMetric);',1,true)
       or not source:find(box,1,true) then return source end
   local clip='float clipMetric=max(abs(q.x),abs(q.z));'
@@ -69,6 +78,10 @@ function M.compile(source)
   -- pruning. Generated density and member clouds have their own envelope.
   if source:find(explicit,1,true) then s=replace(s,explicit,explicit..' layer689=false;') end
   s=replace(s,edge,outside)
+  -- Turn the coarse lattice away from the frontal axes. The same
+  -- broad sample feeds the rain margin and the arcus beneath it.
+  s=replace(s,'vec2(frontU*2.25,frontV*1.72)',
+    'vec2(frontU*2.12+frontV*.83,frontV*1.59-frontU*.65)')
   s=replace(s,box,'')
   s=replace(s,frame,frame..'\n'..field)
   s=replace(s,'float frontOuter=smoothstep(0.56,0.93,max(abs(frontU),abs(frontV)));',

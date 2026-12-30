@@ -119,7 +119,7 @@ local probe=[[
     float density=0.;
     if(all(greaterThan(u,vec3(0.)))&&all(lessThan(u,vec3(1.)))) {
         float parentWater=Texel(water,u).r;
-        float moisture=.91+.17*q.buoyancy+.059*(q.dryAir-.5);
+        float moisture=.91+.17*q.buoyancy-.059*(q.dryAir-.5);
         float raised=feedWater(materialU,q);
         density=max(parentWater*moisture,raised)*life.x*edge;
     }
@@ -201,7 +201,7 @@ function M.queryLow(rawBase,d,x,z,height,phase,q)
     local top=fetch(rawBase,u,v,min(last,max(0,index+1)))
     water=bottom+(top-bottom)*frac
   end
-  water=water*(.91+.17*q.buoyancy+.059*(q.dryAir-.5))
+  water=water*(.91+.17*q.buoyancy-.059*(q.dryAir-.5))
   local h=smooth(.10,.88,height)
   local dx=x-(d.liftRoot[1]-(.085+.085*fantasy)*h*h)
   local dz=z-(d.liftRoot[2]+(.047+.118*fantasy)*h+.027*math.sin(h*4.3)*fantasy)

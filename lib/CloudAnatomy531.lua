@@ -1032,7 +1032,7 @@ local function bankAt(r,x,y,z,phase,kind,u,w,macro,meso,micro)
   w=w+offset*.68
   -- S576: no high-power box-like outline and no per-axis trimming. The
   -- outline is in original material coordinates, with coherent erosion.
-  local planar
+  local planar,feed
   if kind=='stratocumulus' or (morph and morph.subtype=='fractus') then
     -- Detached scraps and the older roll chart own their own supports.
     planar=outline576(r,x,z,macro,meso)
@@ -1056,7 +1056,7 @@ local function bankAt(r,x,y,z,phase,kind,u,w,macro,meso,micro)
       -- the full depth of the layer. A trough shared by the vertical
       -- samples survives integration through a thick low deck. Round the
       -- outer sampling guard independently of the sheared cloud edge.
-      local feed=1.96*ribbon+.50*(macro-.5)+.32*(meso-.5)+.17*(micro-.5)
+      feed=1.96*ribbon+.50*(macro-.5)+.32*(meso-.5)+.17*(micro-.5)
       access=reach+.078+feed*(1.70-1.23*shelter)
       local guard=shelter-.64*x*x*z*z
       rim=smooth((guard-.138+min(.068,.37*ribbon+.18*(meso-.5)+.08*(micro-.5)))/.17)
@@ -1140,6 +1140,14 @@ local function bankAt(r,x,y,z,phase,kind,u,w,macro,meso,micro)
     lower=clamp(lower+.19*lift+.085*rough-expand,lo,hi-.15)
     upper=clamp(upper+.22*lift+.075*rough+expand,lower+.15,hi)
     edge=edge*(.70+.66*morph.soft)
+  end
+  if feed then
+    -- S712. Dry air eats into both faces of St and As. Follow the
+    -- advecting moisture trough so gaps in the rim continue under the
+    -- deck. Contract inside the slice bounds, retaining a .15 core.
+    local loss=max(0,upper-lower-.15)*smooth(-feed/.66)
+    lower=lower+.34*loss
+    upper=upper-.23*loss
   end
   local localBase=profile(y,lower,upper,edge,edge*1.25)
   local interior=.72+.31*macro+.19*meso

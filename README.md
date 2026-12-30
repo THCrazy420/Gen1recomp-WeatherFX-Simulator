@@ -1,6 +1,8 @@
-# Weather FX S711 for Gen1Recomp
+# Weather FX S712 for Gen1Recomp
 
-This is the complete editable Weather FX performance preview for 2D and standard 3D. The launcher displays the private engineering label. This build keeps your existing settings. First voxel world and room loads can still take several seconds.
+S712 is a full, editable preview of 3D Fronts. Wind and humidity shape the rain margin. Low and mid-level layers thin through their depth where the air dries. This build also corrects storm density and directional lighting. Visual review and Windows handheld tests remain open.
+
+Choose 3D Fronts in Weather FX. Start with the existing minimum launch profile and clear sky. Let a weather system develop and watch its edge as it approaches. No new switches are required. This build also includes the earlier 2D and ordinary 3D updates.
 
 ## Install
 

@@ -207,6 +207,12 @@ local function layer(p,c,u,v,broad,roll,eddy,grain,wave,t)
     bottom=-.30+tilt-.113*roll-.112*patch-.062*eddy
     top=.12+tilt+.105*roll+.072*grain+.094*supply
   end
+  -- S712. Reuse the column's humidity and patch structure at the dry
+  -- boundary. Keep the two decks and hanging scraps attached to the
+  -- same surfaces as they move through the wind field.
+  local loss=max(0,top-bottom-.081)*smooth((.69-moisture)/.43)
+  bottom=bottom+.32*loss
+  top=top-.22*loss
   local deep=max(.081,(top-bottom)*(.83+.27*supply))
   local water=(p.opaque and .87 or p.translucent and .66 or .80)*strength
   section(c,bottom+.5*deep,deep*.54,water,.29+p.rough*.12,p.phase)

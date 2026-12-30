@@ -1,3 +1,10 @@
+## 8.5.7-dev.581 / S712 — Rain margins and cloud depth
+
+- Use the motion of the weather system and the existing moisture field to shape the rain bank. Keep the wet interior connected and align the shelf with the changing edge.
+- In stratus and altostratus, the base rises and the top thins along dry inlets. Use the same field at both ages of the volume and in the optional layered path.
+- Correct reversed dry-air entrainment in both storm samplers. Normalize eased sun and moon directions for storm shadows, rain and ground lighting. A fully cancelled direction supplies zero direct light.
+- No added cloud owners, ray steps, texture reads or noise samples. Keep S711 settings, clear start and 2D and ordinary 3D behavior. This is a private engineering build pending visual review.
+
 ## 8.5.7-dev.580 / S711 — Cloud setup and rain at map crossings
 
 - Reuse stable puff data within a standard 3D draw and update nearest distances incrementally while ordering cloud sheets.
