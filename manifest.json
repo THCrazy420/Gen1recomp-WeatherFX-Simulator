@@ -1,7 +1,7 @@
 {
   "id": "weather_fx",
-  "name": "Weather FX S717 3D Fronts (private)",
-  "version": "8.5.7-dev.586-s717-night-private",
+  "name": "Weather FX Simulator",
+  "version": "8.5.8",
   "api": 2,
   "games": [
     "all"
@@ -40,8 +40,8 @@
     "engine_internals",
     "background"
   ],
-  "description": "Private S717. Share cloud shaders during storms, refine precipitation and flight, and improve weather audio. ART NO-GO.",
-  "github": "MrKrisSatan/Weather-fx",
+  "description": "Weather FX with 2D, 3D and 3D Fronts. Keeps saved settings and moves future updates to Weather Simulator.",
+  "github": "THCrazy420/Gen1recomp-WeatherFX-Simulator",
   "credits": "Battle backdrops: CDRX73, DerxwnaKapsyla, http404error, Game Freak. Rain/storm loops: Relic Castle weather tutorial pack. Thunder and wind: Pixabay (royalty-free). 3D atmosphere integration adapted from Kanto Dynamic Weather by Campo (1-Camp0-1).",
   "baselineNote": "Exact S107 code, S108 materially co-marched and optically integrated, protected public 8.5.6 S30/V10R363 unchanged.",
   "gen2compat": true

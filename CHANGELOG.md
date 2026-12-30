@@ -1,3 +1,10 @@
+## 8.5.8 — Weather FX update handoff
+
+- Keep Weather FX's existing ID and use Weather FX Simulator for subsequent launcher checks.
+- Preserve saved choices on upgrade, including older profiles without a preset marker. Apply minimum graphics once on empty profiles. Leave Recommended and the session-only minimum available from the menu.
+- Restore named weather before the first simulation or HUD tick, including weather whose position moved in the engine list. Preserve manual choices while 3D Fronts is active. Ignore replayed preset and recorder commands during profile loading.
+- Keep Test Rain temporary when weather is off. Leave unrelated pipelines alone when restoring weather.
+
 ## 8.5.7-dev.586 / S717 — Night storms, precipitation and sound
 
 - Reuse compatible procedural and generated layer programs with a live cloud family selector. Keep both half-float ages in the same format at ordinary single-light budgets. Preserve high-ray and dual-light packing, probes, explicit fallbacks and existing tornado geometry.

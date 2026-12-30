@@ -1,17 +1,19 @@
-# Weather FX S717 for Gen1Recomp
+# Weather FX Simulator for Gen1Recomp
 
-S717 is a private test build. Compatible cloud layers share shader programs so new banks can appear without another round of compilation. At the ordinary 12 and 24 ray budgets, single-light clouds can keep both ages in a common texture format. Both ages retain their full precision and filtering. The clear opening, minimum launch settings and Recommended preset are unchanged.
+## Updating an existing installation
 
-To check the tornado, enable **Tornadoes** in **Gale** and select **Dynamic** or **Cinematic** in **3D Tornado Detail**. Look up at the rotating fragments under the cloud and follow the taper down to the dust or spray. Back up your save before testing close contact. A tornado can move the player between maps.
+**Back up any hand-edited files first.** The launcher replaces the mod folder and can remove a custom `config.lua` or extra files. Keep a copy outside `mods/` with your previous version and a backup of your options and saves. Review local overrides before restoring them.
 
-Check Psychic Storm and Haunted Mist as they develop, snowflakes turning in wind, drifting streaks below the clouds and the flight direction of birds and insects. With Weather SFX and Wind enabled, listen for changes in rain, snow, blowing sand and Dragonstorm wind. Indoor volume now follows the configured amount. Speakers and spatial audio settings affect positioning.
+1. Use **Check for updates** on your existing Weather FX and accept the update. Keep the same profile, `options.lua` and `mod_storage`. Leave the mod installed.
+2. The 8.5.8 release from MrKrisSatan keeps the ID `weather_fx` and points subsequent checks at [Weather FX Simulator](https://github.com/THCrazy420/Gen1recomp-WeatherFX-Simulator/releases).
+3. After installing 8.5.8, reopen the launcher and check again for 8.5.9 or later. Users already on Weather FX Simulator can install the newer version directly. A pinned cart follows its own update source.
 
-This build retains all S716 assets. It awaits Windows testing and visual approval.
+Existing saved choices take priority, including 2D, plain 3D, 3D Fronts, weather, quality, audio and experiments. If a previous build temporarily lowered graphics, the saved higher settings can now become active. **Restore Minimum** lowers Fronts graphics for one session. **Use Recommended** deliberately replaces the affected settings. Neither action runs on upgrade. Weather saved by name takes priority if an older version used a different numeric position. Missing options use current defaults.
 
-## Install
+## First install or manual update
 
-Back up Weather FX and its settings with the game closed. Move the previous copy outside the active mods folder. In the launcher select **Import mod .zip**, select the downloaded ZIP without extracting it and enable one Weather FX copy.
+Close the game. For a manual replacement, back up and move the old copy outside `mods/` before importing. Do not keep two copies or uninstall through the launcher. Choose **Import mod .zip**, select the full `weather_fx-<version>.zip` release asset and enable Weather FX. Alternatively extract it to a clean directory with `mods/weather_fx/manifest.json` alongside `main.lua`, `lib/` and `assets/`. Keep your original mod directory name on manual replacement.
 
-For manual installation, extract into a clean folder so that `mods/weather_fx/manifest.json` and `mods/weather_fx/main.lua` are directly next to one another. Keep the assets and libraries with them. To roll back, close the game, remove this copy and restore your backup.
+On a completely new profile, 3D Fronts begins with a clear opening, Potato quality, 12 near-cloud steps and Simple reflections. Raise detail in the menu when ready. High settings can still increase startup time and memory use. The experimental weather renderer is still under visual testing.
 
-You supply the game and ROM. The voxel companion is separate. No game or voxel files need editing. See CHANGELOG.md for the current changes. Earlier checkpoint notes are historical.
+Supply your own game and ROM. Voxel support requires a separate compatible companion. This archive contains only the editable Weather FX mod. To roll back, close the game and restore your backed-up folder and options. Earlier checkpoint notes are historical.

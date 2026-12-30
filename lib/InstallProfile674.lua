@@ -1,22 +1,81 @@
--- S675 upgrade. Keep the S674 marker for a rollback. Automatic selection
--- is an installation preference, never a per-character reset.
--- Save the marker with those same options, never with character progress.
+-- Settings live in the host profile, independently of character progress.
+-- Inspect raw buckets. The public getter supplies defaults even on a new install.
 local V=...
 local M={}
 local marker="_recommended675"
+
+local function restore(options,mods,loader,S)
+  local saved={}
+  local function read(owner)
+    local bucket=owner.modOptions and owner.modOptions[V.mod.id]
+    if type(bucket)=="table" then
+      for k,v in pairs(bucket) do saved[k]=v end
+    end
+  end
+  read(mods)
+  if loader~=mods then read(loader) end
+  read(options)
+  local rung=options.pipelines and options.pipelines.weather
+  if not next(saved) and rung==nil then return false end
+
+  -- Keep missing keys on schema defaults. Leave every persisted record intact,
+  -- including obsolete keys, non-string values and the old install marker.
+  S._runtimeValues=saved
+  S.beginFrame()
+  if saved.weatherStyle~=nil then saved.weatherStyle=S.get("weatherStyle") end
+  local pin
+  if saved.always~=nil then
+    pin=S.get("always")
+  elseif tonumber(rung) then
+    pin=S.weatherIdForLadderLevel(tonumber(rung))
+  end
+  -- Old releases had PRESENT and FRONTS instead of WEATHER STYLE. A manual
+  -- weather (including OFF) must not disappear behind the new Director.
+  if not saved.weatherStyle and pin and pin~="auto" and S.get("present")~="2d"
+      and (pin~="cycle" or S.get("fronts")~="on") then
+    saved.weatherStyle="3d"
+  end
+  S.beginFrame()
+  pin=pin or S.get("always") or "auto"
+  saved.always=pin
+  S._runtimeAlways=pin
+  S._lastMenuPin=pin
+  S._menuPinDirty=false
+  S._pendingLadderPin=nil
+  -- A name survives insertion of new weather types into the numerical list.
+  -- Resolve it before either the HUD or simulation sees the host's default OFF.
+  S._pendingLadderLevel=S.frontStyleEnabled() and 1 or S.ladderLevelForWeather(pin)
+  S._lastActionValue={weatherPreset=S.get("weatherPreset"),weatherReplay=S.get("weatherReplay")}
+  return true
+end
+
+function M.reload(game,S)
+  local options=game.save and game.save.options
+  local mods=game.mods
+  if not options or not mods then return end
+  local loader=mods.loader or mods
+  if loader.cartReport and loader.cartReport.enforced then return end
+  restore(options,mods,loader,S)
+end
 
 function M.apply(game,S,explicit)
   local options=game.save and game.save.options
   local mods=game.mods
   local id=V.mod.id
   local canWrite=type(game.writeOptions)=="function"
-  if not options or not mods or (not canWrite and not explicit) then return false end
+  if not options or not mods then return false end
   local loader=mods.loader or mods
   if loader.cartReport and loader.cartReport.enforced then return false end
   local prior=options.modOptions and options.modOptions[id]
-  if not explicit and prior and prior[marker]==true then return false end
+  if not explicit and (restore(options,mods,loader,S) or not canWrite) then return false end
 
   local choices=S.recommendedFronts()
+  if not explicit then
+    -- Seed the low-cost defaults once, so a real edit survives the next boot.
+    local low={}
+    for _,item in ipairs(S.minimumChoices697()) do low[item[1]]=item[2] end
+    for _,item in ipairs(choices) do item[2]=low[item[1]] or item[2] end
+  end
   local changed={}
   if explicit then
     for _,item in ipairs(choices) do changed[item[1]]=S.get(item[1])~=item[2] end
@@ -44,7 +103,7 @@ function M.apply(game,S,explicit)
     options.modOptions=oldRoot
     if oldPipelines then oldPipelines.weather=oldLevel end
     options.pipelines=oldPipelines
-    error("Could not save Recommended Fronts settings")
+    error("Could not save Weather FX settings")
   end
 
   -- Only a successful, deliberate Recommended action ends minimum mode.

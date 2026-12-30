@@ -288,21 +288,26 @@ do
   -- hidden behind protected-call here, which made this look wired when it was a no-op.
   safe(function()
     if mod.events and mod.events.on then
+      local readyGame
+      local function setup(game,method)
+        local ok,err=safe(function() V.require("InstallProfile674")[method](game,Settings) end)
+        if not ok then safe(function() mod.log:warn("Weather FX settings: %s",tostring(err)) end) end
+      end
       mod.events:on("game.ready", function(ev)
-        -- Options are installation-wide. A save.created event also fires
-        -- for the title skeleton, and must not apply the preset per slot.
         if ev and ev.game and not HostRuntime.isGen3() then
-          local ok,err=safe(function() V.require("InstallProfile674").apply(ev.game,Settings) end)
-          if not ok then safe(function() mod.log:warn("Fronts setup: %s",tostring(err)) end) end
+          readyGame=ev.game
+          setup(readyGame,"apply")
         end
         ensureOptions()
-        if ev and ev.game and not HostRuntime.isGen3() then
-          local ok,err=safe(Settings.startFrontLaunch685,ev.game)
-          if not ok then safe(function() mod.log:warn("Fronts launch settings failed: %s",tostring(err)) end) end
-        end
       end)
-      mod.events:on("save.loaded", ensureOptions)
-      mod.events:on("save.created", ensureOptions)
+      -- A title skeleton also emits save.created before game.ready. It must
+      -- never initialize a profile or replay a saved preset/recorder command.
+      local function refreshOptions()
+        if readyGame then setup(readyGame,"reload") end
+        ensureOptions()
+      end
+      mod.events:on("save.loaded", refreshOptions)
+      mod.events:on("save.created", refreshOptions)
     end
   end)
   if not Settings._defined then ensureOptions() end
@@ -505,9 +510,9 @@ local function tickWeather(dt, level)
     -- Done first, and the pushed value is used for the rest of the tick,
     -- so the switch takes effect on the frame it is flipped rather than
     -- the one after.
-    if Settings.debugRain(Config) or Ladder.raisedByUs() then
-      local pushed = Ladder.enforce(enginePipelines(), Settings.debugRain(Config),
-        saveOptions())
+    local debugRain=Settings.debugRain(Config)
+    if debugRain or Ladder.raisedByUs() then
+      local pushed = Ladder.enforce(enginePipelines(), debugRain)
       if pushed then level = pushed end
     end
     Scene.sample()

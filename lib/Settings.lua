@@ -30,7 +30,7 @@ Settings.SCHEMA = {
     choices = { { "AUTO", "auto" }, { "MAX", "max" }, { "HIGH", "high" },
                 { "MEDIUM", "medium" }, { "LOW", "low" },
                 { "POTATO", "potato" } },
-    help = "3D Fronts starts at POTATO each launch. Raise graphics after loading. Water reflections stay SIMPLE until you change WATER REFLECTION DETAIL or apply Recommended. AUTO adjusts weather detail to help hold your frame rate. Manual graphics tiers stay fixed.",
+    help = "New installs start at POTATO with SIMPLE reflections. Your saved choices carry over between launches. AUTO adjusts weather detail to help hold your frame rate. Manual graphics tiers stay fixed.",
   },
   {
     key = "autoPerformance", label = "AUTO PERFORMANCE", type = "choice", default = "balanced",
@@ -51,7 +51,7 @@ Settings.SCHEMA = {
   {
     key = "reflectionDetail", label = "WATER REFLECTION DETAIL", type = "choice", default = "quality",
     choices = { { "FOLLOW QUALITY", "quality" }, { "FULL", "full" }, { "SKY + SUN/MOON", "sky" }, { "SIMPLE", "simple" } },
-    help = "3D Fronts starts at SIMPLE to avoid loading reflection shaders as you raise Graphics Quality. Water still moves. Choose SKY + SUN/MOON for sky reflections, FULL for nearby world reflections or FOLLOW QUALITY to match Graphics Quality. First use may pause briefly.",
+    help = "New installs start at SIMPLE to avoid loading reflection shaders as you raise Graphics Quality. Water still moves. Choose SKY + SUN/MOON for sky reflections, FULL for nearby world reflections or FOLLOW QUALITY to match Graphics Quality. First use may pause briefly.",
   },
   {
     key = "effectDistance", label = "3D EFFECT DISTANCE", type = "choice", default = "quality",
@@ -695,7 +695,7 @@ Settings.SCHEMA = {
     choices = { { "STANDARD / 12 STEPS", "12" }, { "HIGH / 24 STEPS", "24" },
       { "32 STEPS", "32" }, { "48 STEPS", "48" }, { "64 STEPS", "64" },
       { "96 STEPS", "96" }, { "ULTRA / 128 STEPS", "128" } },
-    help = "Choose the near cloud detail from 12 to 128 steps. Distant clouds use fewer steps and regain detail as they approach. Thin ice clouds and long paths retain extra samples. Launch uses 12. Recommended uses 32. Storms and rain have their own limits.",
+    help = "Choose the near cloud detail from 12 to 128 steps. Distant clouds use fewer steps and regain detail as they approach. Thin ice clouds and long paths retain extra samples. New installs use 12. Recommended uses 32. Storms and rain have their own limits.",
   },
   {
     key = "frontAtmosDetails", label = "FRONT ATMOSPHERIC DETAILS", type = "choice", default = "normal",
@@ -1205,6 +1205,13 @@ function Settings.recommendedFronts()
   end
   rows[#rows+1]={"expEarlyCloudCull","off"}
   rows[#rows+1]={"frontCloudRaySamples",Settings.row("frontCloudRaySamples").default}
+  -- Undo every first-install limit when the player chooses Recommended.
+  local seen={}
+  for _,item in ipairs(rows) do seen[item[1]]=true end
+  for _,item in ipairs(Settings.minimumChoices697()) do
+    local key=item[1]
+    if not seen[key] then rows[#rows+1]={key,Settings.row(key).default} end
+  end
   return rows
 end
 
@@ -1611,9 +1618,7 @@ end
 local function readHost677(key)
   return mod.options:get(key)
 end
--- One in-memory launch profile per mod instance. Saved host options remain
--- available for other styles, rollback and explicit changes in this session.
--- Do not rearm on save.loaded, menu rebuild or connected travel.
+-- Initial values for empty installs and the temporary RESTORE MINIMUM action.
 local function minimum697()
   -- Follow the graphics tier for texture, distance and simulation. Keep
   -- reflections independent so raising cloud detail does not compile SKY
@@ -1645,11 +1650,10 @@ function Settings.minimumChoices697()
   return rows
 end
 
-local function applyMinimum697(game,explicit)
+local function applyMinimum697(game)
   local mods=game and game.mods
   local loader=mods and (mods.loader or mods)
   if not loader or (loader.cartReport and loader.cartReport.enforced) then return false end
-  Settings._started685=true
   local low=minimum697()
   local old={}
   Settings.beginFrame()
@@ -1658,28 +1662,23 @@ local function applyMinimum697(game,explicit)
     -- Untouched overrides must keep their original underlying values.
     -- A refresh from the host after a reset must not rearm heavy trials.
     old[k]=Settings._minimum685 and Settings._minimum685[k]~=nil and Settings._prior685[k] or current
-    if explicit and current~=v then Settings._keyRevision[k]=(Settings._keyRevision[k] or 0)+1 end
+    if current~=v then Settings._keyRevision[k]=(Settings._keyRevision[k] or 0)+1 end
   end
   Settings._minimum685,Settings._prior685=low,old
   Settings._optionRevision=(Settings._optionRevision or 0)+1
   Settings.beginFrame()
   if V.peek then
-    local quality=explicit and V.peek("Quality")
+    local quality=V.peek("Quality")
     if quality and quality.reset then quality.reset() end
     Experiments606.syncLoaded(Settings,V.peek)
   end
   return true
 end
 
-function Settings.startFrontLaunch685(game)
-  if Settings._started685 then return false end
-  return applyMinimum697(game,false)
-end
-
 -- One in-memory edit, including cleanup of active contact and fragment
 -- resources. Do not write options or restart the world's clear interval.
 function Settings.restoreMinimum697(game)
-  return Settings.frontStyleEnabled() and applyMinimum697(game,true)
+  return Settings.frontStyleEnabled() and applyMinimum697(game)
 end
 
 function Settings.endFrontLaunch685()
@@ -1998,6 +1997,7 @@ end
 -- Hard-disable authority shared by 2D, 3D, audio, lightning and cloud passes.
 -- This is intentionally distinct from AUTO: OFF means no Weather FX weather.
 function Settings.weatherDisabled()
+  if Settings._previewRainLevel then return false end
   -- ACTIVE WEATHER is not a front-mode control. Switching into 3D Fronts
   -- must not inherit an old OFF value and silently kill the Director world.
   if Settings.frontStyleEnabled and Settings.frontStyleEnabled() then return false end
@@ -2156,6 +2156,8 @@ end
 
 -- Push mod-menu WEATHER → OPTIONS pipeline ladder.
 function Settings.pushWeatherToLadder(value)
+  -- A deliberate edit owns the rung even when it matches the test preview.
+  Settings._previewRainLevel=nil
   -- Game3 disables render_pipelines at the schema level. Never queue an
   -- impossible pipeline setLevel or try to store Gen1 Game.save.options.
   -- input.step reads the mod option directly on the next fixed tick.
@@ -2210,7 +2212,6 @@ function Settings.pushWeatherToLadder(value)
         Settings._pendingLadderLevel=nil;Settings._pendingLadderPin=nil
       elseif type(P.setLevel) == "function" then
         local okSet=pcall(P.setLevel,"weather",level)
-        if okSet and opts and type(P.syncOptions) == "function" then pcall(P.syncOptions, opts) end
         if okSet then
           if type(P.level)=="function" then
             local okRead,cur=pcall(P.level,"weather")
@@ -2252,32 +2253,10 @@ function Settings.reconcileWeatherLadder(P, opts, currentLevel)
   end
   if P and type(P.setLevel)=="function" then
     pcall(P.setLevel,"weather",wanted)
-    if opts and type(P.syncOptions)=="function" then pcall(P.syncOptions,opts) end
     if type(P.level)=="function" then local ok,v=pcall(P.level,"weather");if ok then observed=tonumber(v) or observed end end
   end
   if observed==wanted then Settings._pendingLadderLevel=nil;Settings._pendingLadderPin=nil end
   return wanted
-end
-
--- A stable manual rung can be held for thousands of ticks. Rewriting its
--- hidden dependency bumps optionRevision and rebuilds every derived setting.
--- Check each live backing store so a late save load, loader swap or stale
--- backing value still gets the normal repair on the next tick.
-local function hasFrontsOff(owner)
-  if not owner then return true end
-  local t=owner.modOptions and owner.modOptions[mod.id]
-  return t and t.fronts=="off"
-end
-
-local function manualBackingCurrent()
-  if Settings._runtimeValues.fronts~="off" then return false end
-  local game=package.loaded["src.core.Game"]
-  local mods=game and game.mods
-  if not hasFrontsOff(game and game.save and game.save.options)
-      or not hasFrontsOff(mods) or not hasFrontsOff(mods and mods.loader) then return false end
-  -- Older hosts can have a separate store behind options:set().
-  if Settings._optionsRawSet then return readHost677("fronts")=="off" end
-  return true
 end
 
 -- Pull OPTIONS ladder → Mod Manager WEATHER.  This is also the immediate
@@ -2285,6 +2264,7 @@ end
 -- cache, persisted mod option, dependent FRONT authority and revision counters
 -- in one place.
 function Settings.syncWeatherFromLadder(level, game)
+  if Settings._previewRainLevel and Settings._previewRainLevel==tonumber(level) then return false end
   -- 3D Fronts deliberately has no manual weather selector. Ignore host
   -- pipeline ladder/hotkey edits completely so they cannot become a hidden
   -- competing authority or overwrite the manual value saved for other styles.
@@ -2330,15 +2310,12 @@ function Settings.syncWeatherFromLadder(level, game)
     Settings._lastChangedKey = "always"
   end
 
-  -- A named selection made through the engine OPTIONS ladder has exactly the
-  -- same authority as the Mod Manager WEATHER row.
-  if want ~= "off" and want ~= "auto" and want ~= "cycle" then
-    local ok,current
-    if prior==want then ok,current=pcall(manualBackingCurrent) end
-    if not (ok and current) then pcall(Settings.disableFrontsForManualWeather) end
-  end
-
+  -- Only a new selection should change the legacy FRONTS key. A repeated
+  -- observation of a saved pin is a read, even if older stores lack that key.
   if prior ~= want then
+    if want ~= "off" and want ~= "auto" and want ~= "cycle" then
+      pcall(Settings.disableFrontsForManualWeather)
+    end
     Settings._syncingWeather = true
     local ok=pcall(Settings.writeAlwaysOption,want,game)
     Settings._syncingWeather = false
@@ -2353,6 +2330,7 @@ end
 -- the engine changes its weather rung; State.update also calls the same mirror
 -- as a safety net for hotkeys/hosts that change the pipeline outside the menu.
 function Settings.handleWeatherLadderChanged(level, game)
+  Settings._previewRainLevel=nil
   Settings._pendingLadderLevel = nil
   Settings._pendingLadderPin = nil
   Settings._menuPinDirty = false
@@ -2394,6 +2372,7 @@ function Settings.pollWeatherLadder(game)
   if level==nil and opts and opts.pipelines then level=tonumber(opts.pipelines.weather) end
   if level==nil then return false end
 
+  if Settings._previewRainLevel==level then return false end
   if Settings._pendingLadderLevel~=nil then
     local wanted=tonumber(Settings._pendingLadderLevel) or 0
     if level~=wanted then

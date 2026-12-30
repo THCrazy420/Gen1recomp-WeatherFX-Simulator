@@ -373,7 +373,7 @@ local function makeSettingRows(group)
          {"expS624","on"},{"expS625","on"},{"frontCloudRaySamples","48"}},true)
       rows[3]=enableTrialSet("detail","FINE CLOUD DETAIL","Add high resolution and folded boundaries to cumulus. Extra CPU and memory use. This also enables Cumulus Relief.",{625})
       table.insert(rows,1,profileAction("minimum","RESTORE MINIMUM",
-        "Return to the launch limits for this session. Uses POTATO, 12 steps, simple water and background jobs. Disables expensive trials. Keeps your saved preferences and current weather.",Settings.minimumChoices697()))
+        "Use minimum settings for this session. Uses POTATO, 12 steps, simple water and background jobs. Disables expensive trials. Keeps your saved preferences and current weather.",Settings.minimumChoices697()))
     end
   end
   if group.id=="legacy_info" then
