@@ -1,8 +1,12 @@
-# Weather FX S714 for Gen1Recomp
+# Weather FX S715 for Gen1Recomp
 
-S714 is a full, editable private preview. In 3D Fronts, look along the horizon as a rain bank arrives. Wind-shaped folds trace its sides and dry air lowers parts of the upper edge. The low and middle cloud layers also keep more of their irregular outlines when viewed from below.
+S715 is a full editable private test build. In 3D Fronts, look for a flared ice crown over Dragonstorm and moving folds of charged air in Psychic Storm. The colors follow the weather source and existing light. The camera-wide psychic tint follows Screen Effects. Clear skies at launch and minimum settings are preserved.
 
-Launch settings remain at minimum with a clear sky. Let the weather develop. No new switch is required. This build includes the previous 2D and ordinary 3D updates. Visual approval and Windows handheld tests remain open.
+For a tornado, enable **Tornadoes** during **Gale**. In **3D Tornado Detail**, choose **Dynamic** first on a handheld or **Cinematic** for the densest funnel, rotating wall cloud and ground detail. Classic keeps the earlier renderer. Tornado pickup and map travel rules are unchanged. Back up your save before testing a close encounter.
+
+Weather SFX sets overall volume. Thunder and Wind still have separate controls. The new mono thunder clips and funnel roar support directional listening. Front rain loses high frequencies with distance. Forest rain uses the surface response setting. Up to one additional short texture plays at a time. Its source fades between weather types. Long beds now stream in all three modes.
+
+The wx_ sound files include six original Sound effects and three spatial remasters of the mod's existing thunder recordings. The original recordings remain available for fallback. This version awaits Windows testing and visual approval.
 
 ## Install
 

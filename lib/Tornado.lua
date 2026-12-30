@@ -884,7 +884,7 @@ function T.spawn(forceRoamer)
     stage="forming",ropeAge=0,seeker=seeker,
     destination=seeker and destinations[irand(#destinations)] or nil,
     heading=wa+range(-.85,.85),speed=range(7.5,12.5),spin=range(3.7,5.5),
-    waterBlend=(q and q.water) and 1 or 0,groundY=q and q.groundY or 0,
+    waterBlend=(q and q.water and waterTwisterOn()) and 1 or 0,groundY=q and q.groundY or 0,
     wander=range(0,pi*2),seekAge=0,
   }
   if parent then
@@ -1311,6 +1311,32 @@ end
 
 function T.isCarrying() return T._carry~=nil or T._legacyCarry~=nil end
 function T.renderState() return T.active end
+
+-- One listener-relative energy centroid for up to four vortices. World
+-- coordinates of unloaded maps are stale. Never pan those into a new map.
+function T.sound715()
+  if #T.active==0 or not settingOn() or not strict3d() then return 0 end
+  local px,pz=playerInfo()
+  if not px or not pz then return 0 end
+  local energy,xx,zz,spray=0,0,0,0
+  for i=1,#T.active do
+    local r=T.active[i]
+    if not r.offscreen and r.stage~="transfer" then
+      local dx,dz=r.x-px,r.z-pz
+      local d2=dx*dx+dz*dz
+      if d2<640*640 then
+        local rope=r.stage=="rope" and (r.ropeAge or 0) or 0
+        local grow=smooth((r.age-rope)/math.max(1,r.formation or 8))
+        local power=grow*(1-smooth(rope/math.max(1,r.ropeFor or 12)))
+        local a=power*(1-smooth((sqrt(d2)-300)/340))
+        local e=a*a/(1+d2/16384)
+        energy,xx,zz,spray=energy+e,xx+dx*e,zz+dz*e,spray+e*(r.waterBlend or 0)
+      end
+    end
+  end
+  if energy<1e-6 then return 0 end
+  return math.min(1,sqrt(energy)),xx/energy,zz/energy,spray/energy
+end
 function T.cloudBase()
   local S=T._cloudHeightSettings
   if not S then local ok,m=pcall(V.require,"Settings");if ok and m then T._cloudHeightSettings=m;S=m end end

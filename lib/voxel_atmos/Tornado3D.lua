@@ -39,14 +39,6 @@ local function quadS(x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,r,g,b,a)
   push(x1,y1,z1,r,g,b,a);push(x3,y3,z3,r,g,b,a);push(x4,y4,z4,r,g,b,a)
 end
 
--- Vertex-opacity gradients are used instead of rectangle-shaped sprites or
--- extra textures: the dust/spray actually feathers into the lower vortex.
--- The host's existing depth buffer still resolves buildings and terrain.
-local function quadFade(x1,y1,z1,x2,y2,z2,x3,y3,z3,x4,y4,z4,r,g,b,a1,a2,a3,a4)
-  push(x1,y1,z1,r,g,b,a1);push(x2,y2,z2,r,g,b,a2);push(x3,y3,z3,r,g,b,a3)
-  push(x1,y1,z1,r,g,b,a1);push(x3,y3,z3,r,g,b,a3);push(x4,y4,z4,r,g,b,a4)
-end
-
 local function shaderGet()
   if shader~=nil then return shader or nil end
   if not (love and love.graphics and love.graphics.newShader) then shader=false;return nil end
@@ -58,46 +50,40 @@ local function shaderGet()
   attribute vec2 TornadoCenter;
   varying vec4 vCol;
   varying vec3 vWorld;
-  varying vec2 vCenter;
   varying float vStormFlow;
   vec4 position(mat4 t, vec4 v){
-    vCol=TornadoTint;vWorld=v.xyz;vCenter=TornadoCenter;vStormFlow=TornadoAge;
+    vCol=TornadoTint;
+    // Rotate a relative horizontal sample frame. Cartesian coordinates keep
+    // condensation continuous across the old atan branch cut and vortex eye.
+    vec2 p=v.xz-TornadoCenter;
+    float cs=cos(TornadoAge), sn=sin(TornadoAge);
+    vWorld=vec3(cs*p.x+sn*p.y,v.y,-sn*p.x+cs*p.y);
+    vStormFlow=TornadoAge;
     return vp*vec4(v.xyz,1.0);
   }
 #endif
 #ifdef PIXEL
   varying vec4 vCol;
   varying vec3 vWorld;
-  varying vec2 vCenter;
   varying float vStormFlow;
   extern float hyperDetail;
   vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
-    // Condensation breaks up IN WORLD SPACE, not into visible mesh polygons,
-    // repeated diagonal stripes or pixels stuck to the viewer. Three slow,
-    // incommensurate cloud scales; no extra texture/particle/mesh dependency.
-    float broad=sin(vWorld.y*.135+vWorld.x*.085+sin(vWorld.z*.075+vStormFlow*.19)-vStormFlow*.26);
-    float billow=sin(vWorld.x*.31-vWorld.z*.19+vWorld.y*.29+vStormFlow*.37);
-    float feather=sin(vWorld.z*.51+vWorld.y*.46-vWorld.x*.15-vStormFlow*.53);
-    float optical=clamp(.72+.17*broad+.115*billow+.065*feather,.22,1.0);
+    // Advect low-frequency rolls and rising filaments with the same
+    // material as the mesh, independent of the camera and map origin.
+    vec3 p=vWorld;
+    float flow=vStormFlow;
+    float lift=p.y-flow*4.1;
+    float bend=sin(p.x*.26+p.z*.17-lift*.12);
+    float roll=sin(-p.x*.21+p.z*.23+lift*.15+1.9*bend);
+    float wisp=sin(p.x*.48-p.z*.31+lift*.09+2.7*roll);
+    float optical=clamp(.81+.17*roll+.12*wisp,.40,1.);
+    if (hyperDetail>.5) {
+      float fine=sin(p.z*.73+p.x*.37-lift*.19+2.4*wisp+1.3*bend);
+      float curl=sin(p.x*.83-p.z*.52+lift*.27+2.6*fine);
+      optical=clamp(optical+.115*fine+.08*curl,.28,1.);
+    }
     vec4 smoke=vCol*color;
-    // HYPER adds advected, height-sheared optical cloud structure, not a
-    // brighter helix or extra rigid cone; MEDIUM retains original simple shader.
-    vec2 localXZ=vWorld.xz-vCenter;
-    float spin=atan(localXZ.y,localXZ.x)-vStormFlow*.13;
-    float shear=spin*2.15+vWorld.y*.22;
-    float cloud=sin(shear+sin(vWorld.x*.19-vWorld.z*.14+vStormFlow*.31)*2.1);
-    float curl=sin(shear*1.9-vWorld.y*.37+vStormFlow*.71);
-    float fog=clamp(.63+.27*cloud+.18*curl+.12*broad,.18,1.0);
-    // CINEMATIC must read as torn condensation, not a translucent plastic
-    // sleeve. This second local-space density field is funnel-relative and
-    // height-sheared, so it travels with the roaming vortex instead of the
-    // camera or global origin. DYNAMIC (hyperDetail=0) stays byte-for-byte in
-    // its original optical path.
-    float torn=clamp(.72+.18*sin(spin*3.15+vWorld.y*.18-vStormFlow*.31)
-                         +.10*sin(spin*6.05-vWorld.y*.29+vStormFlow*.47),.34,1.0);
-    float hyperOpt=clamp((optical*.38+fog*.66)*torn,.12,1.0);
-    optical=mix(optical,hyperOpt,hyperDetail);
-    smoke.rgb*=.86+.14*optical;
+    smoke.rgb*=.78+.22*optical;
     smoke.a*=optical;
     return smoke;
   }
@@ -118,496 +104,328 @@ local function ropeFraction(r)
   return smooth((tonumber(r.ropeAge) or 0)/max(1,tonumber(r.ropeFor) or 12))
 end
 
-local function surfaceContact(r)
+local function surfaceContact(r,progress)
   if r.stage=="forming" then
-    return smooth(((tonumber(r.age) or 0)/max(1,tonumber(r.formation) or 8)-.70)/.30)
+    return smooth((progress-.70)/.30)
   end
   -- Dust and spray stop feeding from ground while the condensation neck
   -- ropes away; no contact ring should stay pinned under a sky-only funnel.
-  if r.stage=="rope" then return 1-smooth(ropeFraction(r)*3) end
+  if r.stage=="rope" then return smooth((progress-.70)/.30)*(1-smooth(ropeFraction(r)*3)) end
   return 1
 end
 
-local function stageGeometry(r,T)
-  local top=cloudY(T); local gy=tonumber(r.groundY) or 0
-  local form=smooth((tonumber(r.age) or 0)/max(1,tonumber(r.formation) or 8))
-  local rope=(r.stage=="rope") and smooth((tonumber(r.ropeAge) or 0)/max(1,tonumber(r.ropeFor) or 12)) or 0
-  local bottom
-  if r.stage=="forming" then bottom=top-5-(top-gy-5)*form
-  elseif r.stage=="rope" then bottom=gy+.25+(top-gy-6)*rope
-  else bottom=gy+.25 end
-  local alpha=max(.05,form)*(1-rope)
-  if r.stage=="pickup" or r.stage=="depart" or r.stage=="transfer" or r.stage=="arrival" or r.stage=="landing" then alpha=1 end
-  return bottom,top,alpha,form,rope
+-- A single, bounded local flow drives the body and all sub-layers. Use the
+-- simulation age, not WeatherState.elapsed (that clock resets on weather changes).
+local wx,wz,lightX,lightZ,key=1,0,.8,.6,.16
+local eyeX,eyeZ,deck=0,0,122
+local width,lean,rope,span,windBend,turn,id,phase,ground
+local function centerAt(r,f,t)
+  -- Root is the simulated surface circulation. Shear and the oscillating
+  -- bend increase with altitude. During occlusion a filament pulls away
+  -- from the base, but stays attached to the lowering at the cloud.
+  local bow=4*f*(1-f)
+  local along=lean*f*(.7+.3*f)+windBend*bow
+  local across=bow*(sin(t*.35+phase+f*4.1)*2.5+rope*7*sin(f*6+t*.7+phase))
+              +f*2.4*cos(t*.28+phase)
+  local slip=rope*(1-f)*lean*1.4
+  return r.x+wx*(along-slip)-wz*across,r.z+wz*(along-slip)+wx*across
+end
+local function radiusAt(f)
+  -- A family of narrow tubes, flared cones and broad lower barrels. The
+  -- high top spreads into the underside of the same rotating wall cloud.
+  local neck=1-.24*max(0,1-((f-.41)/.29)^2)^2
+  local stem=width+(16-width)*f*f+2.8*sin(f*pi)
+  local shoulder=11*smooth((f-.72)/.28)
+  return (neck*stem+shoulder)*(1-rope*(.85-.64*f*f*f))
 end
 
-local function centerAt(r,yf,time)
-  -- Keep the ground contact centred on the simulated funnel while letting the
-  -- condensation column lean/writhe progressively with height. Real funnels
-  -- are rarely perfect vertical cones; the broad wall cloud can be displaced
-  -- several metres from the surface circulation.
-  local lean=.35+5.4*yf+ropeFraction(r)*(2.2+4.6*yf)
-  local bend=sin(yf*pi)*1.35
-  return r.x+sin(time*.47+r.id*1.9+yf*4.2)*lean+cos(time*.21+r.id)*bend,
-         r.z+cos(time*.41+r.id*2.3+yf*3.7)*lean+sin(time*.19+r.id*.7)*bend
+-- Reuse the same two scratch rings across all layers and tornadoes. Both
+-- sides of every panel share position, shade and opacity, including the seam.
+local previous,current={},{}
+local function corner(row,i,cr,cg,cb)
+  local k=i*5
+  local gain=row[k+4]
+  push(row[k+1],row[k+2],row[k+3],cr*gain,cg*gain,cb*gain,row[k+5])
+end
+local function join(n,cr,cg,cb)
+  for k=0,n-1 do
+    local nextK=(k+1)%n
+    corner(previous,k,cr,cg,cb);corner(previous,nextK,cr,cg,cb);corner(current,nextK,cr,cg,cb)
+    corner(previous,k,cr,cg,cb);corner(current,nextK,cr,cg,cb);corner(current,k,cr,cg,cb)
+  end
 end
 
--- Shared angular turbulence: low-frequency, advected pressure lobes avoid a
--- perfectly machined cone while keeping both edges of each triangle joined.
--- No random allocations or per-particle simulation; all offsets follow world
--- position, funnel identity and simulation time, never the camera.
-local function vortexRadius(r,yf,angle,time,base,water)
-  local id=tonumber(r.id) or 0
-  local a=1+.13*sin(angle*3+time*.66+yf*7.1+id*.73)
-           +.08*sin(angle*5-time*.39+yf*11.6+id*1.31)
-  local throat=.105*sin(time*1.3+yf*18+id)*(1-yf)
-  -- A variable throat and upper condensation shoulder replace the machined
-  -- straight-sided cone. Keep a positive radius for every camera and stage.
-  local neck=(yf-.50)/.24
-  local narrowing=1-.15*(max(0,1-neck*neck)^2)
-  local shoulder=1+.22*smooth((yf-.72)/.28)
-  return max(.8,base*(a+throat)*narrowing*shoulder*(1-.65*ropeFraction(r)))
-end
-T3._vortexRadius=vortexRadius
-
--- Material rotation is coherent at every altitude. The old shaderless shell
--- multiplied elapsed time by a DIFFERENT angular speed at each ring; after
--- twenty seconds adjacent cross sections were rotated hundreds of degrees
--- relative to each other and the submitted triangles crossed into a diamond
--- wire cage. Local height shear must be BOUNDED, not grow with tornado age.
-local function shellPhase(r,yf,time)
-  return time*(tonumber(r.spin) or 4.5)*.48
-    +yf*1.45+.11*sin(time*.31+yf*4.5+(tonumber(r.id) or 0))
-end
-T3._shellPhase=shellPhase
-
--- HYPER-only large-scale pressure lobes roughen the visible condensation edge
--- without moving gameplay, camera, or DYNAMIC geometry. Same angle/height/time
--- always returns the same factor, so neighbouring panels share their boundary.
-local function cinematicEdge(r,yf,a,time,medium)
-  if medium then return 1 end
-  return 1+.080*sin(a*2.0+yf*12.7+time*.23+(tonumber(r.id) or 0)*.61)
-          +.050*sin(a*6.0-yf*18.1-time*.31+(tonumber(r.id) or 0)*1.17)
-end
-T3._cinematicEdge=cinematicEdge
-
-local function funnelShell(r,T,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T); if top-bottom<2 or alpha<=.01 then return end
-  local rings,segs=medium and 13 or 15,16; local water=0 -- column is the SAME tornado over land and water
-  for j=0,rings-1 do
-    local y0=j/rings;local y1=(j+1)/rings
-    local yy0=bottom+(top-bottom)*y0;local yy1=bottom+(top-bottom)*y1
-    local c0x,c0z=centerAt(r,y0,time);local c1x,c1z=centerAt(r,y1,time)
-    local rr0=(4.3+22.0*(y0^1.32))*(.94+.06*sin(time*.85+r.id+y0*9))
-    local rr1=(4.3+22.0*(y1^1.32))*(.94+.06*sin(time*.85+r.id+y1*9))
-    -- Radius becomes locally ragged by azimuth below. Avoid identical fixed
-    -- rings, but preserve the same sample along adjacent panel boundaries.
-    local shade=.75+.14*y0; local wet=water*(1-smooth(y0/.34)); local br=.49*(1-wet)+.53*wet;local bg=.51*(1-wet)+.64*wet;local bb=.53*(1-wet)+.72*wet
-    -- Storm-cloud scattering is muted: formerly / .42 made the night-time
-    -- shell almost white and its 16 flat triangles painfully obvious.
-    local cr,cg,cb,ca=br*shade/.73,bg*shade/.73,bb*shade/.73,alpha*(.34+.15*(1-y0))*(medium and 1 or 1.08)
-    for k=0,segs-1 do
-      local phase0,phase1=shellPhase(r,y0,time),shellPhase(r,y1,time)
-      local a0=(k/segs)*2*pi+phase0
-      local a1=((k+1)/segs)*2*pi+phase0
-      local b0=(k/segs)*2*pi+phase1
-      local b1=((k+1)/segs)*2*pi+phase1
-      local r0=vortexRadius(r,y0,a0,time,rr0,water);local r1=vortexRadius(r,y0,a1,time,rr0,water)
-      local r2=vortexRadius(r,y1,b1,time,rr1,water);local r3=vortexRadius(r,y1,b0,time,rr1,water)
-      local x0,z0=c0x+cos(a0)*r0,c0z+sin(a0)*r0;local x1,z1=c0x+cos(a1)*r1,c0z+sin(a1)*r1
-      local x2,z2=c1x+cos(b1)*r2,c1z+sin(b1)*r2;local x3,z3=c1x+cos(b0)*r3,c1z+sin(b0)*r3
-      -- Non-uniform condensation creates moving darker streaks rather than an
-      -- evenly translucent plastic sleeve. Entire layer remains depth tested.
-      local roll=time*.42+r.id*.81
-      local bands=.74+.13*sin(y0*16+a0*2.4+roll)+.09*sin(y0*37-a0*5.1+roll*.7)
-      local veil=clamp(bands+.12*sin(time*.85+y0*12+a0*2+r.id),.18,1)
-      -- The lower condensation can look broken even when surface circulation is
-      -- fully active; the actual collision/pickup footprint is independent.
-      local moist=.58+.42*wet
-      local lower=clamp((y0-.02)/.31,0,1)
-      local visible=(moist+(1-moist)*smooth(lower))
-      local side=.64+.36*(.5+.5*cos(a0-1.12)) -- shadow side of the real rotating column
-      -- HYPER's visible edge gets a second slower world-space pressure lobe.
-      r0,r1,r2,r3=r0*cinematicEdge(r,y0,a0,time,medium),r1*cinematicEdge(r,y0,a1,time,medium),
-                   r2*cinematicEdge(r,y1,b1,time,medium),r3*cinematicEdge(r,y1,b0,time,medium)
-      x0,z0=c0x+cos(a0)*r0,c0z+sin(a0)*r0; x1,z1=c0x+cos(a1)*r1,c0z+sin(a1)*r1
-      x2,z2=c1x+cos(b1)*r2,c1z+sin(b1)*r2; x3,z3=c1x+cos(b0)*r3,c1z+sin(b0)*r3
-      local foot=smooth(y0/.075)
-      local foot1=smooth(y1/.075)
-      -- Condensation may break short of contact; dust/water spray alone then
-      -- reveals the ground vortex. Neither physical pickup nor ground collision
-      -- follows these artistic alpha gates.
-      quadFade(x0,yy0,z0,x1,yy0,z1,x2,yy1,z2,x3,yy1,z3,cr*side,cg*side,cb*side,
-        ca*veil*visible*(.30+.70*foot)*.89,ca*veil*visible*(.30+.70*foot),
-        ca*veil*(.82+.18*bands)*(.30+.70*foot1),ca*veil*(.78+.22*bands)*(.30+.70*foot1))
+local function column(r,t,bottom,top,alpha,n,m,scale,depth,opacity,cr,cg,cb)
+  local spin=turn*t*.16
+  for j=0,n do
+    local f=j/n
+    local cx,cz=centerAt(r,f,t)
+    local y=bottom+span*f
+    local size=radiusAt(f)*scale
+    local angle=spin+depth+f*1.18+.11*sin(t*.43+f*5+phase)
+    local eyex,eyez=eyeX-cx,eyeZ-cz
+    local inv=1/sqrt(max(1,eyex*eyex+eyez*eyez))
+    eyex,eyez=eyex*inv,eyez*inv
+    local moisture=alpha*opacity*(.50+.50*smooth(f/.19))*(1-.48*smooth((f-.82)/.18))
+    local endFade=.12+.88*smooth(f/.073)
+    local gust=.95+.06*sin(t*.83+phase-f*9.7)
+    local rough=.045+.054*f+.022*depth
+    for k=0,m-1 do
+      local q=k*(2*pi/m)
+      local a=angle+q
+      local dx,dz=cos(a),sin(a)
+      local lobe=sin(3*q+f*8.4+phase-t*.33)
+      local curl=cos(5*q-f*7.6+t*.46+phase)
+      local radius=size*(gust+rough*lobe+.046*curl)
+      local thickness=math.abs(dx*eyex+dz*eyez)
+      local veil=.83+.14*lobe-.09*curl+.09*sin(q*2+phase+t*.7-f*12)
+      local i=k*5
+      current[i+1],current[i+2],current[i+3]=cx+dx*radius,y,cz+dz*radius
+      current[i+4]=(.88+.08*f+.085*lobe+.04*curl)*(1+key*(dx*lightX+dz*lightZ))
+      current[i+5]=moisture*endFade*veil*(.28+.72*thickness)
     end
+    if j>0 then join(m,cr,cg,cb) end
+    previous,current=current,previous
   end
 end
 
-local billboardAxes
+local function billboardAxes(x,z)
+  local dx,dz=eyeX-x,eyeZ-z
+  local l=sqrt(dx*dx+dz*dz);if l<1e-4 then return 1,0 end
+  return dz/l,-dx/l
+end
 
--- A stratified condensation interior: the shell alone reads as a hollow polygon
--- in true FPV. A darker, semi-occluding inner mantle gives it optical thickness,
--- with lower, broken patches and broad advected density that never draws an
--- unphysical bright continuous helix. Every point is world-space, bounded in
--- count, and shares shellPhase to avoid intersecting diamond-strip geometry.
-local function condensateCore(r,T,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T);if top-bottom<4 or alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.core=true end
-  local water=0 -- condensate body does not turn blue or expand on water
-  local rings,segs=medium and 8 or 9,12
-  for j=0,rings-1 do
-    local yf=j/rings;local yn=(j+1)/rings
-    local yy0=bottom+(top-bottom)*yf;local yy1=bottom+(top-bottom)*yn
-    local c0x,c0z=centerAt(r,yf,time);local c1x,c1z=centerAt(r,yn,time)
-    local rad0=(4.3+22*yf^1.32)*.66;local rad1=(4.3+22*yn^1.32)*.66
-    for k=0,segs-1 do
-      local a0=2*pi*k/segs+shellPhase(r,yf,time)
-      local a1=2*pi*(k+1)/segs+shellPhase(r,yf,time)
-      local b0=2*pi*k/segs+shellPhase(r,yn,time)
-      local b1=2*pi*(k+1)/segs+shellPhase(r,yn,time)
-      local d=.72+.18*sin(yf*20+a0*3-time*.72+r.id)+.10*sin(yf*43-a0*2+time*.23)
-      local ca=alpha*(.09+.085*smooth(clamp(yf/.20,0,1)))*clamp(d,.26,1)*(medium and 1 or 1.50)
-      local wet=water*(1-smooth(yf/.34))
-      local cr,cg,cb=.36+.04*wet,.39+.11*wet,.42+.17*wet
-      local r0=vortexRadius(r,yf,a0,time,rad0,water);local r1=vortexRadius(r,yf,a1,time,rad0,water)
-      local r2=vortexRadius(r,yn,b1,time,rad1,water);local r3=vortexRadius(r,yn,b0,time,rad1,water)
-      quadFade(c0x+cos(a0)*r0,yy0,c0z+sin(a0)*r0,
-        c0x+cos(a1)*r1,yy0,c0z+sin(a1)*r1,
-        c1x+cos(b1)*r2,yy1,c1z+sin(b1)*r2,
-        c1x+cos(b0)*r3,yy1,c1z+sin(b0)*r3,
-        cr,cg,cb,ca*.67,ca*.9,ca*.85,ca*.63)
+-- All four edges fade out. A sheared fan reads as one lifting eddy even
+-- when seen through the transparent shell from inside a pickup.
+local function tuft(x,y,z,h,w,sx,sz,cr,cg,cb,a)
+  local dx,dz=billboardAxes(x,z)
+  dx,dz=dx*w,dz*w
+  local lx,lz=x-sx,z-sz
+  local ux,uz=x+sx,z+sz
+  local l,u=y-h,y+h
+  local x1,z1,x2,z2=lx-dx,lz-dz,lx+dx,lz+dz
+  local x3,z3,x4,z4=ux+dx*.82,uz+dz*.82,ux-dx*.82,uz-dz*.82
+  push(x,y,z,cr,cg,cb,a);push(x1,l,z1,cr,cg,cb,0);push(x2,l,z2,cr,cg,cb,0)
+  push(x,y,z,cr,cg,cb,a);push(x2,l,z2,cr,cg,cb,0);push(x3,u,z3,cr,cg,cb,0)
+  push(x,y,z,cr,cg,cb,a);push(x3,u,z3,cr,cg,cb,0);push(x4,u,z4,cr,cg,cb,0)
+  push(x,y,z,cr,cg,cb,a);push(x4,u,z4,cr,cg,cb,0);push(x1,l,z1,cr,cg,cb,0)
+end
+
+local function pockets(r,t,bottom,alpha,medium)
+  for j=1,medium and 22 or 52 do
+    -- Fade into and out of the lifting stream before wrapping its age.
+    local f=(hash(id,j,121)+t*(.044+.022*hash(id,j,123)))%1
+    local cx,cz=centerAt(r,f,t)
+    local a=2*pi*hash(id,j,122)+turn*t*(.18+.10*hash(id,j,125))-2.8*f
+    local radius=radiusAt(f)
+    local rad=radius*(.87+.41*hash(id,j,124))
+    local dx,dz=cos(a),sin(a)
+    local lift=span*(.045+.049*hash(id,j,126))
+    local size=min(radius*.72,3.5+6*hash(id,j,127))
+    local shear=.37*size
+    local gain=1+key*(lightX*dx+lightZ*dz)
+    local amount=alpha*(.26+.21*hash(id,j,128))*smooth(f/.16)*smooth((1-f)/.15)
+    tuft(cx+dx*rad,bottom+span*f,cz+dz*rad,lift,size,-dz*shear,dx*shear,
+      .48*gain,.50*gain,.54*gain,amount)
+  end
+end
+
+-- Inflow lowers into a scalloped wall on one side of the updraft. Unlike
+-- a flat annulus the lower surface remains visible from the horizon.
+local function wall(r,t,top,alpha,medium)
+  local cx,cz=centerAt(r,1,t)
+  local n=medium and 15 or 21
+  local spread=1-.22*rope
+  for j=0,4 do
+    local u=j*.25
+    local radius=(9+45*u)*spread
+    local strength=alpha*(j==0 and .07 or j==4 and 0 or .23)
+    for k=0,n-1 do
+      local q=2*pi*k/n
+      local a=q+phase+t*turn*.045+.54*u
+      local dx,dz=cos(a),sin(a)
+      local curl=.52*sin(q*4+u*2.4+t*.37)+.48*cos(q*7-u*3.3-t*.42)
+      local flank=dx*wx+dz*wz
+      local rad=radius*(1+.18*curl-.23*flank*u)
+      local i=k*5
+      current[i+1],current[i+3]=cx+dx*rad,cz+dz*rad
+      current[i+2]=top+1.4- (12+5*curl+4*flank)*sin(pi*u)+curl*3
+      current[i+4]=(.92+.14*curl+.09*flank)*(1+key*(dx*lightX+dz*lightZ))
+      current[i+5]=strength*(.89-.18*curl)
     end
+    if j>0 then join(n,.37,.40,.44) end
+    previous,current=current,previous
   end
-end
-
-local function outerSheath(r,T,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T); if top-bottom<3 or alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.sheath=true end
-  local rings,segs=medium and 6 or 10,medium and 10 or 12;local water=0 -- same optical sheath
-  for j=0,rings-1 do
-    local y0=j/rings;local y1=(j+1)/rings
-    local yy0=bottom+(top-bottom)*y0;local yy1=bottom+(top-bottom)*y1
-    local c0x,c0z=centerAt(r,y0,time);local c1x,c1z=centerAt(r,y1,time)
-    local base0=4.4+23.7*(y0^1.32);local base1=4.4+23.7*(y1^1.32)
-    local rr0=base0*(1.16+.10*sin(time*.73+r.id+y0*13.0))
-    local rr1=base1*(1.16+.10*sin(time*.73+r.id+y1*13.0))
-    rr0=rr0*(1+water*(1-y0)*.22);rr1=rr1*(1+water*(1-y1)*.22)
-    for k=0,segs-1 do
-      if hash(r.id,j*31+k,71)>.24 then
-        local a0=(k/segs)*2*pi+time*(tonumber(r.spin) or 4.5)*.36+j*.13
-        local a1=((k+1)/segs)*2*pi+time*(tonumber(r.spin) or 4.5)*.36+j*.13
-        local b0=(k/segs)*2*pi+time*(tonumber(r.spin) or 4.5)*.36+(j+1)*.13
-        local b1=((k+1)/segs)*2*pi+time*(tonumber(r.spin) or 4.5)*.36+(j+1)*.13
-        local wet=water*(1-smooth(y0/.34))
-        local cr,cg,cb,ca=.50-.12*wet,.51-.04*wet,.53+.08*wet,alpha*(.045+.042*(1-y0))*(medium and 1 or 1.22)
-        local aR0,aR1=vortexRadius(r,y0,a0,time,rr0,water),vortexRadius(r,y0,a1,time,rr0,water)
-        local bR0,bR1=vortexRadius(r,y1,b0,time,rr1,water),vortexRadius(r,y1,b1,time,rr1,water)
-        quadS(c0x+cos(a0)*aR0,yy0,c0z+sin(a0)*aR0,c0x+cos(a1)*aR1,yy0,c0z+sin(a1)*aR1,
-          c1x+cos(b1)*bR1,yy1,c1z+sin(b1)*bR1,c1x+cos(b0)*bR0,yy1,c1z+sin(b0)*bR0,cr,cg,cb,ca)
-      end
-    end
+  for j=1,medium and 13 or 25 do
+    local a=j*2.39996+t*turn*.055+phase
+    local rad=22+17*hash(id,j,81)
+    local dx,dz=cos(a),sin(a)
+    local h=5+5*hash(id,j,82)
+    local gain=1+key*(dx*lightX+dz*lightZ)
+    tuft(cx+dx*rad,top-h*.93-4*hash(id,j,85),cz+dz*rad,h,9+6*hash(id,j,84),
+      -dz*5,dx*5,.37*gain,.405*gain,.44*gain,alpha*(.37+.24*hash(id,j,86)))
   end
-end
-
--- Broad intermittent condensation billows around the column. Earlier narrow
--- opaque four-sided bands turned into little rigid tiles when viewed from FPV.
--- These are world-POSITIONED opacity-gradient cloud puffs: only their plane
--- faces the live eye, as with other voxel weather particles. They do not follow
--- the player, camera position or map seam. Continuous material turbulence
--- stays inside the inexpensive reused GPU tornado mesh.
-local function condensatePockets(r,T,Voxel3D,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T)
-  if top-bottom<6 or alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.condensation=true end
-  local water=0 -- billows keep their sky color/geometry across coast
-  for j=1,(medium and 30 or 92) do
-    local height=.035+.92*hash(r.id,j,121)
-    local cx,cz=centerAt(r,height,time)
-    local a=2*pi*hash(r.id,j,122)+shellPhase(r,height,time)*(.54+.25*hash(r.id,j,123))
-    local base=4.3+22*height^1.32
-    local rad=vortexRadius(r,height,a,time,base*(.81+.41*hash(r.id,j,124)),water)
-    local x,z=cx+cos(a)*rad,cz+sin(a)*rad
-    local rx,rz=billboardAxes(Voxel3D,x,z)
-    local width=medium and (2.8+4.1*hash(r.id,j,125)) or (4.5+6.4*hash(r.id,j,125))
-    local h=(top-bottom)*(.035+.045*hash(r.id,j,126))
-    local y0=bottom+(top-bottom)*height-h*.5
-    local y1=y0+h
-    local lateral=(.6+1.2*hash(r.id,j,127))*sin(time*.19+j*2.1)
-    local topX,topZ=x+cos(a)*lateral,z+sin(a)*lateral
-    local wet=water*(1-smooth(height/.34))
-    local alphaP=alpha*(medium and (.10+.15*hash(r.id,j,128)) or (.30+.23*hash(r.id,j,128)))*(.58+.42*wet)
-    local cr,cg,cb=.43-.09*wet,.46+.02*wet,.49+.10*wet
-    -- Center weighted four-triangle fan, transparent at ALL four corners.
-    -- Sparse billows visibly curl rather than drawing a rectangular patch.
-    local ix,iy,iz=(x+topX)*.5,y0+h*.55,(z+topZ)*.5
-    local x1,z1=x-rx*width,z-rz*width
-    local x2,z2=x+rx*width,z+rz*width
-    local x3,z3=topX+rx*width*.79,topZ+rz*width*.79
-    local x4,z4=topX-rx*width*.79,topZ-rz*width*.79
-    push(ix,iy,iz,cr,cg,cb,alphaP);push(x1,y0,z1,cr,cg,cb,0);push(x2,y0,z2,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,alphaP);push(x2,y0,z2,cr,cg,cb,0);push(x3,y1,z3,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,alphaP);push(x3,y1,z3,cr,cg,cb,0);push(x4,y1,z4,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,alphaP);push(x4,y1,z4,cr,cg,cb,0);push(x1,y0,z1,cr,cg,cb,0)
-  end
-end
-
--- HYPER ONLY: two staggered, depth-tested condensation banks enlarge the
--- apparent optical volume. Rather than just more MEDIUM dots, these occupy
--- separate inner/outer radii with ragged broken vertical fades and advected
--- density. Never used for CLASSIC or DYNAMIC; one mesh, stable bounded budget.
-local function cinematicBanks(r,T,time)
-  local bottom,top,alpha=stageGeometry(r,T)
-  if top-bottom<6 or alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.cinematicBanks=true end
-  local water=0 -- cinematic condensation banks remain unchanged at sea
-  local rings,segs=11,12
-  for layer=1,2 do
-    local mul=(layer==1) and .79 or 1.14
-    for j=0,rings-1 do
-      local y0,y1=j/rings,(j+1)/rings
-      local c0x,c0z=centerAt(r,y0,time);local c1x,c1z=centerAt(r,y1,time)
-      local yy0,yy1=bottom+(top-bottom)*y0,bottom+(top-bottom)*y1
-      local b0=(4.3+22.0*y0^1.32)*mul;local b1=(4.3+22.0*y1^1.32)*mul
-      local wet=water*(1-smooth(y0/.33))
-      for k=0,segs-1 do
-        local a0=2*pi*k/segs+shellPhase(r,y0,time)+(layer-1)*.34
-        local a1=2*pi*(k+1)/segs+shellPhase(r,y0,time)+(layer-1)*.34
-        local a2=2*pi*(k+1)/segs+shellPhase(r,y1,time)+(layer-1)*.34
-        local a3=2*pi*k/segs+shellPhase(r,y1,time)+(layer-1)*.34
-        local r0=vortexRadius(r,y0,a0,time,b0,water)
-        local r1=vortexRadius(r,y0,a1,time,b0,water)
-        local r2=vortexRadius(r,y1,a2,time,b1,water)
-        local r3=vortexRadius(r,y1,a3,time,b1,water)
-        local n=.63+.21*sin(y0*27+a0*3-time*.62+r.id+layer)+.13*sin(y0*49-a0*4+time*.29)
-        local fade0=smooth(y0/.07);local fade1=smooth(y1/.07)
-        local ca=alpha*clamp(n,.15,1)*((layer==1) and .33 or .275)
-        local cr,cg,cb=.32+.05*wet,.35+.08*wet,.38+.11*wet
-        quadFade(c0x+cos(a0)*r0,yy0,c0z+sin(a0)*r0,
-          c0x+cos(a1)*r1,yy0,c0z+sin(a1)*r1,
-          c1x+cos(a2)*r2,yy1,c1z+sin(a2)*r2,
-          c1x+cos(a3)*r3,yy1,c1z+sin(a3)*r3,
-          cr,cg,cb,ca*fade0*.75,ca*fade0*.85,ca*fade1,ca*fade1*.75)
-      end
-    end
-  end
-end
-
-local function wallCloud(r,T,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.wallCloud=true end
-  local segs=medium and 14 or 20;local cx,cz=centerAt(r,1,time)
-  for k=0,segs-1 do
-    local a0=(k/segs)*2*pi+time*.16;local a1=((k+1)/segs)*2*pi+time*.16
-    local wob0=1+.10*sin(k*1.9+r.id);local wob1=1+.10*sin((k+1)*1.9+r.id)
-    local ri=17;local ro0=(34+7*hash(r.id,k,81))*wob0;local ro1=(34+7*hash(r.id,k+1,81))*wob1
-    local y0=top-2.4-2.2*hash(r.id,k,82);local y1=top-2.4-2.2*hash(r.id,k+1,82)
-    local cr,cg,cb,ca=.34,.35,.37,alpha*(.045+.025*hash(r.id,k,83))
-    quadS(cx+cos(a0)*ri,y0+.5,cz+sin(a0)*ri,cx+cos(a1)*ri,y1+.5,cz+sin(a1)*ri,
-      cx+cos(a1)*ro1,y1,cz+sin(a1)*ro1,cx+cos(a0)*ro0,y0,cz+sin(a0)*ro0,cr,cg,cb,ca)
-  end
-end
-
-local function groundSkirt(r,T,Voxel3D,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  local water=clamp(tonumber(r.waterBlend) or 0,0,1);if water>=.999 then return end
-  local contact=surfaceContact(r)
-  if contact<=.01 then return end
-  alpha=alpha*contact
-  if T3._lastLayers then T3._lastLayers.groundSkirt=true end
-  local cx,cz=centerAt(r,0,time);local gy=tonumber(r.groundY) or bottom
-  for j=1,(medium and 18 or 26) do
-    local a=time*(2.2+.7*hash(r.id,j,90))+hash(r.id,j,91)*2*pi
-    local rad=4+21*hash(r.id,j,92);local h=.8+6.5*(hash(r.id,j,93)^1.8)
-    local x,z=cx+cos(a)*rad,cz+sin(a)*rad;local rx,rz=billboardAxes(Voxel3D,x,z)
-    local half=.72+2.0*hash(r.id,j,94);local ca=alpha*(1-water)*(.09+.15*hash(r.id,j,95))
-    local curl=.8+1.4*hash(r.id,j,96)
-    -- Broad at the earth, narrowing through a locally sheared updraft; fade
-    -- at both ends so the footprint reads as billowing dust, not fence posts.
-    quadFade(x-rx*half,gy+.06,z-rz*half,x+rx*half,gy+.06,z+rz*half,
-      x+rx*.76*half+cos(a)*curl,gy+h*.56,z+rz*.76*half+sin(a)*curl,
-      x-rx*.76*half+cos(a)*curl,gy+h*.56,z-rz*.76*half+sin(a)*curl,
-      .30,.27,.23,ca*.12,ca*.16,ca,ca*.82)
-    quadFade(x-rx*.76*half+cos(a)*curl,gy+h*.56,z-rz*.76*half+sin(a)*curl,
-      x+rx*.76*half+cos(a)*curl,gy+h*.56,z+rz*.76*half+sin(a)*curl,
-      x+rx*.24*half+cos(a)*curl*1.5,gy+h,z+rz*.24*half+sin(a)*curl*1.5,
-      x-rx*.24*half+cos(a)*curl*1.5,gy+h,z-rz*.24*half+sin(a)*curl*1.5,
-      .33,.30,.27,ca*.82,ca,0,0)
-  end
-end
-
-local function waterSprayBase(r,T,Voxel3D,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  local water=clamp(tonumber(r.waterBlend) or 0,0,1);if water<.04 then return end
-  local contact=surfaceContact(r)
-  if contact<=.01 then return end
-  alpha=alpha*contact
-  if T3._lastLayers then T3._lastLayers.waterSpray=true end
-  local cx,cz=centerAt(r,0,time);local gy=tonumber(r.groundY) or bottom;local segs=medium and 20 or 24
-  for ring=1,(3) do
-    local ri=2.5+(ring-1)*4;local ro=ri+4.8+ring*1.7;local lift=.10+(ring-1)*.23;local phase=time*(1.65+.34*ring)+r.id*.71
-    local cr,cg,cb,ca=.55+.08*ring,.76+.04*ring,.90+.02*ring,alpha*water*(.055+.018*ring)
-    for k=0,segs-1 do
-      local a0=(k/segs)*2*pi+phase;local a1=((k+1)/segs)*2*pi+phase
-      local wob0=1+.13*sin(k*1.73+time*2.2+ring);local wob1=1+.13*sin((k+1)*1.73+time*2.2+ring)
-      quadFade(cx+cos(a0)*ri,gy+lift,cz+sin(a0)*ri,cx+cos(a1)*ri,gy+lift,cz+sin(a1)*ri,
-        cx+cos(a1)*ro*wob1,gy+lift+.12,cz+sin(a1)*ro*wob1,cx+cos(a0)*ro*wob0,gy+lift+.12,cz+sin(a0)*ro*wob0,
-        cr,cg,cb,ca*.78,ca,ca*.10,ca*.10)
-    end
-  end
-  for j=1,(medium and 30 or 40) do
-    local h=hash(r.id,j,141);local a=time*(4.5+1.8*hash(r.id,j,142))+h*2*pi;local rad=3.5+15.5*hash(r.id,j,143);local rise=.3+9*(hash(r.id,j,144)^1.35)
-    local x,z=cx+cos(a)*rad,cz+sin(a)*rad;local rx,rz=billboardAxes(Voxel3D,x,z)
-    local half=.30+.82*hash(r.id,j,145);local ca=alpha*water*(.10+.17*hash(r.id,j,146))
-    -- Former solid blue-white vertical quads read as rows of fence posts when
-    -- a waterspout reaches the sea. Gradients now close to ZERO at all edges;
-    -- the drifting mist has a broad irregular center, not a hard 9-unit pole.
-    -- The actual sea surface and spray must own WORLD positions, not the eye.
-    local gy0=gy+.10+2.1*hash(r.id,j,147)
-    local h=1.4+rise*.76
-    local curl=.50+1.6*hash(r.id,j,148)
-    local lx,lz=x+cos(a)*curl,z+sin(a)*curl
-    local ix,iy,iz=(x+lx)*.5,gy0+h*.48,(z+lz)*.5
-    local x1,z1=x-rx*half,z-rz*half
-    local x2,z2=x+rx*half,z+rz*half
-    local x3,z3=lx+rx*half*.87,lz+rz*half*.87
-    local x4,z4=lx-rx*half*.87,lz-rz*half*.87
-    local cr,cg,cb=.49,.69,.77
-    push(ix,iy,iz,cr,cg,cb,ca);push(x1,gy0,z1,cr,cg,cb,0);push(x2,gy0,z2,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,ca);push(x2,gy0,z2,cr,cg,cb,0);push(x3,gy0+h,z3,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,ca);push(x3,gy0+h,z3,cr,cg,cb,0);push(x4,gy0+h,z4,cr,cg,cb,0)
-    push(ix,iy,iz,cr,cg,cb,ca);push(x4,gy0+h,z4,cr,cg,cb,0);push(x1,gy0,z1,cr,cg,cb,0)
-  end
-end
-
--- No continuous four-strand spiral mesh: on a real night-sky/sea framebuffer
--- that old striping read as a bright woven wire cage. The rotating shell lobes,
--- density pockets and separate ground suction now carry the visual motion.
-
--- HYPER-only wrapping precipitation/condensation curtain. It submits a fixed
--- 26-card budget every frame; the rear-flank clear slot is represented by
--- opacity, not geometry deletion, so performance and vertex allocation stay
--- constant while the storm reads as an organized supercell circulation.
-local function hyperRainWrap(r,T,Voxel3D,time,medium)
   if medium then return end
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.rainWrap=true end
-  local W=nil;pcall(function() W=V.require("WindEngine") end)
-  local wx,wz=1,0
-  if W and W.direction then local ok,x,z=pcall(W.direction);if ok and tonumber(x) then wx,wz=x,z end end
-  local wl=sqrt(wx*wx+wz*wz);if wl<1e-4 then wx,wz=1,0 else wx,wz=wx/wl,wz/wl end
-  local cx,cz=centerAt(r,.08,time);local gy=tonumber(r.groundY) or bottom
-  for j=1,26 do
-    local a=(j-1)/26*2*pi+time*.055+(tonumber(r.id) or 0)*.13
-    local ux,uz=cos(a),sin(a)
-    local rad=26+16*hash(r.id,j,201)
-    local x,z=cx+ux*rad,cz+uz*rad;local rx,rz=billboardAxes(Voxel3D,x,z)
-    local half=1.2+2.4*hash(r.id,j,202);local h=10+18*hash(r.id,j,203)
-    -- RFD clear slot sits preferentially downwind/rear-flank and drifts only
-    -- with the real wind plus a very slow circulation component.
-    local clearDot=ux*(-wx)+uz*(-wz)
-    local clear=clamp((clearDot-.48)/.34,0,1)
-    local ca=alpha*(.055+.075*hash(r.id,j,204))*(1-.88*clear)
-    local lean=2.0+4.0*hash(r.id,j,205)
-    quadFade(x-rx*half,gy+.18,z-rz*half,x+rx*half,gy+.18,z+rz*half,
-      x+rx*.68*half-ux*lean,gy+h,z+rz*.68*half-uz*lean,
-      x-rx*.68*half-ux*lean,gy+h,z-rz*.68*half-uz*lean,
-      .30,.34,.38,ca*.10,ca*.12,ca,ca*.82)
-  end
-end
-
--- HYPER-only broad inflow tail. Twelve fixed wisps align to the shared world
--- wind and curve into the low wall cloud, giving the funnel environmental
--- context without adding a free-running particle system.
-local function hyperInflowTail(r,T,Voxel3D,time,medium)
-  if medium then return end
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.inflow=true end
-  local W=nil;pcall(function() W=V.require("WindEngine") end)
-  local wx,wz=1,0;if W and W.direction then local ok,x,z=pcall(W.direction);if ok and tonumber(x) then wx,wz=x,z end end
-  local wl=sqrt(wx*wx+wz*wz);if wl<1e-4 then wx,wz=1,0 else wx,wz=wx/wl,wz/wl end
-  local cx,cz=centerAt(r,.72,time)
   for j=1,12 do
-    local u=(j-.5)/12;local side=(hash(r.id,j,211)-.5)*24
-    local dist=30+u*76;local x=cx-wx*dist-wz*side;local z=cz-wz*dist+wx*side
-    local rx,rz=billboardAxes(Voxel3D,x,z);local half=3.0+5.0*hash(r.id,j,212)
-    local y=bottom+(top-bottom)*(.58+.20*u)+2*sin(time*.14+j)
-    local lift=5+9*(1-u);local ca=alpha*(.020+.036*(1-u))
-    quadFade(x-rx*half,y,z-rz*half,x+rx*half,y,z+rz*half,
-      x+wx*8+rx*half*.62,y+lift,z+wz*8+rz*half*.62,
-      x+wx*8-rx*half*.62,y+lift,z+wz*8-rz*half*.62,
-      .35,.37,.40,0,0,ca,ca*.72)
+    local u=(j-.5)/12
+    local dist=22+u*72
+    local side=sin(u*4+t*.21+phase)*12+16*(hash(id,j,211)-.5)
+    tuft(cx-wx*dist-wz*side,top-12-u*8+sin(j+t*.38)*3,cz-wz*dist+wx*side,
+       6+4*hash(id,j,212),13+6*hash(id,j,213),wx*9,wz*9,.37,.4,.42,alpha*.28*(1-u))
   end
 end
 
--- Small secondary suction vortices wander around the basal circulation. They
--- extend the visible capture footprint toward the dust ring, revealing why a
--- player can be pulled in before reaching the thin central condensation tube.
--- HYPER uses four independent basal subvortices; DYNAMIC keeps one. The count
--- is fixed so realism never becomes an unbounded particle budget.
-local function suctionVortices(r,T,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T)
-  if alpha<=.01 or top-bottom<8 then return end
-  local water=clamp(tonumber(r.waterBlend) or 0,0,1)
-  local contact=surfaceContact(r)
-  alpha=alpha*contact
-  if alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.suction=true end
+-- Rain curtains wrap around the downdraft with a persistent clear slot.
+local function rainWrap(r,t,alpha)
+  local cx,cz=centerAt(r,.10,t)
+  for j=1,20 do
+    local a=j*(2*pi/20)+t*.055+phase
+    local dx,dz=cos(a),sin(a)
+    local exposed=smooth((dx*wx+dz*wz+.60)/.48)
+    local radius=28+19*hash(id,j,201)
+    local h=12+13*hash(id,j,203)
+    tuft(cx+dx*radius,ground+h,cz+dz*radius,h,4+5*hash(id,j,202),
+      -wx*4-dz*3,-wz*4+dx*3,.33,.38,.43,alpha*exposed*(.085+.095*hash(id,j,204)))
+  end
+end
+
+-- Dust and condensed spray expand continuously into a low, irregular
+-- shroud. Entrained fragments have separate faster orbital and lift speeds.
+-- Only surface material responds to waterBlend, never the parent funnel.
+local function foot(r,t,alpha,water,medium)
+  local red,green,blue=.36+.26*water,.30+.43*water,.24+.56*water
+  -- A continuous tapered ring looked like a rigid cup at low angles.
+  -- Use overlapping, edge-faded eddies at different orbital radii instead.
+  local n=medium and 13 or 20
+  for j=1,n do
+    local a=t*turn*.28+2*pi*j/n
+    local dx,dz=cos(a),sin(a)
+    local rad=(width+4)*(1+.32*sin(3*a-t*.43+phase))
+    local h=3+3*hash(id,j,72)
+    local gain=.94+key*(dx*lightX+dz*lightZ)
+    tuft(r.x+dx*rad,ground+h*.72,r.z+dz*rad,h*1.11,5+3*hash(id,j,74),
+      -dz*2+dx,dx*2+dz,red*gain,green*gain,blue*gain,alpha*.46)
+  end
+  for j=1,medium and 15 or 26 do
+    local u=(hash(id,j,91)+t*(.35+.24*hash(id,j,92)))%1
+    local a=2*pi*hash(id,j,93)+turn*t*(.31+.15*hash(id,j,94))-.69*u
+    local dx,dz=cos(a),sin(a)
+    local rad=(width+5+12*hash(id,j,95))*(1-.56*u)
+    local h=2.2+3.3*hash(id,j,96)
+    local y=ground+h+u*(8+7*hash(id,j,97))
+    local lift=sin(u*pi)
+    tuft(r.x+dx*rad,y,r.z+dz*rad,h*(1+water*.40),h*1.26,
+      -dz*2-dx,dx*2-dz,red,green,blue,alpha*.57*lift)
+  end
+  -- Secondary vortices tilt into the central updraft. Root them at
+  -- terrain height even while the descending condensation is still aloft.
   local strands=medium and 1 or 4
-  for strand=1,strands do
-    local px,py,pz,qx,qy,qz=nil,nil,nil,nil,nil,nil
-    for j=0,12 do
-      local yf=j/12*.30;local y=bottom+(top-bottom)*yf
-      local cx,cz=centerAt(r,yf,time)
-      local a=strand*2*pi/strands+time*(tonumber(r.spin) or 4.5)*.75
-        +yf*8+r.id+.14*sin(time*.28+yf*5+r.id)
-      local rad=10*(1-smooth(yf/.34))+1.6
-      local x,z=cx+cos(a)*rad,cz+sin(a)*rad
-      local dx,dz=cos(a+pi*.5)*(.32+.52*yf),sin(a+pi*.5)*(.32+.52*yf)
-      local xx,xy,xz=x-dx,y-.32,z-dz
-      local yy,yY,yz=x+dx,y+.32,z+dz
-      if px then
-        local c=alpha*(.027+.047*(1-yf/.30));local cr,cg,cb=.49-.12*water,.51+.04*water,.53+.11*water
-        quadS(px,py,pz,qx,qy,qz,yy,yY,yz,xx,xy,xz,cr,cg,cb,c)
-      end
-      px,py,pz,qx,qy,qz=xx,xy,xz,yy,yY,yz
+  for k=1,strands do
+    local a=2*pi*k/strands+t*turn*.33+id
+    for j=1,6 do
+      local u=(j-.5)/6
+      local q=a-1.7*u
+      local dx,dz=cos(q),sin(q)
+      local rad=(width+7)*(1-u*u)
+      local h=clamp(deck-ground,12,135)*.19
+      tuft(r.x+dx*rad,ground+u*h,r.z+dz*rad,h*.21,1.35+1.7*u,
+        dz*rad*.23-dx*u*4,-dx*rad*.23-dz*u*4,red,green,blue,alpha*.37*(1-u))
     end
+  end
+  for j=1,medium and 15 or 27 do
+    local u=(hash(id,j,3)+t*(.23+.13*hash(id,j,6)))%1
+    local a=t*turn*(.52+.28*hash(id,j,7))+hash(id,j,8)*2*pi-1.4*u
+    local rad=(width+4+8*hash(id,j,9))*(1-.48*u)
+    local y=ground+1+u*clamp(deck-ground,12,120)*(.19+.19*hash(id,j,11))
+    local x,z=r.x+cos(a)*rad,r.z+sin(a)*rad
+    local rx,rz=billboardAxes(x,z)
+    local half=.13+.46*hash(id,j,12)
+    local roll=sin(t*4+j)*half
+    local opacity=alpha*sin(u*pi)*(.50+.24*hash(id,j,13))
+    quadS(x-rx*half,y-.48*half-roll,z-rz*half,x+rx*half,y-.48*half+roll,z+rz*half,
+      x+rx*half,y+.48*half+roll,z+rz*half,x-rx*half,y+.48*half-roll,z-rz*half,
+      red*.8,green*.8,blue*.8,opacity)
   end
 end
 
-billboardAxes=function(Voxel3D,x,z)
-  local ex,ez=(Voxel3D.eye and Voxel3D.eye[1]) or x+1,(Voxel3D.eye and Voxel3D.eye[3]) or z
-  local dx,dz=ex-x,ez-z;local l=sqrt(dx*dx+dz*dz);if l<1e-4 then return 1,0 end
-  dx,dz=dx/l,dz/l;return dz,-dx
-end
-local function debris(r,T,Voxel3D,time,medium)
-  local bottom,top,alpha=stageGeometry(r,T);if alpha<=.01 then return end
-  if T3._lastLayers then T3._lastLayers.debris=true end
-  local water=clamp(tonumber(r.waterBlend) or 0,0,1)
-  for j=1,(medium and 22 or 42) do
-    local h=hash(r.id,j,3);local yf=.03+h*.62;local y=bottom+(top-bottom)*yf
-    local a=time*((tonumber(r.spin) or 4.5)*(1.85-yf*.7))+hash(r.id,j,8)*2*pi
-    local rad=(4+14*yf)*(1+hash(r.id,j,9)*.5)
-    local cx,cz=centerAt(r,yf,time);local x,z=cx+cos(a)*rad,cz+sin(a)*rad
-    local rx,rz=billboardAxes(Voxel3D,x,z);local half=.18+hash(r.id,j,12)*.58
-    local cr,cg,cb,ca
-    -- The tornado never loses its midair debris at the coastline. Only the
-    -- near-surface debris transitions continuously into spray, at every blend
-    -- fraction, instead of popping abruptly at waterBlend=.15 or .55.
-    local sea=water*(1-smooth(yf/.22))
-    cr,cg,cb=.31+.29*sea,.27+.51*sea,.22+.68*sea
-    ca=alpha*(.22+.20*hash(j,r.id,5))*(1-.20*sea)
-    quadS(x-rx*half,y-half,z-rz*half,x+rx*half,y-half,z+rz*half,x+rx*half,y+half,z+rz*half,x-rx*half,y+half,z-rz*half,cr,cg,cb,ca)
+local function funnel(r,t,medium)
+  id=tonumber(r.id) or 0
+  phase=hash(id,11,1)*pi*2
+  ground=tonumber(r.groundY) or 0
+  local top=max(deck,ground+12)
+  -- Reconstruct the length reached when the parent storm withdrew.
+  -- A cancelled formation must never jump to touchdown during rope-out.
+  local ageAtRelease=t-(r.stage=="rope" and (tonumber(r.ropeAge) or 0) or 0)
+  local progress=ageAtRelease/max(1,tonumber(r.formation) or 8)
+  local form=smooth(progress)
+  rope=ropeFraction(r)
+  local alpha=form*(1-rope)
+  if alpha<.005 then return end
+  local bottom=ground+.25
+  if r.stage=="forming" or r.stage=="rope" then bottom=bottom+(top-bottom-5)*(1-form) end
+  if r.stage=="rope" then bottom=bottom+max(0,top-bottom-6)*rope end
+  span=top-bottom
+  width=4.2+7.3*hash(id,1,41)^2
+  lean=min(24,(top-ground)*(.067+.086*hash(id,42,9)))
+  windBend=sin(phase+t*.30)*(2+4*rope)
+  turn=tonumber(r.spin) or 4.5
+  stormFlow=t*turn*.22+phase
+  local layers=T3._lastLayers
+  layers.shell,layers.core,layers.sheath,layers.condensation=true,true,true,true
+  layers.wallCloud=true
+  if not medium then
+    layers.rainWrap,layers.inflow,layers.cinematicBanks=true,true,true
+    rainWrap(r,t,alpha)
   end
-  if water>.02 then
-    for j=1,(medium and 12 or 24) do
-      local yf=hash(r.id,j,31)*.42;local y=bottom+.15+(top-bottom)*yf
-      local a=time*6.2+hash(r.id,j,34)*2*pi+yf*8
-      local rad=3+11*(1-yf)*hash(r.id,j,38);local cx,cz=centerAt(r,yf,time)
-      local x,z=cx+cos(a)*rad,cz+sin(a)*rad;local rx,rz=billboardAxes(Voxel3D,x,z);local half=.22+hash(j,r.id,40)*.45;local ca=alpha*water*(.10+.22*(1-yf))
-      quadS(x-rx*half,y-half,z-rz*half,x+rx*half,y-half,z+rz*half,x+rx*half,y+half,z+rz*half,x-rx*half,y+half,z-rz*half,.60,.78,.90,ca)
+  -- Shade the interior first. Spend the former extra 264 cinematic panels
+  -- on a denser continuous mantle, billows and a real lowering instead.
+  column(r,t,bottom,top,alpha,medium and 7 or 10,medium and 10 or 13,
+    .69,0,medium and .51 or .64,.265,.29,.33)
+  column(r,t,bottom,top,alpha,medium and 12 or 17,medium and 14 or 17,
+    1,.29,medium and .51 or .58,.445,.472,.50)
+  column(r,t,bottom,top,alpha,medium and 5 or 7,medium and 9 or 12,
+    1.24,1.14,medium and .15 or .21,.48,.51,.54)
+  pockets(r,t,bottom,alpha,medium)
+  wall(r,t,top,alpha,medium)
+  local contact=surfaceContact(r,progress)
+  if contact>.001 then
+    local water=clamp(tonumber(r.waterBlend) or 0,0,1)
+    layers.suction,layers.debris=true,true
+    if water<1 then layers.groundSkirt=true end
+    if water>0 then layers.waterSpray=true end
+    foot(r,t,alpha*contact,water,medium)
+  end
+end
+
+local function environment(Voxel3D,T)
+  eyeX,eyeZ=0,0
+  if Voxel3D.eye then eyeX,eyeZ=Voxel3D.eye[1] or 0,Voxel3D.eye[3] or 0 end
+  deck=cloudY(T)
+  wx,wz=1,0
+  local ok,W=pcall(V.require,"WindEngine")
+  if ok and W and W.direction then
+    local good,x,z=pcall(W.direction)
+    if good and x and z then
+      local length=sqrt(x*x+z*z)
+      if length>.001 then wx,wz=x/length,z/length end
     end
   end
+  lightX,lightZ,key=.8,.6,.16
+  local okL,L=pcall(V.require,"WeatherLightingState")
+  if not (okL and L and type(L.peek)=="function") then return end
+  local valid,l=pcall(L.peek)
+  if not valid or type(l)~="table" or (tonumber(l.serial) or 0)<1 then return end
+  local solar=tonumber(l.sunIntensity) or 0
+  local lunar=tonumber(l.moonIntensity) or 0
+  local d=solar>=lunar and l.sunDirection or l.moonDirection
+  if d then lightX,lightZ=d[1] or .8,d[3] or .6 end
+  key=clamp(.12+.24*solar+.18*lunar,.12,.38)
+  local flash=clamp(tonumber(l.lightningEnergy) or 0,0,1)
+  local lit=clamp(.22+.94*sqrt(max(0,tonumber(l.cloudIllumination) or .67)),.28,1.09)
+  local night=1-smooth(solar/.19)
+  stormR=stormR*(lit*(1-.24*night)+.47*flash)
+  stormG=stormG*(lit*(1-.13*night)+.50*flash)
+  stormB=stormB*(lit+.55*flash)
 end
 
 function T3.draw(Voxel3D)
@@ -626,7 +444,7 @@ function T3.draw(Voxel3D)
   end
   local medium=tier=="medium"
   local T=V.require("Tornado");local list=T and T.renderState and T.renderState() or nil
-  if type(list)~="table" or #list==0 then return false end
+  if type(list)~="table" or #list==0 then T3._lastVertexCount=0;T3._lastLayers=nil;return false end
   if not (Voxel3D and Voxel3D.vp and love and love.graphics and love.graphics.newMesh) then return false end
   clear();local time=0
   local okS,S=pcall(V.require,"WeatherState");if okS and S then time=tonumber(S.elapsed) or 0 end
@@ -644,9 +462,15 @@ function T3.draw(Voxel3D)
       stormB=1-blend*(1-clamp(tonumber(w.color[3]) or 1,0,1))
     end
   end
-  stormFlow=time
-  T3._lastAtmosphereTint={stormR,stormG,stormB}
-  T3._lastLayers={shell=false,core=false,sheath=false,condensation=false,cinematicBanks=false,wallCloud=false,groundSkirt=false,waterSpray=false,debris=false,suction=false,rainWrap=false,inflow=false}
+  environment(Voxel3D,T)
+  local tint=T3._lastAtmosphereTint or {}
+  tint[1],tint[2],tint[3]=stormR,stormG,stormB
+  T3._lastAtmosphereTint=tint
+  local layers=T3._lastLayers or {}
+  layers.shell,layers.core,layers.sheath,layers.condensation=false,false,false,false
+  layers.cinematicBanks,layers.wallCloud,layers.groundSkirt,layers.waterSpray=false,false,false,false
+  layers.debris,layers.suction,layers.rainWrap,layers.inflow=false,false,false,false
+  T3._lastLayers=layers
   for i=1,#list do
     local r=list[i]
     if not r.offscreen then
@@ -656,25 +480,14 @@ function T3.draw(Voxel3D)
       -- position is changed and the original CLASSIC renderer stays untouched.
       emitCenterX,emitCenterZ=tonumber(r.x) or 0,tonumber(r.z) or 0
       local rt=tonumber(r.age) or time
-      funnelShell(r,T,rt,medium);T3._lastLayers.shell=true
-      condensateCore(r,T,rt,medium)
-      if not medium then cinematicBanks(r,T,rt) end
-      outerSheath(r,T,rt,medium)
-      condensatePockets(r,T,Voxel3D,rt,medium)
-      wallCloud(r,T,rt,medium)
-      hyperRainWrap(r,T,Voxel3D,rt,medium)
-      hyperInflowTail(r,T,Voxel3D,rt,medium)
-      suctionVortices(r,T,rt,medium)
-      groundSkirt(r,T,Voxel3D,rt,medium)
-      waterSprayBase(r,T,Voxel3D,rt,medium)
-      debris(r,T,Voxel3D,rt,medium)
+      funnel(r,rt,medium)
     end
   end
   T3._lastVertexCount=vertCount
   if vertCount<3 then return false end
   if not mesh or meshCap<vertCount then
     -- Grow in small 256-vertex pages instead of reserving a fixed 4096 rows for
-    -- every first funnel. A mature waterspout is ~3.5K rows, so this trims VRAM
+    -- every first funnel. Round the current demand only, trimming VRAM
     -- while preserving every vertex and still avoids per-frame reallocations.
     local cap=max(1024,floor((vertCount+255)/256)*256)
     local ok,m=pcall(love.graphics.newMesh,FMT,cap,"triangles","dynamic");if not ok or not m then return false end
@@ -743,6 +556,7 @@ function T3.invalidate()
   stormR,stormG,stormB,stormFlow=1,1,1,0
   -- Hard invalidation is the point where retained row capacity should return to
   -- the allocator too; active frames reuse rows and therefore allocate nothing.
+  previous,current={},{}
   verts={};vertCount=0
 end
 return T3

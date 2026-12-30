@@ -108,7 +108,14 @@ local probe=[[
     vec2 inlet=(materialU.xy-(liftRoot+vec2(-.145,-.045)))/vec2(.24,.14);
     vec2 heel=(materialU.xy-(liftRoot+vec2(.028,.092)))/vec2(.145,.18);
     float fold=.070*exp(-2.*dot(inlet,inlet))-.026*exp(-2.*dot(heel,heel));
-    u.z-=low*(q.floorLift+fold)+crown*(q.crest-.39)*(.070+.016*parcelOwner.w);
+    // The same age-advected wet/dry ribbons lift the shelf and
+    // modulate the top. Keep the lower reservoir inside its volume.
+    if(parcelOwner.w>.5) {
+        fold+=.066*(q.dryAir-q.buoyancy);
+        fold=max(fold,-.76*q.floorLift);
+        u.y+=crown*(.145*(q.buoyancy-q.dryAir)+.19*(materialU.x-liftRoot.x));
+    }
+    u.z-=low*(q.floorLift+fold)+crown*(q.crest-.39)*(.070+.132*parcelOwner.w);
     // Entrainment hollows narrow channels along the shear. Upward parcel
     // displacement falls away again in the horizontally spreading ice.
     u.x+=crown*(q.dryAir-.5)*.023;
@@ -182,9 +189,12 @@ function M.queryLow(rawBase,d,x,z,height,phase,q)
   local dx1,dz1=(x-d.liftRoot[1]+.145)/.24,(z-d.liftRoot[2]+.045)/.14
   local dx2,dz2=(x-d.liftRoot[1]-.028)/.145,(z-d.liftRoot[2]-.092)/.18
   local fold=.070*math.exp(-2*(dx1*dx1+dz1*dz1))-.026*math.exp(-2*(dx2*dx2+dz2*dz2))
-  local y=height-low*(q.floorLift+fold)-crown*(q.crest-.39)*(.070+.016*fantasy)
+  if d.fantasy then fold=max(fold+.066*(q.dryAir-q.buoyancy),-.76*q.floorLift) end
+  local y=height-low*(q.floorLift+fold)-crown*(q.crest-.39)*(.070+.132*fantasy)
   local u=x+crown*(q.dryAir-.5)*.023
-  local v=z+crown*(q.buoyancy-.44)*.020
+  local v=z
+  if d.fantasy then v=v+crown*(.145*(q.buoyancy-q.dryAir)+.19*(x-d.liftRoot[1])) end
+  v=v+crown*(q.buoyancy-.44)*.020
   local outflow=smooth(.44,.73,height)
   u=u+outflow*(.031+.040*fantasy)*smooth(.02,.25,x)
   v=v+(d.liftRoot[2]-v)*(.10+.095*fantasy)*outflow*smooth(.02,.22,min(z,1-z))

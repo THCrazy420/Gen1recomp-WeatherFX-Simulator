@@ -56,6 +56,15 @@ function M.describe(c,sim,d)
     local lifeFade=1-.72*smooth(.72,1,d.lifeU)
     local strength=(.62+.38*pulse)*lifeFade
     local turn=(core.u-.5)*2.5+(i%2)*math.pi
+    -- S715. Stagger the lift of successive Dragon cells and roll their
+    -- condensate about the persistent simulated roots. Rotation follows
+    -- owner time, never frame count. Cap the top below the upper fade.
+    if d.fantasy then
+      local roll=(d.seed%89)*.07+.61*phase+.63*i
+      reach=math.min(.944-.115/ratio,.30+.60*pulse+.048*core.u)
+      turn=turn+.68*math.sin(roll)
+      strength=strength*(.88+.21*pulse)
+    end
     geometry.state[i]={reach,strength,math.cos(turn),math.sin(turn)}
     geometry.stages[i]={pulse=pulse,rise=math.sin(phase),period=period}
     if d.evolution667 then
@@ -67,9 +76,14 @@ function M.describe(c,sim,d)
       -- The widest fan reaches .38 - 2 * span root radii upstream.
       -- Finish its taper inside this owner's volume, before the box edge.
       local root=geometry.root[i]
-      local span=math.min(1.10+(.75+1.35*shear)*past,.19+.5*(root[1]-.046)/root[3])
+      local span=1.10+(.75+1.35*shear)*past
+      if d.fantasy then
+        span=span*(1.35+.55*past)
+        level=math.min(.81,level+.047*past)
+      end
+      span=math.min(span,.19+.5*(root[1]-.046)/root[3])
       d.evolution667.ice[i]={level,math.max(.25,span),
-        (.07+.32*past)*lifeFade*core.lift,phase+.23*i}
+        (.07+(d.fantasy and .43 or .32)*past)*lifeFade*core.lift,phase+.23*i}
     end
   end
   d.parentTop549=d.top
@@ -127,6 +141,13 @@ float regionalWater549(vec3 u) {
         // upper leeward canopy. Nonuniform spreading widens the ice shoulder.
         pos.x=(pos.x+(.08+.20*parcelOwner.w)*h*h+.13*spread)/(1.28+.92*smoothstep(.12,.57,h)+.10*spread);
         pos.y=(pos.y-.10*s.w*h*h)/(1.25+.85*smoothstep(.12,.57,h));
+        // Wind shear bends the upper third of each Dragon plume.
+        // The dry notch between twisting roots opens into a flared cap.
+        if(parcelOwner.w>.5){
+            pos.x+=.53*spread*h;
+            pos.y+=s.z*h*(.94-1.72*h);
+            pos*=vec2(1.19-.67*spread,1.17-.40*spread);
+        }
         vec2 point=vec2(s.z*pos.x+s.w*pos.y,-s.w*pos.x+s.z*pos.y);
         if(any(greaterThanEqual(abs(point),vec2(1.)))) continue;
         float moist=Texel(plume549,vec3(.5+.5*point,h)).r;
@@ -285,6 +306,10 @@ function M.water(d,x,y,height)
       local spread=smooth(.48,.79,h)
       local px=((x-r[1])/r[3]+(.08+(d.fantasy and .20 or 0))*h*h+.13*spread)/(1.28+.92*smooth(.12,.57,h)+.10*spread)
       local py=((y-r[2])/r[4]-.10*s[4]*h*h)/(1.25+.85*smooth(.12,.57,h))
+      if d.fantasy then
+        px=(px+.53*spread*h)*(1.19-.67*spread)
+        py=(py+s[3]*h*(.94-1.72*h))*(1.17-.40*spread)
+      end
       local a,b=s[3]*px+s[4]*py,-s[4]*px+s[3]*py
       if math.abs(a)<1 and math.abs(b)<1 then value=math.max(value,sample(.5+.5*a,.5+.5*b,h)*s[2]) end
     end

@@ -1,3 +1,10 @@
+## 8.5.7-dev.584 / S715 — Fantasy storms, tornadoes and weather sound
+
+- Add a curling, ice-lit crown and a sculpted rain base to organized Dragonstorms. Keep lightning tied to the original strike events. Give psychic lightning and Dragonstorm lightning distinct branches and colors.
+- Shape Psychic Storm into moving sheets with luminous folds. Let cold wisps drift across low Haunted Mist. Honor the screen-effects control for the 3D psychic wash.
+- Rebuild Dynamic and Cinematic tornadoes with continuous rings, wind shear, lowering clouds, dust, spray and a thinning rope-out. Align leaf motion with the vortex. Respect the waterspout switch from the first frame.
+- Add local vortex, canopy, blowing snow, flock, swarm and charged air sounds. Preserve timing and direction through thunder tails. Remove the outdoor thunder volume floor, stream long weather beds, filter far rain, and correct audio loading from mod bytes.
+
 ## 8.5.7-dev.583 / S714 — Distant rain and low cloud outlines
 
 - Let dry channels cut through the depth of generated stratus and altostratus. Carry the change into the optional layered generator.

@@ -103,7 +103,7 @@ uniform vec3 origin,halfSize;
 uniform vec2 heading;
 uniform vec3 sunDir,moonDir,sunRGB,moonRGB,skyRGB;
 uniform vec4 flashPoint;
-uniform vec3 flashColor;
+uniform vec4 flashColor; // rgb = source spectrum, w = Dragon ice
 uniform vec4 life;
 uniform float airVisibility;
 uniform float sceneExposure;
@@ -161,6 +161,9 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {
     float dt=(hit.y-hit.x)/float(N);
     // Stable midpoint quadrature has no screen-space noise or alternating frame index.
     float T=1.;vec3 L=vec3(0.);
+    // Integrate visible ice, water loading and haze with the actual
+    // extinction weights. This also handles paired diffuse samples.
+    vec3 layer715=vec3(0.);
     for(int i=0;i<N;i++) {
         float t=hit.x+(float(i)+.5)*dt;
         vec3 p=o+d*t;
@@ -179,10 +182,22 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {
             radiance+=scatter(p,rd,sunDir,sunRGB,sunEdge)+scatter(p,rd,moonDir,moonRGB,moonEdge);
             if(flashPoint.w>.0001) {
                 vec3 f=(p-flashPoint.xyz)/vec3(halfSize.xy*.19,halfSize.z*.62);
-                radiance+=flashColor*flashPoint.w*exp(-dot(f,f)*1.7)*1.9;
+                radiance+=flashColor.rgb*flashPoint.w*exp(-dot(f,f)*1.7)*1.9;
+                // A real discharge lights a second, broader region of
+                // suspended ice up and downwind of the same strike.
+                if(flashColor.w>.5) {
+                    f.x=(f.x+.72*f.z)*.45;
+                    f.y=(f.y-.28*f.z)*.62;
+                    f.z=(f.z-.76)*.71;
+                    radiance+=vec3(.46,.24,1.)*(flashPoint.w*1.60*exp(-dot(f,f)));
+                }
             }
             // Atmospheric visibility attenuates contrast with distance. Sampling distance is physical.
             float haze=1.-exp(-t/max(1400.,airVisibility));
+            if(flashColor.w>.5) {
+                float h715=.5+.5*p.z/halfSize.z;
+                layer715+=T*a*(1.-haze)*vec3(h715,w,1.);
+            }
             radiance=mix(radiance,skyRGB,haze*.57);
             L+=T*a*radiance;T*=1.-a;
             if(T<.012) break;
@@ -191,6 +206,17 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {
     float alpha=1.-T;
     if(alpha<.001) discard;
     vec3 mapped=L/max(.001,alpha)*sceneExposure;
+    if(flashColor.w>.5) {
+        // Cold electric ice above indigo rain. Transmission, apparent
+        // height and density control the colour split. No emission
+        // without incident light or a real flash. Leave distant haze alone.
+        vec2 state715=layer715.xy/max(.00001,layer715.z);
+        float ice715=smoothstep(.20,.65,state715.x-.14*state715.y);
+        float load715=smoothstep(.045,.37,state715.y);
+        vec3 iceTint715=mix(vec3(.68,.49,.94),vec3(.26,1.15,1.48),ice715);
+        vec3 tint715=mix(iceTint715,vec3(.35,.24,.64),load715*.74);
+        mapped*=mix(vec3(1.),tint715,layer715.z/max(.001,alpha));
+    }
     // A unit-slope shoulder from .72 retains solar highlights and preserves
     // spectral ratios, including warm twilight. The darker side is unchanged.
     float peak=max(mapped.r,max(mapped.g,mapped.b));
@@ -263,7 +289,7 @@ local mesh,shader
 local shapedShader,structure,structureError
 local textures,materialFailures={},{}
 local resourceFailure
-local function loadMaterial(key)
+local function loadMaterial(key,full)
   local raw=assert(V.mod:read('assets/organized_storms/'..key..'.r8'))
   local size=144*144
   assert(#raw==size*80,'invalid organized storm volume length')
@@ -272,14 +298,18 @@ local function loadMaterial(key)
   local texture=love.graphics.newVolumeImage(layers,{mipmaps=false,linear=true})
   texture:setFilter('linear','linear')
   for _,layer in ipairs(layers) do layer:release() end
-  -- Retain only the source's bottom 24 slices for the rain-attachment query.
+  -- S715. The organized path samples the whole column for strike and
+  -- rain attachment. Reuse the decoded volume instead of reading it twice
+  -- and pinning a duplicate of its bottom 24 slices. Basic storms with no
+  -- structure or variation keep only their short rain-attachment column.
+  if full then return {volume=texture,base=raw,dockWater=raw} end
   return {volume=texture,base=raw:sub(1,24*size)}
 end
 local function material(d)
   local key=(d.fantasy and 'dragon' or 'thunder')..d.variant
   if materialFailures[key] then error(materialFailures[key],0) end
   if not textures[key] then
-    local ok,texture=pcall(loadMaterial,key)
+    local ok,texture=pcall(loadMaterial,key,d.structure548 or d.sourceVariation555)
     if not ok then materialFailures[key]=tostring(texture);error(texture,0) end
     textures[key]=texture
   end
@@ -289,7 +319,7 @@ local function material(d)
     -- when the optional shape is used; S547 retains its small base cache.
     local bytes=assert(V.mod:read('assets/organized_storms/'..key..'.r8'))
     assert(#bytes==144*144*80,'invalid S548 rain attachment source')
-    m.dockWater=bytes
+    m.base,m.dockWater=bytes,bytes
   end
   return m
 end
@@ -645,7 +675,7 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   sh:send('sunDir',lights.sunDir);sh:send('moonDir',lights.moonDir)
   sh:send('sunRGB',lights.sunRGB);sh:send('moonRGB',lights.moonRGB);sh:send('skyRGB',lights.sky)
   sh:send('sceneExposure',lights.exposure);sh:send('airVisibility',lights.visibility)
-  sh:send('flashColor',d.fantasy and {.76,.66,1.} or {.81,.87,1.})
+  sh:send('flashColor',d.fantasy and {.68,.78,1.,1.} or {.81,.87,1.,0.})
   local flashHeight=d.coreTowers549 and (.375*(d.parentTop549-d.base)-halfY) or (-.25*halfY)
   if d.localFlashY667 then flashHeight=d.localFlashY667-d.base-halfY end
   sh:send('flashPoint',{d.vx*fX+d.vz*fZ,-d.vz*fX+d.vx*fZ,flashHeight,d.strikeX and d.flash or 0})

@@ -42,8 +42,10 @@ function M.steer(grain,i,active,dt)
   -- tangent while retaining part of existing wind/flutter momentum.
   local orbit=(6+35*contact)*min(1,dist/16)*ageWeight*spin
   local inward=min(39,max(0,dist-9)*1.30*contact+orbit*orbit/(max(8,dist)*4.4))
-  local tvx=dx*inward-dz*orbit
-  local tvz=dz*inward+dx*orbit
+  -- dx,dz point INWARD. The visible vortex and debris use cos(a),sin(a)
+  -- with increasing a for positive spin, so at x>0 the tangent is +z.
+  local tvx=dx*inward+dz*orbit
+  local tvz=dz*inward-dx*orbit
   -- Descend from above the condensation deck; entrained leaves rise through
   -- the lower column. No unbounded skyward leaf acceleration.
   local targetY=(y>ground+125 and -20 or 20+5*contact)*ageWeight

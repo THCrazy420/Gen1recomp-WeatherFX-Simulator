@@ -17,7 +17,7 @@ local bodies={
   ASHFALL={kind=12,count=9,width=62,height=72,slope=.19,opacity=.37,albedo={.52,.51,.53},control='dustIntensity'},
   SMOG={kind=13,count=8,width=83,height=21,slope=.11,opacity=.43,albedo={.61,.61,.51},control='fogIntensity'},
   HAUNTED_MIST={kind=14,count=7,width=55,height=34,slope=.26,opacity=.56,albedo={.64,.66,.78},control='fogIntensity'},
-  PSYSTORM={kind=15,count=8,width=49,height=82,slope=.33,opacity=.59,albedo={.42,.27,.58}},
+  PSYSTORM={kind=15,count=8,width=61,height=154,slope=.27,opacity=.64,albedo={.31,.24,.55}},
   PLAIN_FRONT={leaves=9,packets=2,speed=.19,rise=3,halfWidth=20},
   BRAWL_WIND={leaves=22,packets=3,speed=.43,rise=12,halfWidth=13},
   STRONG_WINDS={leaves=25,packets=4,speed=.34,rise=16,halfWidth=31}
@@ -74,7 +74,7 @@ local function leaves(n,quad,cell,d,x,z,scene,map,p,lit,envelope)
   end
   return n
 end
-local function plumes(n,quad,cell,d,x,z,scene,map,p,lit,envelope)
+local function plumes(n,quad,cell,d,x,z,scene,map,p,lit,envelope,eye)
   local object=pattern(cell,p.count);local t=cell.age;local r,g,b=rgb(p.albedo,lit)
   local loft=p.kind==11 or p.kind==12
   for j=1,#object do
@@ -82,7 +82,16 @@ local function plumes(n,quad,cell,d,x,z,scene,map,p,lit,envelope)
     local along=(m.u-.5)*min(180,d.rx*.49)+sin(angle)*7
     local cross=(m.v-.5)*min(234,d.rz*.62)
     if p.kind==10 then along=along*.42+12*cos(cross*.026) end
-    if p.kind==14 then cross=(j%2==0 and 40 or -40)+cross*.32 end
+    if p.kind==14 then
+      cross=(j%2==0 and 40 or -40)+cross*.32+9*sin(angle*.81)
+    elseif p.kind==15 then
+      -- Spiral rain curtains wrap the rising core. Motion is owned by
+      -- the source age and seeded phase even when behind the camera.
+      local turn=angle*.51+m.u*tau
+      local orbit=min(d.rx*.49,85+88*m.w)
+      along=along*.52+orbit*cos(turn)
+      cross=cross*.63+orbit*sin(turn)
+    end
     local wx=x+d.vx*along-d.vz*cross;local wz=z+d.vz*along+d.vx*cross
     Cells.influenceInto(cell,cell.x+(wx-x),cell.z+(wz-z),sample)
     local gate=min(1,max(0,sample.precip or 0)*2.6)
@@ -92,7 +101,20 @@ local function plumes(n,quad,cell,d,x,z,scene,map,p,lit,envelope)
       local width=p.width*(.70+.45*m.size)
       local bearing=m.phase*.49-.72;local dx=-d.vz*cos(bearing)+d.vx*sin(bearing);local dz=d.vx*cos(bearing)+d.vz*sin(bearing)
       local tilt=h*p.slope;local hx,hz=wx+d.vx*tilt,wz+d.vz*tilt
-      if p.kind==15 then hx=hx-d.vz*h*.24*sin(angle);hz=hz+d.vx*h*.24*sin(angle) end
+      if p.kind==15 then
+        local drift=h*.38*sin(angle)
+        hx,hz=hx-d.vz*drift,hz+d.vx*drift
+        alt=alt+2+18*m.v
+        -- Fade razor-thin silhouettes near the sheet plane. The normal
+        -- includes both wind lean and lateral drift. Looking around from
+        -- one position must not change the material or its visibility.
+        local nx,ny,nz=-dz*h,dz*(hx-wx)-dx*(hz-wz),dx*h
+        local ex,ey,ez=eye[1]-(wx+hx)*.5,eye[2]-alt-h*.5,eye[3]-(wz+hz)*.5
+        local projected=math.abs(nx*ex+ny*ey+nz*ez)
+        local incidence=projected/sqrt(max(1,(nx*nx+ny*ny+nz*nz)*(ex*ex+ey*ey+ez*ez)))
+        local fade=max(0,min(1,(incidence-.045)/.21))
+        gate=gate*fade*fade*(3-2*fade)
+      end
       n=quad(n,wx-width*dx,alt,wz-width*dz,wx+width*dx,alt,wz+width*dz,hx+width*dx,alt+h,hz+width*dz,hx-width*dx,alt+h,hz-width*dz,p.kind,envelope*gate*p.opacity,r,g,b,1)
     end
   end
@@ -135,7 +157,7 @@ function F.emit(voxel,map,quad,n)
         local scene=V.require('DramalessAtmos')._VoxelScene
         local before=n
         if p.leaves then n=leaves(n,quad,cell,d,x,z,scene,map,p,Light.peek(),envelope)
-        else n=plumes(n,quad,cell,d,x,z,scene,map,p,Light.peek(),envelope) end
+        else n=plumes(n,quad,cell,d,x,z,scene,map,p,Light.peek(),envelope,eye) end
         if n>before then last.sources=last.sources+1;last.weather=cell.weather end
       end
     end

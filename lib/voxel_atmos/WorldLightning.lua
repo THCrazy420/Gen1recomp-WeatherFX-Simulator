@@ -410,6 +410,32 @@ local function source667(context,hit)
   return false
 end
 
+-- S715. A stepped leader in the storm's own coordinates. The
+-- seeded bends are authored once, before forks attach and replay captures
+-- the channel. No camera coordinates or extra random numbers enter here.
+local function bend715(path, psychic, phase, scale)
+  local n = #path - 1
+  local pitch = (path[1][2] - path[n + 1][2]) / n
+  for i = 1, n - 1 do
+    local p, t = path[i + 1], i / n
+    local bow = 4 * t * (1 - t) * scale
+    if psychic then
+      -- A broad curling leader with the original small-scale jitter.
+      local turn = phase + PI2 * (1.14 * t + .22 * t * t)
+      p[1], p[3] = p[1] + bow * cos(turn), p[3] + bow * sin(turn)
+    else
+      -- A sheared, angular leader with a second, shorter kink.
+      p[1] = p[1] + bow * (.78 * sin(phase + 4.8 * t) + .34 * sin(phase + i * 2.4))
+      p[3] = p[3] + bow * (.71 * cos(phase + 5.9 * t) + .38 * cos(phase - i * 2.1))
+    end
+    -- The main leader has evenly spaced points. Allow uneven descent
+    -- there, leaving the already irregular side-branch heights intact.
+    if n == BOLT_SEGMENTS then
+      p[2] = p[2] + .29 * pitch * sin(phase + 2.76 * i)
+    end
+  end
+end
+
 --- Build one bolt as a world-space polyline from the LIVE cloud bank down to
 --- the REAL voxel terrain at a random point on the currently rendered map set.
 local function makeBolt(px, py, pz, deckY, context)
@@ -560,6 +586,13 @@ local function makeBolt(px, py, pz, deckY, context)
   pts[1] = { sx, topY, sz }
   pts[#pts] = { hx, groundY, hz }
 
+  local psychic = context.weatherId == "PSYSTORM"
+  local shaped = visibleBolt and (psychic or context.weatherId == "DRAGONSTORM")
+  local phase
+  if shaped then
+    phase = (serial % 8191) * 2.39996 + boltIndex * 1.61803
+    bend715(pts, psychic, phase, jag * (psychic and .82 or .64))
+  end
   local forks = {}
   -- Branching is now class-aware. Large forks are deliberately rare but
   -- unmistakable, cloud electrical classes can branch internally, while sheet
@@ -603,6 +636,22 @@ local function makeBolt(px, py, pz, deckY, context)
     end
   end
 
+  if shaped then
+    for k = 1, #forks do
+      local branch = forks[k]
+      bend715(branch, psychic, phase + k * 2.1, jag * .43)
+      -- Unsuccessful leaders die in the air. Compress an overlong
+      -- descent so only the registered channel reaches the impact.
+      local startY = branch[1][2]
+      local endY = branch[#branch][2]
+      if groundImpact and endY <= groundY + .03 * drop then
+        local scale = (startY - groundY - .03 * drop) / (startY - endY)
+        for j = 2, #branch do
+          branch[j][2] = startY - scale * (startY - branch[j][2])
+        end
+      end
+    end
+  end
   local dxp, dzp = hx - px, hz - pz
   local dist = sqrt(dxp * dxp + dzp * dzp)
 
@@ -786,7 +835,14 @@ local function getBoltShader()
     float across = 1.0 - abs(vCol.g * 2.0 - 1.0);
     float core = pow(across, 8.0);
     float glow = across * across;
-    vec3 rgb = mix(vec3(0.62, 0.72, 1.0), vec3(1.0, 1.0, 1.0), core);
+    // The spectrum travels in the existing vertex stream so a mixed
+    // cluster still draws in one batch with a common hot white core.
+    vec3 corona = vec3(0.62, 0.72, 1.0);
+    if (vCol.r > 1.5)
+      corona = mix(vec3(.37,.14,1.),vec3(1.,.18,.70),vCol.b);
+    else if (vCol.r > .5)
+      corona = mix(vec3(.06,.95,1.),vec3(.57,.23,1.),vCol.b);
+    vec3 rgb = mix(corona, vec3(1.0), core);
     float a = vCol.a * (glow * 0.55 + core);
     return vec4(rgb, a) * color;
   }
@@ -805,7 +861,7 @@ function WL.prewarm()
 end
 
 --- Emit one polyline as a camera-facing ribbon.
-local function emitRibbon(pts, ex, ey, ez, alpha, width)
+local function emitRibbon(pts, ex, ey, ez, alpha, width, spectrum)
   for i = 1, #pts - 1 do
     local a, b = pts[i], pts[i + 1]
     local ax, ay, az = a[1], a[2], a[3]
@@ -828,12 +884,12 @@ local function emitRibbon(pts, ex, ey, ez, alpha, width)
       local a2x, a2y, a2z = ax + rx * w0, ay + ry * w0, az + rz * w0
       local b1x, b1y, b1z = bx - rx * w1, by - ry * w1, bz - rz * w1
       local b2x, b2y, b2z = bx + rx * w1, by + ry * w1, bz + rz * w1
-      bufPush(a1x, a1y, a1z, 1, 0, 0, alpha)
-      bufPush(a2x, a2y, a2z, 1, 1, 0, alpha)
-      bufPush(b2x, b2y, b2z, 1, 1, 1, alpha)
-      bufPush(a1x, a1y, a1z, 1, 0, 0, alpha)
-      bufPush(b2x, b2y, b2z, 1, 1, 1, alpha)
-      bufPush(b1x, b1y, b1z, 1, 0, 1, alpha)
+      bufPush(a1x, a1y, a1z, spectrum, 0, t0, alpha)
+      bufPush(a2x, a2y, a2z, spectrum, 1, t0, alpha)
+      bufPush(b2x, b2y, b2z, spectrum, 1, t1, alpha)
+      bufPush(a1x, a1y, a1z, spectrum, 0, t0, alpha)
+      bufPush(b2x, b2y, b2z, spectrum, 1, t1, alpha)
+      bufPush(b1x, b1y, b1z, spectrum, 0, t1, alpha)
     end
   end
 end
@@ -860,9 +916,11 @@ function WL.draw(Voxel3D)
         -- does not thin to a sub-pixel thread and vanish.
         local w = BOLT_WIDTH * (1.0 + b.dist / 170) * (tonumber(b.widthScale) or 1)
         if b.visibleBolt ~= false then
-          emitRibbon(b.pts, ex, ey, ez, alpha, w)
+          local spectrum = b.weatherId == "PSYSTORM" and 2 or (b.weatherId == "DRAGONSTORM" and 1 or 0)
+          if spectrum ~= 0 then w = w * 1.28 end
+          emitRibbon(b.pts, ex, ey, ez, alpha, w, spectrum)
           for k = 1, #b.forks do
-            emitRibbon(b.forks[k], ex, ey, ez, alpha * 0.55, w * 0.5)
+            emitRibbon(b.forks[k], ex, ey, ez, alpha * 0.55, w * (spectrum == 0 and .5 or .64), spectrum)
           end
         end
       end

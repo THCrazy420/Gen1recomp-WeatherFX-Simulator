@@ -243,7 +243,7 @@ function D.update(dt,x,z)
           remoteSerial=remoteSerial+1
           local dx,dz=(q.strikeX or c.x)-x,(q.strikeZ or c.z)-z
           thunderQueue[#thunderQueue+1]={serial=9000000+remoteSerial,cellId=c.id,wxId=c.weather,
-            frontRemote=true,distance=math.sqrt(dx*dx+dz*dz),visualAt=nil,strikeRate=(q.lightning*22)}
+            frontRemote=true,dx=dx,dz=dz,distance=math.sqrt(dx*dx+dz*dz),visualAt=nil,strikeRate=(q.lightning*22)}
           if #thunderQueue>12 then table.remove(thunderQueue,1) end
         end
       end

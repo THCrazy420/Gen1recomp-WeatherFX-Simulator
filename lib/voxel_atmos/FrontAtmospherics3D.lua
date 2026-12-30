@@ -76,6 +76,9 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
   }else if(vKind>9.5){
     vec2 uv=vUV*2.-1.;
     vec3 p=vec3(vWorld.x+airOrigin550.x,vWorld.y,vWorld.z+airOrigin550.y)*vec3(.034,.066,.029);
+    // Advect through the existing noise field without a fourth sample.
+    if(vKind>14.5) p.y-=time*.41;
+    else if(vKind>13.5) p.x+=time*.083;
     float warp=sin(p.x*.61-p.z*.48+sin(p.y*.31))*.62+sin(p.z*.89+p.y*.47)*.38;
     float clump=.50+.23*sin(p.x*.71+p.z*.60+warp*2.)+.17*sin(p.y*1.16-p.z*.86+warp)+.10*sin(dot(p,vec3(1.92,1.21,-1.67)));
     float rim=1.-smoothstep(.41,1.,length(vec2(uv.x,uv.y*.98))+.17*(.50-clump));
@@ -92,12 +95,24 @@ vec4 effect(vec4 color,Image tex,vec2 tc,vec2 sc){
     }else if(vKind<13.5){ // Stagnant aerosol with a contained inversion top
       density=(.66+.34*density)*(1.-smoothstep(.55,.90,v+.055*warp));
     }else if(vKind<14.5){ // Ghost banks: two low, drifting, irregular lobes
-      float spine=.43+.15*sin(p.x*.54+p.z*.43+warp);
-      density=(.27+.73*density)*(1.-smoothstep(.08,.40,abs(v-spine)));
-    }else{ // Seeded psychic folds retain dark gaps and a bounded luminous seam
-      float seam=1.-smoothstep(.025,.19,abs(v-.48-.23*warp));
-      density=.26*density+seam*(.31+.59*density);
-      return vec4(vColor.rgb+vec3(.18,.04,.25)*seam,vAlpha*rim*density)*color;
+      float spine=.36+.14*sin(p.x*.54+p.z*.43+warp)+.22*(noise-.5);
+      float wisp=1.-smoothstep(.025,.25,abs(v-spine));
+      float low=1.-smoothstep(.08,.53,v+.15*warp);
+      density=(.17+.83*density)*(.72*low+.52*wisp);
+      return vec4(vColor.rgb+vec3(.044,.14,.16)*wisp*noise,vAlpha*edge*vert*rim*density)*color;
+    }else{
+      // A narrow, charged edge follows a broader folded sheet. Use
+      // local height and world air phase, never screen coordinates.
+      float fold=uv.x+.44*warp+.82*(noise-.5)+.17*sin(p.y*.54+p.z*.8);
+      float body=1.-smoothstep(.076,.72,abs(fold));
+      float core=1.-smoothstep(.015,.103,abs(fold+.12*warp));
+      float lift=smoothstep(.03,.42,v)*(1.-smoothstep(.64,1.,v+.11*warp));
+      float filaments=.5+.5*sin(14.*fold+3.1*warp+.5*p.y);
+      float ion=lift*(.29*body+.64*core+.20*filaments*body);
+      vec3 glow=mix(vec3(.31,.12,.68),vec3(.27,.79,.95),smoothstep(.39,.89,v+.14*warp));
+      vec3 field=vColor.rgb*(.68+.36*noise)+glow*ion;
+      float fog=.36*density+body*(.17+.37*density)+.23*ion;
+      return vec4(min(field,vec3(1.)),min(.82,vAlpha*edge*vert*rim*fog))*color;
     }
     a=vAlpha*rim*density*(.51+.91*noise);
   }else if(vKind<0.5){

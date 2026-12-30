@@ -1286,7 +1286,7 @@ local function draw3dScenePost(Voxel3D,outdoor)
   safe(love.graphics.setShader)
   safe(love.graphics.setDepthMode)
 
-  -- Match the legacy 2D PSYSTORM wash exactly, but apply it only to the voxel
+  -- Keep psychic fill subordinate to the lit rain columns. Apply it only to the voxel
   -- scene. The eased WeatherState.psy channel remains the intensity authority.
   local psy=0
   safe(function()
@@ -1295,12 +1295,15 @@ local function draw3dScenePost(Voxel3D,outdoor)
   end)
   if tostring(Atmos._wxId or ""):upper()=="PSYSTORM" then psy=math.max(psy,.01) end
   if psy>.004 then
-    -- Match the 2D Psychic Storm's additive violet emission, but keep it
-    -- inside the voxel scene so HUD/menu layers are never tinted.
-    safe(love.graphics.setBlendMode,"add","alphamultiply")
-    safe(love.graphics.setColor,.42,.10,.55,math.min(.60,psy*.42))
-    safe(love.graphics.rectangle,"fill",0,0,w,h)
-    Atmos._lastPsyWash=math.min(.60,psy*.42)
+    local S=V.require("Settings")
+    local scale=S.screenEffectsScale and S.screenEffectsScale() or 1
+    local fill=V.require("Config").visual("tint") and math.min(.24,psy*.18)*scale or 0
+    if fill>.001 then
+      safe(love.graphics.setBlendMode,"add","alphamultiply")
+      safe(love.graphics.setColor,.36,.145,.61,fill)
+      safe(love.graphics.rectangle,"fill",0,0,w,h)
+    end
+    Atmos._lastPsyWash=fill
   else
     Atmos._lastPsyWash=0
   end
