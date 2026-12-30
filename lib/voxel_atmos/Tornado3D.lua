@@ -76,12 +76,14 @@ local function shaderGet()
     float bend=sin(p.x*.26+p.z*.17-lift*.12);
     float roll=sin(-p.x*.21+p.z*.23+lift*.15+1.9*bend);
     float wisp=sin(p.x*.48-p.z*.31+lift*.09+2.7*roll);
-    float optical=clamp(.81+.17*roll+.12*wisp,.40,1.);
+    float optical=.82+.18*roll+.14*wisp;
     if (hyperDetail>.5) {
-      float fine=sin(p.z*.73+p.x*.37-lift*.19+2.4*wisp+1.3*bend);
-      float curl=sin(p.x*.83-p.z*.52+lift*.27+2.6*fine);
-      optical=clamp(optical+.115*fine+.08*curl,.28,1.);
+      // Narrow twisting streamers follow the large rising rolls. The
+      // product breaks up repeat bands without another sine per fragment.
+      float fine=sin(p.z*.91+p.x*.43-lift*.19+2.4*wisp+1.3*bend);
+      optical+=fine*(.15+.065*roll);
     }
+    optical=clamp(optical,.28,1.);
     vec4 smoke=vCol*color;
     smoke.rgb*=.78+.22*optical;
     smoke.a*=optical;
@@ -118,7 +120,7 @@ end
 -- simulation age, not WeatherState.elapsed (that clock resets on weather changes).
 local wx,wz,lightX,lightZ,key=1,0,.8,.6,.16
 local eyeX,eyeZ,deck=0,0,122
-local width,lean,rope,span,windBend,turn,id,phase,ground
+local width,lean,rope,span,suspended,windBend,turn,id,phase,ground
 local function centerAt(r,f,t)
   -- Root is the simulated surface circulation. Shear and the oscillating
   -- bend increase with altitude. During occlusion a filament pulls away
@@ -133,29 +135,45 @@ end
 local function radiusAt(f)
   -- A family of narrow tubes, flared cones and broad lower barrels. The
   -- high top spreads into the underside of the same rotating wall cloud.
-  local neck=1-.24*max(0,1-((f-.41)/.29)^2)^2
-  local stem=width+(16-width)*f*f+2.8*sin(f*pi)
-  local shoulder=11*smooth((f-.72)/.28)
-  return (neck*stem+shoulder)*(1-rope*(.85-.64*f*f*f))
+  local neck=1-.16*max(0,1-((f-.38)/.30)^2)^2
+  local stem=width+(18-width)*f*f+2.5*sin(f*pi)
+  local shoulder=12*smooth((f-.66)/.34)
+  -- An airborne condensation tip thins as it evaporates. Open it into
+  -- the full lower barrel continuously over the last few units of descent.
+  local tip=1-.88*suspended*(1-smooth(f/.27))
+  return tip*(neck*stem+shoulder)*(1-rope*(.85-.64*f*f*f))
 end
 
 -- Reuse the same two scratch rings across all layers and tornadoes. Both
 -- sides of every panel share position, shade and opacity, including the seam.
-local previous,current={},{}
+local previous,current,sides={},{},{}
 local function corner(row,i,cr,cg,cb)
   local k=i*5
   local gain=row[k+4]
   push(row[k+1],row[k+2],row[k+3],cr*gain,cg*gain,cb*gain,row[k+5])
 end
-local function join(n,cr,cg,cb)
+-- Blend the far half before the near half. Alternating near/far faces
+-- in height order caused moving horizontal bands when looking up. Fill
+-- opposing ends of the existing mesh range, with no sort or extra draw.
+local function join(n,cr,cg,cb,back,front)
   for k=0,n-1 do
     local nextK=(k+1)%n
+    if sides[k]+sides[nextK]>0 then
+      front=front-6
+      vertCount=front
+    else
+      vertCount=back
+      back=back+6
+    end
     corner(previous,k,cr,cg,cb);corner(previous,nextK,cr,cg,cb);corner(current,nextK,cr,cg,cb)
     corner(previous,k,cr,cg,cb);corner(current,nextK,cr,cg,cb);corner(current,k,cr,cg,cb)
   end
+  return back,front
 end
 
 local function column(r,t,bottom,top,alpha,n,m,scale,depth,opacity,cr,cg,cb)
+  local back,stop=vertCount,vertCount+6*n*m
+  local front=stop
   local spin=turn*t*.16
   for j=0,n do
     local f=j/n
@@ -164,12 +182,19 @@ local function column(r,t,bottom,top,alpha,n,m,scale,depth,opacity,cr,cg,cb)
     local size=radiusAt(f)*scale
     local angle=spin+depth+f*1.18+.11*sin(t*.43+f*5+phase)
     local eyex,eyez=eyeX-cx,eyeZ-cz
-    local inv=1/sqrt(max(1,eyex*eyex+eyez*eyez))
+    local range2=eyex*eyex+eyez*eyez
+    local inv=1/sqrt(max(1,range2))
+    -- A pickup can put the camera on the axis. Keep the inside wall
+    -- visible even when there is no horizontal view vector to normalize.
+    local interior=.66*max(0,1-range2/(size*size))
     eyex,eyez=eyex*inv,eyez*inv
-    local moisture=alpha*opacity*(.50+.50*smooth(f/.19))*(1-.48*smooth((f-.82)/.18))
-    local endFade=.12+.88*smooth(f/.073)
+    -- Fade into the moving wall, so a view from below never catches
+    -- the hard lip of the last ring through a translucent deck.
+    local moisture=alpha*opacity*(.68+.32*smooth(f/.16))*smooth((1-f)/.14)
+    local endFade=.32+.68*smooth(f/.065)
+    endFade=endFade+suspended*(smooth(f/.19)-endFade)
     local gust=.95+.06*sin(t*.83+phase-f*9.7)
-    local rough=.045+.054*f+.022*depth
+    local rough=.068+.042*f+.022*depth
     for k=0,m-1 do
       local q=k*(2*pi/m)
       local a=angle+q
@@ -177,16 +202,19 @@ local function column(r,t,bottom,top,alpha,n,m,scale,depth,opacity,cr,cg,cb)
       local lobe=sin(3*q+f*8.4+phase-t*.33)
       local curl=cos(5*q-f*7.6+t*.46+phase)
       local radius=size*(gust+rough*lobe+.046*curl)
-      local thickness=math.abs(dx*eyex+dz*eyez)
-      local veil=.83+.14*lobe-.09*curl+.09*sin(q*2+phase+t*.7-f*12)
+      local facing=dx*eyex+dz*eyez
+      sides[k]=facing
+      local thickness=max(interior,math.abs(facing))
+      local veil=.87+.15*lobe-.10*curl+.09*sin(q*2+phase+t*.7-f*12)
       local i=k*5
       current[i+1],current[i+2],current[i+3]=cx+dx*radius,y,cz+dz*radius
       current[i+4]=(.88+.08*f+.085*lobe+.04*curl)*(1+key*(dx*lightX+dz*lightZ))
-      current[i+5]=moisture*endFade*veil*(.28+.72*thickness)
+      current[i+5]=moisture*endFade*veil*(.05+.95*thickness)
     end
-    if j>0 then join(m,cr,cg,cb) end
+    if j>0 then back,front=join(m,cr,cg,cb,back,front) end
     previous,current=current,previous
   end
+  vertCount=stop
 end
 
 local function billboardAxes(x,z)
@@ -211,59 +239,52 @@ local function tuft(x,y,z,h,w,sx,sz,cr,cg,cb,a)
   push(x,y,z,cr,cg,cb,a);push(x4,u,z4,cr,cg,cb,0);push(x1,l,z1,cr,cg,cb,0)
 end
 
+-- Make the sheath out of rising, separated wisps. This avoids shading
+-- two complete extra faces of a third cylinder at every covered pixel.
 local function pockets(r,t,bottom,alpha,medium)
-  for j=1,medium and 22 or 52 do
+  for j=1,medium and 28 or 58 do
     -- Fade into and out of the lifting stream before wrapping its age.
     local f=(hash(id,j,121)+t*(.044+.022*hash(id,j,123)))%1
     local cx,cz=centerAt(r,f,t)
     local a=2*pi*hash(id,j,122)+turn*t*(.18+.10*hash(id,j,125))-2.8*f
     local radius=radiusAt(f)
-    local rad=radius*(.87+.41*hash(id,j,124))
+    local rad=radius*(.89+.37*hash(id,j,124))
     local dx,dz=cos(a),sin(a)
     local lift=span*(.045+.049*hash(id,j,126))
-    local size=min(radius*.72,3.5+6*hash(id,j,127))
-    local shear=.37*size
+    local size=min(radius*.60,3.4+5*hash(id,j,127))
+    local shear=.63*size
     local gain=1+key*(lightX*dx+lightZ*dz)
-    local amount=alpha*(.26+.21*hash(id,j,128))*smooth(f/.16)*smooth((1-f)/.15)
+    local amount=alpha*(.31+.22*hash(id,j,128))*smooth(f/.16)*smooth((1-f)/.15)
     tuft(cx+dx*rad,bottom+span*f,cz+dz*rad,lift,size,-dz*shear,dx*shear,
       .48*gain,.50*gain,.54*gain,amount)
   end
 end
 
--- Inflow lowers into a scalloped wall on one side of the updraft. Unlike
--- a flat annulus the lower surface remains visible from the horizon.
+-- Two overlapping, ragged belts of scud lower into the updraft. The
+-- inside turns faster and hangs lower. Every edge tapers to zero so
+-- there is no annulus or polygonal silhouette when viewed from below.
 local function wall(r,t,top,alpha,medium)
   local cx,cz=centerAt(r,1,t)
-  local n=medium and 15 or 21
   local spread=1-.22*rope
-  for j=0,4 do
-    local u=j*.25
-    local radius=(9+45*u)*spread
-    local strength=alpha*(j==0 and .07 or j==4 and 0 or .23)
-    for k=0,n-1 do
-      local q=2*pi*k/n
-      local a=q+phase+t*turn*.045+.54*u
+  local count=medium and 11 or 18
+  for belt=1,2 do
+    local inner=belt==1
+    local spin=t*turn*(inner and .085 or .045)+phase+belt
+    for j=1,count do
+      local k=j+belt*count
+      local a=j*2*pi/count+spin
       local dx,dz=cos(a),sin(a)
-      local curl=.52*sin(q*4+u*2.4+t*.37)+.48*cos(q*7-u*3.3-t*.42)
       local flank=dx*wx+dz*wz
-      local rad=radius*(1+.18*curl-.23*flank*u)
-      local i=k*5
-      current[i+1],current[i+3]=cx+dx*rad,cz+dz*rad
-      current[i+2]=top+1.4- (12+5*curl+4*flank)*sin(pi*u)+curl*3
-      current[i+4]=(.92+.14*curl+.09*flank)*(1+key*(dx*lightX+dz*lightZ))
-      current[i+5]=strength*(.89-.18*curl)
+      local roll=sin(3*a-.61*t+phase)+.62*cos(5*a-.28*t)
+      local rad=((inner and 19 or 32)+8*hash(id,k,81)+2*roll-5*flank)*spread
+      local h=(inner and 10 or 7)+5*hash(id,k,82)
+      local y=top-h*.58-3*roll-3*flank
+      local w=(medium and 12 or 10)+5*hash(id,k,84)
+      local gain=(.91+.09*roll)*(1+key*(dx*lightX+dz*lightZ))
+      local strength=(inner and .52 or .38)+.18*hash(id,k,86)
+      tuft(cx+dx*rad,y,cz+dz*rad,h,w,-dz*5+dx*3,dx*5+dz*3,
+        .365*gain,.395*gain,.43*gain,alpha*strength)
     end
-    if j>0 then join(n,.37,.40,.44) end
-    previous,current=current,previous
-  end
-  for j=1,medium and 13 or 25 do
-    local a=j*2.39996+t*turn*.055+phase
-    local rad=22+17*hash(id,j,81)
-    local dx,dz=cos(a),sin(a)
-    local h=5+5*hash(id,j,82)
-    local gain=1+key*(dx*lightX+dz*lightZ)
-    tuft(cx+dx*rad,top-h*.93-4*hash(id,j,85),cz+dz*rad,h,9+6*hash(id,j,84),
-      -dz*5,dx*5,.37*gain,.405*gain,.44*gain,alpha*(.37+.24*hash(id,j,86)))
   end
   if medium then return end
   for j=1,12 do
@@ -296,25 +317,26 @@ local function foot(r,t,alpha,water,medium)
   local red,green,blue=.36+.26*water,.30+.43*water,.24+.56*water
   -- A continuous tapered ring looked like a rigid cup at low angles.
   -- Use overlapping, edge-faded eddies at different orbital radii instead.
-  local n=medium and 13 or 20
+  local n=medium and 12 or 18
   for j=1,n do
-    local a=t*turn*.28+2*pi*j/n
+    local a=t*turn*.22+2*pi*j/n
     local dx,dz=cos(a),sin(a)
-    local rad=(width+4)*(1+.32*sin(3*a-t*.43+phase))
-    local h=3+3*hash(id,j,72)
-    local gain=.94+key*(dx*lightX+dz*lightZ)
-    tuft(r.x+dx*rad,ground+h*.72,r.z+dz*rad,h*1.11,5+3*hash(id,j,74),
-      -dz*2+dx,dx*2+dz,red*gain,green*gain,blue*gain,alpha*.46)
+    local roll=sin(3*a-t*1.4+phase)
+    local rad=(width+5)*(1+.23*roll)
+    local h=(3.7+2.3*hash(id,j,72)-roll)*(1+.23*water)
+    local gain=(.94+.07*roll)+key*(dx*lightX+dz*lightZ)
+    tuft(r.x+dx*rad,ground+h*.70,r.z+dz*rad,h*1.12,7+3*hash(id,j,74),
+      -dz*3-dx*2,dx*3-dz*2,red*gain,green*gain,blue*gain,alpha*.55)
   end
   for j=1,medium and 15 or 26 do
     local u=(hash(id,j,91)+t*(.35+.24*hash(id,j,92)))%1
     local a=2*pi*hash(id,j,93)+turn*t*(.31+.15*hash(id,j,94))-.69*u
     local dx,dz=cos(a),sin(a)
     local rad=(width+5+12*hash(id,j,95))*(1-.56*u)
-    local h=2.2+3.3*hash(id,j,96)
-    local y=ground+h+u*(8+7*hash(id,j,97))
+    local h=3.0+3.4*hash(id,j,96)
+    local y=ground+h+u*(10+9*hash(id,j,97))
     local lift=sin(u*pi)
-    tuft(r.x+dx*rad,y,r.z+dz*rad,h*(1+water*.40),h*1.26,
+    tuft(r.x+dx*rad,y,r.z+dz*rad,h*(1+water*.40),h*1.42,
       -dz*2-dx,dx*2-dz,red,green,blue,alpha*.57*lift)
   end
   -- Secondary vortices tilt into the central updraft. Root them at
@@ -365,7 +387,10 @@ local function funnel(r,t,medium)
   if r.stage=="forming" or r.stage=="rope" then bottom=bottom+(top-bottom-5)*(1-form) end
   if r.stage=="rope" then bottom=bottom+max(0,top-bottom-6)*rope end
   span=top-bottom
-  width=4.2+7.3*hash(id,1,41)^2
+  suspended=smooth((bottom-ground-.25)/min(6,span*.14))
+  -- A linear seed distribution retains broad cones as well as narrow
+  -- tubes. Rope-out, not an early seed bias, makes the thinnest strands.
+  width=6.4+6.1*hash(id,1,41)
   lean=min(24,(top-ground)*(.067+.086*hash(id,42,9)))
   windBend=sin(phase+t*.30)*(2+4*rope)
   turn=tonumber(r.spin) or 4.5
@@ -377,14 +402,11 @@ local function funnel(r,t,medium)
     layers.rainWrap,layers.inflow,layers.cinematicBanks=true,true,true
     rainWrap(r,t,alpha)
   end
-  -- Shade the interior first. Spend the former extra 264 cinematic panels
-  -- on a denser continuous mantle, billows and a real lowering instead.
-  column(r,t,bottom,top,alpha,medium and 7 or 10,medium and 10 or 13,
-    .69,0,medium and .51 or .64,.265,.29,.33)
+  -- Shade the interior first, then the mantle and translucent sheath.
+  column(r,t,bottom,top,alpha,medium and 6 or 9,medium and 9 or 12,
+    .63,0,medium and .60 or .68,.235,.26,.30)
   column(r,t,bottom,top,alpha,medium and 12 or 17,medium and 14 or 17,
-    1,.29,medium and .51 or .58,.445,.472,.50)
-  column(r,t,bottom,top,alpha,medium and 5 or 7,medium and 9 or 12,
-    1.24,1.14,medium and .15 or .21,.48,.51,.54)
+    1,.29,medium and .57 or .61,.415,.446,.482)
   pockets(r,t,bottom,alpha,medium)
   wall(r,t,top,alpha,medium)
   local contact=surfaceContact(r,progress)
@@ -556,7 +578,7 @@ function T3.invalidate()
   stormR,stormG,stormB,stormFlow=1,1,1,0
   -- Hard invalidation is the point where retained row capacity should return to
   -- the allocator too; active frames reuse rows and therefore allocate nothing.
-  previous,current={},{}
+  previous,current,sides={},{},{}
   verts={};vertCount=0
 end
 return T3

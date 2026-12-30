@@ -111,47 +111,57 @@ float regionalWater549(vec3 u) {
     if(inside<=.012) return 0.;
     float boundary=smoothstep(.012,.19,inside)*(1.-smoothstep(.952,.988,u.z));
     float water=0.;
+    // Carry each neighbour forward after integrating its ice link. Towers,
+    // fans and links combine by max, so evaluation order is immaterial.
+    // Test the final index before fetching another pair of uniforms.
+    vec4 r=coreRoot549[0],s=coreState549[0];
     for(int i=0;i<5;i++) {
-        if(i>=coreCount549) break;
-        vec4 r=coreRoot549[i],s=coreState549[i];
+        float h=(u.z-rootZ)/s.x;
+        if(h>0. && h<1.) {
+            vec2 pos=(u.xy-r.xy)/r.zw;
+            float spread=smoothstep(.48,.79,h);
+            // Rising columns lean with the common storm flow, then vent into the
+            // upper leeward canopy. Nonuniform spreading widens the ice shoulder.
+            pos.x=(pos.x+(.08+.20*parcelOwner.w)*h*h+.13*spread)/(1.28+.92*smoothstep(.12,.57,h)+.10*spread);
+            pos.y=(pos.y-.10*s.w*h*h)/(1.25+.85*smoothstep(.12,.57,h));
+            // Wind shear bends the upper third of each Dragon plume.
+            // The dry notch between twisting roots opens into a flared cap.
+            if(parcelOwner.w>.5){
+                pos.x+=.53*spread*h;
+                pos.y+=s.z*h*(.94-1.72*h);
+                pos*=vec2(1.19-.67*spread,1.17-.40*spread);
+            }
+            vec2 point=vec2(s.z*pos.x+s.w*pos.y,-s.w*pos.x+s.z*pos.y);
+            if(all(lessThan(abs(point),vec2(1.)))) {
+                float moist=Texel(plume549,vec3(.5+.5*point,h)).r;
+                water=max(water,moist*s.y);
+            }
+        }
         // Ice leaves the neighboring convective roots at a common level. The
         // leeward ribbon follows their actual separation instead of flattening
         // or stretching each ascending turret into the anvil itself.
-        if(i+1<coreCount549 && u.z<.66 && u.z>.19) {
-            vec4 nextRoot=coreRoot549[i+1],nextState=coreState549[i+1];
+        if(i+1>=coreCount549) break;
+        vec4 nextRoot=coreRoot549[i+1],nextState=coreState549[i+1];
+        if(u.z<.66 && u.z>.19) {
             vec2 span=(r.zw+nextRoot.zw)*vec2(.71,.49);
             vec2 chord=(nextRoot.xy-r.xy)/span;
             vec2 q=(u.xy-r.xy)/span+vec2(.32+.54*s.x+.11*parcelOwner.w,.18*s.w);
             float t=clamp(dot(q,chord)/max(.0001,dot(chord,chord)),0.,1.);
             float dist=length(q-chord*t);
-            if(dist<1.12) {
+            float center=.095+.18*parentFraction549+.25*mix(s.x,nextState.x,t);
+            // A nonzero link requires rim < 1.04. The two sine weights
+            // sum to one, so its half-height is at most .017+sqrt(1.04)*.046.
+            if(dist<1.021 && abs(u.z-center)<.065) {
                 float sw=.58*sin(dot(u.xy,vec2(79.,43.))+s.w)+.42*sin(dot(u.xy,vec2(-51.,87.))-s.z);
-                float z=.095+.18*parentFraction549+.25*mix(s.x,nextState.x,t)+.017*sw;
+                float z=center+.017*sw;
                 float cap=(u.z-z)/(.037+.009*sw);
                 float rim=dist*dist+cap*cap;
                 float ice=(1.-smoothstep(.27,1.04,rim))*(.145+.055*sw)*mix(s.y,nextState.y,t);
                 water=max(water,ice);
             }
         }
-        float h=(u.z-rootZ)/s.x;
-        if(h<=0. || h>=1.) continue;
-        vec2 pos=(u.xy-r.xy)/r.zw;
-        float spread=smoothstep(.48,.79,h);
-        // Rising columns lean with the common storm flow, then vent into the
-        // upper leeward canopy. Nonuniform spreading widens the ice shoulder.
-        pos.x=(pos.x+(.08+.20*parcelOwner.w)*h*h+.13*spread)/(1.28+.92*smoothstep(.12,.57,h)+.10*spread);
-        pos.y=(pos.y-.10*s.w*h*h)/(1.25+.85*smoothstep(.12,.57,h));
-        // Wind shear bends the upper third of each Dragon plume.
-        // The dry notch between twisting roots opens into a flared cap.
-        if(parcelOwner.w>.5){
-            pos.x+=.53*spread*h;
-            pos.y+=s.z*h*(.94-1.72*h);
-            pos*=vec2(1.19-.67*spread,1.17-.40*spread);
-        }
-        vec2 point=vec2(s.z*pos.x+s.w*pos.y,-s.w*pos.x+s.z*pos.y);
-        if(any(greaterThanEqual(abs(point),vec2(1.)))) continue;
-        float moist=Texel(plume549,vec3(.5+.5*point,h)).r;
-        water=max(water,moist*s.y);
+        r=nextRoot;
+        s=nextState;
     }
     return water*boundary*life.x;
 }
@@ -181,7 +191,8 @@ float arcus667(vec3 u) {
     float z=r.y-.08;
     if(abs(z)>.84) return 0.;
     float arc=r.x-(.70-.48*z*z);
-    if(abs(arc)>.23) return 0.;
+    // q*q+h*h < 1 requires |arc+.045| < .135+.023.
+    if(abs(arc+.045)>.159) return 0.;
     float wave=.64*sin(18.*z+shelf667.z)+.36*sin(37.*z-.69*shelf667.z);
     float q=(arc+.045-.023*wave)/.135;
     float h=(u.z/parentFraction549-.205-.042*wave+.046*q)/.080;
@@ -190,10 +201,12 @@ float arcus667(vec3 u) {
 }
 float iceFan667(vec3 u,vec4 r,vec4 a) {
     float dh=u.z-a.x;
-    if(dh<-.14 || dh>.16) return 0.;
+    // Fan height <= .021+.027+.058, dome spans .042 +/- .101.
+    // The dome is narrower than the maximum fan radius 1.12+.29+.23.
+    if(dh<-.107 || dh>.144) return 0.;
     vec2 p=(u.xy-r.xy)/r.zw;
     float q=(p.x+a.y-.38)/a.y;
-    if(abs(q)>1.1 || abs(p.y)>1.9) return 0.;
+    if(abs(q)>1.1 || abs(p.y)>1.65) return 0.;
     float wave=.61*sin(4.4*p.y+3.*q+a.w)+.39*sin(9.2*q-3.8*p.y-.7*a.w);
     float lateral=(p.y+.23*wave)/(1.12-.29*q);
     float h=(dh-.021*wave+.027*q)/(.048+.010*wave);
@@ -217,7 +230,7 @@ float parentWater549(vec3 p) {
   local section=coreCode:gsub('uniform float parentFraction549;\n','')
   if evolving then
     section=evolutionCode..replace(section,'    float water=0.;','    float water=arcus667(u);')
-    local at='        vec4 r=coreRoot549[i],s=coreState549[i];'
+    local at='    for(int i=0;i<5;i++) {'
     section=replace(section,at,at..'\n        water=max(water,iceFan667(u,r,ice667[i]));')
   end
   return replace(program,'float extinction() { return 15.0/max(65.,halfSize.z*2.); }',

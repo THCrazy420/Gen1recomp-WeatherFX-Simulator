@@ -1,3 +1,10 @@
+## 8.5.7-dev.585 / S716 — Dragonstorm rendering, tornado motion and thunder
+
+- Reuse consecutive core records and avoid empty shelf, fan and connecting ice calculations in regional storms. Keep full density sampling, edge detail, illumination and shadow settings.
+- Replace the flat tornado rim with rotating cloud fragments. Broaden the funnel and touchdown plume, taper the forming tip and improve near-side blending in Dynamic and Cinematic while using fewer vertices.
+- Vary Dragonstorm thunder with each strike and its distance. Smooth the change from nearby to distant Psychic thunder. Keep quieter echoes from drowning out a main strike. Track sounds behind the listener and soften indoor thunder.
+- Reuse the camera basis across active voices. Smooth charged-air pitch, follow nearby strikes and retire stale queued local thunder on transitions.
+
 ## 8.5.7-dev.584 / S715 — Fantasy storms, tornadoes and weather sound
 
 - Add a curling, ice-lit crown and a sculpted rain base to organized Dragonstorms. Keep lightning tied to the original strike events. Give psychic lightning and Dragonstorm lightning distinct branches and colors.

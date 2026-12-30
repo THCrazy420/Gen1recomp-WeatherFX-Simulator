@@ -163,7 +163,7 @@ Audio.THUNDER_DRY = { "thunder_clap" }
 Audio.THUNDER_MIX = {
   maxVoices = 48,       -- safety ceiling; PSYSTORM averages well below this
   maxRolls = 1,         -- never stack multiple minute-long ambient rolls
-  denseRate = 16.0,     -- dense/burst events always use the short clap sample
+  denseRate = 16.0,     -- dense bursts reserve the single roll for a delayed body
   speedOfSound = 343.0, -- world units/second (WorldLightning ranges behave as m)
   maxDelay = 6.0,
   fallbackGrace = 0.12, -- allow the 3D draw pass one frame to publish distances
@@ -405,7 +405,10 @@ local function applyIndoorFilter(src, kind, mix, cap)
     local outdoorHigh=1-(1-math.max(.58,math.min(1,materialHigh)))*(1-mix)
     high=math.min(high,outdoorHigh)
   end
-  if cap then high=math.min(high,clamp01(cap)) end
+  if cap then
+    -- A wall still attenuates the treble remaining after atmospheric absorption.
+    high=kind=="thunder" and high*clamp01(cap) or math.min(high,clamp01(cap))
+  end
   if high >= .998 then
     if state == "clear" then return true end
     local ok = pcall(function() src:setFilter() end)
@@ -417,12 +420,15 @@ local function applyIndoorFilter(src, kind, mix, cap)
     return true
   end
 
-  local ok,supported=pcall(src.setFilter,src,{type="lowpass",volume=1,highgain=high})
+  if type(state)~="table" then state={filter={type="lowpass",volume=1}} end
+  state.filter.highgain=high
+  local ok,supported=pcall(src.setFilter,src,state.filter)
   if not ok or supported == false then
     Audio._filterState[src] = false
     return false
   end
-  Audio._filterState[src] = { kind = kind, high = high }
+  state.kind,state.high=kind,high
+  Audio._filterState[src]=state
   return true
 end
 
@@ -801,6 +807,7 @@ function Audio.invalidate()
   Audio._oneshotMeta = setmetatable({}, { __mode = "k" })
   Audio._pendingStrikeEvents = {}
   Audio._scheduledThunder = {}
+  Audio._overlap716=0
   if Lightning and Lightning.clearWorldStrikeBatches then pcall(Lightning.clearWorldStrikeBatches) end
   Audio._audioClock = 0
   Audio._lastThunderAt = -1e9
@@ -1270,7 +1277,7 @@ end
 local function oneShotAlive(src)
   if not src then return false end
   if type(src.isPlaying) == "function" then
-    local ok, playing = pcall(function() return src:isPlaying() end)
+    local ok, playing = pcall(src.isPlaying,src)
     if ok then return playing == true end
   end
   -- Standard Love Sources expose isPlaying(), but if a wrapped host does not,
@@ -1290,13 +1297,19 @@ local function oneShotAlive(src)
   return true
 end
 
-local function pruneOneShots()
+local function pruneOneShots(weighted)
   local list = Audio._oneshots or {}
   Audio._oneshotMeta = Audio._oneshotMeta or setmetatable({}, { __mode = "k" })
-  local w = 0
+  local w,total,strongest = 0,0,0
   for r = 1, #list do
     local src = list[r]
     if oneShotAlive(src) then
+      if weighted then
+        local meta=Audio._oneshotMeta[src]
+        local energy=meta and meta.weight or 1
+        total=total+energy
+        strongest=math.max(strongest,energy)
+      end
       w = w + 1
       if w ~= r then list[w] = src end
     else
@@ -1305,6 +1318,7 @@ local function pruneOneShots()
   end
   for i = #list, w + 1, -1 do list[i] = nil end
   Audio._oneshots = list
+  if weighted then return list,total-strongest end
   return list
 end
 Audio.pruneOneShots = pruneOneShots
@@ -1354,6 +1368,7 @@ Audio.thunderGapForRate = thunderGapForRate
 local function clearThunderQueues()
   Audio._pendingStrikeEvents = {}
   Audio._scheduledThunder = {}
+  Audio._overlap716=0
   Audio._psychicBoltCounter = 0
   if Lightning and Lightning.clearWorldStrikeBatches then
     pcall(Lightning.clearWorldStrikeBatches)
@@ -1406,10 +1421,8 @@ local function psychicDistanceT(distance)
 end
 Audio.psychicDistanceT = psychicDistanceT
 
-local function psychicThunderTone(role, distanceGain, distance)
+local function psychicProfile716(role)
   local mix = Audio.THUNDER_MIX or {}
-  local dg = clamp01(distanceGain)
-  local farT = psychicDistanceT(distance)
   local lo, hi, gain, highGain
   if role == "crack" then
     lo = tonumber(mix.psychicCrackPitchMin) or 0.84
@@ -1438,13 +1451,25 @@ local function psychicThunderTone(role, distanceGain, distance)
     highGain = tonumber(mix.psychicBoomHighGain) or 0.22
   end
 
-  -- Medium distance progressively lowers pitch and removes transient energy
-  -- before the hard role transition reaches a fully distant boom.
-  if role == "crack" or role == "boom" then
-    local pitchDrop = (role == "crack") and 0.16 or 0.10
-    lo, hi = lo - farT * pitchDrop, hi - farT * pitchDrop
-    highGain = highGain * (1 - farT * 0.72)
-  end
+  return lo,hi,gain,highGain
+end
+
+-- The near role used to stop exactly where its absorption curve started.
+-- Blend both ends of the same random draw for continuous colour and level.
+local function absorption716(distance)
+  local m=Audio.THUNDER_MIX
+  local a=tonumber(m.ordinaryToneNear) or 140
+  return smooth01(((tonumber(distance) or a)-a)/math.max(1,(tonumber(m.psychicFarFull) or 900)-a))
+end
+local function blend716(a,b,t) return a+(b-a)*t end
+local function psychicThunderTone(role, distanceGain, distance, nearRole)
+  local dg=clamp01(distanceGain)
+  local t=absorption716(distance)
+  local tail=role=="rumble" or role=="farTail"
+  local lo,hi,gain,highGain=psychicProfile716(nearRole or (tail and "rumble") or role)
+  local l,h,g,f=psychicProfile716(tail and "farTail" or "farBoom")
+  lo,hi=blend716(lo,l,t),blend716(hi,h,t)
+  gain,highGain=blend716(gain,g,t),blend716(highGain,f,t)
   -- Distance volume remains handled independently. This only shapes spectrum;
   -- far thunder is quieter overall but has more low-frequency weight.
   highGain = math.max(0.025, math.min(1, highGain * (0.64 + 0.36 * dg)))
@@ -1530,20 +1555,23 @@ local function scheduleBoltThunder(event, distances, strikeMeta)
       local dueAt = visualAt + thunderDistanceDelay(distance)
       local role, pitch, eventGain, highGain
       if psychic then
-        if distance >= farStart then
-          -- A distant strike has no audible rifle-like crack. Its transient has
-          -- been absorbed by distance, leaving a broad low thunder arrival.
-          role = "farBoom"
-        else
-          role = (i == primaryIndex) and "crack" or "boom"
-        end
-        pitch, eventGain, highGain = psychicThunderTone(role, dg, distance)
-        if role ~= "crack" then
+        local nearRole = i == primaryIndex and "crack" or "boom"
+        role = distance >= farStart and "farBoom" or nearRole
+        pitch,eventGain,highGain=psychicThunderTone(role,dg,distance,nearRole)
+        if i ~= primaryIndex then
           dueAt = dueAt + rangeRand(mix.psychicSecondaryStaggerMin or 0.035,
                                     mix.psychicSecondaryStaggerMax or 0.105)
         end
       else
         pitch, eventGain, highGain = ordinaryThunderTone(distance, meta and meta.class)
+        if wxId=="DRAGONSTORM" and not event.legendaryPick then
+          -- Preserve the near attack, stretch the body of the cell at range.
+          -- Vary resonances locally without perturbing the simulation RNG.
+          local phase=(tonumber(event.serial) or 0)*2.4+i*1.73
+          local depth=absorption716(distance)
+          pitch=pitch*(.92-.09*depth+.044*math.sin(phase))
+          highGain=highGain*(.90-.24*depth)
+        end
       end
       Audio._scheduledThunder[#Audio._scheduledThunder + 1] = {
         serial = event.serial, wxId = event.wxId, strikeRate = event.strikeRate, frontRemote = event.frontRemote,
@@ -1558,43 +1586,29 @@ local function scheduleBoltThunder(event, distances, strikeMeta)
         strikeDz = meta and tonumber(meta.dz) or nil,
       }
 
-      -- Only an AUDIBLE distant psychic bolt receives a later low-frequency
-      -- body. A skipped bolt must consume zero thunder voices.
-      if psychic and distance >= farStart then
-        local tailPitch, tailGain, tailHigh = psychicThunderTone("farTail", dg, distance)
+      -- Keep one rolling body on the nearest audible bolt across the whole
+      -- range. Secondary reflections emerge gradually as the cell recedes.
+      local tailWeight=psychic and (i==primaryIndex and 1 or psychicDistanceT(distance)) or 0
+      if tailWeight>.005 then
+        local t=absorption716(distance)
+        local tailRole=distance>=farStart and "farTail" or "rumble"
+        local tp,tg,th=psychicThunderTone(tailRole,dg,distance)
+        local delay=rangeRand(
+          blend716(mix.psychicRumbleDelayMin or .16,mix.psychicFarTailDelayMin or .26,t),
+          blend716(mix.psychicRumbleDelayMax or .28,mix.psychicFarTailDelayMax or .62,t))
         Audio._scheduledThunder[#Audio._scheduledThunder + 1] = {
-          serial = event.serial, wxId = event.wxId, strikeRate = event.strikeRate, frontRemote = event.frontRemote,
-          legendaryPick = event.legendaryPick, burstSize = count, audibleBurstSize = audibleCount, boltIndex = i,
-          distance = distance, distanceGain = dg, visualAt = visualAt,
-          dueAt = visualAt + thunderDistanceDelay(distance)
-              + rangeRand(mix.psychicFarTailDelayMin or 0.26, mix.psychicFarTailDelayMax or 0.62),
-          psychicRole = "farTail", pitch = tailPitch, eventGain = tailGain,
-          toneHighGain = tailHigh, isRumbleLayer = true,
-          pan = meta and tonumber(meta.pan) or nil,
-          strikeDx=meta and tonumber(meta.dx),strikeDz=meta and tonumber(meta.dz),
-          lightningClass = meta and tostring(meta.class or "ground") or "ground",
-          groundImpact = (not meta) or meta.groundImpact ~= false,
+          serial=event.serial, wxId=event.wxId, strikeRate=event.strikeRate, frontRemote=event.frontRemote,
+          legendaryPick=event.legendaryPick, burstSize=count, audibleBurstSize=audibleCount, boltIndex=i,
+          distance=distance, distanceGain=dg, visualAt=visualAt,
+          dueAt=visualAt+thunderDistanceDelay(distance)+delay,
+          psychicRole=tailRole, pitch=tp, eventGain=tg*tailWeight,
+          toneHighGain=th, isRumbleLayer=true,
+          pan=meta and tonumber(meta.pan),strikeDx=meta and tonumber(meta.dx),strikeDz=meta and tonumber(meta.dz),
+          lightningClass=meta and tostring(meta.class or "ground") or "ground",
+          groundImpact=(not meta) or meta.groundImpact~=false,
         }
       end
     end
-  end
-
-  -- Close/medium audible bursts still get one shared storm body. Silent bolts
-  -- do not create or influence this layer.
-  if psychic and audibleCount > 0 and primaryIndex and primaryDistance < farStart then
-    local primary715=(strikeMeta and strikeMeta[primaryIndex]) or (event.frontRemote and event)
-    local dg = thunderDistanceGain(primaryDistance)
-    local pitch, eventGain, highGain = psychicThunderTone("rumble", dg, primaryDistance)
-    Audio._scheduledThunder[#Audio._scheduledThunder + 1] = {
-      serial = event.serial, wxId = event.wxId, strikeRate = event.strikeRate, frontRemote = event.frontRemote,
-      legendaryPick = event.legendaryPick, burstSize = count, audibleBurstSize = audibleCount, boltIndex = primaryIndex,
-      distance = primaryDistance, distanceGain = dg, visualAt = visualAt,
-      dueAt = visualAt + thunderDistanceDelay(primaryDistance)
-          + rangeRand(mix.psychicRumbleDelayMin or 0.16, mix.psychicRumbleDelayMax or 0.28),
-      psychicRole = "rumble", pitch = pitch, eventGain = eventGain,
-      pan=primary715 and primary715.pan,strikeDx=primary715 and primary715.dx,strikeDz=primary715 and primary715.dz,
-      toneHighGain = highGain, isRumbleLayer = true,
-    }
   end
 
   table.sort(Audio._scheduledThunder, function(a, b)
@@ -1689,8 +1703,18 @@ local function pickThunderForEvent(event, rollVoices)
     local cls=tostring(event and event.lightningClass or "ground")
     -- Cloud-only electricity carries a broader rolling body; nearby ground
     -- impacts retain the sharper transient. Distance still has final authority.
-    if cls=="cloud_to_cloud" or cls=="intracloud" or cls=="sheet" then
+    if dryThunder then
+      pick="thunder_clap"
+    elseif event.isRumbleLayer then
+      pick="thunder_roll"
+    elseif event.psychicRole then
+      pick="thunder_clap"
+    elseif cls=="cloud_to_cloud" or cls=="intracloud" or cls=="sheet" then
       pick = "thunder_roll"
+    elseif event.wxId=="DRAGONSTORM" then
+      -- Ground impacts gradually favour sustained rolls as range increases.
+      local variation=((tonumber(event.serial) or 0)*.618+(tonumber(event.boltIndex) or 1)*.381)%1
+      pick=variation<absorption716(event.distance) and "thunder_roll" or "thunder_clap"
     elseif (tonumber(event and event.distance) or 999) < 145 then
       pick = "thunder_clap"
     else
@@ -1711,31 +1735,57 @@ end
 
 -- Match the voxel camera basis. Rotation during sound propagation changes
 -- the arrival azimuth, never the impact or the time of arrival.
+local viewX716,viewZ716
 local function pan715(dx,dz,pan)
-  if dx and dz and dx*dx+dz*dz>1 and V.peek then
-    local A=V.peek("DramalessAtmos")
-    if A and A._Voxel3D and A._cameraViewDirection and Settings.weatherStyle and Settings.weatherStyle()~="2d" then
-      local x,_,z=A._cameraViewDirection(A._Voxel3D)
-      if x and z then
-        local n=math.sqrt((x*x+z*z)*(dx*dx+dz*dz))
-        if n>.001 then pan=(x*dz-z*dx)/n end
+  if dx and dz and dx*dx+dz*dz>.0001 and V.peek then
+    -- Fetch the camera basis once per active update, including the arrival
+    -- frame. A signed forward component keeps rear sources behind the head.
+    if viewX716==nil then
+      viewX716=false
+      local A=V.peek("DramalessAtmos")
+      if A and A._Voxel3D and A._cameraViewDirection and Settings.weatherStyle and Settings.weatherStyle()~="2d" then
+        local x,_,z=A._cameraViewDirection(A._Voxel3D)
+        if x and z then
+          local n=math.sqrt(x*x+z*z)
+          if n>.001 then viewX716,viewZ716=x/n,z/n end
+        end
       end
+    end
+    if viewX716 then
+      local n=math.sqrt(dx*dx+dz*dz)
+      return (viewX716*dz-viewZ716*dx)/n,(viewX716*dx+viewZ716*dz)/n
     end
   end
   return math.max(-1,math.min(1,tonumber(pan) or 0))
 end
 
-local function place715(src,pan)
+local function place715(src,pan,forward)
   if not src.setPosition or not src.setRelative then return end
   if src.getChannelCount and src:getChannelCount()~=1 then return end
-  -- Unit radius avoids applying OpenAL attenuation after our range curve.
+  -- Elevate diffuse sky sources on a unit hemisphere. Azimuth-only
+  -- fallbacks have no depth information and stay in the front stereo arc.
   local side=pan*.86
   src:setRelative(true)
-  src:setPosition(side,0,-math.sqrt(1-side*side))
+  if forward then
+    local z=-forward*.86
+    src:setPosition(side,math.sqrt(math.max(0,1-side*side-z*z)),z)
+  else
+    src:setPosition(side,0,-math.sqrt(1-side*side))
+  end
+end
+
+local function position716(src,owner,pan,forward)
+  if not owner.lastPan or math.abs(owner.lastPan-pan)>.018
+      or (forward==nil)~=(owner.lastForward==nil)
+      or (forward and math.abs(owner.lastForward-forward)>.018) then
+    pcall(place715,src,pan,forward)
+    owner.lastPan,owner.lastForward=pan,forward
+  end
 end
 Audio.applyThunderToneFilter = applyThunderToneFilter
 
 local function playThunderEvent(event, master, indoorMix)
+  if type(event)~="table" then return false end
   local totalVoices, rollVoices = thunderVoiceCounts()
   local maxVoices = math.max(1, math.floor(tonumber((Audio.THUNDER_MIX or {}).maxVoices) or 48))
   if totalVoices >= maxVoices then
@@ -1746,6 +1796,11 @@ local function playThunderEvent(event, master, indoorMix)
 
   local pick = pickThunderForEvent(event, rollVoices)
   local src = sourceFor(pick, pick=="thunder_roll" and streamLoop703() and "stream" or "static")
+  -- Never pitch-stretch the legacy minute-long stereo bed as an echo.
+  if src and pick=="thunder_roll" and event.isRumbleLayer and src.getChannelCount then
+    local ok,n=pcall(src.getChannelCount,src)
+    if ok and n~=1 then src=nil end
+  end
   if not src and pick ~= "thunder_clap" then
     pick = "thunder_clap"
     src = sourceFor(pick, "static")
@@ -1762,25 +1817,24 @@ local function playThunderEvent(event, master, indoorMix)
   local userThunder=Settings.thunderVolumeScale and Settings.thunderVolumeScale() or 1
   local vol = math.min(1, thunderVolume(master, tg) * userThunder * distanceGain * eventGain * acousticGain("thunder"))
   local pitch = tonumber(event and event.pitch)
-  local okPlay = pcall(function()
+  local pan,forward=pan715(event.strikeDx,event.strikeDz,event.pan)
+  local okPlay,played = pcall(function()
     applyThunderToneFilter(src, indoorMix, event and event.toneHighGain)
     src:setVolume(vol)
     if pitch and src.setPitch then src:setPitch(math.max(0.25, math.min(2.0, pitch))) end
-    -- LÖVE positional audio is attempted only when supported. The pan was
-    -- computed from the renderer camera-right vector at the immutable strike,
-    -- so turning the player after the flash cannot move the thunder source.
-    pcall(place715,src,pan715(event and event.strikeDx,event and event.strikeDz,event and event.pan))
+    pcall(place715,src,pan,forward)
     if src.setLooping then src:setLooping(false) end
-    src:play()
+    return src:play()
   end)
-  if not okPlay then return false end
+  if not okPlay or played==false then return false end
 
   local now = tonumber(Audio._audioClock) or 0
   Audio._oneshots = Audio._oneshots or {}
   Audio._oneshotMeta = Audio._oneshotMeta or setmetatable({}, { __mode = "k" })
   Audio._oneshots[#Audio._oneshots + 1] = src
   Audio._oneshotMeta[src] = {
-    name = pick, _lastVolume=vol,
+    name = pick, _lastVolume=vol,lastPan=pan,lastForward=forward,
+    weight=distanceGain*eventGain,frontRemote=event.frontRemote,
     dx=event and event.strikeDx,dz=event and event.strikeDz,pan=event and event.pan,
     startedAt = now,
     serial = event and event.serial,
@@ -1795,6 +1849,17 @@ local function playThunderEvent(event, master, indoorMix)
     isRumbleLayer = event and event.isRumbleLayer or false,
     propagationDelay = event and ((tonumber(event.dueAt) or now) - (tonumber(event.visualAt) or tonumber(event.dueAt) or now)) or 0,
   }
+  if not event.frontRemote and not event.isRumbleLayer and
+      (event.wxId=="DRAGONSTORM" or event.wxId=="PSYSTORM") then
+    local d=Audio.detail715
+    local drive=distanceGain*eventGain
+    -- A weak reflection cannot yank the field away from a nearby crack.
+    if d.storm~=event.wxId or drive>=(d.drive or 0) then
+      d.storm,d.drive=event.wxId,drive
+      d.dx,d.dz=event.strikeDx,event.strikeDz
+    end
+  end
+  if event.frontRemote then Audio._remotePlaying716=true end
   Audio._lastThunderAt = now
   return true
 end
@@ -1824,7 +1889,7 @@ Audio.processScheduledThunder = processScheduledThunder
 
 -- One streamed foreground texture. Cross weather identities only at
 -- silence. A nearby funnel has priority over all general ambience.
-local function detailTarget715(id,rain,snow,thunderOn)
+local function detailTarget715(id,rain,snow,thunderOn,thunderGain)
   local wind=audioCfg().wind~=false
   local d=Audio.detail715
   local t=Audio._audioClock
@@ -1833,8 +1898,9 @@ local function detailTarget715(id,rain,snow,thunderOn)
     if T and T.sound715 then
       local level,x,z,water=T.sound715()
       if level>(d.file=="wx_vortex" and .015 or .035) then
+        local side,forward=pan715(x,z)
         return "wx_vortex",.82*level,.80+.16*level+.085*water+.016*math.sin(t*.81),
-          "wind",pan715(x,z),.43+.57*level
+          "wind",side,.43+.57*level,forward
       end
     end
   end
@@ -1842,15 +1908,31 @@ local function detailTarget715(id,rain,snow,thunderOn)
     local psy=id=="PSYSTORM"
     local flash=clamp01(Lightning.flash and Lightning.flash("soft") or 0)
     local power=clamp01(Audio.channelForContext("strike")/(psy and 84 or 7))
-    local charge=clamp01(.4+.25*math.sin(t*1.45)+.21*math.sin(t*2.36)+flash*.42)
-    return "wx_corona",power*(.19+.36*charge)*(Settings.thunderVolumeScale and Settings.thunderVolumeScale() or 1),
-      (psy and 1.04 or .77)+charge*.08,"thunder",0,.68+.30*charge
+    local drive=d.drive or 0
+    local drift=math.sin(.33*t)
+    local charge=clamp01(.38+.22*math.sin(t*1.32+drift*1.6)+.16*math.sin(t*2.21-drift)
+        +flash*.31+drive*.46)
+    local side,forward=pan715(d.dx,d.dz)
+    local focus=drive*.73
+    return "wx_corona",power*(.17+.38*charge)*thunderGain,
+      (psy and 1.04 or .77)+charge*.08+.018*drift,"thunder",side*focus,.62+.36*charge,
+      (forward or 0)*focus
   end
   if wind and (id=="SWARM" or id=="FLOCKSTORM") then
     local bugs=id=="SWARM"
     local lift=.58+.26*math.sin(t*.76)+.16*math.sin(t*1.91)
+    local side,forward=0,nil
+    local W=windEngine()
+    if W and W.direction then
+      local x,z=W.direction()
+      -- Arrive upwind, cross the listener, then pass downwind.
+      local along=.55*math.sin(t*(bugs and .56 or .38))
+      local across=.23*math.sin(t*.81+1.7)
+      side,forward=pan715(x,z)
+      if forward then side,forward=side*along+forward*across,forward*along-side*across end
+    end
     return bugs and "wx_swarm" or "wx_wings",clamp01(Audio.channelForContext("debris"))*(bugs and .32 or .58)*lift,
-      (bugs and 1.02 or .89)+.07*lift,"wind",.46*math.sin(t*.56),.88
+      (bugs and 1.02 or .89)+.07*lift,"wind",side,.88,forward
   end
   if snow>.035 and (id=="SNOW_LIGHT" or id=="BLIZZARD" or id=="THUNDERSNOW" or id=="SLEET") then
     return "wx_spindrift",.49*clamp01(snow)*(.85+.15*math.sin(.64*t)),.91+.12*clamp01(snow),"rain",0,.90
@@ -1863,9 +1945,15 @@ local function detailTarget715(id,rain,snow,thunderOn)
     end
   end
 end
-local function updateDetail715(dt,id,master,indoor,rain,snow,thunderOn)
+local function updateDetail715(dt,id,master,indoor,rain,snow,thunderOn,thunderGain)
   local d=Audio.detail715
-  local file,level,pitch,kind,pan,high=detailTarget715(id,rain,snow,thunderOn)
+  if d.storm then
+    d.drive=d.drive*math.exp(-dt*1.8)
+    if d.drive<.008 or not thunderOn or d.storm~=id then
+      d.storm,d.drive,d.dx,d.dz=nil,nil,nil,nil
+    end
+  end
+  local file,level,pitch,kind,pan,high,forward=detailTarget715(id,rain,snow,thunderOn,thunderGain)
   if (level or 0)<.002 then file=nil end
   if d.src and d.file~=file then
     d.level=math.max(0,d.level-dt*2.8)
@@ -1881,6 +1969,8 @@ local function updateDetail715(dt,id,master,indoor,rain,snow,thunderOn)
     d.src=sourceFor(file,"stream")
     if not d.src then return end
     d.file,d.level,d.kind=file,0,kind
+    d.smoothPitch,d.smoothHigh=pitch,high
+    d.side,d.forward,d.lastPan,d.lastForward=pan,forward,nil,nil
     local ok,played=pcall(function()
       d.src:setLooping(true)
       d.src:setVolume(0)
@@ -1889,16 +1979,21 @@ local function updateDetail715(dt,id,master,indoor,rain,snow,thunderOn)
     if not ok or played==false then stopSlot(d);return end
   end
   d.level=d.level+(level-d.level)*(1-math.exp(-dt*4.8))
-  if not d.lastPan or math.abs(d.lastPan-pan)>.018 then
-    pcall(place715,d.src,pan)
-    d.lastPan=pan
+  local rate=1-math.exp(-dt*8)
+  d.smoothPitch=blend716(d.smoothPitch,pitch,rate)
+  d.smoothHigh=blend716(d.smoothHigh,high,rate)
+  if kind=="thunder" then
+    d.side,d.forward=blend716(d.side,pan,rate),blend716(d.forward,forward,rate)
+    pan,forward=d.side,d.forward
   end
-  pcall(setPitchIfChanged,d.src,d,pitch)
-  applyIndoorFilter(d.src,kind,indoor,high)
+  position716(d.src,d,pan,forward)
+  pcall(setPitchIfChanged,d.src,d,d.smoothPitch)
+  applyIndoorFilter(d.src,kind,indoor,d.smoothHigh)
   pcall(setVolumeIfChanged,d.src,d,d.level*master*acousticGain(kind))
 end
 
 function Audio.update(dt)
+  viewX716=nil
   if not (love and love.audio) then return end
   dt = tonumber(dt) or 0
   if dt <= 0 then return end
@@ -2147,9 +2242,21 @@ function Audio.update(dt)
     -- flight. A transition INTO a non-lightning weather must not: RAIN and
     -- HEAVY are rain-only from the first frame selected.
     if weatherChanged and not strikeWeatherId(wxId) then
-      for _, src in ipairs(Audio._oneshots or {}) do stopSource(src) end
-      Audio._oneshots = {}
-      Audio._oneshotMeta = setmetatable({}, { __mode = "k" })
+      -- Local strikes must not replay after a quick storm -> clear -> storm
+      -- selection. A distant cell owns its own propagation across this edge.
+      for i=#Audio._oneshots,1,-1 do
+        local src=Audio._oneshots[i]
+        local meta=Audio._oneshotMeta[src]
+        if not (meta and meta.frontRemote) then
+          stopSource(src)
+          Audio._oneshotMeta[src]=nil
+          table.remove(Audio._oneshots,i)
+        end
+      end
+      for i=#Audio._scheduledThunder,1,-1 do
+        if not Audio._scheduledThunder[i].frontRemote then table.remove(Audio._scheduledThunder,i) end
+      end
+      for i=#Audio._pendingStrikeEvents,1,-1 do Audio._pendingStrikeEvents[i]=nil end
       Audio._lastStrikeSerial = tonumber(Lightning.strikeSerial) or Audio._lastStrikeSerial or 0
       Lightning.justStruck = false
     end
@@ -2354,6 +2461,7 @@ function Audio.update(dt)
   local age = Lightning.age or -1
   local thunderOn = true
   local a = audioCfg()
+  local userThunder=Settings.thunderVolumeScale and Settings.thunderVolumeScale() or 1
   if a and a.thunder == false then thunderOn = false end
   -- Settings.get() is already guarded and frame-cached. Avoid a second pcall in
   -- this hot audio path; option changes invalidate the cached key immediately.
@@ -2371,8 +2479,10 @@ function Audio.update(dt)
     elseif sourceHas then thunderWxId=wxId
     else thunderWxId=targetWxId end
   end
-  if a and (tonumber(a.thunderGain) or 1)<=0 then thunderOn=false end
-  updateDetail715(dt,wxId,master,indoorMix,rainCh,snowCh,thunderOn)
+  if (tonumber(a.thunderGain) or 1)<=0 or userThunder<=0 then
+    thunderOn=false
+  end
+  updateDetail715(dt,wxId,master,indoorMix,rainCh,snowCh,thunderOn,userThunder*(tonumber(a.thunderGain) or 1))
   if not thunderOn and (#Audio._oneshots>0 or #Audio._scheduledThunder>0 or #Audio._pendingStrikeEvents>0) then
     for _,src in ipairs(Audio._oneshots) do stopSource(src) end
     Audio._oneshots={}
@@ -2402,6 +2512,18 @@ function Audio.update(dt)
   -- events use the exact same speed-of-sound delay, attenuation and indoor
   -- filtering as local world bolts, but never create a duplicate local strike.
   local remoteFronts=styleIsFronts()
+  if not remoteFronts and Audio._remotePlaying716 then
+    for i=#Audio._oneshots,1,-1 do
+      local src=Audio._oneshots[i]
+      local meta=Audio._oneshotMeta[src]
+      if meta and meta.frontRemote then
+        stopSource(src)
+        Audio._oneshotMeta[src]=nil
+        table.remove(Audio._oneshots,i)
+      end
+    end
+    Audio._remotePlaying716=nil
+  end
   if remoteFronts then
     -- Drain the single-consumer event stream while muted too. A later
     -- volume change must never play strikes from before the change.
@@ -2425,10 +2547,17 @@ function Audio.update(dt)
   -- Existing thunder can still be ringing while the player crosses a doorway.
   -- Re-apply the current occlusion mix so the transition affects the whole sound,
   -- not only one-shots that started after entering/leaving the building.
-  local playing=pruneOneShots()
+  -- Count the gain of competing voices, excluding the strongest arrival.
+  -- A nearly inaudible echo should not duck a nearby strike by a full voice.
+  -- Take headroom immediately and restore it gradually as the burst clears.
+  local playing,overlap=pruneOneShots(true)
+  local previous=Audio._overlap716 or 0
+  if #playing>0 and overlap<previous then
+    overlap=overlap+(previous-overlap)*math.exp(-dt*6)
+  end
+  Audio._overlap716=overlap
   local mixGain=thunderVolume(master,tonumber(a.thunderGain) or 1)
-      *(Settings.thunderVolumeScale and Settings.thunderVolumeScale() or 1)
-      *acousticGain("thunder")/math.sqrt(1+.48*math.max(0,#playing-1))
+      *userThunder*acousticGain("thunder")/math.sqrt(1+.48*overlap)
   for _, src in ipairs(playing) do
     local meta = Audio._oneshotMeta and Audio._oneshotMeta[src]
     -- Preserve BOTH acoustic dimensions for the lifetime of the voice. The old
@@ -2441,14 +2570,11 @@ function Audio.update(dt)
     local dg=meta and meta.distanceGain or 1
     local eg=meta and meta.eventGain or 1
     if meta and meta.dx and meta.dz then
-      local pan=pan715(meta.dx,meta.dz,meta.pan)
-      if not meta.lastPan or math.abs(meta.lastPan-pan)>.02 then
-        pcall(place715,src,pan)
-        meta.lastPan=pan
-      end
+      position716(src,meta,pan715(meta.dx,meta.dz,meta.pan))
     end
     pcall(setVolumeIfChanged,src,meta,mixGain*dg*eg)
   end
+  viewX716=nil
   Audio.lastStrike = age
 
 end

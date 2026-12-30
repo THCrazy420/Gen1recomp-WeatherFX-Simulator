@@ -1,12 +1,12 @@
-# Weather FX S715 for Gen1Recomp
+# Weather FX S716 for Gen1Recomp
 
-S715 is a full editable private test build. In 3D Fronts, look for a flared ice crown over Dragonstorm and moving folds of charged air in Psychic Storm. The colors follow the weather source and existing light. The camera-wide psychic tint follows Screen Effects. Clear skies at launch and minimum settings are preserved.
+S716 is a private test build. The Dragonstorm shader keeps the S715 ice crown, wind shear and lighting. It reuses information about adjacent towers and skips work outside the ice, shelf and cloud boundaries. Launch still uses a clear sky and minimum settings.
 
-For a tornado, enable **Tornadoes** during **Gale**. In **3D Tornado Detail**, choose **Dynamic** first on a handheld or **Cinematic** for the densest funnel, rotating wall cloud and ground detail. Classic keeps the earlier renderer. Tornado pickup and map travel rules are unchanged. Back up your save before testing a close encounter.
+For the new tornado visuals, enable **Tornadoes** during **Gale** and choose **Dynamic** in **3D Tornado Detail**. For more detail choose **Cinematic**. Look up at the base of the storm to see the irregular cloud fragments rotating around the funnel. Water produces spray and land produces dust. Classic uses the earlier renderer. Back up your save before testing close contact. Tornadoes can pick up the player and move them between maps.
 
-Weather SFX sets overall volume. Thunder and Wind still have separate controls. The new mono thunder clips and funnel roar support directional listening. Front rain loses high frequencies with distance. Forest rain uses the surface response setting. Up to one additional short texture plays at a time. Its source fades between weather types. Long beds now stream in all three modes.
+The thunder mix follows the direction and distance of a strike, including when you turn before it arrives. Dragonstorm and Psychic Storm sound different at close range. With wind and thunder enabled, listen for the movement of the charged air as the storm passes. Headphones may make the effect easier to hear. The speakers, sound driver and spatial audio configuration affect positioning. Weather SFX controls overall volume and Thunder and Wind have separate settings.
 
-The wx_ sound files include six original Sound effects and three spatial remasters of the mod's existing thunder recordings. The original recordings remain available for fallback. This version awaits Windows testing and visual approval.
+The nine wx_ assets from S715 remain intact. Six are original Sound effects and three are spatial remasters of existing thunder recordings. The original recordings remain available for fallback. This version awaits Windows testing and visual approval.
 
 ## Install
 
