@@ -21890,6 +21890,89 @@ function CinematicAtmos._support683(s,gate,soft)
 end
 end
 
+-- Standard 3D uses one world-space slab. Integrate its density through
+-- the thickness without spawning cells or advancing a formation clock.
+function CinematicAtmos._drawSheet(v,d)
+  local g=love.graphics
+  if not d.shader then
+    d.shader=g.newShader([[
+      uniform mat4 vp;
+      uniform vec3 observer;
+      uniform float baseY;
+      varying vec3 floorPoint;
+      #ifdef VERTEX
+      vec4 position(mat4 transform_projection, vec4 vertex_position){
+        floorPoint=vec3(observer.x+vertex_position.x*4600.,baseY,observer.z+vertex_position.z*4600.);
+        vec4 p=vp*vec4(floorPoint,1.);
+        p.z=min(p.z,p.w*.99999);
+        return p;
+      }
+      #endif
+      #ifdef PIXEL
+      uniform vec3 albedo;
+      uniform float cover;
+      uniform float depthY;
+      uniform vec4 sheetPulse;
+      uniform float internalFlash;
+      float hash3(vec3 p){
+        p=fract(p*.1031);
+        p+=dot(p,p.yzx+33.33);
+        return fract((p.x+p.y)*p.z);
+      }
+      float planeNoise(vec3 i, vec2 f){
+        return mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),
+                   mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y);
+      }
+      float density(vec3 p){
+        vec3 i=floor(p), f=fract(p);
+        f=f*f*(3.-2.*f);
+        return mix(planeNoise(i,f.xy),planeNoise(i+vec3(0,0,1),f.xy),f.z);
+      }
+      vec4 effect(vec4 colour, Image tex, vec2 uv, vec2 screen){
+        vec3 ray=floorPoint-observer;
+        vec2 slope=ray.xz/max(1.,ray.y);
+        float solid=smoothstep(.65,.92,cover);
+        float optical=0.;
+        float variation=0.;
+        for(int j=0;j<6;j++){
+          float h=(float(j)+.5)/6.;
+          vec3 pos=vec3((floorPoint.xz+slope*depthY*h)*.013,h*.86);
+          float n=density(pos);
+          variation+=n/6.;
+          optical+=mix(smoothstep(.66-cover*.54,.98-cover*.54,n),.52+.48*n,solid);
+        }
+        float alpha=(1.-exp(-optical*.98))*smoothstep(0.,.35,cover);
+        float flash=internalFlash+sheetPulse.w*(1.-smoothstep(0.,max(1.,sheetPulse.z),distance(floorPoint.xz,sheetPulse.xy)));
+        vec3 lit=albedo*(1.17-.39*variation)+vec3(.73,.83,1.)*flash;
+        return vec4(lit,alpha*(1.-smoothstep(2400.,4500.,length(ray.xz))));
+      }
+      #endif
+    ]])
+  end
+  if not d.mesh then
+    d.mesh=g.newMesh({{"VertexPosition","float",3}},
+      {{-1,0,-1},{1,0,-1},{1,0,1},{-1,0,1}},"fan","static")
+  end
+  local sh,c=d.shader,d.color
+  if not CinematicAtmos._cloudSharedColor(c) then
+    local t=DayNight.tint(true)
+    for i=1,3 do c[i]=.8*t[i]+.18 end
+  end
+  for i=1,3 do c[i]=c[i]*d.shade end
+  sh:send("vp","row",v.vp)
+  sh:send("observer",v.eye)
+  sh:send("baseY",max(d.base,v.eye[2]+1))
+  sh:send("depthY",d.depth)
+  sh:send("albedo",c)
+  sh:send("cover",d.coverage)
+  CinematicAtmos._sendCloudSheetLightning(sh,0)
+  if not v.beginEffect(sh) then return false end
+  local ok,err=V.safeCall(g.draw,d.mesh)
+  v.endEffect()
+  if not ok then error(err) end
+  return true
+end
+
 local function buildCloudDescriptors(Voxel3D, frame, player)
   -- Clear stale receipts on every cloud-build attempt, including true clear
   -- skies or disabled clouds, so yesterday's cloud cannot masquerade as a
@@ -21905,6 +21988,17 @@ local function buildCloudDescriptors(Voxel3D, frame, player)
   end
   if frame.canopy or not (Voxel3D.eye and Voxel3D.focus) then return CinematicAtmos._emptyClouds end
   local weather = frame.weather or WEATHER.partly
+  local settings=weatherSettings()
+  if settings and settings.weatherStyle and settings.weatherStyle()=="3d" then
+    local coverage=max(0,min(1,weather.coverage or 0))
+    if coverage<=0 then return CinematicAtmos._emptyClouds end
+    local d=CinematicAtmos._sheet or {_sheet=true,color={1,1,1}}
+    CinematicAtmos._sheet=d
+    local base,depth=precipitationDeckBand(Voxel3D,weather)
+    d.base,d.depth=base or 155,depth or 25
+    d.coverage,d.shade=coverage,weather.cloudShade or 1
+    return d
+  end
   local pop=CinematicAtmos._frontCloudArchitectureEnabled() and cachedRequire("AmbientPopulation559") or nil
   if pop and not pop.ready() then return CinematicAtmos._emptyClouds end
   if not pop and (weather.coverage or 0) <= 0.001 then
@@ -24816,6 +24910,7 @@ end
 -- Read-only QA seam: no extra Director/cloud owner, no player hooks.
 
 cloudTransmissionAt = function(clouds, x, z)
+  if clouds and clouds._sheet then return 1-clouds.coverage*.94 end
   local density = 0
   for i = 1, #clouds do
     local c = clouds[i]
@@ -24837,6 +24932,7 @@ end
 -- cloud that blocks the beam.
 -- Localised: was a global (see lerp above).
 cloudTransmissionAlongRay = function(clouds, bx, by, bz, ox, oz, kxOverride, kzOverride,reach675)
+  if clouds and clouds._sheet then return 1-clouds.coverage*.94 end
   local kx, kz = tonumber(kxOverride) or ShadowMap.KX or -0.85, tonumber(kzOverride) or ShadowMap.KZ or -0.55
   local density = 0
   for i = 1, #clouds do
@@ -24877,6 +24973,7 @@ end
 -- original max-extinction, early saturation and 0.18/0.86 transfer curve.
 -- S9 source math oracle compares this against S8's original nine ray calls.
 function CinematicAtmos._regionalCloudCoverage(clouds, Voxel3D, frame)
+  if clouds and clouds._sheet then return clouds.coverage end
   local regionalCloudDensity=CinematicAtmos._regionalCloudDensity or {0,0,0,0,0,0,0,0,0}
   CinematicAtmos._regionalCloudDensity=regionalCloudDensity
   if not clouds or #clouds==0 then return 0 end
@@ -29532,6 +29629,7 @@ function CinematicAtmos._drawCloudBank(Voxel3D,frame,clouds)
     CinematicAtmos._s547Active.disable()
     CinematicAtmos._s547Active=nil
   end
+  if clouds and clouds._sheet then return CinematicAtmos._drawSheet(Voxel3D,clouds) end
   local visibleClouds=CinematicAtmos._S277VisibleCloudDrawQueue(clouds)
   if not clouds or #clouds==0 then
     if CinematicAtmos._frontCloudArchitectureEnabled() and CinematicAtmos._frontsEnabled() then
@@ -29663,6 +29761,7 @@ function CinematicAtmos._syncSources676()
   CinematicAtmos._S137AllCloudVolumesTrial=
     CinematicAtmos._S137AllCloudVolumesManualTrial==true
     or (s137Menu and s137Menu.get and s137Menu.get('allCloudVolumesResearch')=='on')
+  if s137Menu and s137Menu.weatherStyle and s137Menu.weatherStyle()=='3d' then CinematicAtmos._S137AllCloudVolumesTrial=false end
   return s137Menu
 end
 
@@ -29727,12 +29826,14 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
 
     CinematicAtmos._safePass("cloud-descriptors", function()
       clouds = buildCloudDescriptors(Voxel3D, frame, player) or {}
-      clouds = CinematicAtmos._appendFrontCloudDescriptors(Voxel3D, frame, clouds, map) or clouds
-      CinematicAtmos._bindShelfPresentation(frame,clouds)
+      if not clouds._sheet then
+        clouds = CinematicAtmos._appendFrontCloudDescriptors(Voxel3D, frame, clouds, map) or clouds
+        CinematicAtmos._bindShelfPresentation(frame,clouds)
+      end
       -- V360: the terrain-shadow pass now chooses 18 actual map-overlapping
       -- descriptor footprints independently of catalogue ordering, and warms
       -- only those persistent genomes. Do not prebuild an arbitrary prefix.
-      CinematicAtmos._cloudDescriptorCount = #clouds
+      CinematicAtmos._cloudDescriptorCount = clouds._sheet and 1 or #clouds
       CinematicAtmos._lastClouds = clouds
       if CinematicAtmos._S489CloudIntentAuditTrial==true then
         local Audit=cachedRequire('CloudIntentAudit489')
@@ -30306,6 +30407,11 @@ function CinematicAtmos.invalidate()
       seen[obj]=true
       if type(obj.release)=="function" then V.safeCall(obj.release,obj) end
     end
+  end
+  if CinematicAtmos._sheet then
+    release(CinematicAtmos._sheet.mesh)
+    release(CinematicAtmos._sheet.shader)
+    CinematicAtmos._sheet=nil
   end
   for _,obj in ipairs({mistMesh,rollMesh,particleMesh,rainMesh,rayMesh,cloudMesh,puddleMesh,
     mistShaderState,rollShaderState,particleShaderState,rainShaderState,rayShaderState,cloudShaderState,puddleBaseShaderState}) do

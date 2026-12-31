@@ -112,7 +112,7 @@ local function isBattle(state, BattleState)
 end
 
 -- Pause/start-menu screens are a special kind of overlay: the world remains
--- visibly present behind them, so 2D Weather FX must keep rendering.  Screen
+-- visible behind them. Suppress the 2D overlay until resume.  Screen
 -- ids are stamped by Gen1Recomp's Screens.build(), which makes this robust
 -- across Gen 1, Gen 2 and UI replacements that preserve the engine screen id.
 local PAUSE_SCREEN_IDS = {
@@ -321,8 +321,8 @@ local function inspect(now, Game, BattleState, TextBox)
   -- Look ahead for a pause-menu anchor before applying the usual fail-closed
   -- unknown-UI rule.  Gen 1's SAVE flow, for example, can put an anonymous
   -- panel/text box above StartMenu.  Once a real pause screen is present, those
-  -- helper states are part of the pause stack and must not make 2D weather
-  -- vanish.  Unknown UI with no pause anchor still suppresses weather.
+  -- helper states are part of the pause stack and must keep 2D weather
+  -- hidden.  Unknown UI with no pause anchor still suppresses weather.
   local pauseAnchor = false
   if scanned then
     for i=#states,1,-1 do
@@ -655,6 +655,7 @@ end
 --     so a storm still glooms a room with a window in it
 function Scene.drawScale(settings)
   local now = Scene.now
+  if now.pauseMenu and settings and settings.weatherStyle and settings.weatherStyle()=="2d" then return 0,false end
   if now.visible == "hidden" then return 0, false end
   local precipitation = true
   local scale = 1

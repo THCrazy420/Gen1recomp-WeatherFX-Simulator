@@ -219,9 +219,9 @@ local function apply(rows,renderer,S,resolver)
   end
   if renderer then
     renderer._s606Managed=renderer._s606Managed or {}
-    -- Early culling is a separate, optional control in both 3D styles.
+    -- Early culling is a separate, optional control in Fronts.
     renderer._S606EarlyCloudCull=S.get('expEarlyCloudCull')=='on' and S.get('clouds')~='off'
-      and (not S.weatherStyle or S.weatherStyle()~='2d')
+      and fronts
   end
   for _,r in ipairs(rows) do
     local managed=r.module=='renderer' and renderer._s606Managed or moduleManaged

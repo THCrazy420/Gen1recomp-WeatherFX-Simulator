@@ -1095,8 +1095,8 @@ Settings.GROUPS = {
 
   { id="3d_precip", styles={"3d","front3d"}, label="3D RAIN, SNOW & PARTICLES", help="3D weather amounts, falling-weather distance, ground splashes and five-level particle-detail models.",
     keys={"rainIntensity","snowIntensity","snowAccumulation","weatherRenderDistance","sandIntensity","dustIntensity","splash","particleRealism","rainRealism","snowShape","snowRealism","hailRealism","sleetRealism","sandRealism","dustRealism","ashRealism","debrisRealism"} },
-  { id="3d_clouds", styles={"3d"}, label="3D CLOUDS & FOG", help="Mid-range 3D cloud presentation: one original volumetric cloud deck, cloud density and 3D fog. The deck remains world-persistent and stationary except while weather transitions; Front/Director multi-deck simulation is not running in this style.",
-    keys={"clouds","cloudDensity","fogIntensity"} },
+  { id="3d_clouds", styles={"3d"}, label="3D CLOUDS & FOG", help="Weather controls the coverage of a single volumetric cloud layer above the player.",
+    keys={"clouds","fogIntensity"} },
   { id="front_clouds", styles={"front3d"}, label="3D FRONTS: CLOUD DECKS", help="Adjust the height, puff detail and sampling of moving cloud layers. The Director controls where clouds form. Contact and breakup tests are in Experimental Settings.",
     keys={"clouds","cloudHeight","cloudDensity","frontCloudRaySamples","frontPrimalEvents555","fogIntensity"} },
   { id="3d_storms", styles={"3d","front3d"}, label="3D STORMS & LIGHTNING", help="World-space lightning, flashes, storm darkness and character-strike controls.",
@@ -1113,7 +1113,7 @@ Settings.GROUPS = {
   { id="front_visuals", styles={"front3d"}, label="3D FRONTS: ATMOSPHERIC VISUALS", help="Large-scale front colour, virga, advanced cloud morphology and rare physically conditioned sky optics.",
     keys={"frontAtmosDetails","rareSkyOptics","advancedCloudShapes"} },
 
-  { id="experimental", styles={"3d","front3d"}, label="EXPERIMENTAL SETTINGS", help="SELECT explains a setting. In 3D Fronts you can compare all trials off with recommended values. Plain 3D has separate cloud tests.",
+  { id="experimental", styles={"front3d"}, label="EXPERIMENTAL SETTINGS", help="SELECT explains a setting. In 3D Fronts you can compare all trials off with recommended values.",
     keys={"expEarlyCloudCull","allCloudVolumesResearch","allCloudRaySamplesResearch","cloudSculptPreview","cloudSkyPreview","cloudDefinitionPreview","cloudFamilyFinishPreview","cloudS246FamilyAnatomyPreview","cloudS247StructuralReliefPreview","cloudS249UndercutPreview","cloudS250ChannelPreview","cloudTrue3DDetailPreview","cloudWeatherColorPreview"} },
   { id="legacy_info", label="COMPATIBILITY STATUS", help="Read-only: settings replaced by the supported renderer or weather style. No duplicate weather controls.",keys={} },
 
@@ -1164,10 +1164,16 @@ end
 
 -- Row-level style filter is used by both native submenu and manager fallback.
 local legacyExperimental606={allCloudVolumesResearch=true,allCloudRaySamplesResearch=true,cloudSculptPreview=true,cloudSkyPreview=true,cloudDefinitionPreview=true,cloudFamilyFinishPreview=true,cloudS246FamilyAnatomyPreview=true,cloudS247StructuralReliefPreview=true,cloudS249UndercutPreview=true,cloudS250ChannelPreview=true,cloudTrue3DDetailPreview=true,cloudWeatherColorPreview=true}
+for _,row in ipairs(Settings.SCHEMA) do
+  if legacyExperimental606[row.key] then row.hidden=true end
+end
 function Settings.optionVisibleForStyle(row,style)
   if not row then return false end
+  if legacyExperimental606[row.key] then return false end
+  if row.key=='pauseMenuWeather' and style=='2d' then return false end
+  if row.key=='cloudDensity' or row.key=='expEarlyCloudCull' then return style=='front3d' end
   if row.styles then for _,v in ipairs(row.styles) do if v==style then return true end end;return false end
-  if legacyExperimental606[row.key] then return style=='3d' end
+
   if row.key=='directorClouds' then return false end -- Fronts is always cloud authority
   return true
 end

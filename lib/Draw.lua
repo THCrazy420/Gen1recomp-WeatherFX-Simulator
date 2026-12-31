@@ -744,6 +744,7 @@ end
 -- `alpha` is the frame's overall strength; `precipitation` is false
 -- indoors, where the grade and the lightning survive but nothing falls.
 function Draw.pass(x, y, w, h, scale, alpha, precipitation)
+  if Scene.now.pauseMenu and ordinary2d() then return end
   local opening=V.peek and V.peek("ClearSky688")
   if opening and opening.active() then return end
   if alpha <= 0 or w <= 1 or h <= 1 then return end
@@ -1200,6 +1201,7 @@ end
 
 -- The precipitation layer on its own, for the clipped second pass.
 function Draw.passPrecipitationOnly(x, y, w, h, scale, alpha)
+  if Scene.now.pauseMenu and ordinary2d() then return end
   local opening=V.peek and V.peek("ClearSky688")
   if opening and opening.active() then return end
   if strict3dPresent() then return end

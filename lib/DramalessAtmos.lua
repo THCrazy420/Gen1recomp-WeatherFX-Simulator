@@ -2019,15 +2019,7 @@ function Atmos.install()
     return false
   end
   Atmos._cin = cin
-  -- These are the plain 3D puff, particle and ray resources. They do not
-  -- warm the Fronts volume program. Its renderer selects its own programs
-  -- once it has a scene. Other styles can still use each lazy constructor.
-  safe(function()
-    local settings=V.require("Settings")
-    if cin.prewarmCloudResources and settings.weatherStyle()=="3d" and settings.get("clouds")=="on" then
-      cin.prewarmCloudResources(true)
-    end
-  end)
+  -- The standard deck is created only on the first cloudy frame.
 
   -- WorldPrecip is not optional in a full 3D atmosphere. Older builds allowed
   -- CinematicAtmos to swallow a WorldPrecip compile/load error and silently
