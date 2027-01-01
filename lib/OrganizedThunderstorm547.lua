@@ -239,7 +239,15 @@ local accepted700,rejected700={},{}
 local optimized701=setmetatable({}, {__mode='k'})
 local function compileView701(source)
   local ok,shader=pcall(function()
-    return love.graphics.newShader(V.require('StormLightProbes701').apply(source))
+    local view=V.require('StormLightProbes701').apply(source)
+    if view:find('uniform int skyCount721;',1,true) then
+      local fused,s=pcall(function()
+        return love.graphics.newShader(V.require('StormProbes723').apply(view))
+      end)
+      if fused then return s end
+      M.probeFailure723=M.probeFailure723 or tostring(s)
+    end
+    return love.graphics.newShader(view)
   end)
   if ok then
     optimized701[shader]=true
@@ -656,6 +664,13 @@ local function select700(d,lights)
   end
   return compiled,parcelOwner
 end
+-- The cloud, rainfall and lightning must be live at first contact. On
+-- cold regional programs stagger the optional shaft and terrain passes.
+-- Existing ground shadow owners stay active until their replacement draws.
+-- Use rendering frames, not owner count or simulation time. A camera turn,
+-- quality edit or cloud toggle must never restart a warm program.
+local birth723=setmetatable({},{__mode='k'})
+local frame723=0
 local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   resources()
   local sh,parcelOwner=select700(d,lights)
@@ -669,6 +684,16 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   if d.economy549~='adaptive-interior' and d.economy549~='half-volume' and sh:hasUniform('resolve549') then
     sh:send('resolve549',0)
   end
+  local age723=2
+  if not M.qaOmit and not M.qaFullReceiver then
+    local birth=birth723[sh]
+    if not birth then
+      local regional=d.economy549=='adaptive-interior' or d.economy549=='half-volume'
+      birth=regional and frame723 or frame723-2
+      birth723[sh]=birth
+    end
+    age723=frame723-birth
+  end
   local range=rangePrograms687[sh]
   if range then
     -- Reset even on a near draw. Different owners reuse the same shader.
@@ -676,7 +701,9 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
       and range.pairFraction687(d,voxel.eye) or 0
     -- Preserve the original extinction integrals. In the economy pass,
     -- shade adjacent intervals together at their absorption centroid.
-    if d.economy549=='half-volume' and d.flash<=.0001 then
+    -- A weak tail of a flash must not double the whole sky workload.
+    -- Keep unpaired scattering near the strike at high tiers.
+    if d.economy549=='half-volume' then
       d.pairFraction687=math.max(d.pairFraction687,d.quality721=='medium' and .5 or 1)
     end
     sh:send('pairFraction687',d.pairFraction687)
@@ -693,7 +720,7 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   local source=material(d)
   local phase=d.age*.018+(d.seed%211)/54
   d.precipDockY=rainDock(d,source,phase,parcelOwner)
-  if d.precipRadiusX550 and cell and d.shaftVisible550 and not M.qaOmit then
+  if age723>=1 and d.precipRadiusX550 and cell and d.shaftVisible550 and not M.qaOmit then
     if not fallstreaks and not fallstreakFailure then
       local ok,result=pcall(V.require,'StormFallstreaks550')
       if ok then fallstreaks=result else fallstreakFailure=tostring(result) end
@@ -743,6 +770,7 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
     if d.evolution667 then
       d._strikeMaterial667={bytes=source.dockWater,phase=phase,parcels=parcelOwner}
     end
+    if age723<2 then return end
     receiverPackets[#receiverPackets+1]={owner721=d,ownerKey=d.key,native=densityProgram,source=adaptiveSources549[densityProgram] or program,
       bind=function(target)
         if d.sourceVariation555 then variation555.send(target,d.sourceVariation555) end
@@ -798,6 +826,7 @@ function M.draw(voxel,mapId)
   lights.varied555=V.require('Settings').get('frontCloudVariation555')=='on'
   result.lighting=lights
   local appearanceOwners=M.stormAppearanceMode=='on' and {} or nil
+  frame723=frame723+1
   local receiverPackets={}
   for _,c in ipairs(Cells.cells()) do
     local d=M.describe(c,mapId)

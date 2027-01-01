@@ -100,6 +100,14 @@ local function column(x,z,coarse)
     p=Cells.influenceInto(frame.cell,wx,wz,point)
   end
   if (p.precip or 0)>.008 and frame.passage then
+    if frame.cell.weather=="STORM" then
+      -- Neither contacts nor the airborne raster use the wind, section
+      -- name or gust normal. Clear any prior mixed-phase snow sample.
+      local rain=frame.passage.sampleInto(frame.cell,wx,wz,phase,p,true)
+      if rain==nil then return p end
+      phase.rainFlux,phase.snowFlux=rain,nil
+      return p,phase
+    end
     return p,frame.passage.sampleInto(frame.cell,wx,wz,phase,p)
   end
   return p

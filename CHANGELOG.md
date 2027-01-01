@@ -1,3 +1,12 @@
+## 8.5.13 — Dynamic Fronts storm activation and camera turns
+
+- Draw the first regional cloud immediately. On a cold economy program, start distant rain shafts one rendered frame later and detailed terrain shadows after two frames. Local precipitation and lightning stay active.
+- Share the full storm density evaluator across direct and sky lighting. Keep the original six sky directions, near-face relief and cloud material. Fall back to the earlier lighting program if the driver rejects the shared version.
+- Use a 40% linear resolution first pass on eligible overhead storms. High and Max still trace contours, the horizon and sharp contrast at native resolution. Pair interior lighting samples while retaining density integration. Keep full-detail refinement on active flashes.
+- Reuse the terrain shadow shader after Clouds is switched back on. Handle split ground meshes, bound shadow grid work and reduce unnecessary calculations in rain and precipitation.
+- Reuse compatible programs when switching Cloud Evaporating Wisps and, on the verified software renderer, Cloud Shader Memory Fix. The desktop Off option keeps the full original shader and can still pause on first use.
+- Keep saved settings, 2D and Standard 3D mode selection, and the existing game and voxel installations.
+
 ## 8.5.12 — Dynamic Fronts cloud formation and storm settings
 
 - Reuse compatible cloud shaders when changing smooth sampling, cloud layer light paths, breakup, dawn and night lighting, or stratocumulus variation. Keep the selected ray count, light sources and adaptive sampling behavior.

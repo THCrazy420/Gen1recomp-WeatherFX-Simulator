@@ -15663,8 +15663,21 @@ function CinematicAtmos._ensureResidentStratiformVolumeRenderer(s493Mode)
   local st=CinematicAtmos._residentStratiformVolumeState
   if st==false then return nil end
   if st and st.shader and st.mesh then
-    if st._s493Mode==s493Mode and st._s543Variant==variant and st._s545PhaseProgram==phaseProgram and (st._s631Exact==true)==exact631 and
-        (st._s671GPU==true)==desktop671 then
+    -- S723. The generic S545 software receiver is byte-identical on
+    -- both sides of S631. Keep its original cache key and warm shaders.
+    -- Active settings still choose each material and lighting packet.
+    local sameSource=st._s493Mode==s493Mode and st._s543Variant==variant and st._s545PhaseProgram==phaseProgram
+    local samePath=(st._s631Exact==true)==exact631 and (st._s671GPU==true)==desktop671
+    if sameSource and not samePath and s493Mode==nil and not variant and phaseProgram and
+        not CinematicAtmos._S539FixedRayTrial and not CinematicAtmos._S545PhaseTraceProgram then
+      local programs=CinematicAtmos._residentPrograms555
+      local rec=programs and programs.watched and programs.watched[st.shader]
+      if rec and rec.common723 and rec.bindingOnly and not rec.device671 and st._s493ActiveKey then
+        st._s631Exact,st._s671GPU=exact631,desktop671
+        samePath=true
+      end
+    end
+    if sameSource and samePath then
       -- S495: when leaving a three-mode sky, even an unchanged selected
       -- shader must collapse the cache to two programs. The old immediate
       -- return retained a third expensive program indefinitely until a
@@ -15673,7 +15686,7 @@ function CinematicAtmos._ensureResidentStratiformVolumeRenderer(s493Mode)
       local order=st._s493ShaderOrder
       local limit=CinematicAtmos._s495Triple~=nil and 3 or 2
       if order and #order>limit then
-        local activeKey=key
+        local activeKey=st._s493ActiveKey or key
         for i=#order,1,-1 do if order[i]==activeKey then table.remove(order,i) end end
         order[#order+1]=activeKey
         while #order>limit do
@@ -15725,7 +15738,7 @@ function CinematicAtmos._ensureResidentStratiformVolumeRenderer(s493Mode)
         V.safeCall(oldSh.release,oldSh)
       end
     end
-    st._s493ShaderPool=pool;st._s493ShaderOrder=order
+    st._s493ShaderPool=pool;st._s493ShaderOrder=order;st._s493ActiveKey=key
     st.shader=sh;st._s493Mode=s493Mode;st._s543Variant=variant;st._s545PhaseProgram=phaseProgram;st._s631Exact=exact631
     st._s671GPU=desktop671
     return st
@@ -15813,7 +15826,7 @@ function CinematicAtmos._ensureResidentStratiformVolumeRenderer(s493Mode)
       s162Catalog=s162Catalog,s182Catalog=s182Catalog,s207Catalog=s207Catalog,s209Catalog=s209Catalog,s216Catalog=s216Catalog,s230Catalog=s230Catalog,s231Catalog=s231Catalog,s234Catalog=s234Catalog,s240Catalog=s240Catalog,s232Catalog=s232Catalog,s233Catalog=s233Catalog,s224Catalog=s224Catalog,
       drawCalls=0,regions=0,failed=false,
       _s493Mode=s493Mode,_s543Variant=variant,_s545PhaseProgram=phaseProgram,_s631Exact=exact631,_s671GPU=desktop671,
-      _s493ShaderPool={[key]=sh},
+      _s493ActiveKey=key,_s493ShaderPool={[key]=sh},
       _s493ShaderOrder={key}}
   st.s244DetailCatalog=useNative and cachedRequire('S244CloudDetailVolume') or nil
   st.s246FamilyCatalog=useNative and cachedRequire('S246FamilyAnatomy') or nil

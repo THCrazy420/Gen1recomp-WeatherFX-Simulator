@@ -200,6 +200,10 @@ function M.master(g,source,allow631,allowCompact)
   -- experiments. Never submit either reflection shader as a fallback.
   M.watched[shader].bindingOnly=not compact674
   M.watched[shader].compact674=compact674
+  -- Only this SHA-verified S545 master is accepted by the software
+  -- renderer both with and without the S631 fix. The desktop fallback
+  -- owns a different program and must still honor its selected route.
+  M.watched[shader].common723=not device and digest==s563GenericSha
   if device then
     local rec=M.watched[shader]
     rec.device671=device
@@ -472,20 +476,24 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
      (dual=='ambient' or not dualPacket) and not (dualPacket and dualPacket._s666 and not projection) then
     identity722=family722(rec,M.selector(rec,'volumeMode'),pair692)
   end
-  -- The two erosion programs retain the original density calculation for
-  -- w=0. A non-eroding layer may use that exact branch of a resident
-  -- program. Never borrow in the other direction, or across light modes.
+  -- Each erosion derivative retains the original density for w=0. The
+  -- remnant shader also retains the exact base erosion for w=1. Never
+  -- promote a simpler program to optics it does not implement.
   local dissipation=rec.uniforms.s417AmbientDissipation
+  local base723=erosion==1 and dissipation and type(dissipation[1])=='table' and dissipation[1][4]==1
   local plain699=not erosion and group=='layer' and dual=='ambient' and not rec.trace696
     and not carrier and dissipation and type(dissipation[1])=='table' and dissipation[1][4]==0
   for _,v in ipairs(M.pool) do
     if v.rec==rec and v.key==key then v.used=M.clock;return v end
+    if base723 and v.rec==rec and v.base723==key and v.shader then layer699=v end
     if reuse and v.rec==rec and v.key==reuse and v.shader and v.projected683 then shared=v end
     if plain699 and v.rec==rec and v.plain699==key and v.shader then layer699=v end
     if identity722 and v.rec==rec and v.family722==identity722 and v.shader and
        (not sc642 or v.sc642) and (not projection or v.projected683) and
        (projection or not v.projected683 or not rec.noBypass674) and
-       (v.erosion722==erosion or (not erosion and dissipation and type(dissipation[1])=='table' and dissipation[1][4]==0)) then
+       (v.erosion722==erosion or (dissipation and type(dissipation[1])=='table' and
+         ((not erosion and dissipation[1][4]==0) or
+          (base723 and v.erosion722==2)))) then
       alternative722=v
     end
   end
@@ -830,6 +838,15 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   v.stride696=stride696==true and ok==true
   v.projected694=projected694
   v.group674=group
+  -- A single-light receiver can reuse its S644 derivative without
+  -- requiring the optional dual-light compiler. Match every other key,
+  -- including the texture format and active family, exactly.
+  if ok and erosion==2 and not dual and not carrier and not frontDecay and not rec.trace696 and
+      rec.bindingOnly and rec.order675 and constants.frontVolume==0 and
+      constants.s415AmbientGeneratedValid==1 and constants.frontS100ProbeMode==0 and
+      constants.s533OpticalProbe==0 and program:hasUniform('s417AmbientDissipation') then
+    v.base723=key:gsub(':s644',':s608',1)
+  end
   if ok and erosion and group=='layer' and dual=='ambient' and not carrier and
       not rec.trace696 and program:hasUniform('s417AmbientDissipation') then
     -- Keep every other discriminator including projection, storage,
@@ -1045,6 +1062,10 @@ local function specialize(master,mesh,depthContext,traceCanvas,ambient,frontPack
           pcall(entry.shader.release,entry.shader)
         end
       end
+      return specialize(master,mesh,depthContext,traceCanvas,ambient,frontPacket,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638)
+    end
+    if erosion==1 and v.base723 then
+      v.base723=nil
       return specialize(master,mesh,depthContext,traceCanvas,ambient,frontPacket,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638)
     end
     if not erosion and v.plain699 then

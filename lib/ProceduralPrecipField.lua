@@ -146,6 +146,7 @@ local function validateInstancing()
     end
     local hits=0
     for _,cx in ipairs({8,24,40,56}) do if litAt(cx,8) then hits=hits+1 end end
+    if img.release then pcall(img.release,img) end
     state.validated = hits >= 3
     if g.pop then g.pop() end
   end)
@@ -579,9 +580,9 @@ local function ensure(kind,plain)
       return ok and result~=false
     end
     local sm,cap
-    -- A uniform 3D field uses the compact page IDs only when the original
-    -- 64-card mesh is active. Keep the full buffer as the compatibility path.
-    if plain and okB and B and B.pageSeeds then
+    -- Every 64-card mesh consumes at most 128 IDs per 8192-card batch,
+    -- regardless of the field's anchor. Legacy meshes keep the full buffer.
+    if okB and B and B.pageSeeds then
       sm,cap=B.pageSeeds(state.page)
       if sm and not attach(sm) then sm=nil end
     end

@@ -791,10 +791,21 @@ vec4 effect(vec4 color,Image source,vec2 tc,vec2 sc) {
 local bandSource=[[#pragma language glsl3
 #define FAR_TEST
 ]]..bandVertex..terrainFragment
+-- An idle shader still holds its sampler. Disconnect the large run-ID
+-- attachment while keeping the linked program warm across cloud toggles.
+-- A real mark must succeed before this shader can draw again.
+local idleRuns723
+local function unbindRuns723()
+  if not idleRuns723 then
+    idleRuns723=love.graphics.newCanvas(1,1,{format='r16f',dpiscale=1,readable=true})
+  end
+  bandShader:send('nearRuns',idleRuns723)
+end
 function L.releaseTerrainProof()
   if proof then
-    -- The shader also owns a reference to its last submitted texture.
-    if bandShader then pcall(bandShader.release,bandShader);bandShader=nil end
+    if bandShader and (proofFailure or not pcall(unbindRuns723)) then
+      pcall(bandShader.release,bandShader);bandShader=nil
+    end
     pcall(proof.release,proof);proof=nil
   end
 end
@@ -873,15 +884,17 @@ local function prepareTerrain(g,v,rs)
   -- Keep the host's usual height sampling and revision policy. In particular,
   -- an unversioned map can change at any time. Only geometry is reusable.
   locateCells(ix,iz,rs)
+  local ymin,ymax=math.huge,-math.huge
   for at=1,625 do
     local r=rs[cells.region[at]]
     local h=r and groundHeight(r,cells.x[at],cells.z[at]) or false
     work676[at]=h
+    if h then ymin,ymax=min(ymin,h),max(ymax,h) end
     if same and cached.heights[at]~=h then same=false end
   end
   if same then
     L._terrainCount676=cached.count
-    return mesh,{fx,fz,12*TILE}
+    return mesh,{fx,fz,12*TILE},ymin,ymax
   end
   local at=0
   for j=iz-12,iz+12 do
@@ -913,7 +926,7 @@ local function prepareTerrain(g,v,rs)
     terrain676={ix=ix,iz=iz,curved=curved,count=#verts,heights=work676}
     work676=cached and cached.heights or {}
   end
-  return m,{fx,fz,12*TILE}
+  return m,{fx,fz,12*TILE},ymin,ymax
 end
 
 local function invert(m)
@@ -970,18 +983,51 @@ end
 -- At most 20 owners with five lobes each. Separate the sorted view from
 -- storage so fallback sorting never aliases records or retains clouds.
 local records,beamList,beams,axes={},{},{},{}
+-- Clip only the final GPU packet. The terrain shader fades to zero outside
+-- its support square. Shift that square over the full range of submitted
+-- ground heights, including negative terrain. Scene depth has no such bound.
+-- Keep the original owner order and mark the first *surviving* beam per owner.
+local function beamPackets723(list,support,ymin,ymax,kx,kz)
+  local x0,x1,z0,z1
+  if support then
+    local pad=support[3]+1
+    x0=support[1]-pad+min(kx*ymin,kx*ymax)
+    x1=support[1]+pad+max(kx*ymin,kx*ymax)
+    z0=support[2]-pad+min(kz*ymin,kz*ymax)
+    z1=support[2]+pad+max(kz*ymin,kz*ymax)
+  end
+  table.sort(list,function(a,b)
+    if a.owner~=b.owner then return a.owner<b.owner end
+    return a.order<b.order
+  end)
+  local previous,n=nil,0
+  for _,q in ipairs(list) do
+    local radius=max(q.hx,q.hz)
+    if not support or (q.cy>=ymin and q.x+radius>=x0 and q.x-radius<=x1 and q.z+radius>=z0 and q.z-radius<=z1) then
+      n=n+1
+      local ca,sa=math.cos(q.angle),math.sin(q.angle)
+      local tau=-math.log(1-min(.46,q.alpha))
+      local b,a=beams[n],axes[n]
+      if not b then b,a={},{};beams[n],axes[n]=b,a end
+      b[1],b[2],b[3],b[4]=q.x,q.z,q.cy,previous==q.owner and tau or -tau
+      a[1],a[2],a[3],a[4]=ca/q.hx,-sa/q.hx,sa/q.hz,ca/q.hz
+      previous=q.owner
+    end
+  end
+  return n
+end
 local function renderDepth(v,ws,ctx,list,kx,kz,strength,rs)
   local g=love.graphics
-  local geometry,support,sh,guard
+  local geometry,support,sh,guard,ymin,ymax
   if ctx then
     local ready,why=pcall(prepareDepth,g)
     if not ready then depthFailure=tostring(why);return false,depthFailure end
     geometry,sh=depthMesh,depthShader
   else
-    local ready,m,window=pcall(prepareTerrain,g,v,rs)
+    local ready,m,window,lo,hi=pcall(prepareTerrain,g,v,rs)
     if not ready then return false,tostring(m) end
     if not m then return false,'no terrain mesh' end
-    geometry,sh,support=m,terrainShader,window
+    geometry,sh,support,ymin,ymax=m,terrainShader,window,lo,hi
     local worked,permit=pcall(guardTerrain,g,v)
     if not worked then
       proofFailure=tostring(permit);L.releaseTerrainProof()
@@ -1009,20 +1055,8 @@ local function renderDepth(v,ws,ctx,list,kx,kz,strength,rs)
       terrainShader,sh=result,result
     end
   end
-  table.sort(list,function(a,b)
-    if a.owner~=b.owner then return a.owner<b.owner end
-    return a.order<b.order
-  end)
-  local previous
-  for i,q in ipairs(list) do
-    local ca,sa=math.cos(q.angle),math.sin(q.angle)
-    local tau=-math.log(1-min(.46,q.alpha))
-    local b,a=beams[i],axes[i]
-    if not b then b,a={},{};beams[i],axes[i]=b,a end
-    b[1],b[2],b[3],b[4]=q.x,q.z,q.cy,previous==q.owner and tau or -tau
-    a[1],a[2],a[3],a[4]=ca/q.hx,-sa/q.hx,sa/q.hz,ca/q.hz
-    previous=q.owner
-  end
+  local count=beamPackets723(list,support,ymin,ymax,kx,kz)
+  if count==0 then return true end
   local share=strength/max(1,strength+max(0,tonumber(ws.receiverAmbientIntensity) or 0)
     +max(0,tonumber(ws.receiverMoonIntensity) or 0))
   local pushed,submitted=false,false
@@ -1036,7 +1070,7 @@ local function renderDepth(v,ws,ctx,list,kx,kz,strength,rs)
     sh:send('shear',{kx,kz})
     sh:send('curve',{v.curveX or 0,v.curveZ or 0,v.curveK or 0})
     sh:send('sunShare',share)
-    sh:send('beams',unpack(beams,1,#list));sh:send('axes',unpack(axes,1,#list));sh:send('beamCount',#list)
+    sh:send('beams',unpack(beams,1,count));sh:send('axes',unpack(axes,1,count));sh:send('beamCount',count)
     g.push('all');pushed=true
     if ctx then
       g.setCanvas(ctx.colour) -- detach native depth before sampling it

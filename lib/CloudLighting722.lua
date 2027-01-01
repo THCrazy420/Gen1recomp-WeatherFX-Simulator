@@ -73,13 +73,13 @@ function M.compile(s,solo,resolved,remnant)
   s=swap(s,marker,'if(wxBodies722==1){\n'..solo..'          } else {\n          '..marker)
   local finish='lightColor=clamp(direct632+diffuse632,vec3(0.0),vec3(1.25));'
   s=swap(s,finish,finish..'\n          }')
-  -- A remnant key only receives w=2 or a plain w=0 draw. Never lend it
-  -- to the different intermediate breakup model (w=1).
+  -- The resident uniform already selects original erosion (w=1),
+  -- remnant evaporation (w=2) or the plain field (w=0). Preserve all
+  -- three so a settings change can keep the same linked density shader.
   if remnant then
-    local a=s:find('} else if (s417AmbientDissipation.w>0.5) {',1,true)
-    local b=a and s:find('} else if (s417AmbientDissipation.x>0.0001) {',a,true)
-    assert(a and b and s:find('if (s417AmbientDissipation.w>1.5)',1,true))
-    s=s:sub(1,a-1)..s:sub(b)
+    assert(s:find('if (s417AmbientDissipation.w>1.5) {',1,true) and
+           s:find('} else if (s417AmbientDissipation.w>0.5) {',1,true) and
+           s:find('} else if (s417AmbientDissipation.x>0.0001) {',1,true))
   end
   return s
 end

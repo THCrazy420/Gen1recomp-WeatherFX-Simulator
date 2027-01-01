@@ -160,10 +160,19 @@ local function ensure()
   end
   if not state.seed then
     local okB,B=pcall(V.require,'InstanceSeedBuffer');local sm,cap=nil,0
-    if okB and B and B.get then sm,cap=B.get() end
-    if not sm then state.reason='instance seed buffer unavailable';return false end
-    local okA=pcall(state.base.attachAttribute,state.base,'InstanceSeed',sm,'perinstance')
-    if not okA then state.failed=true;state.reason='front precip seed attach failed';return false end
+    local function attach(mesh)
+      local ok,result=pcall(state.base.attachAttribute,state.base,'InstanceSeed',mesh,'perinstance')
+      return ok and result~=false
+    end
+    if okB and B and B.pageSeeds then
+      sm,cap=B.pageSeeds(state.page)
+      if sm and not attach(sm) then sm=nil end
+    end
+    if not sm then
+      if okB and B and B.get then sm,cap=B.get() end
+      if not sm then state.reason='instance seed buffer unavailable';return false end
+      if not attach(sm) then state.failed=true;state.reason='front precip seed attach failed';return false end
+    end
     state.seed,state.seedCap=sm,tonumber(cap) or 8192
   end
   if not state.shader then

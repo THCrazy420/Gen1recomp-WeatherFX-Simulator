@@ -46,10 +46,12 @@ local function roofAtlas(size,rows,highest)
   end
   data=data or love.image.newImageData(size,size,'rgba8')
   local i0,j0,i1,j1=size,size,-1,-1
-  for _,r in ipairs(rows) do
-    data:setPixel(r[1],r[2],r[3],r[3]*clamp(r[4]/scale,0,1),r[5],r[6])
-    i0,j0=math.min(i0,r[1]),math.min(j0,r[2])
-    i1,j1=math.max(i1,r[1]),math.max(j1,r[2])
+  -- Keep one flat staging array per build instead of a table per texel.
+  for k=1,#rows,6 do
+    local x,y,flux=rows[k],rows[k+1],rows[k+2]
+    data:setPixel(x,y,flux,flux*clamp(rows[k+3]/scale,0,1),rows[k+4],rows[k+5])
+    i0,j0=math.min(i0,x),math.min(j0,y)
+    i1,j1=math.max(i1,x),math.max(j1,y)
   end
   -- The atlas starts cleared and only rows above can contain material.
   -- Keep one full empty texel beyond each occupied cell for bilinear taps.
@@ -64,27 +66,30 @@ local function grid(d,cell,dock,passage)
   local liquidCount,iceCount,peakLiquid,peakIce=0,0,0,0
   local n,hi,peak=0,0,0
   local rx,rz=d.precipRadiusX550,d.precipRadiusZ550
+  local maturity=Cells.precipMaturity(cell)
+  local maxFlux=math.max(.0001,d.amp*d.precipMaturity)
   for j=0,side-1 do
     local az=(((j+.5)/side)*2-1)*extent*rz
     for i=0,side-1 do
       local ax=(((i+.5)/side)*2-1)*extent*rx
       local dx,dz=d.vx*ax-d.vz*az,d.vz*ax+d.vx*az
       local wx,wz=cell.x+dx,cell.z+dz
-      Cells.influenceInto(cell,wx,wz,sample)
+      Cells.wetFieldInto702(cell,wx,wz,sample,maturity,passage)
       local wet=sample.precip or 0
-      if passage and not sections then
+      if wet>.012 and passage and not sections then
         -- S552 has a single liquid phase. Bake the actual local share into
         -- the existing flux/base texture; no second grid or sampler is needed.
-        local q=passage.sampleInto(cell,wx,wz,weights,sample)
-        wet=q.rainFlux
+        wet=passage.sampleInto(cell,wx,wz,weights,sample,true)
       end
       local top=wet>.012 and dock(.5+.5*ax/d.rx,.5+.5*az/d.rz)
       if top and top>2 then
-        local normalized=clamp(wet/math.max(.0001,d.amp*d.precipMaturity),0,1)
+        local normalized=clamp(wet/maxFlux,0,1)
         local support=normalized*smooth(.012,.045,normalized)
         -- A free slot is zero in a new ImageData. Refill always uses a fresh
         -- buffer so a shrinking storm leaves no stale wet columns behind.
-        rows[#rows+1]={i,j,support,top,support*(sample.rainFootprint or 0),support*(sample.electricalFootprint or 0)}
+        local k=n*6
+        rows[k+1],rows[k+2],rows[k+3]=i,j,support
+        rows[k+4],rows[k+5],rows[k+6]=top,support*(sample.rainFootprint or 0),support*(sample.electricalFootprint or 0)
         if sections then
           local q=passage.sampleInto(cell,wx,wz,weights,sample)
           if q then
@@ -147,6 +152,7 @@ local function footMaterial(d,cell,dock,passage)
   local rows={}
   local sample,weights={},{}
   local maxFlux=math.max(.0001,d.amp*d.precipMaturity)
+  local maturity=Cells.precipMaturity(cell)
   local n,surface,virga,hi,peak=0,0,0,0,0
   for j=0,size-1 do
     local az=(((j+.5)/size)*2-1)*extent*d.precipRadiusZ550
@@ -154,18 +160,22 @@ local function footMaterial(d,cell,dock,passage)
       local ax=(((i+.5)/size)*2-1)*extent*d.precipRadiusX550
       local x=cell.x+d.vx*ax-d.vz*az
       local z=cell.z+d.vz*ax+d.vx*az
-      Cells.influenceInto(cell,x,z,sample)
-      local ground=passage.sampleInto(cell,x,z,weights,sample).rainFlux
+      Cells.wetFieldInto702(cell,x,z,sample,maturity,true)
+      -- Neither the liquid share nor the aloft supply can exceed the
+      -- storm's precipitation. Never use scratch fields at a dry point.
+      local ground=sample.precip>.008 and passage.sampleInto(cell,x,z,weights,sample,true) or 0
       -- Falling water aloft can survive in a column whose surface has
       -- cleared. Require actual cell precipitation, its precipitation
       -- lobe/downdraft, and real condensate over the same location.
-      local origin=sample.precip*math.max(sample.downdraft,sample.rainFootprint)*(1-sample.clearSlot)
+      local origin=sample.precip>.008 and sample.precip*math.max(sample.downdraft,sample.rainFootprint)*(1-sample.clearSlot) or 0
       local supply=math.max(ground,origin)
       local roof=supply>.008 and dock(.5+.5*ax/d.rx,.5+.5*az/d.rz)
       if roof and roof>2 then
         local raw=clamp(supply/maxFlux,0,1)
         local contact=ground>.008 and math.min(raw,ground/maxFlux) or 0
-        rows[#rows+1]={i,j,raw,roof,contact,raw*sample.electricalFootprint}
+        local k=n*6
+        rows[k+1],rows[k+2],rows[k+3]=i,j,raw
+        rows[k+4],rows[k+5],rows[k+6]=roof,contact,raw*sample.electricalFootprint
         n=n+1;hi=math.max(hi,roof);peak=math.max(peak,ground)
         if contact>0 then surface=surface+1 else virga=virga+1 end
       end
@@ -303,11 +313,15 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc){
       float rainsheet=smoothstep(-.49,.56,lobes(rainPos+vec2(.003,-.002)*phase.x*wind));
       float filaments=.55+.45*lobes(rainPos*vec2(1.4,3.7)+vec2(-.015,.011)*phase.x*wind);
       float rain=(.07+.93*rainsheet)*(.55+.45*filaments);
-      vec2 snowPos=n*vec2(8.,5.6)+id+wind*vec2(-1.42*below,.91*below*below);
-      float gust=lobes(snowPos+vec2(-.014,.009)*phase.x*wind);
-      float folds=smoothstep(-.65,.61,gust+.19*sin(5.*h+snowPos.y));
-      float snow=.14+.86*folds;
       float liquid=0.,ice=0.;
+#ifndef GROUND_SHAFT
+      float snow=0.;
+      if(phase.w>0.) {
+        vec2 snowPos=n*vec2(8.,5.6)+id+wind*vec2(-1.42*below,.91*below*below);
+        float gust=lobes(snowPos+vec2(-.014,.009)*phase.x*wind);
+        float folds=smoothstep(-.65,.61,gust+.19*sin(5.*h+snowPos.y));
+        snow=.14+.86*folds;
+      }
 #ifdef DRAGON_PASSAGE
       // The liquid corridor has relatively continuous fall through the
       // sub-cloud layer. Slower descending ice folds and bends across it.
@@ -326,7 +340,7 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc){
       }
 #endif
       liquid*=phase.z;ice*=phase.w;
-      #ifdef GROUND_SHAFT
+#else
       // The optical path between supply aloft and remaining rain on the
       // surface follows a falling sheet. Evaporating drops lose squared
       // radius along their fall; for similar drops, volume flux scales
@@ -355,10 +369,11 @@ vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc){
       float edge=smoothstep(0.,.07,below); // taper into the sampled water roof
       // A dry outer filament can evaporate aloft. A mature core has a
       // continuous surface curtain, including its lowest few meters.
+#ifdef GROUND_SHAFT
+      float evaporation=1.; // endpoint-constrained drop shrinkage above owns evaporation
+#else
       float virga=(1.-smoothstep(.025,.23,field.x*packet.r))*.46;
       float evaporation=1.-(1.-smoothstep(virga-.05,virga+.05,h))*smoothstep(.001,.09,virga);
-      #ifdef GROUND_SHAFT
-      evaporation=1.; // endpoint-constrained drop shrinkage above owns evaporation
 #endif
       float transfer=smoothstep(32.,220.,t); // local drops own the first meters
       float tau=depth*field.x*packet.r*edge*transfer*water*evaporation*.0055;

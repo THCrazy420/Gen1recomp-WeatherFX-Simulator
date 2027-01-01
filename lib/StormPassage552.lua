@@ -23,7 +23,7 @@ function P.enabledFor(c)
     and (not Settings.allowSevereWeather or Settings.allowSevereWeather())
 end
 
-function P.sampleInto(c,x,z,out,influence)
+function P.sampleInto(c,x,z,out,influence,rainOnly723)
   if not owns(c) then return nil end
   local q=influence or Cells.influenceInto(c,x,z,physical)
   local dx,dz=x-c.x,z-c.z
@@ -35,9 +35,6 @@ function P.sampleInto(c,x,z,out,influence)
   local offset=across-.08
   local nose=.70-.48*offset*offset
   local ahead=along-nose
-  local width=1-smooth(.48,.88,abs(offset))
-  local edge=width*(1-smooth(.035,.19,abs(ahead)))
-  local outflow=(q.outflowFootprint or 0)*Cells.precipMaturity(c)*(1-smooth(1.02,1.18,q.distance))
   local wet=q.precip or 0
   local core=max(q.rainFootprint or 0,q.downdraft or 0)
   -- Keep a weaker trailing rain sheet behind the narrow downdraft and any
@@ -47,6 +44,12 @@ function P.sampleInto(c,x,z,out,influence)
   local arrival=1-smooth(-.24,-.08,ahead)
   local sheet=.30*(1-smooth(-.22,.28,along))*(1-smooth(.18,.65,abs(offset)))
   local water=rear*arrival*(1-.90*(q.clearSlot or 0))*max(sheet,smooth(.045,.82,core))
+  -- Atlas and contact callers consume only rainFlux, never wind,
+  -- section names or normals. The physical liquid equation stays shared.
+  if rainOnly723 then return wet*water end
+  local width=1-smooth(.48,.88,abs(offset))
+  local edge=width*(1-smooth(.035,.19,abs(ahead)))
+  local outflow=(q.outflowFootprint or 0)*Cells.precipMaturity(c)*(1-smooth(1.02,1.18,q.distance))
   local inflow=width*smooth(.01,.17,ahead)*(1-smooth(.27,.47,ahead))
   local edgeFlux=outflow*edge
   local windFlux=max(edgeFlux,.42*outflow*inflow,.60*wet*core*rear)

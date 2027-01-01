@@ -1,4 +1,4 @@
--- Render optically thick regional cloud interiors at half linear resolution.
+-- Render optically thick regional cloud interiors at reduced linear resolution.
 -- Low-alpha and high-contrast boundaries are integrated at native resolution.
 -- This layer belongs to a single draw. No prior frame, pose or light survives.
 local M={}
@@ -10,7 +10,7 @@ local layer,neutral,width,height,layerTarget,colorFormat,depthFormat
 local resourceFailure
 local composite721,failed721
 -- The full adaptive shader re-evaluates most thin or horizon pixels after
--- the half-size pass. On constrained tiers, resolve the current premultiplied
+-- the reduced pass. On constrained tiers, resolve the current premultiplied
 -- cloud layer directly. Preserve the mesh depth against the real terrain.
 local function prepareHalf721()
     if failed721 then error(failed721,0) end
@@ -56,11 +56,12 @@ bool resolveInterior549(vec2 position, out vec4 value) {
     vec4 c=Texel(interior549,uv+vec2(0.,stepSize.y));
     vec4 e=Texel(interior549,uv+stepSize);
     vec4 lo=min(min(a,b),min(c,e)),hi=max(max(a,b),max(c,e));
-    // Require dense coverage at all four taps. Mixed coverage can reveal a
+    // Require smooth coverage at all four taps. Mixed coverage can reveal a
     // feather, inset or silhouette; let the original ray resolve that pixel.
-    if (lo.a<.80 || hi.a-lo.a>.070) return false;
+    bool dense=lo.a>=.80;
+    if (lo.a<.20 || hi.a-lo.a>(dense ? .070 : .020)) return false;
     vec3 span=hi.rgb-lo.rgb;
-    if (max(max(span.r,span.g),span.b)>.12) return false;
+    if (max(max(span.r,span.g),span.b)>(dense ? .12 : .024)) return false;
     vec4 premul=mix(mix(a,b,f.x),mix(c,e,f.x),f.y);
     value=vec4(premul.rgb/max(.0001,premul.a),premul.a);
     return true;
@@ -116,7 +117,9 @@ local function prepare(w,h,canvas,depth)
     if layer then layer:release();layer=nil end
     if neutral then neutral:release();neutral=nil end
     width,height,colorFormat,depthFormat=w,h,fmt,zfmt
-    local lw,lh=math.ceil(w/2),math.ceil(h/2)
+    -- A shared 40% layer keeps the attachment and sampler stable through
+    -- a preset change. High and Max retrace contrast, horizon and edges.
+    local lw,lh=math.ceil(w*.4),math.ceil(h*.4)
     local ok,result=pcall(function()
         neutral=graphics.newCanvas(3,3,{format=fmt,readable=true,dpiscale=1,msaa=0})
         neutral:setFilter('nearest','nearest')
@@ -190,8 +193,13 @@ function M.draw(shader,mesh,d)
     if not half and d.economy549~='adaptive-interior' then graphics.draw(mesh);return end
     -- Restore the exact framebuffer, stencil/depth, scissor and color mask
     -- before compositing onto terrain. Do not read a bound render target.
+    -- Pair only the preliminary lighting estimate. Each density sample,
+    -- including the midpoint cutoff, survives. Restore the original value
+    -- for full-resolution refinement even when the coarse target fails.
+    local pair=not half and d.pairFraction687 and d.pairFraction687<1 and (d.flash or 0)<=.0001
     graphics.push('all')
     local ok,err=pcall(function()
+        if pair then shader:send('pairFraction687',1) end
         if not half or d.adaptive721 then
             shader:send('resolve549',0)
             shader:send('interior549',neutral)
@@ -209,6 +217,7 @@ function M.draw(shader,mesh,d)
         graphics.draw(mesh)
     end)
     graphics.pop()
+    if pair then shader:send('pairFraction687',d.pairFraction687) end
     if half then
         if ok then
             graphics.push('all')

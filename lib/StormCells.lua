@@ -456,7 +456,7 @@ end
 
 -- A wet-field caller supplies the cell's fixed maturity once per grid.
 -- All general queries still need cloud, trail and other descriptor fields.
-local function influence(c,x,z,out,wetMaturity)
+local function influence(c,x,z,out,wetMaturity,passage723)
   local amp,rs,stage,u=lifeProfile(c)
   local dx,dz=(x-c.x),(z-c.z)
   -- Rotate the footprint with travel direction. A few cheap analytic waves
@@ -498,6 +498,9 @@ local function influence(c,x,z,out,wetMaturity)
   -- unchanged.  This is not a visual/cloud-shape experiment.
   precip=clamp(precip*ready,0,1)
   if wetMaturity then
+    -- Rain and mixed-phase shaft columns need the physical ellipse, but
+    -- never the cloud/anvil precursor or observer-facing metadata.
+    if passage723 then out.rx,out.rz,out.distance=c.rx*rs,c.rz*rs,d end
     out.precip=precip
     return out
   end
@@ -524,8 +527,8 @@ end
 
 -- Internal wet field only. The caller must use the matching maturity and
 -- must ignore other scratch values whenever precipitation is zero.
-function C.wetFieldInto702(c,x,z,out,maturity)
-  return influence(c,x,z,out,maturity)
+function C.wetFieldInto702(c,x,z,out,maturity,passage723)
+  return influence(c,x,z,out,maturity,passage723)
 end
 
 -- Public read-only point sampler for render/audio systems that need the exact

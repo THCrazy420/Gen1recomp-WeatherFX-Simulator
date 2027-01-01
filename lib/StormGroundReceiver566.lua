@@ -75,11 +75,13 @@ function M.program(native,source)
   if not r.shader then error(r.error,0) end
   return r.shader
 end
--- Low tiers only. A directional ray through a receiver below the entire
+-- A directional ray through a receiver below the entire
 -- cloud crosses the same material as its projection onto world Y=0. Trace
 -- both lights on a bounded ground lattice every draw, without camera history.
 -- Keep M.source unchanged: private diffuse QA derives its own quadrature there.
-local SIDE,STEP=96,16
+-- One texture across quality changes. The low tiers only write the active
+-- square, while the finer grids preserve sub-tile detail for High and Max.
+local SIDE=64
 local fields=setmetatable({},{__mode='k'})
 local field
 local fieldEnd=[[
@@ -109,7 +111,7 @@ float projected721(vec3 w,vec3 d,int channel) {
     if(grid721.w>0. && w.y<origin.y-halfSize.z && d.y>.0001) {
         vec2 q=(w.xz-d.xz*(w.y/d.y)-grid721.xy)/grid721.z;
         if(all(greaterThanEqual(q,vec2(0.))) && all(lessThanEqual(q,vec2(grid721.w-1.)))) {
-            return Texel(transmission721,(q+.5)/grid721.w)[channel];
+            return Texel(transmission721,(q+.5)/vec2(textureSize(transmission721,0)))[channel];
         }
     }
     return groundTransmission566(w,d);
@@ -142,19 +144,29 @@ local function receiverGrid(voxel,p,w,h)
      not (d.rx and d.rz and d.range and d.base and d.base>0) or
      math.min(d.rx,d.rz)<1536 or d.range>math.min(d.rx,d.rz) or
      not (voxel.eye[2] and voxel.eye[2]<d.base) or
-     M.qaReadback or w*h<SIDE*SIDE*4 or not V.peek or not g.rectangle then return end
+     M.qaReadback or not V.peek or not g.rectangle then return end
   local quality,world=V.peek('Quality'),V.peek('WeatherWorldSpace')
   if not (quality and quality.tier and world and world.currentOrigin) then return end
   local tier=quality.tier()
-  if tier~='potato' and tier~='low' and tier~='medium' then return end
+  local side,step=SIDE,16
+  if tier=='potato' or tier=='low' then side=48
+  elseif tier=='max' or tier=='high' then
+    -- Reserve the finer interpolation path for broad bodies with a
+    -- horizontal voxel spacing of at least 42 world units.
+    if math.min(d.rx,d.rz)<3072 then return end
+    -- A larger cell has coarser native voxels. Keep at least four
+    -- terrain samples per horizontal voxel and cover distant meshes.
+    if math.min(d.rx,d.rz)<4608 then step=tier=='max' and 10 or 12 end
+  elseif tier~='medium' then return end
+  if w*h<side*side*4 then return end
   -- Snap the window to the canonical chart, including across map rebases.
   -- Moving the window never changes the coordinates of overlapping nodes.
   local ox,oz=world.currentOrigin()
   local x,z=voxel.eye[1],voxel.eye[3]
   if not (ox and oz and x and z) then return end
-  local x0=(math.floor((x+ox)/STEP)-SIDE/2)*STEP-ox
-  local z0=(math.floor((z+oz)/STEP)-SIDE/2)*STEP-oz
-  return {x0,z0,STEP,SIDE}
+  local x0=(math.floor((x+ox)/step)-side/2)*step-ox
+  local z0=(math.floor((z+oz)/step)-side/2)*step-oz
+  return {x0,z0,step,side}
 end
 local function bindReceiver(sh,p,lights,weights)
   p.bind(sh)
@@ -175,7 +187,7 @@ local function fillField(p,grid,lights,weights)
   trace:send('grid721',grid)
   g.setShader(trace);g.setCanvas(field)
   g.setDepthMode();g.setBlendMode('replace','premultiplied')
-  g.rectangle('fill',0,0,SIDE,SIDE)
+  g.rectangle('fill',0,0,grid[4],grid[4])
   return pair.sample
 end
 local function prepareField(voxel,p,lights,weights,grid)
@@ -219,12 +231,58 @@ function M.supported698(rows)
   end
   return any
 end
+-- The companion can promote an outdoor body mesh to a shared body +
+-- border view once asynchronous meshing finishes. Resolve only the
+-- companion's own non-owning view, never infer parts from table fields.
+-- Both pieces use the same model and atlas. Neither may be omitted or
+-- retained across frames. A missing API or incomplete pair stays on the
+-- ordinary projected shadow fallback.
+local partsHost,partsFor
+local function bodyAndRing(mesh)
+  if type(mesh)~='table' or type(mesh.getVertexCount)~='function' then return end
+  local bridge=V.peek and V.peek('DramalessAtmos')
+  local host=bridge and bridge._hostLib
+  if not host or not host.require then return end
+  if partsHost~=host then
+    partsHost,partsFor=host,nil
+    local ok,module=pcall(host.require,'MeshParts')
+    if ok and type(module)=='table' and type(module.parts)=='function' then partsFor=module.parts end
+  end
+  if not partsFor then return end
+  local ok,parts=pcall(partsFor,mesh)
+  if not ok or type(parts)~='table' or #parts~=2 or parts[1]==parts[2] then return end
+  for i=1,2 do
+    local part=parts[i]
+    if (type(part)~='userdata' and type(part)~='table') or type(part.getTexture)~='function' then return end
+    local valid,atlas=pcall(part.getTexture,part)
+    if not valid or not atlas then return end
+  end
+  return parts
+end
+local function receiverRows(rows)
+  if M.supported698(rows) then return rows end
+  local result={}
+  for _,row in ipairs(rows) do
+    local mesh=row.mesh
+    if mesh then
+      if (type(mesh)=='table' or type(mesh)=='userdata') and type(mesh.getTexture)=='function' then
+        result[#result+1]=row
+      else
+        local parts=bodyAndRing(mesh)
+        if not parts then return end
+        for i=1,2 do result[#result+1]={mesh=parts[i],x=row.x,z=row.z} end
+      end
+    end
+  end
+  if #result>0 then return result end
+end
 function M.draw(voxel,lights,packets,terrain)
   local stats={owners=#packets,draws=0,applied=false,reason='inactive',claimed={}};M.last=stats
   if #packets==0 then return stats end
   if M.qaOmit then stats.reason='qa-omitted';return stats end
   if not terrain or not terrain.rows or #terrain.rows==0 then stats.reason='native-terrain-unavailable';return stats end
-  if not M.supported698(terrain.rows) then stats.reason='unsupported-terrain-batch';return stats end
+  local rows=receiverRows(terrain.rows)
+  if not rows then stats.reason='unsupported-terrain-batch';return stats end
   local weights=M.weights(lights);stats.sunWeight,stats.moonWeight=weights[1],weights[2]
   if weights[1]+weights[2]<.0001 then stats.reason='no-direct-irradiance';return stats end
   local bound=g.getCanvas()
@@ -257,7 +315,7 @@ function M.draw(voxel,lights,packets,terrain)
           if built then
             sh=result
             stats.fieldOwners=(stats.fieldOwners or 0)+1
-            stats.fieldNodes=(stats.fieldNodes or 0)+SIDE*SIDE
+            stats.fieldNodes=(stats.fieldNodes or 0)+grid[4]*grid[4]
           else
             fields[p.native]=false
             stats.fieldError=tostring(result)
@@ -279,7 +337,7 @@ function M.draw(voxel,lights,packets,terrain)
       end
       sh:send('vp','row',voxel.vp);sh:send('curve566',{voxel.curveX or 0,voxel.curveZ or 0,voxel.curveK or 0})
       g.setShader(sh)
-      for _,row in ipairs(terrain.rows) do
+      for _,row in ipairs(rows) do
         if row.mesh and row.mesh:getTexture() then
           sh:send('model566','row',translation(row.x,row.z));g.draw(row.mesh);stats.draws=stats.draws+1
         end
