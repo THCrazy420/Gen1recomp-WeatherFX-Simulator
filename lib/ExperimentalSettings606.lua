@@ -73,7 +73,7 @@ X.rows[#X.rows+1]={key="expS657",flag="_S657WorldSeedTrial",module="AmbientPopul
 X.rows[#X.rows+1]={key="expS658",flag="_S658SeededCondensateTrial",module="CloudVolumeGenerator414",label="SEEDED CLOUD STRUCTURE",help="Forms ordinary cumulus, stratocumulus and altocumulus from individual 3D plumes, layers and eroded edges. Uses birth seed, moisture and wind. Stratocumulus requires S640. Can increase generation time. OFF restores the previous cloud shapes.",needs={}}
 X.rows[#X.rows+1]={key="expS659",flag="_S659ConservativeGridTrial",module="CloudContact615",label="RETAIN MIXED CUMULUS",help="Retain up to two mixed cumulus pairs with Cloud Detail Transport. World Seeds and Seeded Structure can prepare packed sources on the CPU. Saves mixed fields. Shared drawing needs an isolated visible pair. Use a test save.",needs={"expS622"}}
 X.rows[#X.rows+1]={key="expS660",flag="_S660WorldStormTrial",module="StormCells",label="REGIONAL STORM TRACKS",help="Anchor new storm tracks to mapped source regions. Keep regional schedules and storm motion across saves. Continues with cloud drawing OFF.",needs={},independentOfClouds=true}
-X.rows[#X.rows+1]={key="expS661",flag="_S661ContactTrial",module="FrontPrecipContact661",label="FRONT PRECIPITATION CONTACT",help="Check falling rain, snow and hail against storm coverage, local phase and terrain. Clip procedural particles to sampled surfaces. Only affects physical 3D Fronts. Works with cloud drawing OFF.",needs={},independentOfClouds=true}
+X.rows[#X.rows+1]={key="expS661",flag="_S661ContactTrial",module="FrontPrecipContact661",label="FRONT PRECIPITATION CONTACT",help="Check falling rain, snow and hail against storm coverage, local phase and terrain. Clip procedural particles to sampled surfaces. Only affects Dynamic Fronts. Works with cloud drawing OFF.",needs={},independentOfClouds=true}
 X.rows[#X.rows+1]={key="expS662",flag="_S662DirectionalDeckTrial",module="WeatherLightingState",label="CLOUD LAYER LIGHT PATHS",help="Uses separate Sun and Moon elevations through higher cloud layers. Reduces false night darkening by separating air and cloud attenuation. Requires Cloud Dawn / Night Light. OFF restores previous lighting.",needs={"expS629"}}
 X.rows[#X.rows+1]={key="expS664",flag="_S664MatureBreakupTrial",module="CloudFragment646",label="MATURE CLOUD BREAKUP",help="Look for persistent separation of formerly joined stratocumulus cores before late evaporation. Existing splits keep their material when switched off. Requires Persistent Cloud Breakup.",needs={"expS655"}}
 X.rows[#X.rows+1]={key="expS665",flag="_S665RegionalForecastTrial",module="AmbientPopulation559",label="REGIONAL CLOUD FORECAST",help="Use the saved weather seed and simulation clock to steer cloud layers and humidity. Local gusts no longer steer distant banks. Storms still control rain. Requires World-seeded Cloud Births.",needs={"expS657"},independentOfClouds=true}
@@ -164,7 +164,7 @@ end
 function X.status(S,key)
   if S.get(key)~='on' then return 'OFF' end
   if key=='expEarlyCloudCull' then
-    if S.weatherStyle and S.weatherStyle()=='2d' then return 'ON / 3D ONLY' end
+    if S.weatherStyle and S.weatherStyle()~='front3d' then return 'ON / FRONTS ONLY' end
     return S.get('clouds')=='off' and 'ON / CLOUDS OFF' or 'ON'
   end
   if S.frontStyleEnabled and not S.frontStyleEnabled() then return 'ON / FRONTS ONLY' end
@@ -272,6 +272,9 @@ end
 function X.syncLoaded(S,peek)
   local bridge=peek('DramalessAtmos')
   local renderer=bridge and bridge._cin
+  -- A style switch can leave the renderer idle during a clear opening.
+  -- Invalidate its settings snapshot even before the next 3D draw.
+  if renderer then renderer._standardRevision=nil end
   apply(renderer and X.rows or modules,renderer,S,peek)
 end
 return X

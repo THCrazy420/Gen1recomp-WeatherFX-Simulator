@@ -65,8 +65,8 @@ Settings.SCHEMA = {
   },
   {
     key = "weatherStyle", label = "WEATHER STYLE", type = "choice", default = "front3d",
-    choices = { { "2D WEATHER", "2d" }, { "3D WEATHER", "3d" }, { "3D FRONTS", "front3d" } },
-    help = "Chooses the main Weather FX system. 2D WEATHER uses the classic flat weather layer. 3D WEATHER uses world-space rain, snow, fog, clouds, lightning and other voxel effects without moving weather fronts. 3D FRONTS uses the same 3D effects plus the regional Weather Fronts and Weather Director system. Changing this setting also changes which Weather FX submenus are shown, so you only see controls that matter to the style you picked.",
+    choices = { { "2D WEATHER", "2d" }, { "STANDARD 3D", "3d" }, { "DYNAMIC FRONTS", "front3d" } },
+    help = "2D WEATHER draws effects on screen. STANDARD 3D uses world-space effects and one cloud layer that follows the weather. DYNAMIC FRONTS simulates moving regional weather systems with developing clouds and storms.",
   },
   {
     -- ALWAYS <WEATHER>: the "always snow", "always rain" switch, on the
@@ -85,7 +85,7 @@ Settings.SCHEMA = {
     -- type adds its rung here with no second list to keep in step.
     key = "always", label = "ACTIVE WEATHER", type = "choice", default = "auto",
     choices = nil,          -- filled in below
-    help = "Chooses weather only for 2D WEATHER and plain 3D WEATHER. RANDOM lets Weather FX choose naturally, CYCLE rotates through weather, OFF turns ordinary Weather FX weather off, and a named weather pins that weather. In 3D FRONTS this selector is intentionally hidden and ignored because the Weather Director exclusively owns active weather geography.",
+    help = "Choose weather in 2D WEATHER and STANDARD 3D. RANDOM follows natural changes. CYCLE rotates through weather types. OFF disables weather. Pick a named type to hold it. DYNAMIC FRONTS sets local weather automatically.",
   },
   {
     key = "intensity", label = "WEATHER STRENGTH", type = "choice", default = "auto",
@@ -235,7 +235,7 @@ Settings.SCHEMA = {
   {
     key = "clouds", label = "3D CLOUDS", type = "choice", default = "on",
     choices = { { "ON", "on" }, { "OFF", "off" } },
-    help = "Shows or hides Weather FX 3D cloud banks when a compatible 3D world is active. Turning clouds off does not stop rain, snow, hail, lightning, or other weather systems.",
+    help = "Show or hide the overhead layer in STANDARD 3D or the moving clouds in DYNAMIC FRONTS. Rain, snow, hail and lightning can still appear with clouds off.",
   },
   {
     key = "cloudHeight", label = "CLOUD HEIGHT", type = "choice", default = "raised",
@@ -262,7 +262,7 @@ Settings.SCHEMA = {
       { "S132 CONNECTED ROOT (EXPERIMENT)", "connected" },
       { "S132 ROOT + VDB 48 (EXPERIMENT)", "connectedhi" },
     },
-    help = "PRIVATE BEST-OF VISUAL TEST. Works only on a live Director-owned Field 8 thunderstorm in 3D FRONTS. BEST RETAINED = S113 cloud core + S108 shared optical transport + S117 matched rain shaft; this is the default. CORE and SHIELD isolate material for comparison, ORIGINAL VDB 24/48 adds source detail, CONNECTED ROOT compares rejected S132 research anatomy. Your storm path, other cloud families, seasons, rain ownership, and saves are unchanged. The high-detail modes use additional GPU memory; return to BEST RETAINED for normal testing.",
+    help = "PRIVATE BEST-OF VISUAL TEST. Works only on a live Director-owned Field 8 thunderstorm in DYNAMIC FRONTS. BEST RETAINED = S113 cloud core + S108 shared optical transport + S117 matched rain shaft; this is the default. CORE and SHIELD isolate material for comparison, ORIGINAL VDB 24/48 adds source detail, CONNECTED ROOT compares rejected S132 research anatomy. Your storm path, other cloud families, seasons, rain ownership, and saves are unchanged. The high-detail modes use additional GPU memory; return to BEST RETAINED for normal testing.",
   },
   {
     key = "cloudFamilyPreview", label = "AMBIENT CLOUDS (8 FAMILIES)", type = "choice", default = "director",
@@ -282,7 +282,7 @@ Settings.SCHEMA = {
     -- OFF is mandatory until Yellow+Crystal+hardware perf and art gates pass.
     key = "allCloudVolumesResearch", label = "ALL CLOUD VOLUMES (TEST)", type = "choice", default = "off",
     choices = { { "RETAINED LOOK (SAFE)", "off" }, { "3D DENSITY — PRIVATE TEST", "on" } },
-    help = "PRIVATE VISUAL TEST: replaces billboard cloud layers with true 3D density in the 3D WEATHER and 3D FRONTS sky, including thin wisps and broad sheets. CLOUDS MAY LOOK INCORRECT AND MAY RUN VERY SLOWLY, especially on Crystal. Does not change 2D WEATHER, the Weather Director, precipitation, the host or voxel mods. Return to RETAINED LOOK for normal play. This is NOT an approved release look.",
+    help = "PRIVATE VISUAL TEST: replaces billboard cloud layers with true 3D density in the STANDARD 3D and DYNAMIC FRONTS sky, including thin wisps and broad sheets. CLOUDS MAY LOOK INCORRECT AND MAY RUN VERY SLOWLY, especially on Crystal. Does not change 2D WEATHER, the Weather Director, precipitation, the host or voxel mods. Return to RETAINED LOOK for normal play. This is NOT an approved release look.",
   },
   {
     -- S239 PRIVATE: explicit 12/24/32/48/64/96/128 actual volume integration.
@@ -576,7 +576,7 @@ Settings.SCHEMA = {
   {
     key = "sunLensFlare", label = "SUN LENS FLARE", type = "choice", default = "enhanced",
     choices = { { "OFF", "off" }, { "LOW", "low" }, { "NORMAL", "normal" }, { "ENHANCED", "enhanced" }, { "STRONG", "strong" } },
-    help = "Controls camera-lens flare from the visible Sun in 2D WEATHER, 3D WEATHER and 3D FRONTS. OFF removes lens ghosts and bloom while leaving the Sun, physical cloud lighting, halos, rays and weather untouched. ENHANCED is the recommended realistic presentation; STRONG is intentionally more cinematic.",
+    help = "Controls camera-lens flare from the visible Sun in 2D WEATHER, STANDARD 3D and DYNAMIC FRONTS. OFF removes lens ghosts and bloom while leaving the Sun, physical cloud lighting, halos, rays and weather untouched. ENHANCED is the recommended realistic presentation; STRONG is intentionally more cinematic.",
   },
   {
     key = "nightSkyBrightness", label = "NIGHT SKY BRIGHTNESS", type = "choice", default = "normal",
@@ -597,7 +597,7 @@ Settings.SCHEMA = {
   {
     key = "directorMode", label = "AUTOMATIC FRONT CONTROL", type = "choice", default = "full",
     choices = { { "FULL", "full" }, { "CUSTOM", "custom" } },
-    help = "FULL coordinates the supported weather channels. CUSTOM lets you choose which channels follow a physical front where you are. The Director always controls cloud geography in 3D Fronts.",
+    help = "FULL coordinates the supported weather channels. CUSTOM lets you choose which channels follow a physical front where you are. The Director always controls cloud geography in Dynamic Fronts.",
   },
   { key = "directorIntensity", label = "FRONT CONTROLS WEATHER STRENGTH", type = "choice", default = "on", choices = { { "ON", "on" }, { "OFF", "off" } }, help = "CUSTOM Director control. ON lets fronts choose how strong precipitation/debris should be for each part of a system. OFF keeps the player's WEATHER STRENGTH and family amount controls authoritative." },
   { key = "directorClouds", label = "FRONT CONTROLS CLOUDS", type = "choice", default = "on", choices = { { "ON", "on" }, { "OFF", "off" } }, help = "CUSTOM Director control. ON lets fronts choose cloud family, coverage and altitude band. It never teleports cloud banks; existing world-space wind/advection still moves them. OFF keeps the player's cloud choices authoritative." },
@@ -647,7 +647,7 @@ Settings.SCHEMA = {
   {
     key = "stormAppearance550", label = "STORM APPEARANCE", type = "choice", default = "off",
     choices = { { "OFF", "off" }, { "ON", "on" } },
-    help = "Use source-based storm precipitation, wind, airborne material, living groups and regional air in 3D Fronts. Enable ORGANIZED STORM CLOUDS for the four severe storm shafts.",
+    help = "Use source-based storm precipitation, wind, airborne material, living groups and regional air in Dynamic Fronts. Enable ORGANIZED STORM CLOUDS for the four severe storm shafts.",
   },
   {
     key = "stormPassage551", label = "DRAGON STORM PASSAGE", type = "choice", default = "off",
@@ -667,12 +667,12 @@ Settings.SCHEMA = {
   {
     key = "frontCloudVariation555", label = "PROCEDURAL CLOUD VARIETY", type = "choice", default = "off",
     choices = { { "OFF", "off" }, { "ON", "on" } },
-    help = "In 3D Fronts, grow volumetric clouds from each source's seed. ORGANIZED STORM CLOUDS also enables source-shaped thunderstorm volumes.",
+    help = "In Dynamic Fronts, grow volumetric clouds from each source's seed. ORGANIZED STORM CLOUDS also enables source-shaped thunderstorm volumes.",
   },
   {
     key = "frontPrimalEvents555", label = "REGIONAL PRIMAL EVENTS", type = "choice", default = "off",
     choices = { { "OFF", "off" }, { "ON", "on" } },
-    help = "Allow established regional weather to develop into rare primal weather in 3D Fronts. Requires Allow Severe Weather.",
+    help = "Allow established regional weather to develop into rare primal weather in Dynamic Fronts. Requires Allow Severe Weather.",
   },
   {
     key = "s554StormLightReuse", label = "STORM LIGHT REUSE", type = "choice", default = "off",
@@ -700,7 +700,7 @@ Settings.SCHEMA = {
   {
     key = "frontAtmosDetails", label = "FRONT ATMOSPHERIC DETAILS", type = "choice", default = "normal",
     choices = { { "OFF", "off" }, { "LOW", "low" }, { "NORMAL", "normal" }, { "HIGH", "high" } },
-    help = "Controls lightweight 3D Fronts atmosphere detail such as warm/cold leading-edge tint, clearing glow, dry sectors, virga, haze differentiation, ice-crystal glitter and dust/ash sunset banding. It reuses the existing front, cloud, sun, temperature and wind state and does not shorten front visibility.",
+    help = "Controls lightweight Dynamic Fronts atmosphere detail such as warm/cold leading-edge tint, clearing glow, dry sectors, virga, haze differentiation, ice-crystal glitter and dust/ash sunset banding. It reuses the existing front, cloud, sun, temperature and wind state and does not shorten front visibility.",
   },
   {
     key = "rareSkyOptics", label = "RARE SKY OPTICS", type = "choice", default = "on",
@@ -894,7 +894,7 @@ Settings.SCHEMA = {
   {
     key = "cinematicLook", label = "CINEMATIC LOOK", type = "choice", default = "normal",
     choices = { { "NORMAL / ORIGINAL LIGHTING", "normal" }, { "CINEMATIC", "cinematic" }, { "CUSTOM", "custom" } },
-    help = "Master presentation look shared by 2D WEATHER, 3D WEATHER and 3D FRONTS. NORMAL adds no cinematic colour or lighting treatment. CINEMATIC enables the authored filmic treatment. CUSTOM uses the individual cinematic colour, lighting and vignette controls below. This changes presentation only; it does not choose weather or move fronts.",
+    help = "Master presentation look shared by 2D WEATHER, STANDARD 3D and DYNAMIC FRONTS. NORMAL adds no cinematic colour or lighting treatment. CINEMATIC enables the authored filmic treatment. CUSTOM uses the individual cinematic colour, lighting and vignette controls below. This changes presentation only; it does not choose weather or move fronts.",
   },
   {
     key = "cinematicColor", label = "FILM COLOR", type = "choice", default = "film",
@@ -919,7 +919,7 @@ Settings.SCHEMA = {
   {
     key = "cinematicMovieMode", label = "MOVIE MODE", type = "choice", default = "off",
     choices = { { "OFF", "off" }, { "ON", "on" } },
-    help = "Showcase mode available in 2D WEATHER, 3D WEATHER and 3D FRONTS. ON time-compresses Weather FX world evolution so clouds, fronts, weather transitions and surface aftermath progress faster while falling particles and camera controls remain natural-speed. When TIME SOURCE uses Weather FX CYCLE, that day/night cycle is compressed too; SYSTEM/HOST clock authority is never overridden. It never spawns weather around the camera or changes world-space ownership.",
+    help = "Showcase mode available in 2D WEATHER, STANDARD 3D and DYNAMIC FRONTS. ON time-compresses Weather FX world evolution so clouds, fronts, weather transitions and surface aftermath progress faster while falling particles and camera controls remain natural-speed. When TIME SOURCE uses Weather FX CYCLE, that day/night cycle is compressed too; SYSTEM/HOST clock authority is never overridden. It never spawns weather around the camera or changes world-space ownership.",
   },
   {
     key = "cinematicMovieSpeed", label = "MOVIE MODE SPEED", type = "choice", default = "4x",
@@ -929,7 +929,7 @@ Settings.SCHEMA = {
   {
     key = "weatherPreset", label = "QUICK SETUP PRESET", type = "choice", default = "realistic",
     choices = { { "REALISTIC", "realistic" }, { "CINEMATIC", "cinematic" }, { "CLASSIC", "classic" }, { "ACCESSIBLE", "accessible" }, { "PERFORMANCE", "performance" }, { "CUSTOM", "custom" } },
-    help = "REALISTIC selects 3D Fronts and AUTO strength. CINEMATIC and ACCESSIBLE also select 3D Fronts. CLASSIC selects 2D and preserves your cloud and sky choices for the return to 3D. PERFORMANCE lowers quality, keeps 3D Fronts and its simulation detail setting if active, and otherwise selects plain 3D. FOLLOW QUALITY can change update intervals. CUSTOM keeps your choices.",
+    help = "REALISTIC selects Dynamic Fronts and AUTO strength. CINEMATIC and ACCESSIBLE also select Dynamic Fronts. CLASSIC selects 2D and preserves your cloud and sky choices for the return to 3D. PERFORMANCE lowers quality, keeps Dynamic Fronts and its simulation detail setting if active, and otherwise selects Standard 3D. FOLLOW QUALITY can change update intervals. CUSTOM keeps your choices.",
   },
   {
     key = "weatherForecast", label = "WEATHER FORECAST", type = "choice", default = "on",
@@ -1075,7 +1075,7 @@ end
 -- complete for persistence/fallback, while SettingsMenu presents these groups
 -- as nested pages so the player never has to scroll a 50-row wall.
 Settings.STYLE_ORDER = {"2d","3d","front3d"}
-Settings.STYLE_LABELS = { ["2d"]="2D WEATHER", ["3d"]="3D WEATHER", front3d="3D FRONTS" }
+Settings.STYLE_LABELS = { ["2d"]="2D WEATHER", ["3d"]="STANDARD 3D", front3d="DYNAMIC FRONTS" }
 -- These are shortcuts, not duplicate settings. Every shortcut points at the
 -- same one canonical SCHEMA key used by its detailed submenu.
 Settings.ROOT_KEYS = {"weatherStyle","always","intensity","quality","performanceTarget"}
@@ -1095,9 +1095,9 @@ Settings.GROUPS = {
 
   { id="3d_precip", styles={"3d","front3d"}, label="3D RAIN, SNOW & PARTICLES", help="3D weather amounts, falling-weather distance, ground splashes and five-level particle-detail models.",
     keys={"rainIntensity","snowIntensity","snowAccumulation","weatherRenderDistance","sandIntensity","dustIntensity","splash","particleRealism","rainRealism","snowShape","snowRealism","hailRealism","sleetRealism","sandRealism","dustRealism","ashRealism","debrisRealism"} },
-  { id="3d_clouds", styles={"3d"}, label="3D CLOUDS & FOG", help="Weather controls the coverage of a single volumetric cloud layer above the player.",
+  { id="3d_clouds", styles={"3d"}, label="CLOUD LAYER & FOG", help="Weather controls the coverage of a single volumetric cloud layer above the player.",
     keys={"clouds","fogIntensity"} },
-  { id="front_clouds", styles={"front3d"}, label="3D FRONTS: CLOUD DECKS", help="Adjust the height, puff detail and sampling of moving cloud layers. The Director controls where clouds form. Contact and breakup tests are in Experimental Settings.",
+  { id="front_clouds", styles={"front3d"}, label="FRONT CLOUD DECKS", help="Adjust the height, puff detail and sampling of moving cloud layers. The Director controls where clouds form. Contact and breakup tests are in Experimental Settings.",
     keys={"clouds","cloudHeight","cloudDensity","frontCloudRaySamples","frontPrimalEvents555","fogIntensity"} },
   { id="3d_storms", styles={"3d","front3d"}, label="3D STORMS & LIGHTNING", help="World-space lightning, flashes, storm darkness and character-strike controls.",
     keys={"lightning","lightningFlash","lightningFrequency","stormDarkness","npcLightning","npcStrikeChance"} },
@@ -1106,21 +1106,21 @@ Settings.GROUPS = {
 
   -- FRONT-ONLY PAGES. Plain 3D deliberately has no Front/Director controls;
   -- choosing 3D + FRONTS is the switch that activates this simulation layer.
-  { id="front_behavior", styles={"front3d"}, label="3D FRONTS: FRONT BEHAVIOR", help="How large moving weather fronts are and how much local variation they contain.",
+  { id="front_behavior", styles={"front3d"}, label="FRONT BEHAVIOR", help="How large moving weather fronts are and how much local variation they contain.",
     keys={"frontStrength","mesoscale","mesoscaleStrength"} },
-  { id="front_director", styles={"front3d"}, label="3D FRONTS: FRONT CONTROL", help="Choose full automatic front control or CUSTOM control over individual weather systems.",
+  { id="front_director", styles={"front3d"}, label="FRONT CONTROL", help="Choose full automatic front control or CUSTOM control over individual weather systems.",
     keys={"directorMode","directorIntensity","directorWind","directorFog","directorLightning","directorTemperature","directorEnvironment","allowSevere"} },
-  { id="front_visuals", styles={"front3d"}, label="3D FRONTS: ATMOSPHERIC VISUALS", help="Large-scale front colour, virga, advanced cloud morphology and rare physically conditioned sky optics.",
+  { id="front_visuals", styles={"front3d"}, label="FRONT ATMOSPHERE", help="Large-scale front colour, virga, advanced cloud morphology and rare physically conditioned sky optics.",
     keys={"frontAtmosDetails","rareSkyOptics","advancedCloudShapes"} },
 
-  { id="experimental", styles={"front3d"}, label="EXPERIMENTAL SETTINGS", help="SELECT explains a setting. In 3D Fronts you can compare all trials off with recommended values.",
+  { id="experimental", styles={"front3d"}, label="EXPERIMENTAL SETTINGS", help="SELECT explains a setting. In Dynamic Fronts you can compare all trials off with recommended values.",
     keys={"expEarlyCloudCull","allCloudVolumesResearch","allCloudRaySamplesResearch","cloudSculptPreview","cloudSkyPreview","cloudDefinitionPreview","cloudFamilyFinishPreview","cloudS246FamilyAnatomyPreview","cloudS247StructuralReliefPreview","cloudS249UndercutPreview","cloudS250ChannelPreview","cloudTrue3DDetailPreview","cloudWeatherColorPreview"} },
   { id="legacy_info", label="COMPATIBILITY STATUS", help="Read-only: settings replaced by the supported renderer or weather style. No duplicate weather controls.",keys={} },
 
   -- SHARED WORLD SYSTEMS. These pages intentionally appear inside ALL three
   -- style trees. Enhanced water, Surf, wind and world presentation are useful
   -- regardless of whether precipitation itself is 2D, 3D or front-driven.
-  { id="water", label="WATER & SURF", help="Enhanced water, reflections and Surf motion. Available with 2D, 3D and 3D Fronts weather.",
+  { id="water", label="WATER & SURF", help="Enhanced water, reflections and Surf motion. Available with 2D Weather, Standard 3D and Dynamic Fronts.",
     keys={"waterStyle","surfMotion","puddles","waterWeatherDetail"} },
   { id="surface_realism", styles={"3d","front3d"}, label="3D SURFACE & ICE", help="Dynamic rain accumulation, puddle growth and size variation, rain rings, freezing/thaw and procedural ice detail.",
     keys={"rainAccumulation","puddleGrowth","puddleSizeMix","rainRippleDetail","waterFreezing","iceSurfaceDetail"} },
@@ -1128,7 +1128,7 @@ Settings.GROUPS = {
     keys={"snowPackShape","dustDevils","freezingFogBloom","celestialShafts","sunsetOptics"} },
   { id="world_effects", label="WIND & WORLD EFFECTS", help="Wind behavior and shared world/screen presentation used across all weather styles.",
     keys={"windIntensity","windWalk","rainbows","godRays","leafColor","screenEffects","indoors"} },
-  { id="cinematic", label="CINEMATIC", help="Shared filmic look and accelerated weather showcase controls. Available in 2D Weather, 3D Weather and 3D Fronts.",
+  { id="cinematic", label="CINEMATIC", help="Shared filmic look and accelerated weather showcase controls. Available in 2D Weather, Standard 3D and Dynamic Fronts.",
     keys={"cinematicLook","cinematicColor","cinematicLighting","cinematicContrast","cinematicVignette","cinematicMovieMode","cinematicMovieSpeed"} },
 
   -- Common pages are available for every style.
@@ -1397,6 +1397,12 @@ local function indexChoices(row,choices)
         labels[tostring(choice[1]):upper()] = val
       end
     end
+  end
+  -- Hosts can save a display label or replay it as an option event.
+  -- Keep older profile labels readable without adding duplicate choices.
+  if row.key=="weatherStyle" then
+    if set["3d"] then labels["3D WEATHER"]="3d" end
+    if set.front3d then labels["3D FRONTS"]="front3d" end
   end
   valid[row.key] = set
   -- Keep only declared strings. An edited schema must forget every old mapping.

@@ -119,7 +119,7 @@ local function inactiveReason(key)
   if key=="thunderVolume" and Settings.get("thunderAudio")=="off" then return "THUNDER AUDIO OFF" end
   if key=="weather2dLightning" and Settings.weatherStyle and Settings.weatherStyle()~="2d" then return "2D WEATHER ONLY" end
   if (key=="hemisphere" or key=="seasonMode") and Settings.get("seasons")=="off" then return "SEASONS OFF" end
-  if (key=="frontStrength") and Settings.weatherStyle and Settings.weatherStyle()~="front3d" then return "3D FRONTS STYLE ONLY" end
+  if (key=="frontStrength") and Settings.weatherStyle and Settings.weatherStyle()~="front3d" then return "DYNAMIC FRONTS ONLY" end
   if (key=="mesoscaleStrength") and Settings.get("mesoscale")=="off" then return "LOCAL WEATHER OFF" end
   if (key=="tornadoPickup" or key=="tornadoRealism" or key=="tornadoDuration" or key=="tornadoFrequency" or key=="waterspouts") and Settings.get("tornado")=="off" then return "TORNADOES OFF" end
   if key:match("^diag") and Settings.debugHudMode and Settings.debugHudMode()~="full" then return "FULL DIAGNOSTICS ONLY" end
@@ -204,7 +204,7 @@ local function stepRow(row,game,dir)
 end
 
 local STYLE_ORDER=Settings.STYLE_ORDER or {"2d","3d","front3d"}
-local STYLE_LABELS=Settings.STYLE_LABELS or { ["2d"]="2D WEATHER", ["3d"]="3D WEATHER", front3d="3D FRONTS" }
+local STYLE_LABELS=Settings.STYLE_LABELS or { ["2d"]="2D WEATHER", ["3d"]="STANDARD 3D", front3d="DYNAMIC FRONTS" }
 
 local function activeStyle()
   if Settings.weatherStyle then return Settings.weatherStyle() end
@@ -251,7 +251,7 @@ local frontPages=V.require("FrontsOptions670")
 local function profileAction(id,label,help,selection,needsClouds)
   local armed,failed=false,false
   local function status()
-    if activeStyle()~="front3d" then return "FRONTS ONLY" end
+    if activeStyle()~="front3d" then return "DYNAMIC FRONTS ONLY" end
     if needsClouds and Settings.get("clouds")=="off" then return "CLOUDS OFF" end
     if id=="lean" and Settings.get("expS627")=="on" and Settings.get("expS624")=="on" then return "S627 ACTIVE" end
     if id=="breakup" and Settings.get("expEarlyCloudCull")=="on" then return "CULL BLOCKS" end
@@ -331,7 +331,7 @@ local function frontIndex()
   end
   off[#off+1]={"expEarlyCloudCull","off"}
   rows[1]=profileAction("recommended","USE RECOMMENDED",
-    "Restore 3D Fronts, clouds, recommended trials and 32 ray steps. Set weather, strength, clock, seasons and quality to AUTO. The voxel clock can hold DAY or NIGHT. Clears manual weather and quality overrides.",defaults)
+    "Restore Dynamic Fronts, clouds, recommended trials and 32 ray steps. Set weather, strength, clock, seasons and quality to AUTO. The voxel clock can hold DAY or NIGHT. Clears manual weather and quality overrides.",defaults)
   for _,page in ipairs(frontPages) do
     local g=page
     local help=g.help.." The count shows selected settings. SELECT on a setting shows its ID and requirements."
@@ -381,7 +381,7 @@ local function makeSettingRows(group)
       rows[#rows+1]={id=mod.id..":"..id,label=label,value=function() return value end,help=help,description=help,desc=help}
     end
     info("legacy-style","WEATHER RENDERING","WEATHER STYLE","Old PRESENT setting is retained for save migration. Change WEATHER STYLE on the main Weather FX menu.")
-    info("legacy-fronts","WEATHER FRONTS","WEATHER STYLE","Old FRONTS toggle is replaced by WEATHER STYLE. 3D FRONTS owns the living regional simulation.")
+    info("legacy-fronts","WEATHER FRONTS","WEATHER STYLE","Old FRONTS toggle is replaced by WEATHER STYLE. DYNAMIC FRONTS owns the living regional simulation.")
     info("legacy-bank","CLOUD SHAPE","VOLUMETRIC","Old BLOCKY cloud shape is retained for save compatibility only. Both 3D styles use volumetric cloud presentation.")
     info("legacy-family","CLOUD TYPE","DIRECTOR","Manual cloud type is a dormant compatibility value. Cloud family comes from the living atmosphere and weather owner.")
     info("legacy-director","CLOUD AUTHORITY","DIRECTOR","Fronts always owns cloud geography; CUSTOM still controls other channels.")
@@ -579,9 +579,9 @@ local function makeRootRows(game)
   local rows={}
   rows[#rows+1]={
     id=mod.id..":weather-style",label="WEATHER STYLE",
-    help="Choose the Weather FX system you want to use. 2D WEATHER uses classic screen weather. 3D WEATHER uses world-space voxel weather. 3D WEATHER + FRONTS gives the Weather Director sole authority over active weather and cloud geography. Only settings for the selected style are shown below.",
-    description="Choose 2D, 3D, or 3D weather with moving fronts.",desc="Choose 2D, 3D, or 3D weather with moving fronts.",
-    value=function() return STYLE_LABELS[activeStyle()] or "3D WEATHER" end,
+    help=Settings.row("weatherStyle").help,
+    description="Choose 2D Weather, Standard 3D or Dynamic Fronts.",desc="Choose 2D Weather, Standard 3D or Dynamic Fronts.",
+    value=function() return STYLE_LABELS[activeStyle()] or "STANDARD 3D" end,
     step=function(g,dir) return stepStyle(g,dir) end,
   }
   -- Deliberately non-interactive visual divider. WEATHER STYLE is the master
@@ -590,7 +590,7 @@ local function makeRootRows(game)
   rows[#rows+1]={
     id=mod.id..":weather-style-divider",label="----------",
     value=function() return "" end,
-    help="Divider only. WEATHER STYLE above is the master setting for 2D WEATHER, 3D WEATHER, or 3D FRONTS.",
+    help="Divider only. WEATHER STYLE above is the master setting for 2D WEATHER, STANDARD 3D, or DYNAMIC FRONTS.",
     description="Divider only.",desc="Divider only.",
     activate=function() return false end,
   }
@@ -616,7 +616,7 @@ local function makeRootRows(game)
     }
   end
   rows[#rows+1]={id=mod.id..":restore-recommended",label="RESTORE RECOMMENDED SETTINGS",value=function() return "RESET" end,
-    help="Restore Weather FX defaults and 3D Fronts. AUTO controls weather, strength, seasons, time and graphics. The clock follows the voxel host, including fixed DAY or NIGHT, or runs a game cycle without it. Your host settings stay unchanged.",
+    help="Restore Weather FX defaults and Dynamic Fronts. AUTO controls weather, strength, seasons, time and graphics. The clock follows the voxel host, including fixed DAY or NIGHT, or runs a game cycle without it. Your host settings stay unchanged.",
     description="Restore the recommended Weather FX configuration.",desc="Restore the recommended Weather FX configuration.",activate=restoreRecommended}
   return rows
 end

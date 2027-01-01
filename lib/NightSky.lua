@@ -870,6 +870,19 @@ function NightSky._drawInstancedProjectedStars(stars,opts)
   return ok and drew==true,tonumber(count) or 0
 end
 
+-- Keep a readable star field near buildings without clipping the
+-- dark-sky catalog. Planets retain their original exposure.
+function NightSky._worldStarScale()
+  local pollution=starScaleNow()
+  local brightness=NightSky._nightSkyBrightnessScale()
+  local S=NightSky._brightnessSettings
+  local base=pollution*brightness
+  if S and S.weatherStyle and S.weatherStyle()=="3d" then
+    return (pollution+.24*(1-pollution))*brightness,base
+  end
+  return base,base
+end
+
 function NightSky.drawWorld(Voxel3D, time)
   -- Always sample current TOD/pin so OPTIONS → NITE is never stuck at 0.
   local target = NightSky.computeNightVisibility()
@@ -905,7 +918,7 @@ function NightSky.drawWorld(Voxel3D, time)
 
   local radius = skyRadius(Voxel3D)
   local t = tonumber(time) or 0
-  local scale = starScaleNow() * NightSky._nightSkyBrightnessScale()
+  local scale,planetExposure = NightSky._worldStarScale()
   local verts = NightSky._worldVerts
   if not verts then
     verts = {}
@@ -959,7 +972,7 @@ function NightSky.drawWorld(Voxel3D, time)
       local cx = e[1] + pdx * radius
       local cy = e[2] + pdy * radius
       local cz = e[3] + pdz * radius
-      local pa = p.a * scale * fade
+      local pa = p.a * planetExposure * fade
       -- 4.35.31: all planets are 20% smaller than 4.35.30; Saturn is 35% smaller total.
       local planetScale = (p.feature == "rings" or p.feature == "x_rings") and SATURN_SIZE_SCALE or PLANET_SIZE_SCALE
       local R = p.size * 1.05 * planetScale
@@ -1787,7 +1800,7 @@ function NightSky.drawProjectedWorld(Voxel3D,time,w,h)
   local nightVis=projectedNightVisibility()
   if nightVis<.02 then return false end
   local t=tonumber(time) or 0
-  local scale=starScaleNow()*NightSky._nightSkyBrightnessScale(); local lod=celestialLod(); local step=lod.starStep or 1
+  local scale,planetExposure=NightSky._worldStarScale(); local lod=celestialLod(); local step=lod.starStep or 1
   local Sim=celestialSimModule()
   local vaultAng=(Sim and Sim.starVaultAngle and Sim.starVaultAngle()) or (Sim and Sim.siderealAngle and (Sim.siderealAngle()*(Sim.STAR_VAULT_RATE or 0.25))) or ((Sim and Sim.solarAlpha and Sim.solarAlpha()) or 0)
   local rotate=(Sim and Sim.starRotator and Sim.starRotator(vaultAng)) or function(dx,dy,dz) return rotateY(dx,dy,dz,vaultAng) end
@@ -1815,7 +1828,7 @@ function NightSky.drawProjectedWorld(Voxel3D,time,w,h)
       if hf>.02 then
         local x,y=project(dx,dy,dz)
         if x and y then
-          local a=p.a*scale*fade*hf
+          local a=p.a*planetExposure*fade*hf
           local pscale=(p.feature=="rings" or p.feature=="x_rings") and SATURN_SIZE_SCALE or PLANET_SIZE_SCALE
           local rad=math.max(2.8,(p.size or 5)*1.25*pscale)
           if p.feature=="rings" then

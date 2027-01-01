@@ -1075,6 +1075,14 @@ function L.draw(Voxel3D,frame,clouds,map,neighbors)
   L._drawn,L._patches=0,0
   for i=#verts,1,-1 do verts[i]=nil end
   if not (Voxel3D and Voxel3D.vp and map and type(clouds)=="table") then return false end
+  -- Standard 3D shades the whole sky through observeCloudField. It has
+  -- no individual footprints, so skip terrain queries and sorting.
+  if clouds._sheet then
+    if shadowDrawInitialized or next(currentHeights) then L.resetCloudShadowDrawContinuity() end
+    if proof then L.releaseTerrainProof() end
+    L._shadowStrength,L._targetStrength,L._shadowSource=nil,0,"none"
+    return false
+  end
   local E=root("CelestialEngine"); local st=E and E.state and E.state()
   local WL=root("WeatherLightingState")
   local ws=WL and WL.peek and WL.peek() or nil

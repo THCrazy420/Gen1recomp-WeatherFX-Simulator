@@ -833,6 +833,14 @@ local function wxAtmosProfileKey(id)
   return nil
 end
 
+-- Standard 3D follows the committed weather, even while precipitation
+-- and audio are still fading. Profiles are immutable and the layer has
+-- no growth, wind displacement, erosion or independent lifecycle.
+function CinematicAtmos._standardSkyKey(id)
+  if id=="FREEZING_RAIN" then return "rain" end
+  return wxAtmosProfileKey(id) or "clear"
+end
+
 -- How thick packs get for each WX id (blizzard denser than light snow).
 local function snowTargetFor(id)
   id = tostring(id or ""):upper()
@@ -1541,13 +1549,15 @@ function CinematicAtmos.skyWeather()
     return nil
   end
 
-  -- Generated sky and real cloud bank MUST follow the identical WEATHER FX
-  -- handoff. Do not read the standalone cinematic preset clock during an
-  -- authoritative Weather FX transition, or the sky changes in another phase.
+  -- Keep the background sky and the layer on the same weather profile.
   local src=tostring((V and V.weatherFxSourceId) or (V and V.weatherFxId) or ""):upper()
   local dst=tostring((V and V.weatherFxTargetId) or ""):upper()
   local tr=V and V.weatherFxTransition
-  if tr and tr.active==true and dst~="" then
+  local settings=weatherSettings()
+  if settings and settings.weatherStyle and settings.weatherStyle()=="3d" then
+    local k=CinematicAtmos._standardSkyKey(V.weatherFxId or src)
+    w,key=WEATHER[k],"wx:"..k
+  elseif tr and tr.active==true and dst~="" then
     local fromKey=wxAtmosProfileKey(src) or "clear"
     local toKey=wxAtmosProfileKey(dst) or "clear"
     local a,b=WEATHER[fromKey] or WEATHER.partly,WEATHER[toKey] or WEATHER.partly
@@ -2712,10 +2722,15 @@ function CinematicAtmos.frame(map, outdoor)
   weather._spatialCloudU=spatialCloudU
   weather._spatialLocalized=spatialLocalized
 
-  -- Plain 3D/manual weather still gets the safety floor that guarantees falling
-  -- weather has a matching cloud bank. 3D Fronts MUST NOT: its precipitation is
-  -- owned by a physical StormCell whose own cloud descriptors already accompany it.
-  if not frontCloudArchitecture then
+  -- Lingering drops must never recreate the deck after selecting clear.
+  -- Use the authored height for both the layer and precipitation origin.
+  local skySettings=weatherSettings()
+  if not frontCloudArchitecture and skySettings and skySettings.weatherStyle and skySettings.weatherStyle()=="3d" then
+    local profile=WEATHER[CinematicAtmos._standardSkyKey(authoritativeId)]
+    weather.coverage,weather.cloudShade=profile.coverage,profile.cloudShade
+    weather.deckY0,weather.deckYSpan=profile.deckY0,profile.deckYSpan
+    weather.shadow,weather.rays=profile.shadow,profile.rays
+  elseif not frontCloudArchitecture then
     local precip=max(tonumber(weather.rainIntensity) or 0,tonumber(weather.snowIntensity) or 0,
       tonumber(weather.hailIntensity) or 0,tonumber(weather.sandIntensity) or 0,
       tonumber(weather.ashIntensity) or 0)
@@ -21890,64 +21905,77 @@ function CinematicAtmos._support683(s,gate,soft)
 end
 end
 
--- Standard 3D uses one world-space slab. Integrate its density through
--- the thickness without spawning cells or advancing a formation clock.
-function CinematicAtmos._drawSheet(v,d)
+-- Standard 3D integrates a single weather layer. Three samples through
+-- the bank use different channels of the existing tileable 128x128 field.
+-- Mip filtering keeps the underside stable toward the horizon.
+function CinematicAtmos._drawSheet(v,d,frame)
   local g=love.graphics
+  if not d.field then
+    local bytes=assert(V.mod:read("assets/organized_storms/structure548.rgba"))
+    if #bytes~=65536 then bytes=love.data.decompress("string","zlib",bytes) end
+    local data=love.image.newImageData(128,128,"rgba8",bytes)
+    d.field=g.newImage(data,{linear=true,mipmaps=true})
+    data:release()
+    d.field:setWrap("repeat","repeat")
+    d.field:setFilter("linear","linear")
+    d.field:setMipmapFilter("nearest")
+  end
   if not d.shader then
     d.shader=g.newShader([[
       uniform mat4 vp;
       uniform vec3 observer;
       uniform float baseY;
-      varying vec3 floorPoint;
+      uniform vec3 fieldOrigin;
+      varying vec2 floorXZ;
+      varying vec4 layerPath;
       #ifdef VERTEX
       vec4 position(mat4 transform_projection, vec4 vertex_position){
-        floorPoint=vec3(observer.x+vertex_position.x*4600.,baseY,observer.z+vertex_position.z*4600.);
-        vec4 p=vp*vec4(floorPoint,1.);
+        vec2 delta=vertex_position.xz*4600.;
+        floorXZ=observer.xz+delta;
+        vec2 travel=delta*(fieldOrigin.z/max(1.,baseY-observer.y));
+        layerPath=vec4(floorXZ-fieldOrigin.xy,travel)/1120.;
+        vec4 p=vp*vec4(floorXZ.x,baseY,floorXZ.y,1.);
         p.z=min(p.z,p.w*.99999);
         return p;
       }
       #endif
       #ifdef PIXEL
+      uniform Image layerNoise;
       uniform vec3 albedo;
+      uniform vec3 keyLight;
       uniform float cover;
-      uniform float depthY;
       uniform vec4 sheetPulse;
       uniform float internalFlash;
-      float hash3(vec3 p){
-        p=fract(p*.1031);
-        p+=dot(p,p.yzx+33.33);
-        return fract((p.x+p.y)*p.z);
-      }
-      float planeNoise(vec3 i, vec2 f){
-        return mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),
-                   mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y);
-      }
-      float density(vec3 p){
-        vec3 i=floor(p), f=fract(p);
-        f=f*f*(3.-2.*f);
-        return mix(planeNoise(i,f.xy),planeNoise(i+vec3(0,0,1),f.xy),f.z);
-      }
       vec4 effect(vec4 colour, Image tex, vec2 uv, vec2 screen){
-        vec3 ray=floorPoint-observer;
-        vec2 slope=ray.xz/max(1.,ray.y);
-        float solid=smoothstep(.65,.92,cover);
-        float optical=0.;
-        float variation=0.;
-        for(int j=0;j<6;j++){
-          float h=(float(j)+.5)/6.;
-          vec3 pos=vec3((floorPoint.xz+slope*depthY*h)*.013,h*.86);
-          float n=density(pos);
-          variation+=n/6.;
-          optical+=mix(smoothstep(.66-cover*.54,.98-cover*.54,n),.52+.48*n,solid);
-        }
-        float alpha=(1.-exp(-optical*.98))*smoothstep(0.,.35,cover);
-        float flash=internalFlash+sheetPulse.w*(1.-smoothstep(0.,max(1.,sheetPulse.z),distance(floorPoint.xz,sheetPulse.xy)));
-        vec3 lit=albedo*(1.17-.39*variation)+vec3(.73,.83,1.)*flash;
-        return vec4(lit,alpha*(1.-smoothstep(2400.,4500.,length(ray.xz))));
+        mat2 rot=mat2(.8,.6,-.6,.8);
+        vec2 pos=layerPath.xy;
+        vec2 travel=layerPath.zw;
+        // Three filtered reads, with independent coordinates so the
+        // GPU can fetch them together. Light direction affects shading
+        // only. A moving sun cannot alter density or opacity.
+        vec4 low=Texel(layerNoise,pos+.16*travel);
+        vec4 mid=Texel(layerNoise,rot*(pos+.50*travel)*3.13);
+        vec4 top=Texel(layerNoise,pos+.84*travel);
+        float edge=(mid.b-.49)*.13+(low.b-.49)*.20;
+        vec3 water=vec3(low.r,mid.r,top.a+.06)+edge*vec3(1.,.55,.22);
+        float cutoff=.80-cover*.66;
+        vec3 mass=smoothstep(vec3(cutoff),vec3(cutoff+.27),water);
+        float solid=smoothstep(.63,.91,cover);
+        float optical=mix(dot(mass,vec3(1.95)),3.1+dot(mass,vec3(.95)),solid);
+        float alpha=(1.-exp2(-1.414*optical))*smoothstep(0.,.35,cover);
+        float thick=dot(water,vec3(.46,.25,.29));
+        vec2 slope=vec2(low.r-top.r,low.g-top.g);
+        float relief=clamp(dot(slope,keyLight.xz),-.38,.38);
+        float shade=clamp(1.+(.49-thick)*1.02+relief*(.49+.46*keyLight.y)
+                         -edge*.56,.49,1.40);
+        float flash=internalFlash;
+        if(sheetPulse.w>0.) flash+=sheetPulse.w*(1.-smoothstep(0.,max(1.,sheetPulse.z),distance(floorXZ,sheetPulse.xy)));
+        vec3 lit=albedo*shade+vec3(.73,.83,1.)*flash;
+        return vec4(lit,alpha*(1.-smoothstep(2400.,4500.,distance(floorXZ,observer.xz))));
       }
       #endif
     ]])
+    d.shader:send("layerNoise",d.field)
   end
   if not d.mesh then
     d.mesh=g.newMesh({{"VertexPosition","float",3}},
@@ -21958,12 +21986,25 @@ function CinematicAtmos._drawSheet(v,d)
     local t=DayNight.tint(true)
     for i=1,3 do c[i]=.8*t[i]+.18 end
   end
-  for i=1,3 do c[i]=c[i]*d.shade end
+  -- The shared palette has a daytime scattering floor. Darken it
+  -- after sunset, retaining moonlight and the separate lightning term.
+  local daylight=max(0,min(1,((frame.sunAltitudeDeg or 45)+12)/19))
+  daylight=daylight*daylight*(3-2*daylight)
+  local x,_,z,_,intensity=CinematicAtmos._cloudDirectionalLight(frame)
+  local night=(1-daylight)*(.19+.35*intensity)
+  c[1]=c[1]*d.shade*(daylight+.72*night)
+  c[2]=c[2]*d.shade*(daylight+.88*night)
+  c[3]=c[3]*d.shade*(daylight+1.21*night)
   sh:send("vp","row",v.vp)
   sh:send("observer",v.eye)
   sh:send("baseY",max(d.base,v.eye[2]+1))
-  sh:send("depthY",d.depth)
+  d.origin=d.origin or {}
+  d.origin[1],d.origin[2],d.origin[3]=cloudShiftX,cloudShiftZ,d.depth
+  sh:send("fieldOrigin",d.origin)
   sh:send("albedo",c)
+  d.light=d.light or {}
+  d.light[1],d.light[2],d.light[3]=x,intensity,z
+  sh:send("keyLight",d.light)
   sh:send("cover",d.coverage)
   CinematicAtmos._sendCloudSheetLightning(sh,0)
   if not v.beginEffect(sh) then return false end
@@ -29589,7 +29630,7 @@ function CinematicAtmos._drawCloudBank(Voxel3D,frame,clouds)
   CinematicAtmos._s547Claimed=nil
   CinematicAtmos._s547Docks=nil
   local settings=weatherSettings()
-  if settings and settings.get and settings.get('frontOrganizedStorms')=='on' and settings.get('clouds')~='off' and
+  if not (clouds and clouds._sheet) and settings and settings.get and settings.get('frontOrganizedStorms')=='on' and settings.get('clouds')~='off' and
       not (frame and frame.canopy) and CinematicAtmos._frontCloudArchitectureEnabled() and CinematicAtmos._frontsEnabled() then
     local storms=cachedRequire('OrganizedThunderstorm547')
     if storms then
@@ -29629,7 +29670,7 @@ function CinematicAtmos._drawCloudBank(Voxel3D,frame,clouds)
     CinematicAtmos._s547Active.disable()
     CinematicAtmos._s547Active=nil
   end
-  if clouds and clouds._sheet then return CinematicAtmos._drawSheet(Voxel3D,clouds) end
+  if clouds and clouds._sheet then return CinematicAtmos._drawSheet(Voxel3D,clouds,frame) end
   local visibleClouds=CinematicAtmos._S277VisibleCloudDrawQueue(clouds)
   if not clouds or #clouds==0 then
     if CinematicAtmos._frontCloudArchitectureEnabled() and CinematicAtmos._frontsEnabled() then
@@ -29737,9 +29778,16 @@ end
 
 function CinematicAtmos._syncSources676()
   -- S137: opt-in experimental 3D volume bank controlled from the in-game menu;
-  -- manual override exists only for isolated native QA. Re-read on every draw
-  -- so changing ON/OFF never leaves stale volume/card modes after a menu exit.
+  -- manual override exists only for isolated native QA. Dynamic Fronts
+  -- rechecks the simulation dependencies on every draw.
   local s137Menu=weatherSettings()
+  -- Outside the simulation there are no trial dependencies to refresh
+  -- every draw. Still run the full cleanup on entry and every edit.
+  local standard=s137Menu and s137Menu.weatherStyle and s137Menu.weatherStyle()=="3d"
+  local revision=standard and s137Menu.optionRevision and s137Menu.optionRevision()
+  if revision and CinematicAtmos._standardRevision==revision and
+      CinematicAtmos._standardSettings==s137Menu then return s137Menu end
+  CinematicAtmos._standardRevision=nil
   local bankChoice=s137Menu and s137Menu.get and s137Menu.get('frontScBankPreview')
   local bankPreview=bankChoice=='bank' or bankChoice=='rolls' or bankChoice=='sunlit' or bankChoice=='sheared'
   if bankPreview and not s137Menu.frontStyleEnabled() then
@@ -29761,7 +29809,13 @@ function CinematicAtmos._syncSources676()
   CinematicAtmos._S137AllCloudVolumesTrial=
     CinematicAtmos._S137AllCloudVolumesManualTrial==true
     or (s137Menu and s137Menu.get and s137Menu.get('allCloudVolumesResearch')=='on')
-  if s137Menu and s137Menu.weatherStyle and s137Menu.weatherStyle()=='3d' then CinematicAtmos._S137AllCloudVolumesTrial=false end
+  if standard then
+    CinematicAtmos._S137AllCloudVolumesTrial=false
+    if exp606 then
+      CinematicAtmos._standardRevision=revision
+      CinematicAtmos._standardSettings=s137Menu
+    end
+  end
   return s137Menu
 end
 
@@ -29818,7 +29872,7 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
   -- Reconcile/build cloud state only when a 3D weather or cloud consumer exists.
   -- This is the mixed-mode boundary: 2D precipitation + 3D CLOUDS wakes only
   -- descriptor/cloud geometry work, not fog, precipitation, lightning or surface FX.
-  local clouds = {}
+  local clouds = CinematicAtmos._emptyClouds
   if clouds3d then
     local earlyAnchor=worldPrecipAnchor(Voxel3D,player)
     CinematicAtmos._safePass("cloud-origin", updateCloudOrigin,
@@ -29826,7 +29880,7 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
 
     CinematicAtmos._safePass("cloud-descriptors", function()
       clouds = buildCloudDescriptors(Voxel3D, frame, player) or {}
-      if not clouds._sheet then
+      if not clouds._sheet and CinematicAtmos._frontCloudArchitectureEnabled() then
         clouds = CinematicAtmos._appendFrontCloudDescriptors(Voxel3D, frame, clouds, map) or clouds
         CinematicAtmos._bindShelfPresentation(frame,clouds)
       end
@@ -29899,7 +29953,7 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
   local start688=V.clearSky688
   local shadows688=not start688 or start688.ready(.19)
   local deferShadows566=false
-  if weather3d and clouds3d and outdoor and s137Menu and s137Menu.get and
+  if not clouds._sheet and weather3d and clouds3d and outdoor and s137Menu and s137Menu.get and
       s137Menu.get('frontOrganizedStorms')=='on' and s137Menu.get('clouds')~='off' and
       not frame.canopy and CinematicAtmos._frontCloudArchitectureEnabled() and CinematicAtmos._frontsEnabled() then
     local cells=cachedRequire('StormCells');local regional=cachedRequire('RegionalStormSystems420')
@@ -30391,6 +30445,8 @@ function CinematicAtmos._releaseResident693()
 end
 
 function CinematicAtmos.invalidate()
+  CinematicAtmos._standardSettings=nil
+  CinematicAtmos._standardRevision=nil
   CinematicAtmos._dropRegions693()
   CinematicAtmos._releaseResident693()
   if CinematicAtmos._s618Module then V.safeCall(CinematicAtmos._s618Module.release) end
@@ -30409,6 +30465,7 @@ function CinematicAtmos.invalidate()
     end
   end
   if CinematicAtmos._sheet then
+    release(CinematicAtmos._sheet.field)
     release(CinematicAtmos._sheet.mesh)
     release(CinematicAtmos._sheet.shader)
     CinematicAtmos._sheet=nil
