@@ -1,3 +1,11 @@
+## 8.5.12 — Dynamic Fronts cloud formation and storm settings
+
+- Reuse compatible cloud shaders when changing smooth sampling, cloud layer light paths, breakup, dawn and night lighting, or stratocumulus variation. Keep the selected ray count, light sources and adaptive sampling behavior.
+- Spread initial shader preparation and drawing across separate frames early in the clear-sky fade. Delay the first light rays if they would start alongside a new volume.
+- Skip half-resolution lighting setup for ineligible cloud banks. Keep the original shader as a fallback for unsupported graphics drivers.
+- Reuse the storm volume program when moving from lower presets to Max with render economy enabled. Max still refines cloud edges at full resolution.
+- Keep existing settings. First use of a new effect can still cause a pause.
+
 ## 8.5.11 — Dynamic Fronts and rain performance
 
 - Schedule cold cloud programs across frames, reuse compatible cloud shaders and spread cloud texture generation over smaller batches.

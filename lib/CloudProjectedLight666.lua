@@ -240,7 +240,7 @@ function M.compile(s,kind,shareLayer)
   local master=kind=='ambient' or kind=='wet'
   local marker=master and 'uniform vec3 s632SunDir;' or 'uniform vec3 sunDir,moonDir,directRGB,moonRGB,diffuseRGB;'
   s=once(s,marker,functions..marker)
-  if shareLayer then
+  if shareLayer or kind=='ambient' then
     local entry='vec2 wx666Transfer(vec3 p){'
     s=once(s,entry,entry..' if(s666Chart.z==0.) return vec2(1.);')
   end

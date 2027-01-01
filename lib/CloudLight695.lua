@@ -73,6 +73,20 @@ local function supported(g,mesh,r,view,x,y,w,h)
   local dz=math.max(0,math.abs(c[3]-p[3])-e[3])
   return dx*dx+dz*dz<=460*460
 end
+-- Admission must precede variant selection. A distant or tiny owner
+-- cannot use the light target, even when the option is enabled.
+local function check722(g,mesh,r,view)
+  local clip=V.require('AmbientRayCarrier607')
+  if view==nil then view=clip.viewport695(g) end
+  local x,y,w,h=clip.window695(g,r.uniforms,view)
+  if supported(g,mesh,r,view,x,y,w,h) then return view,x,y,w,h end
+end
+function M.canShade722(g,mesh,r,view)
+  if not M.enabled then return false end
+  local ok,frame,x,y,w,h=pcall(check722,g,mesh,r,view)
+  if ok and frame then return true,frame,x,y,w,h end
+  return false
+end
 local function shade(g,mesh,r,v,view,x,y,w,h)
   local a,b=math.ceil(view.w*.5),math.ceil(view.h*.5)
   local t=reserve(g,r,a,b)
@@ -108,11 +122,14 @@ local function restore(g,v,mesh)
   if v.texture695 then mesh:setTexture();v.texture695=false end
   if v.dirty695 then v.shader:send('wxPass695',0);v.dirty695=false end
 end
-function M.submit(g,mesh,r,v,clip,view)
-  if view==nil then view=clip.viewport695(g) end
-  local x,y,w,h=clip.window695(g,r.uniforms,view)
+function M.submit(g,mesh,r,v,clip,view,checked,x,y,w,h)
+  if not checked then
+    if view==nil then view=clip.viewport695(g) end
+    x,y,w,h=clip.window695(g,r.uniforms,view)
+  end
   if M.enabled and not r.noLight695 and not V.require('CloudFragment646')._S646FragmentRegistryTrial then
-    local ok,active=pcall(supported,g,mesh,r,view,x,y,w,h)
+    local ok,active=true,true
+    if not checked then ok,active=pcall(supported,g,mesh,r,view,x,y,w,h) end
     if ok and active then
       local ready,err=pcall(shade,g,mesh,r,v,view,x,y,w,h)
       if ready then

@@ -6,7 +6,7 @@ local graphics=love.graphics
 local sources=setmetatable({}, {__mode='k'})
 local variants=setmetatable({}, {__mode='k'})
 local failures=setmetatable({}, {__mode='k'})
-local layer,neutral,width,height
+local layer,neutral,width,height,layerTarget,colorFormat,depthFormat
 local resourceFailure
 local composite721,failed721
 -- The full adaptive shader re-evaluates most thin or horizon pixels after
@@ -72,42 +72,65 @@ function M.remember(shader,source)
     return shader
 end
 
+-- The same volume program can trace native pixels and refine edges. Keep
+-- an unmodified source for the ground receiver and for driver fallbacks.
+function M.adaptiveSource722(source)
+    local marker='vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {'
+    local pos=assert(source:find(marker,1,true),'missing storm shader entry')
+    local added=resolve..'\n'..marker..[[
+    vec4 resolved;
+    if(resolveInterior549(rayUV,resolved)) return resolved*color;
+]]
+    return source:sub(1,pos-1)..added..source:sub(pos+#marker)
+end
+
+function M.register722(shader)
+    variants[shader]=shader
+end
+
 local function variant(native,compileView)
     if variants[native] then return variants[native] end
     if failures[native] then return nil,failures[native] end
     local ok,result=pcall(function()
         local source=assert(sources[native],'unregistered storm source')
-        local marker='vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {'
-        local pos=assert(source:find(marker,1,true),'missing storm shader entry')
-        local added=resolve..'\n'..marker..[[
-    vec4 resolved;
-    if(resolveInterior549(rayUV,resolved)) return resolved*color;
-]]
         local create=compileView or graphics.newShader
-        return create(source:sub(1,pos-1)..added..source:sub(pos+#marker))
+        return create(M.adaptiveSource722(source))
     end)
     if not ok then failures[native]=tostring(result);return nil,failures[native] end
     variants[native]=result
     return result
 end
 
-local function prepare(w,h)
-    if layer and width==w and height==h then return end
-    if resourceFailure and width==w and height==h then error(resourceFailure,0) end
+-- Reuse the native pipeline at both resolutions. A different attachment
+-- format, missing depth or a one-texel dummy sampler can each specialize
+-- the fragment program again when the player switches to high detail.
+local function prepare(w,h,canvas,depth)
+    local color=canvas.getFormat and canvas:getFormat()
+    local fmt=(color=='rgba8' or color=='rgba16f') and color or 'rgba16f'
+    local zfmt=depth:getFormat()
+    if width==w and height==h and colorFormat==fmt and depthFormat==zfmt then
+        if layer then return end
+        if resourceFailure then error(resourceFailure,0) end
+    end
+    if layerTarget then layerTarget.depthstencil:release();layerTarget=nil end
     if layer then layer:release();layer=nil end
-    width,height=w,h
+    if neutral then neutral:release();neutral=nil end
+    width,height,colorFormat,depthFormat=w,h,fmt,zfmt
+    local lw,lh=math.ceil(w/2),math.ceil(h/2)
     local ok,result=pcall(function()
-        if not neutral then
-            local data=love.image.newImageData(1,1)
-            neutral=graphics.newImage(data,{linear=true});data:release()
-        end
-        local target=graphics.newCanvas(math.ceil(w/2),math.ceil(h/2),
-           {format='rgba16f',readable=true,dpiscale=1,msaa=0})
+        neutral=graphics.newCanvas(3,3,{format=fmt,readable=true,dpiscale=1,msaa=0})
+        neutral:setFilter('nearest','nearest')
+        local target=graphics.newCanvas(lw,lh,{format=fmt,readable=true,dpiscale=1,msaa=0})
         target:setFilter('nearest','nearest')
         return target
     end)
     if not ok then resourceFailure=tostring(result);error(resourceFailure,0) end
     resourceFailure=nil;layer=result
+    -- A cleared, disposable depth surface matches the scene's depth test.
+    -- Never attach or clear native depth during the coarse pass. Without a
+    -- matching format, the original color-only layer is still safe.
+    local hasDepth,z=pcall(graphics.newCanvas,lw,lh,{format=zfmt,readable=false,dpiscale=1,msaa=0})
+    if hasDepth and z then layerTarget={layer,depthstencil=z} end
 end
 
 function M.select(native,voxel,d,compileView)
@@ -142,7 +165,7 @@ function M.select(native,voxel,d,compileView)
     if d.quality721=='potato' or d.quality721=='low' or d.quality721=='medium' then
         local ok,e=pcall(function()
             prepareHalf721()
-            prepare(w,h)
+            prepare(w,h,canvas,depth)
             layer:setFilter('linear','linear')
         end)
         if ok then
@@ -154,7 +177,7 @@ function M.select(native,voxel,d,compileView)
         return native
     end
     if opt then
-        local ok,e=pcall(prepare,w,h)
+        local ok,e=pcall(prepare,w,h,canvas,depth)
         if ok then layer:setFilter('nearest','nearest');d.economy549='adaptive-interior';return opt end
         failed=e
     end
@@ -173,10 +196,16 @@ function M.draw(shader,mesh,d)
             shader:send('resolve549',0)
             shader:send('interior549',neutral)
         end
-        graphics.setCanvas(layer)
-        graphics.setScissor();graphics.setStencilTest();graphics.setDepthMode()
+        graphics.setCanvas(layerTarget or layer)
+        graphics.setScissor();graphics.setStencilTest()
         graphics.setColorMask(true,true,true,true)
-        graphics.clear(0,0,0,0)
+        if layerTarget then
+            graphics.setDepthMode('lequal',false)
+            graphics.clear(0,0,0,0,false,1)
+        else
+            graphics.setDepthMode()
+            graphics.clear(0,0,0,0)
+        end
         graphics.draw(mesh)
     end)
     graphics.pop()

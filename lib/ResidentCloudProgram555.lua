@@ -369,6 +369,23 @@ local function pendingLight696(rec,key,dual)
     return alternate
   end
 end
+-- Match only exact generated selectors. A layer group's mode remains
+-- a live uniform. A packed Sc pair is never lent to separate age textures.
+local function family722(rec,mode,pair)
+  local k=M.selector
+  if not rec.bindingOnly or not rec.order675 or not rec.edgeControl688 or not rec.index.volumeMode or not rec.uniforms.volumeMode or
+      rec.fixed or rec.split674 or rec.trace696 or rec.noShare722 or
+      (groups674[mode]~='layer' and not (mode==5 and pair)) or
+      k(rec,'frontVolume')~=0 or k(rec,'frontNativeDetachedOnly')~=0 or
+      k(rec,'s415AmbientGeneratedValid')~=1 or k(rec,'frontS100ProbeMode')~=0 or
+      k(rec,'s533IncidentTransportTrial')~=4 or k(rec,'s534NoDoubleWeatherToneTrial')~=1 or
+      k(rec,'s228AllCloudSunShading')~=1 or k(rec,'s533OpticalProbe')~=0 or
+      k(rec,'s535PhysicalRayAuditMode')~=0 or k(rec,'s198CirrusTraceMode')~=0 or
+      k(rec,'s459CiSourcePixelProbe')~=0 then return end
+  if pair then return rec.key end
+  local i=rec.index.volumeMode
+  return rec.key:sub(1,i-1)..'*'..rec.key:sub(i+1)
+end
 local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638,sc642Requested,projection,noSmooth,pace)
   -- Materials cycle many times per camera frame. Rebuild the branch string
   -- only after a discrete binding changes and build GLSL constants on misses.
@@ -425,6 +442,7 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
     not V.require('CloudFragment646')._S646FragmentRegistryTrial and
     M.selector(rec,'frontS100ProbeMode')==0 and M.selector(rec,'s535PhysicalRayAuditMode')==0 and
     M.selector(rec,'s198CirrusTraceMode')==0
+  rec.stride722=stride696
   if stride696 then base=base..':stride696' end
   -- The two-pass receiver cannot run outside the low ray budgets. Avoid
   -- compiling it just because the option is still selected at high detail.
@@ -448,7 +466,12 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
     key=key..':bank673'
     if reuse then reuse=reuse..':bank673' end
   end
-  local shared,layer699
+  local shared,layer699,alternative722
+  local identity722
+  if not carrier and not frontDecay and not half695 and not noSmooth and
+     (dual=='ambient' or not dualPacket) and not (dualPacket and dualPacket._s666 and not projection) then
+    identity722=family722(rec,M.selector(rec,'volumeMode'),pair692)
+  end
   -- The two erosion programs retain the original density calculation for
   -- w=0. A non-eroding layer may use that exact branch of a resident
   -- program. Never borrow in the other direction, or across light modes.
@@ -459,6 +482,17 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
     if v.rec==rec and v.key==key then v.used=M.clock;return v end
     if reuse and v.rec==rec and v.key==reuse and v.shader and v.projected683 then shared=v end
     if plain699 and v.rec==rec and v.plain699==key and v.shader then layer699=v end
+    if identity722 and v.rec==rec and v.family722==identity722 and v.shader and
+       (not sc642 or v.sc642) and (not projection or v.projected683) and
+       (projection or not v.projected683 or not rec.noBypass674) and
+       (v.erosion722==erosion or (not erosion and dissipation and type(dissipation[1])=='table' and dissipation[1][4]==0)) then
+      alternative722=v
+    end
+  end
+  if alternative722 then
+    alternative722.used=M.clock
+    M.reuses722=(M.reuses722 or 0)+1
+    return alternative722
   end
   if layer699 then
     layer699.used=M.clock
@@ -563,6 +597,10 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
     source=V.require('CloudRetirement609').compile(source,filament)
     if not source then return {rec=rec,key=key,active={},message='S609 exact erosion source rejected'} end
   end
+  local single722
+  if identity722 and dual=='ambient' and (group=='layer' or sc642) then
+    single722=V.require('CloudLighting722').single(source)
+  end
   if dual then
     source=V.require('CloudDualCelestial632').compile(source,dual,wetMode,constants.volumeMode)
     if not source then return {rec=rec,key=key,active={},message='S632 exact dual-light source rejected'} end
@@ -612,7 +650,7 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   end
   local scalar='uniform%s+float%s+([%w_]+)%s*;'
   local text=source:gsub(scalar,literal)
-  local ok,program,projected694,light695
+  local ok,program,projected694,light695,live722
   if rec.bindingOnly or rec.compact674 then
     -- Only this exact, reflected and versioned material receives lexical pruning.
     local prune=V.require('ResidentSourcePrune555')
@@ -635,6 +673,19 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
     end
     local retry696
     local function build(code)
+      if single722 and (not sc642 or (code:find('ages692',1,true) and code:find('uniform float wxEdge688;',1,true))) then
+        local live=V.require('CloudLighting722')
+        local valid,sharedCode=pcall(live.compile,code,single722,sc642,erosion==2)
+        if valid then
+          local accepted,sh=compileProgram(sharedCode)
+          if accepted and sh then
+            live722=live
+            return accepted,sh
+          end
+          M.failure722=tostring(sh)
+        else M.failure722=tostring(sharedCode) end
+        single722=nil
+      end
       if stride696 then
         local valid,optimized=pcall(V.require('CloudLightStride696').compile,code)
         local accepted,result
@@ -766,6 +817,16 @@ local function variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634
   end
   v.pair692=pair692
   v.light695=light695
+  if live722 then
+    v.live722=live722
+    v.family722=identity722
+    v.erosion722=erosion
+  end
+  if ok and pace and not carrier and not rec.trace696 and not frontDecay and
+      (live722 or (generated697(rec) and (group=='layer' or group=='deck717' or constants.volumeMode==5))) then
+    local opening=V.peek and V.peek('ClearSky688')
+    if opening then v.stage722=opening.stage722() end
+  end
   v.stride696=stride696==true and ok==true
   v.projected694=projected694
   v.group674=group
@@ -822,12 +883,17 @@ local function bind681(v,rec,sh,projection,dualPacket,carrier,rect,frontDecay,fr
       if active then sh:send(name,unpack(values,1,values.n)) end
     end
   end
+  local solo722=v.live722 and not dualPacket
+  if v.live722 then
+    local resolved=v.sc642 and rec.resolved722 and not solo722
+    v.live722.bind(v,solo722,resolved,V.require('CloudDualCelestial632')._S669BContinuousRaysTrial,rec.stride722)
+  end
   if v.projected683 and not projection then
     local light=V.require('CloudProjectedLight666')
     if v.projectedLayer674 and light.canBypass674() then light.bypass674(sh)
     else light.bypass683(sh) end
   end
-  if v.dual then local bound,err=V.require('CloudDualCelestial632').bind(sh,dualPacket,projection,v);assert(bound,err) end
+  if v.dual and not solo722 then local bound,err=V.require('CloudDualCelestial632').bind(sh,dualPacket,projection,v);assert(bound,err) end
   if carrier then sh:send('s607Rect',rect) end
   if frontDecay then
     -- A synchronous shader send copies all four floats immediately.
@@ -880,14 +946,27 @@ local function specialize(master,mesh,depthContext,traceCanvas,ambient,frontPack
   rec.trace696=not not traceCanvas
   rec.want695=sc642Requested and ambient.light695==true and ambient.requested==true
     and not ambient.depth and not traceCanvas and mode609==0 and not V.require('CloudFragment646')._S646FragmentRegistryTrial
+  rec.resolved722=sc642Requested and dualPacket~=nil
+  local viewport722,x722,y722,w722,h722
+  if rec.want695 and not rec.noLight695 and rec.entry692 and dualPacket then
+    rec.want695,viewport722,x722,y722,w722,h722=V.require('CloudLight695').canShade722(g,mesh,rec,ambient.window695)
+  end
   local projection=dualPacket and dualPacket._s666 and V.require('CloudProjectedLight666')
   if projection and not projection.ready(dualPacket) then projection=nil end
   local v=variant(rec,carrier,erosion,frontDecay,filament,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638,sc642Requested,projection,nil,
     not traceCanvas and (not mode609 or mode609==0))
   if not v then return false,'S671 compile limit' end
+  if v.stage722 and not traceCanvas then
+    local opening=V.peek('ClearSky688')
+    if opening and not opening.submit722(v.stage722) then
+      M.staged722=(M.staged722 or 0)+1
+      return false,'S671 compile limit'
+    end
+    v.stage722=nil
+  end
   if rec.edgeControl688 then
     local k=M.selector(rec,'volumeMode')
-    local relevant=k==4 or k==6 or (v.sc642 and not V.require('CloudFragment646')._S646FragmentRegistryTrial)
+    local relevant=k==4 or k==6 or (v.sc642 and (not v.live722 or rec.resolved722) and not V.require('CloudFragment646')._S646FragmentRegistryTrial)
     local edge=relevant and V.require('CloudRadiance571').detail671() and 1 or 0
     if not M.same675(rec,'wxEdge688',edge) then M.record(rec,'wxEdge688',edge) end
   end
@@ -955,6 +1034,19 @@ local function specialize(master,mesh,depthContext,traceCanvas,ambient,frontPack
   if not ok then
     M.failures=M.failures+1;M.lastFailure=tostring(why)
     g.setShader(master)
+    if v.live722 and not rec.noShare722 then
+      -- No submission yet. Remove siblings too, so exact-key hits and
+      -- pending-light fallbacks cannot reuse a rejected binding contract.
+      rec.noShare722=true
+      for i=#M.pool,1,-1 do
+        local entry=M.pool[i]
+        if entry.rec==rec and entry.live722 then
+          table.remove(M.pool,i)
+          pcall(entry.shader.release,entry.shader)
+        end
+      end
+      return specialize(master,mesh,depthContext,traceCanvas,ambient,frontPacket,dualPacket,wet634,probe634,wet635,wet636,wet637,wet638)
+    end
     if not erosion and v.plain699 then
       -- No draw has been submitted. Stop lending this variant and bind
       -- the ordinary program before trying broader compatibility fallbacks.
@@ -1010,7 +1102,7 @@ local function specialize(master,mesh,depthContext,traceCanvas,ambient,frontPack
       and M.selector(rec,'s459CiSourcePixelProbe')==0 and M.selector(rec,'s198CirrusTraceMode')==0 then
     local clip=V.require('AmbientRayCarrier607')
     if v.light695 and rec.want695 then
-      success,result=v.light695.submit(g,mesh,rec,v,clip,ambient.window695)
+      success,result=v.light695.submit(g,mesh,rec,v,clip,viewport722 or ambient.window695,viewport722~=nil,x722,y722,w722,h722)
     else
       success,result=clip.submit680(g,mesh,rec.uniforms,V.safeCall,ambient.window695)
     end

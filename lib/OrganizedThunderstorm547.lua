@@ -256,7 +256,21 @@ local function newStructuredShader549(source)
   local compiled
   if source:find('void opticalBin548(',1,true) then
     local sky=V.require('StormSkyTransport548')
-    local ok,result=pcall(function() return compileView701(sky.range687(source)) end)
+    -- Avoid compiling both native and adaptive forms at first contact.
+    -- The disabled resolve branch is the original native view. Register it
+    -- as its own adaptive variant only after successful compilation.
+    local ok,result=false
+    if M.economyMode=='on' then
+      ok,result=pcall(function()
+        adaptive549=adaptive549 or V.require('StormRender549')
+        local s=compileView701(sky.range687(adaptive549.adaptiveSource722(source)))
+        adaptive549.register722(s)
+        return s
+      end)
+    end
+    if not ok then
+      ok,result=pcall(function() return compileView701(sky.range687(source)) end)
+    end
     if ok then
       compiled=result
       rangePrograms687[compiled]=sky
@@ -649,6 +663,11 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   if d.structure548 then
     d.quality721=V.require('Quality').tier()
     sh=selectAdaptive549(sh,voxel,d)
+  end
+  -- Owners can change distance, tier or render target between draws. A
+  -- native draw must not sample a prior owner's low-resolution volume.
+  if d.economy549~='adaptive-interior' and d.economy549~='half-volume' and sh:hasUniform('resolve549') then
+    sh:send('resolve549',0)
   end
   local range=rangePrograms687[sh]
   if range then

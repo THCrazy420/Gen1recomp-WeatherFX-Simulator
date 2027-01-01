@@ -30026,7 +30026,7 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
     CinematicAtmos._safePass("gust-front", function()
       local G=cachedRequire("GustFront");if G and G.draw then return G.draw(Voxel3D,frame) end
     end)
-    if not start688 or start688.ready(.47) then
+    if not start688 or start688.raysReady722() then
       CinematicAtmos._safePass("rays", drawRays, Voxel3D, frame, clouds)
     end
     local appearanceSettings=weatherSettings()

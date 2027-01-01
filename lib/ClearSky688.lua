@@ -91,6 +91,26 @@ end
 -- Share one cold-program allowance between families. Cache hits and
 -- diagnostics do not use it. Avoid consuming wall time in loading/menu UI.
 local last
+-- Link and first driver submission can both block. Split them only
+-- during the initial fade, while the original sky cards own coverage.
+-- Use the update epoch, never the number of owners drawn in one frame.
+local firstUse,raysStarted
+function M.stage722()
+  if armed and visible and not held and weight<.25 then return epoch end
+end
+function M.submit722(staged)
+  if not (armed and visible and not held) then return true end
+  if staged==epoch then return false end
+  if last==epoch and weight<.25 then return false end
+  last,firstUse,nextVariant=epoch,epoch,clock+.10
+  return true
+end
+function M.raysReady722()
+  if not M.ready(.47) then return false end
+  if raysStarted~=M.serial and firstUse==epoch then return false end
+  raysStarted=M.serial
+  return true
+end
 function M.limited() return inFront and clock<untilClock end
 function M.waterMode(mode)
   if mode=='simple' or not inFront or waterReady[mode] then return mode end
