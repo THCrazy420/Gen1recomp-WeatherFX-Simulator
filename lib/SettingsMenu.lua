@@ -228,6 +228,16 @@ end
 local function rowVisible(key)
   local style=activeStyle()
   if Settings.optionVisibleForStyle and not Settings.optionVisibleForStyle(Settings.row(key),style) then return false end
+  if style=="front3d" then
+    if key=="frontPrimalEvents555" and inactiveReason(key) then return false end
+    if key=="frontCloudRaySamples" or key=="advancedCloudShapes" then return Settings.get("clouds")~="off" end
+    if key=="autoPerformance" then return Settings.get("quality")=="auto" end
+    if key=="npcStrikeChance" and Settings.get("npcLightning")=="off" then return false end
+    if key=="adaptiveSubsystems" or key=="performanceTarget" then
+      return Settings.get("quality")=="auto" and Settings.get("autoPerformance")~="off"
+    end
+    if (key:match("^diag") or key:match("^cinematic")) and inactiveReason(key) then return false end
+  end
   -- 3D Fronts has no manual weather-family authority. ACTIVE WEATHER is
   -- removed at the root and TEST RAIN must also be absent from diagnostics: both
   -- are manual weather-forcing controls and the Director is the sole publisher.
@@ -245,139 +255,308 @@ local function rowVisible(key)
   return true
 end
 
--- Trial shortcuts use live option events. USE RECOMMENDED commits the
--- installation profile as one unit, including hidden manual overrides.
 local frontPages=V.require("FrontsOptions670")
-local function profileAction(id,label,help,selection,needsClouds)
-  local armed,failed=false,false
-  local function status()
-    if activeStyle()~="front3d" then return "DYNAMIC FRONTS ONLY" end
-    if needsClouds and Settings.get("clouds")=="off" then return "CLOUDS OFF" end
-    if id=="lean" and Settings.get("expS627")=="on" and Settings.get("expS624")=="on" then return "S627 ACTIVE" end
-    if id=="breakup" and Settings.get("expEarlyCloudCull")=="on" then return "CULL BLOCKS" end
-    if failed then return id=="minimum" and "UNAVAILABLE" or "SAVE FAILED" end
-    if id=="recommended" then
-      -- Fronts masks this legacy preview in Settings.get. Still offer a
-      -- reset if the stored preview would return in plain 3D.
-      local preview=Settings._runtimeValues and Settings._runtimeValues.cloudFamilyPreview
-      if not preview then
-        local ok,value=pcall(function() return mod.options:get("cloudFamilyPreview") end)
-        if ok then preview=value end
-      end
-      local clock=V.peek and V.peek("TimeOfDay")
-      if (preview and preview~="director") or (clock and clock.pin) then return armed and "A TO CONFIRM" or "APPLY" end
-    end
-    for _,v in ipairs(selection) do
-      if Settings.get(v[1])~=v[2] then return armed and "A TO CONFIRM" or "APPLY" end
-    end
-    return "ACTIVE"
-  end
-  help="Press A twice to apply. Move to cancel. "..help
-  return {id=mod.id..":enable:"..id,label=label,help=help,description=help,desc=help,
-    value=status,disarm=function()armed=false;failed=false end,
+
+local function link(page)
+  return {id=mod.id..":style-group:front3d:"..page.id,label=page.label,
+    help=page.help,description=page.help,desc=page.help,value=function() return "OPEN" end,
     activate=function(game)
-      failed=false
-      local state=status()
-      if state=="APPLY" then armed=true;return false end
-      armed=false
-      if state~="A TO CONFIRM" then return false end
-      if id=="minimum" then
-        failed=not Settings.restoreMinimum697(game)
-        return not failed
-      end
-      if id=="recommended" then
-        failed=not applyRecommended(game)
-        return not failed
-      end
-      local applied=Settings.applyTrialSelection721(function()
-        local changed={}
-        for _,v in ipairs(selection) do
-          local key,wanted=v[1],v[2]
-          local old=Settings.get(key)
-          if old~=wanted then
-            changed[#changed+1]={key,old}
-            if not persist(game,key,wanted) then
-              for i=#changed,1,-1 do persist(game,changed[i][1],changed[i][2]) end
-              return false
-            end
-          end
-        end
-        return true
-      end)
-      if not applied then failed=true;return false end
-      if game and game.writeOptions then pcall(game.writeOptions,game) end
-      return true
+      local ok,Screens=pcall(require,"src.ui.Screens")
+      if ok and Screens and Screens.push then Screens.push(game,GROUP_PREFIX..page.id) end
     end}
 end
 
-local function enableTrialSet(id,label,help,ids)
-  local X=Settings.experimentalRegistry
-  local included,selection={},{}
-  local function add(k)
-    if not included[k] then
-      included[k]=true
-      selection[#selection+1]={k,"on"}
+-- Stage the whole edit in the save before broadcasting a single change.
+-- The loader may retain a reference to the previous bucket. Don't break it.
+local function commitChoices(game,choices)
+  local opts=game and game.save and game.save.options
+  local loader=game and game.mods and (game.mods.loader or game.mods)
+  if not opts or (loader and loader.cartReport and loader.cartReport.enforced) then return false end
+  local root=opts.modOptions
+  local prior=root and root[mod.id]
+  local staged,changed={},{}
+  for key,v in pairs(prior or {}) do staged[key]=v end
+  for _,item in ipairs(choices) do
+    local key,value=item[1],item[2]
+    if Settings.get(key)~=value or (Settings._minimum685 and Settings._minimum685[key]~=nil) then
+      changed[#changed+1]=item
+      staged[key]=value
     end
   end
-  for _,suffix in ipairs(ids) do
-    local k="expS"..suffix
-    for _,d in ipairs(X.byKey[k].baseNeeds) do add(d) end
-    add(k)
+  if #changed==0 then return true end
+  opts.modOptions=root or {}
+  opts.modOptions[mod.id]=staged
+  local ok,result=true,nil
+  if game.writeOptions then ok,result=pcall(game.writeOptions,game) end
+  if not ok or result==false then
+    if root then root[mod.id]=prior end
+    opts.modOptions=root
+    return false
   end
-  return profileAction(id,label,help,selection,true)
+  if prior then
+    for _,item in ipairs(changed) do prior[item[1]]=item[2] end
+    root[mod.id]=prior
+  end
+  return Settings.applyTrialSelection721(function()
+    local complete=true
+    for _,item in ipairs(changed) do
+      if not persist(game,item[1],item[2]) then complete=false end
+    end
+    return complete
+  end)
 end
 
-local function frontIndex()
-  local rows,defaults,off={},Settings.recommendedFronts(),{}
-  for _,r in ipairs(Settings.experimentalRegistry.rows) do
-    off[#off+1]={r.key,"off"}
+local function confirmed(id,label,help,status,apply)
+  local armed,failed
+  local function disarm() armed=nil;failed=nil end
+  local function value()
+    if failed then return "SAVE FAILED" end
+    if armed then return armed.prompt end
+    return (status())
   end
-  off[#off+1]={"expEarlyCloudCull","off"}
-  rows[1]=profileAction("recommended","USE RECOMMENDED",
-    "Restore Dynamic Fronts, clouds, recommended trials and 32 ray steps. Set weather, strength, clock, seasons and quality to AUTO. The voxel clock can hold DAY or NIGHT. Clears manual weather and quality overrides.",defaults)
-  for _,page in ipairs(frontPages) do
-    local g=page
-    local help=g.help.." The count shows selected settings. SELECT on a setting shows its ID and requirements."
-    rows[#rows+1]={id=mod.id..":trials:"..g.id,label=g.label,help=help,description=help,desc=help,
-      value=function()
-        local n=0
-        for _,k in ipairs(g.keys) do if Settings.get(k)=="on" then n=n+1 end end
-        return n.."/"..#g.keys.." ON"
-      end,
-      activate=function(game)
-        local ok,Screens=pcall(require,"src.ui.Screens")
-        if ok and Screens and Screens.push then Screens.push(game,GROUP_PREFIX..g.id) end
-      end}
+  return {id=mod.id..":"..id,label=label,value=value,disarm=disarm,
+    armOff=id:match("^bundle:") and function()
+      local current=status()
+      if current=="CUSTOM" or current=="PAUSED" then
+        armed={target="off",prompt="A TO TURN OFF",manualOff=true,revision=Settings.optionRevision()}
+      end
+    end or nil,
+    help=help,description=help,desc=help,
+    activate=function(game)
+      if activeStyle()~="front3d" then return false end
+      failed=nil
+      local _,target,prompt=status()
+      if armed and armed.manualOff and armed.revision==Settings.optionRevision() then target="off" end
+      if not target then disarm();return false end
+      if not armed or armed.target~=target or armed.revision~=Settings.optionRevision() then
+        armed={target=target,prompt=prompt or "A TO CONFIRM",revision=Settings.optionRevision()}
+        return false
+      end
+      disarm()
+      failed=not apply(game,target)
+      return not failed
+    end}
+end
+
+-- Always include the actual dependency closure, including the conditional
+-- light path for the layered rain bank. Off changes only this control.
+local function choicesFor(control,on)
+  local out,seen,extra,names={},{},{},{}
+  local function add(key)
+    if seen[key] then return end
+    seen[key]=true
+    out[#out+1]={key,on and "on" or "off"}
+    local other=frontPages.owner[key]
+    if other~=control and not extra[other] and Settings.get(key)~="on" then
+      extra[other]=true
+      names[#names+1]=other.label
+    end
   end
-  rows[#rows+1]=profileAction("off","ALL TRIALS OFF",
-    "For comparison only. Also disables background work and shader memory savings. To reduce load use RESTORE MINIMUM in Detail & Speed.",off)
-  return rows
+  for _,key in ipairs(control.keys) do
+    local r=Settings.experimentalRegistry.byKey[key]
+    if on and r then
+      local lit=control.id=="rain" or Settings.get("expS598")=="on"
+      for _,d in ipairs(lit and r.litNeeds or r.baseNeeds) do add(d) end
+    end
+    add(key)
+  end
+  return out,names
+end
+
+local function selected(key) return Settings.get(key)=="on" end
+local function effective(key)
+  return selected(key) and not Settings.experimentalRegistry.blocked(Settings,key)
+end
+local function paused(id)
+  if id=="half" or id=="stride" then
+    if selected("expS646") then
+      -- Restoring compact shaders for this test can resume a dormant
+      -- split registry, which disables both sampling variants.
+      local nextState={}
+      for _,item in ipairs(choicesFor(frontPages.controls[id],true)) do nextState[item[1]]=true end
+      local split=true
+      for _,k in ipairs(Settings.experimentalRegistry.byKey.expS646.baseNeeds) do
+        if not nextState[k] and not selected(k) then split=false;break end
+      end
+      if split then return "SPLITS" end
+    end
+    local rays=tonumber(Settings.get("frontCloudRaySamples")) or 32
+    if id=="half" and rays>=32 then return "12-24 ONLY" end
+    if id=="stride" and rays<48 then return "48-128" end
+  elseif id=="split" and selected("expEarlyCloudCull") then return "CULLING" end
+end
+
+local function bundleRow(control)
+  local id=control.id
+  if control.kind~="world" and not selected("clouds") then return end
+  -- Preserve old A/B choices without offering a second, ineffective slider.
+  if id=="sun" and selected("expS629") then return end
+  if id=="drift" and effective("expS665") then return end
+  if id=="cull" and not selected("expEarlyCloudCull") then return end
+  local single=#control.keys==1 and control.keys[1]
+  local hardware=single and Settings.experimentalRegistry.byKey[single]
+  local specialized=hardware and (hardware.specialized or id=="gpu")
+  local function count()
+    local n=0
+    for _,k in ipairs(control.keys) do if selected(k) then n=n+1 end end
+    return n
+  end
+  if paused(id) and count()==0 and id~="split" then return end
+  local function status()
+    local n=count()
+    local block=paused(id)
+    if block then
+      if n>0 then return "ON / "..block,"off","A TO TURN OFF" end
+      return "CULLING ON"
+    end
+    if n==0 then return "OFF","on","A TO TURN ON" end
+    if n<#control.keys then return "CUSTOM","on","A FOR FULL" end
+    for _,k in ipairs(control.keys) do
+      if not effective(k) then return "PAUSED","on","A TO RESTORE" end
+    end
+    if specialized then
+      return Settings.experimentalStatus(Settings,single),"off","A TO TURN OFF"
+    end
+    return "ON","off","A TO TURN OFF"
+  end
+  local _,names=choicesFor(control,true)
+  local help=control.help
+  if specialized or id=="light" or id=="rain" or id=="wisps" then
+    help=help.." Some details need Desktop Shaders on supported cards. Fallback keeps ordinary clouds on the standard path."
+  end
+  if id=="split" and selected("expEarlyCloudCull") then
+    help="Turn off Early Culling in Performance, Cloud Rendering first. "..help
+  end
+  if #names>0 then help=help.." Enabling also uses "..table.concat(names,", ").."." end
+  help=help.." Press A twice to confirm. Move to cancel."
+  local state=status()
+  if state=="CUSTOM" or state=="PAUSED" then
+    help=help.." A enables the full effect. Press Left then A to turn it off."
+  end
+  local function apply(game,target)
+    return commitChoices(game,choicesFor(control,target=="on"))
+  end
+  return confirmed("bundle:"..id,control.label,help,status,apply)
+end
+
+local function cinematic()
+  -- A visual upgrade should never lower an existing 64/96/128-step choice.
+  -- Use the full authored material and lighting chains, leaving optional
+  -- device-specific shaders, mixing, splits and scene controls alone.
+  local result={{"advancedCloudShapes","on"},{"rareSkyOptics","on"}}
+  local seen={}
+  for _,name in ipairs({"shape","banks","light","shadow","rain","wisps","fine","depth"}) do
+    local choices=choicesFor(frontPages.controls[name],true)
+    for _,item in ipairs(choices) do
+      if not seen[item[1]] then result[#result+1]=item;seen[item[1]]=true end
+    end
+  end
+  if Settings.get("frontAtmosDetails")~="high" then result[#result+1]={"frontAtmosDetails","high"} end
+  if (tonumber(Settings.get("frontCloudRaySamples")) or 0)<48 then result[#result+1]={"frontCloudRaySamples","48"} end
+  return result
+end
+
+local function action(id)
+  local label,help,choices,apply
+  if id=="cinematic" then
+    if not selected("clouds") then return end
+    label="CINEMATIC CLOUDS"
+    help="Add sculpted clouds, wisps, rain banks, rare sky effects and sun and moon lighting. Enables compact shaders and terrain clipping. Uses at least 48 steps. Keeps higher steps. Selected tests may resume. May increase load time and memory."
+    choices=cinematic()
+  elseif id=="minimum" then
+    label="MINIMUM SESSION"
+    help="Temporarily use Potato, 12 steps and simple water. Keeps your saved settings. Restart to return to them."
+    choices=Settings.minimumChoices697()
+    apply=Settings.restoreMinimum697
+  elseif id=="recommended" then
+    label="RECOMMENDED"
+    help="Reset the performance and Fronts profile to Auto and 32 steps. Restores weather, clock and seasons to Auto and clears manual weather overrides. Keeps other preferences."
+    choices=Settings.recommendedFronts()
+    apply=applyRecommended
+  else
+    assert(id=="restore",id)
+    label="RESET WEATHER FX"
+    help="Reset all Weather FX styles and preferences to the recommended setup, including sound and gameplay."
+    apply=restoreRecommended
+  end
+  local function status()
+    if id=="recommended" then
+      local clock=V.peek and V.peek("TimeOfDay")
+      local preview=Settings._runtimeValues and Settings._runtimeValues.cloudFamilyPreview
+      if not preview then
+        local ok,value=pcall(function()return mod.options:get("cloudFamilyPreview")end)
+        if ok then preview=value end
+      end
+      if Settings._minimum685 or (clock and clock.pin) or (preview and preview~="director") then return "APPLY",true end
+    end
+    if not choices then return "RESET",true end
+    for _,item in ipairs(choices) do
+      if Settings.get(item[1])~=item[2] then return "APPLY",true end
+    end
+    return "ACTIVE"
+  end
+  return confirmed("enable:"..id,label,help.." Press A twice. Move to cancel.",status,
+    apply or function(game) return commitChoices(game,choices) end)
+end
+
+local function settingRow(key,group)
+  local row=Settings.row(key)
+  if not row or not rowVisible(key) or not row.choices or #row.choices==0 then return end
+  local label,help=Settings.optionText(row,activeStyle()=="front3d")
+  if group.frontPage then
+    label=frontPages.short[key] or label
+    help=help:gsub("%%"," percent"):gsub("&","and"):gsub("%+"," plus "):gsub("•","-")
+    if key=="frontCloudRaySamples" then
+      help="Set near cloud detail from 12 to 128 steps. Distant clouds use fewer samples. Rain and storms have separate limits. At 12 or 24 steps you can test Half Size Light. At 48 or more you can test Shared Light."
+    elseif key=="weatherRenderDistance" then
+      help="Adjust the reach of falling particles such as snow. Regional rain and hail follow the storm footprint. Graphics quality can limit distant effects."
+    elseif key=="godRays" then
+      help="Show glare when looking into unobstructed sunlight. Light Shafts controls sun and moon rays through cloud gaps."
+    end
+  end
+  return {
+    id=mod.id..":"..key,label=label,help=help,description=help,desc=help,
+    value=function()
+      local why=inactiveReason(key)
+      if why then
+        if why=="CUSTOM LOOK ONLY" then return "CUSTOM ONLY" end
+        if key=="cinematicMovieSpeed" then return "MOVIE OFF" end
+        return "INACTIVE / "..why
+      end
+      local value=Settings.get(key)
+      local text=displayFor(row,value)
+      if group.frontPage then return frontPages.display(key,value,text) end
+      return text
+    end,
+    step=function(game,dir) return stepRow(row,game,dir) end,
+  }
+end
+
+local function frontItem(token,group)
+  local op,name=token:sub(1,1),token:sub(2)
+  if op=="+" then return bundleRow(assert(frontPages.controls[name],name)) end
+  if op=="!" then return action(name) end
+  if op==">" then
+    if (name=="detail" or name=="shaders" or name=="tests") and not selected("clouds") then return end
+    return link(assert(frontPages.byId[name],name))
+  end
+  return settingRow(token,group)
 end
 
 local function makeSettingRows(group)
   local rows={}
-  if group.id=="experimental" and activeStyle()=="front3d" then return frontIndex() end
   if group.frontPage then
     if activeStyle()~="front3d" then return rows end
-    if group.id=="fronts_split" then
-      rows[1]=enableTrialSet("breakup","CLOUD SPLITS","Test bank separation, evaporation, separate motion and saved fragments with all prerequisites. Use a test save and keep Early Culling off.",{653,656,664})
-    elseif group.id=="fronts_contact" then
-      rows[1]=enableTrialSet("contact","TEST CONTACT","Enable the contact chain, transport, light and mixing for isolated pairs. Adds high detail cumulus. May cause stalls. Use a test save.",{"619Optics",620,623,627,628,659})
-    elseif group.id=="fronts_quality" then
-      -- Change material and view detail only. Preserve independent weather,
-      -- clock, seed, renderer and contact choices. Never silently disable
-      -- the fine source needed for an occupied shared grid.
-      rows[1]=profileAction("lean","EFFICIENT 24",
-        "24 viewing steps and standard source resolution. Keeps seeded edges and lighting as set. Turn off Occupied Grid first if it uses fine cumulus.",
-        {{"frontCloudRaySamples","24"},{"expS625","off"},{"expS624","off"}},true)
-      rows[2]=profileAction("cinematic","CINEMATIC 48",
-        "48 viewing steps with fine cumulus, seeded edges and sheared layers. More generation time and memory. Keeps weather and lighting choices.",
-        {{"expS658","on"},{"expS668","on"},{"expS671","on"},{"expS672Layers","on"},{"expS621","on"},
-         {"expS624","on"},{"expS625","on"},{"frontCloudRaySamples","48"}},true)
-      rows[3]=enableTrialSet("detail","FINE CLOUD DETAIL","Add high resolution and folded boundaries to cumulus. Extra CPU and memory use. This also enables Cumulus Relief.",{625})
-      table.insert(rows,1,profileAction("minimum","RESTORE MINIMUM",
-        "Use minimum settings for this session. Uses POTATO, 12 steps, simple water and background jobs. Disables expensive trials. Keeps your saved preferences and current weather.",Settings.minimumChoices697()))
+    for _,token in ipairs(group.items) do
+      rows[#rows+1]=frontItem(token,group)
     end
+    return rows
+  end
+  -- The original registry is still used by the flat option loader. Never
+  -- expose the 84 raw switches through the old submenu route.
+  if group.id=="experimental" then
+    if activeStyle()=="front3d" then return makeSettingRows(frontPages.byId.advanced) end
+    return rows
   end
   if group.id=="legacy_info" then
     local function info(id,label,value,help)
@@ -392,46 +571,32 @@ local function makeSettingRows(group)
     return rows
   end
   for _,key in ipairs(group.keys or {}) do
-    local row=Settings.row(key)
-    if row and rowVisible(key) and row.choices and #row.choices>0 then
-      local label,help=Settings.optionText(row,activeStyle()=="front3d")
-      local trial=Settings.experimentalRegistry.byKey[key]
-      if trial and group.short then
-        local ids={}
-        for _,need in ipairs(trial.needs) do ids[#ids+1]=need:sub(4):upper() end
-        help=key:sub(4):upper().."  "..trial.label..". Default "..trial.default:upper()..". "..
-          (#ids>0 and ("Needs "..table.concat(ids,", ")..". ") or "")..row.help
-      end
-      rows[#rows+1]={
-        id=mod.id..":"..key,
-        label=group.short and group.short[key] or label,
-        help=help,description=help,desc=help,
-        value=function()
-          local why=inactiveReason(row.key)
-          if why then
-            if row.key=="cinematicColor" or row.key=="cinematicLighting" or row.key=="cinematicContrast" or row.key=="cinematicVignette" then return "CUSTOM ONLY" end
-            if row.key=="cinematicMovieSpeed" then return "MOVIE OFF" end
-            return "INACTIVE / "..why
-          end
-          if Settings.experimentalRegistry and (Settings.experimentalRegistry.byKey[row.key] or row.key=="expEarlyCloudCull") then
-            return Settings.experimentalStatus(Settings,row.key)
-          end
-          return displayFor(row,Settings.get(row.key))
-        end,
-        step=function(game,dir) return stepRow(row,game,dir) end,
-      }
-    end
+    rows[#rows+1]=settingRow(key,group)
   end
-  rows[#rows+1]={id=mod.id..":reset:"..tostring(group.id),label=group.frontPage and "RESET THIS PAGE" or "REVERT SUBMENU TO DEFAULT",value=function() return "RESET" end,
+  rows[#rows+1]={id=mod.id..":reset:"..tostring(group.id),label="REVERT SUBMENU TO DEFAULT",value=function() return "RESET" end,
     help="Restores every setting in this submenu to its authored default without changing settings in other submenus.",
     description="Restore this submenu to defaults.",desc="Restore this submenu to defaults.",activate=function(game) return resetGroup(game,group) end}
   return rows
 end
 
 local function quickSettingRow(key)
-  local rows=makeSettingRows({id="quick_"..tostring(key),keys={key}})
-  -- Quick rows live on the root screen, so do not include the submenu RESET row.
-  return rows[1]
+  return settingRow(key,{})
+end
+
+local function helpPages(row,TextBox)
+  if row._helpPages then return row._helpPages end
+  local pages={}
+  -- Yellow wraps long descriptions but only creates a new page at a
+  -- form feed. Respect explicit breaks and split overflowing pages too.
+  for _,lines in ipairs(TextBox.paginate((row.help or "No description available."):gsub("\v","\n"),17)) do
+    for a=1,#lines,10 do
+      local part={}
+      for i=a,math.min(#lines,a+9) do part[#part+1]=lines[i] end
+      pages[#pages+1]=part
+    end
+  end
+  row._helpPages=pages
+  return pages
 end
 
 local function drawHelp(screen)
@@ -441,17 +606,17 @@ local function drawHelp(screen)
   if not (okFont and Font and okTB and TextBox and love and love.graphics) then return false end
   love.graphics.setColor(1,1,1,1); love.graphics.rectangle("fill",0,0,160,144)
   Font.drawBox(0,1,20,3)
-  love.graphics.setColor(0,0,0,1); Font.draw(tostring(row.label or "SETTING"),8,16)
+  love.graphics.setColor(0,0,0,1); Font.draw(tostring(row.label or "SETTING"):sub(1,18),8,16)
   Font.drawBox(0,4,20,13)
   love.graphics.setColor(0,0,0,1)
-  local pages=TextBox.paginate((row.help or "No description available."):gsub("\v","\n"),17)
+  local pages=helpPages(row,TextBox)
   local pageCount=math.max(1,#pages); screen.helpPage=math.max(1,math.min(pageCount,screen.helpPage or 1))
   local lines=pages[screen.helpPage] or {}
   for i,line in ipairs(lines) do
     if i>10 then break end
     Font.draw(tostring(line),8,32+i*8)
   end
-  local footer=(pageCount>1) and ("PAGE %d/%d  B:BACK"):format(screen.helpPage,pageCount) or "B:BACK"
+  local footer=(pageCount>1) and ("L/R %d/%d  B:BACK"):format(screen.helpPage,pageCount) or "B:BACK"
   Font.draw(footer,8,132)
   return true
 end
@@ -513,12 +678,25 @@ local function screenObject(game,rows,isRoot,rowBuilder)
     if not okOR or not helper then return nil end
     OptionRows=helper
   end
-  local screen={game=game,rows=rows,index=1,scroll=0,isOpaque=true,helpRow=nil,helpPage=1,root=isRoot,rebuildRows=rowBuilder}
+  local screen={revision=Settings.optionRevision(),game=game,rows=rows,index=1,scroll=0,isOpaque=true,helpRow=nil,helpPage=1,root=isRoot,rebuildRows=rowBuilder}
   function screen:sgbPalettes(g)
     local ok,P=pcall(require,"src.render.PaletteFX")
     if ok and P and P.wholeNamed then return P.wholeNamed(g.data,"MEWMON") end
   end
   function screen:update(dt)
+    -- A preset in a child page may switch styles or change visibility.
+    -- Refresh on return and retain the cursor on the same control.
+    local revision=Settings.optionRevision()
+    if self.revision and self.revision~=revision and self.rebuildRows then
+      local focus=self.rows[self.index]
+      self.rows=self.rebuildRows(self.game) or self.rows
+      self.index=math.min(self.index,#self.rows+1)
+      for i,item in ipairs(self.rows) do
+        if focus and item.id==focus.id then self.index=i;break end
+      end
+      self.scroll=OptionRows.clampScroll(self.index,self.scroll or 0,#self.rows,#self.rows+1)
+    end
+    self.revision=revision
     local input=self.game and self.game.input; if not input then return end
     if self.helpRow then
       if input:wasPressed("b") or input:wasPressed("a") or input:wasPressed("select") then self.helpRow=nil; self.helpPage=1; return end
@@ -539,7 +717,8 @@ local function screenObject(game,rows,isRoot,rowBuilder)
       local row=self.rows[self.index]
       local changed
       if row and row.activate then
-        if input:wasPressed("a") then changed=row.activate(self.game) end
+        if input:wasPressed("a") then changed=row.activate(self.game)
+        elseif input:wasPressed("left") and row.armOff then row.armOff() end
       elseif row and row.step then
         local dir=input:wasPressed("left") and -1 or 1
         changed=row.step(self.game,dir)
@@ -549,6 +728,7 @@ local function screenObject(game,rows,isRoot,rowBuilder)
       -- current screen just as a step does, keeping focus on the same row.
       if changed and self.rebuildRows then
         self.rows=self.rebuildRows(self.game) or self.rows
+        self.revision=Settings.optionRevision()
         cancel=#self.rows+1
         self.index=math.max(1,math.min(self.index,cancel))
         for i,item in ipairs(self.rows) do
@@ -568,7 +748,15 @@ end
 
 local function makeGroupScreen(group)
   return function(game)
-    local function build() return makeSettingRows(group) end
+    local function build()
+      -- The Classic preset changes the entire style from a nested page.
+      -- Offer a way back, even on hosts that draw before the next update.
+      if group.frontPage and activeStyle()~="front3d" then
+        return {{id=mod.id..":return",label="STYLE CHANGED",value=function()return "B TO RETURN"end,
+          help="Return to Weather FX for the active style."}}
+      end
+      return makeSettingRows(group)
+    end
     return screenObject(game,build(),false,build)
   end
 end
@@ -587,6 +775,11 @@ local function makeRootRows(game)
     value=function() return STYLE_LABELS[activeStyle()] or "STANDARD 3D" end,
     step=function(g,dir) return stepStyle(g,dir) end,
   }
+  if activeStyle()=="front3d" then
+    rows[#rows+1]=quickSettingRow("quality")
+    for _,page in ipairs(frontPages.root) do rows[#rows+1]=link(page) end
+    return rows
+  end
   -- Deliberately non-interactive visual divider. WEATHER STYLE is the master
   -- mode switch, so the dashed row makes the boundary between that authority
   -- and every dependent setting unambiguous without creating another option.

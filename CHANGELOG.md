@@ -1,3 +1,12 @@
+## 8.5.14 — Simpler Dynamic Fronts settings
+
+- Open Clouds and Light for the main cloud controls. Find storm movement under Storm Settings and optional cloud tests under Advanced.
+- Combine related experimental switches into effects with one confirmation. Custom keeps a mixed selection. Press A twice for the complete effect or Left then A to switch a mixed effect off. Select shows requirements. Moving away cancels confirmation.
+- Cinematic Clouds restores sculpted edges, layered banks, fine cumulus, lighting, shadows, wisps and rain detail with at least 48 ray steps. It keeps higher step counts and the saved switches for optional tests. A selected test can resume when its requirements return. It can cost more memory and time.
+- Keep existing saved preferences, first-install settings and rendering code. Only show fallback controls when they can be useful. A previous Early Culling selection can be turned off under Performance, Cloud Rendering.
+- Fix help text cut off after ten lines. Use Left and Right to read additional pages.
+- The flat compatibility schema retains individual keys for older hosts and existing saves.
+
 ## 8.5.13 — Dynamic Fronts storm activation and camera turns
 
 - Draw the first regional cloud immediately. On a cold economy program, start distant rain shafts one rendered frame later and detailed terrain shadows after two frames. Local precipitation and lightning stay active.
