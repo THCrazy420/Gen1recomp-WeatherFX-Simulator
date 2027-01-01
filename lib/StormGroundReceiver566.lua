@@ -75,6 +75,121 @@ function M.program(native,source)
   if not r.shader then error(r.error,0) end
   return r.shader
 end
+-- Low tiers only. A directional ray through a receiver below the entire
+-- cloud crosses the same material as its projection onto world Y=0. Trace
+-- both lights on a bounded ground lattice every draw, without camera history.
+-- Keep M.source unchanged: private diffuse QA derives its own quadrature there.
+local SIDE,STEP=96,16
+local fields=setmetatable({},{__mode='k'})
+local field
+local fieldEnd=[[
+uniform vec4 grid721;
+vec4 effect(vec4 color,Image tex,vec2 uv,vec2 sc) {
+    vec2 xz=grid721.xy+floor(sc)*grid721.z;
+    vec3 node=vec3(xz.x,0.,xz.y);
+    // Keep the density march at a single call site for both lights.
+    vec2 transmission=vec2(1.);
+    for(int light721=0;light721<2;light721++) {
+        if(receiverWeights566[light721]>.0001) {
+            vec3 ray721=light721==0 ? sunDir : moonDir;
+            transmission[light721]=groundTransmission566(node,ray721);
+        }
+        if(receiverWeights566.y<=.0001) break;
+    }
+    return vec4(transmission,1.,1.);
+}
+#endif
+]]
+local sampleEnd=[[
+uniform Image transmission721;
+uniform vec4 grid721;
+float projected721(vec3 w,vec3 d,int channel) {
+    // No projection through a partial column, horizon singularity or
+    // unpopulated border. In those cases run the original integration.
+    if(grid721.w>0. && w.y<origin.y-halfSize.z && d.y>.0001) {
+        vec2 q=(w.xz-d.xz*(w.y/d.y)-grid721.xy)/grid721.z;
+        if(all(greaterThanEqual(q,vec2(0.))) && all(lessThanEqual(q,vec2(grid721.w-1.)))) {
+            return Texel(transmission721,(q+.5)/grid721.w)[channel];
+        }
+    }
+    return groundTransmission566(w,d);
+}
+vec4 effect(vec4 color,Image tex,vec2 uv,vec2 sc) {
+    if(Texel(tex,uv).a<.5) discard;
+    // Keep the density march at a single call site for both lights.
+    vec2 transmission=vec2(1.);
+    for(int light721=0;light721<2;light721++) {
+        if(receiverWeights566[light721]>.0001) {
+            vec3 ray721=light721==0 ? sunDir : moonDir;
+            transmission[light721]=projected721(receiverWorld566,ray721,light721);
+        }
+        if(receiverWeights566.y<=.0001) break;
+    }
+    return vec4(transmission,1.,1.);
+}
+#endif
+]]
+local function fieldPrograms(p)
+  local exact=M.source(p.source)
+  local pixel=assert(exact:find('#ifdef PIXEL',1,true))
+  local at=assert(exact:find('vec4 effect(vec4 color,Image tex,vec2 uv,vec2 sc) {',pixel,true))
+  return {trace=g.newShader('#pragma language glsl3\n'..exact:sub(pixel,at-1)..fieldEnd),
+          sample=g.newShader(exact:sub(1,at-1)..sampleEnd)}
+end
+local function receiverGrid(voxel,p,w,h)
+  local d=p.owner721
+  if not d or not d.visible or not d.sourceKey or not voxel.eye or
+     not (d.rx and d.rz and d.range and d.base and d.base>0) or
+     math.min(d.rx,d.rz)<1536 or d.range>math.min(d.rx,d.rz) or
+     not (voxel.eye[2] and voxel.eye[2]<d.base) or
+     M.qaReadback or w*h<SIDE*SIDE*4 or not V.peek or not g.rectangle then return end
+  local quality,world=V.peek('Quality'),V.peek('WeatherWorldSpace')
+  if not (quality and quality.tier and world and world.currentOrigin) then return end
+  local tier=quality.tier()
+  if tier~='potato' and tier~='low' and tier~='medium' then return end
+  -- Snap the window to the canonical chart, including across map rebases.
+  -- Moving the window never changes the coordinates of overlapping nodes.
+  local ox,oz=world.currentOrigin()
+  local x,z=voxel.eye[1],voxel.eye[3]
+  if not (ox and oz and x and z) then return end
+  local x0=(math.floor((x+ox)/STEP)-SIDE/2)*STEP-ox
+  local z0=(math.floor((z+oz)/STEP)-SIDE/2)*STEP-oz
+  return {x0,z0,STEP,SIDE}
+end
+local function bindReceiver(sh,p,lights,weights)
+  p.bind(sh)
+  sh:send('receiverWeights566',weights)
+  if weights[1]>.0001 then sh:send('sunDir',lights.sunDir) end
+  if weights[2]>.0001 then sh:send('moonDir',lights.moonDir) end
+end
+local function fillField(p,grid,lights,weights)
+  local pair=fields[p.native]
+  if not pair then pair=fieldPrograms(p);fields[p.native]=pair end
+  if not field then
+    local tex=g.newCanvas(SIDE,SIDE,{format='rgba16f',readable=true,msaa=0,dpiscale=1})
+    tex:setFilter('linear','linear')
+    field=tex
+  end
+  local trace=pair.trace
+  bindReceiver(trace,p,lights,weights)
+  trace:send('grid721',grid)
+  g.setShader(trace);g.setCanvas(field)
+  g.setDepthMode();g.setBlendMode('replace','premultiplied')
+  g.rectangle('fill',0,0,SIDE,SIDE)
+  return pair.sample
+end
+local function prepareField(voxel,p,lights,weights,grid)
+  -- Restore the shared mask and depth state even when allocation, shader
+  -- creation or a packet's uniform binding rejects this optional path.
+  g.push('all')
+  local ok,sh=pcall(fillField,p,grid,lights,weights)
+  g.pop()
+  if not ok then error(sh,0) end
+  bindReceiver(sh,p,lights,weights)
+  sh:send('grid721',grid)
+  sh:send('transmission721',field)
+  return sh
+end
 local resolveSource=[[
 uniform vec2 receiverWeights566;
 vec4 effect(vec4 color,Image tex,vec2 uv,vec2 sc) {
@@ -124,7 +239,7 @@ function M.draw(voxel,lights,packets,terrain)
   local ok,err
   g.push('all')
   ok,err=pcall(function()
-    if not mask or mask:getWidth()~=w or mask:getHeight()~=h then
+    if not mask or mask:getWidth()~=w or mask:getHeight()~=h or mask:getMSAA()~=depth:getMSAA() then
       if mask then mask:release();mask=nil end
       mask=g.newCanvas(w,h,{format='rgba16f',readable=true,dpiscale=1,msaa=depth:getMSAA()});mask:setFilter('nearest','nearest')
     end
@@ -134,11 +249,34 @@ function M.draw(voxel,lights,packets,terrain)
     g.clear(1,1,1,1,false,false)
     g.setDepthMode('equal',false);g.setMeshCullMode('none');g.setBlendMode('multiply','premultiplied');g.setColor(1,1,1,1)
     for _,p in ipairs(packets) do
-      local sh=M.program(p.native,p.source)
-      p.bind(sh)
-      sh:send('receiverWeights566',weights)
-      if weights[1]>.0001 then sh:send('sunDir',lights.sunDir) end
-      if weights[2]>.0001 then sh:send('moonDir',lights.moonDir) end
+      local sh
+      if fields[p.native]~=false then
+        local grid=receiverGrid(voxel,p,w,h)
+        if grid then
+          local built,result=pcall(prepareField,voxel,p,lights,weights,grid)
+          if built then
+            sh=result
+            stats.fieldOwners=(stats.fieldOwners or 0)+1
+            stats.fieldNodes=(stats.fieldNodes or 0)+SIDE*SIDE
+          else
+            fields[p.native]=false
+            stats.fieldError=tostring(result)
+          end
+        end
+      end
+      if not sh then
+        -- After a tier or camera change the existing sampler also serves
+        -- exact pixels. Disable projection without compiling another shader.
+        local pair=fields[p.native]
+        if pair and field then
+          sh=pair.sample
+          sh:send('grid721',{0,0,1,0})
+          sh:send('transmission721',field)
+        else
+          sh=M.program(p.native,p.source)
+        end
+        bindReceiver(sh,p,lights,weights)
+      end
       sh:send('vp','row',voxel.vp);sh:send('curve566',{voxel.curveX or 0,voxel.curveZ or 0,voxel.curveK or 0})
       g.setShader(sh)
       for _,row in ipairs(terrain.rows) do

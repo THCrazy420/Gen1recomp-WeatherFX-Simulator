@@ -642,7 +642,7 @@ Settings.SCHEMA = {
   {
     key = "stormRender549", label = "EFFICIENT STORM RENDERING", type = "choice", default = "off",
     choices = { { "OFF", "off" }, { "ON", "on" } },
-    help = "With ORGANIZED STORM CLOUDS and STORM STRUCTURE on, render smooth interiors of large nearby storms at half resolution. Thin edges and distant storms keep full image resolution. Distant storms share lighting between nearby samples until a flash or approach restores full lighting detail.",
+    help = "Render large overhead storm volumes at half resolution. High and Max refine thin edges at full resolution. Lower tiers share lighting across nearby samples between flashes. Requires ORGANIZED STORM CLOUDS and STORM STRUCTURE.",
   },
   {
     key = "stormAppearance550", label = "STORM APPEARANCE", type = "choice", default = "off",
@@ -2600,7 +2600,11 @@ function Settings.handleOptionChanged(payload)
   -- to loaded owners now, preserving preferences for when Fronts resumes.
   if V.peek and (key=="weatherStyle" or key=="fronts" or key=="present" or
       key=="clouds" or key=="expEarlyCloudCull" or Experiments606.byKey[key]) then
-    Experiments606.syncLoaded(Settings,V.peek)
+    if Settings._batch721 and (key=="expEarlyCloudCull" or Experiments606.byKey[key]) then
+      Settings._dirty721=true
+    else
+      Experiments606.syncLoaded(Settings,V.peek)
+    end
   end
 
   -- WATER STYLE is a live renderer-ownership switch. Notify the 3D bridge
@@ -2790,7 +2794,23 @@ function Settings.fogOff()
   return Settings.fogIntensity() <= 0
 end
 
---- Cloud banks (3D sky). Default ON. OFF only hides clouds, not precipitation.
+-- A preset can edit the whole experiment registry. Keep the per-key
+-- preference and event order, then apply the final dependency state once.
+-- Intermediate toggles must not tear down an in-use resource mid-preset.
+function Settings.applyTrialSelection721(edit)
+  if Settings._batch721 then return edit() end
+  Settings._batch721=true
+  local ok,result=pcall(edit)
+  Settings._batch721=nil
+  if Settings._dirty721 then
+    Settings._dirty721=nil
+    Experiments606.syncLoaded(Settings,V.peek)
+  end
+  if not ok then error(result,0) end
+  return result
+end
+
+--- Cloud banks (3D sky). OFF hides clouds and keeps precipitation.
 function Settings.cloudsOn()
   return Settings.get("clouds") ~= "off"
 end

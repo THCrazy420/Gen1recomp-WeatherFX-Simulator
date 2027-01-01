@@ -103,8 +103,10 @@ function M.waterMode(mode)
   return mode
 end
 function M.allowVariant()
-  if not M.limited() then return true end
-  if last==epoch or clock<nextVariant then return false end
+  -- A new cloud genus can arrive minutes into a session. Always serialize
+  -- cold programs then too. Warm hits never enter this function.
+  if not inFront then return true end
+  if last==epoch or (M.limited() and clock<nextVariant) then return false end
   last,nextVariant=epoch,clock+.10
   return true
 end

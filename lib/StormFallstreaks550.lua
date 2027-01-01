@@ -396,12 +396,6 @@ function M.draw(voxel,d,cell,rays,lights,mesh,dock)
   if profile.kind<2 then snow=0 elseif profile.kind==2 then rain=0 end
   if rain+snow<=0 then return end
   d.appearance550=profile.name
-  if failure then d.shaftError550=failure;return end
-  if not shader then
-    local ok,result=pcall(love.graphics.newShader,source)
-    if not ok then failure=tostring(result);d.shaftError550=failure;return end
-    shader=result
-  end
   local sh=shader
   local passage
   if profile.kind==3 and Settings.get('stormPassage551')=='on' then
@@ -439,6 +433,16 @@ function M.draw(voxel,d,cell,rays,lights,mesh,dock)
   d.precipColumns550=mat.n;d.shaftMaxTop550=mat.hi;d.shaftWet550=mat.peak
   d.shaftRoofScale567=mat.scale;d.shaftRoofFormat567=mat.image:getFormat()
   if mat.n==0 then return end
+  -- Compile the default shaft only when this draw actually needs it.
+  if not sh then
+    if failure then d.shaftError550=failure;return end
+    if not shader then
+      local ok,result=pcall(love.graphics.newShader,source)
+      if not ok then failure=tostring(result);d.shaftError550=failure;return end
+      shader=result
+    end
+    sh=shader
+  end
   if passage and profile.kind==0 then
     d.shaftSections552=true
     d.liquidColumns552,d.sectionPeakLiquid552=mat.n,mat.peak

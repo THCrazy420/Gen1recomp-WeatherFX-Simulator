@@ -21,12 +21,21 @@ function M.apply(source)
   state=state:gsub('HEIGHT',height)
   source=replace(source,'float T=1.;vec3 L=vec3(0.);','float T=1.;vec3 L=vec3(0.);\n'..state)
   source=replace(source,'vec3 radiance=skyDiffuse553(p);','vec3 radiance=vec3(0.);')
+  -- One physical sky probe loop, including the final unpaired sample.
+  source=replace(source,'for(int i=0;i<N;i++) {',[[
+    for(int i=0;i<=N;i++) {
+        float sampleT554=pendingT554;
+        float sampleWeight554=0.;
+        vec3 direct721=vec3(0.);
+        bool ending721=i>=N || T<.012;
+        if(ending721) {
+            sampleWeight554=pendingWeight554;
+        } else {]])
   local integrate=[[
             float weight554=T*a*(1.-haze*.57);
             float nextWeight554=weight554;
             if(pendingWeight554>0.) {
-                float sampleT554=pendingT554;
-                float sampleWeight554=pendingWeight554;
+                sampleWeight554=pendingWeight554;
                 float lowerWater554=min(pendingWater554,w);
                 float span554=t-pendingT554;
                 if(i==pendingIndex554+1 && span554*voxelsPerUnit554<=2.5 &&
@@ -41,16 +50,21 @@ function M.apply(source)
                         nextWeight554=0.;
                     }
                 }
-                L+=sampleWeight554*skyDiffuse553(o+d*sampleT554);
             }
             pendingWeight554=nextWeight554;
             pendingT554=t;
             pendingWater554=w;
             pendingIndex554=i;
-            L+=T*a*radiance;T*=1.-a;]]
+            direct721=T*a*radiance;T*=1.-a;]]
   source=replace(source,'L+=T*a*radiance;T*=1.-a;',integrate)
-  return replace(source,'float alpha=1.-T;',[[if(pendingWeight554>0.) L+=pendingWeight554*skyDiffuse553(o+d*pendingT554);
-    float alpha=1.-T;]])
+  return replace(source,[[            if(T<.012) break;
+        }
+    }]],[[        }
+        }
+        if(sampleWeight554>0.) L+=sampleWeight554*skyDiffuse553(o+d*sampleT554);
+        if(ending721) break;
+        L+=direct721;
+    }]])
 end
 
 return M

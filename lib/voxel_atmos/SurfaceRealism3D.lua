@@ -442,16 +442,25 @@ local function rimeVerticalQuad(cx,cy,cz,tx,tz,half,height,frost,seed,kind)
   rimePush(cx-ax,cy,cz-az,frost,seed,kind);rimePush(cx+ax,cy,cz+az,frost,seed,kind);rimePush(cx+ax,cy+height,cz+az,frost,seed,kind)
   rimePush(cx-ax,cy,cz-az,frost,seed,kind);rimePush(cx+ax,cy+height,cz+az,frost,seed,kind);rimePush(cx-ax,cy+height,cz-az,frost,seed,kind)
 end
+local rimeCells={}
+local RIME_MIN=.035
 local function rebuildRime(V3,frame,map)
   R._rimeCount=0
   local E=req('EnvironmentSurface');local F=req('FlatWorldInteraction');local W=req('WeatherWorldSpace');local WF=req('WindFlow')
-  if not(E and E.snapshot and F and F.sampleAt) then return 0 end
-  local rows=E.snapshot(640) or {};local focus=V3.focus or V3.player or V3.eye or {0,0,0}
+  if not(E and F and F.sampleAt) then return 0 end
+  local rows,count=rimeCells,0
+  if E.collectRime then
+    count=E.collectRime(640,RIME_MIN,rows)
+  elseif E.snapshot then
+    rows=E.snapshot(640) or {};count=#rows
+  end
+  if count==0 then return 0 end
+  local focus=V3.focus or V3.player or V3.eye or {0,0,0}
   local fx,fz=tonumber(focus[1]) or 0,tonumber(focus[3]) or 0;local mid=map and map.id or nil
   local sample={}
-  for i=1,#rows do
+  for i=1,count do
     local c=rows[i];local rime=clamp(tonumber(c and c.rime) or 0,0,1)
-    if rime>.035 and c.x~=nil and c.z~=nil then
+    if rime>RIME_MIN and c.x~=nil and c.z~=nil then
       local wwx,wwz=((tonumber(c.x) or 0)+.5)*16,((tonumber(c.z) or 0)+.5)*16
       local lx,lz=wwx,wwz;if W and W.toLocal then local ok,a,b=pcall(W.toLocal,wwx,wwz,mid);if ok then lx,lz=a,b end end
       local dx,dz=lx-fx,lz-fz
@@ -514,6 +523,7 @@ function R.drawRime(V3,frame,map,neighbors,outdoor)
   local S=req('Settings');if S and S.weatherMaterialsOn then local ok,v=pcall(S.weatherMaterialsOn);if ok and v==false then R._rimeLast={drawn=false,vertices=0,reason='materials-off'};return false end end
   local now=tonumber(frame and frame.time) or 0
   if R._rimeLastT<0 or now<R._rimeLastT or now-R._rimeLastT>=.28 then
+    R._rimeDirty=true
     R._rimeLastT=now;rebuildRime(V3,frame,map)
   end
   local n=R._rimeCount;if n<3 then R._rimeLast={drawn=false,vertices=0};return false end
@@ -523,10 +533,20 @@ function R.drawRime(V3,frame,map,neighbors,outdoor)
     R._rimeCap=floor(n*1.28)+48
     local ok,m=safe(love.graphics.newMesh,RIME_FORMAT,R._rimeCap,'triangles','stream');if not(ok and m) then R._rimeMesh=nil;return false end
     R._rimeMesh=m
+    R._rimeDirty=true
   end
-  local okUpload=safe(R._rimeMesh.setVertices,R._rimeMesh,R._rimeRows,1,n)
-  if not okUpload then return false end
-  if R._rimeMesh.setDrawRange then safe(R._rimeMesh.setDrawRange,R._rimeMesh,1,n) end
+  -- Camera and lighting uniforms stay live between geometry rebuilds.
+  -- Keep the upload pending if the mesh or its draw range failed to update.
+  if R._rimeDirty then
+    local mesh=R._rimeMesh
+    local ok,result=safe(mesh.setVertices,mesh,R._rimeRows,1,n)
+    if not ok or result==false then return false end
+    if mesh.setDrawRange then
+      ok,result=safe(mesh.setDrawRange,mesh,1,n)
+      if not ok or result==false then return false end
+    end
+    R._rimeDirty=false
+  end
   local prevShader=love.graphics.getShader and love.graphics.getShader() or nil
   local dc,dw;if love.graphics.getDepthMode then dc,dw=love.graphics.getDepthMode() end
   local bm,ba;if love.graphics.getBlendMode then bm,ba=love.graphics.getBlendMode() end
@@ -552,5 +572,7 @@ function R.invalidate()
   release(R._shader);release(R._rimeMesh);release(R._rimeShader)
   R._shader,R._rimeMesh,R._rimeShader=nil,nil,nil
   R._rimeCap,R._rimeCount,R._rimeLastT=0,0,-1e9
+  R._rimeDirty=false
+  rimeCells={}
 end
 return R

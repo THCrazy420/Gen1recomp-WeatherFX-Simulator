@@ -8,6 +8,33 @@ local variants=setmetatable({}, {__mode='k'})
 local failures=setmetatable({}, {__mode='k'})
 local layer,neutral,width,height
 local resourceFailure
+local composite721,failed721
+-- The full adaptive shader re-evaluates most thin or horizon pixels after
+-- the half-size pass. On constrained tiers, resolve the current premultiplied
+-- cloud layer directly. Preserve the mesh depth against the real terrain.
+local function prepareHalf721()
+    if failed721 then error(failed721,0) end
+    if not composite721 then
+        local ok,result=pcall(graphics.newShader,[[
+#pragma language glsl3
+varying vec2 rayUV;
+#ifdef VERTEX
+vec4 position(mat4 transform_projection,vec4 pos) {
+    rayUV=.5*pos.xy+.5;
+    return vec4(pos.xy,.999999,1.);
+}
+#endif
+#ifdef PIXEL
+uniform Image storm721;
+vec4 effect(vec4 color,Image unused,vec2 uv,vec2 sc) {
+    return Texel(storm721,rayUV);
+}
+#endif
+]])
+        if not ok then failed721=tostring(result);error(failed721,0) end
+        composite721=result
+    end
+end
 
 local resolve=[[
 uniform Image interior549;
@@ -109,10 +136,26 @@ function M.select(native,voxel,d,compileView)
     elseif canvas then w,h=canvas:getDimensions()
     elseif graphics.getPixelDimensions then w,h=graphics.getPixelDimensions()
     else w,h=graphics.getDimensions() end
+    -- Use the same storm program at every tier. A quality increase can
+    -- reuse the exact first pass already drawn at lower resolution.
     local opt,failed=variant(native,compileView)
+    if d.quality721=='potato' or d.quality721=='low' or d.quality721=='medium' then
+        local ok,e=pcall(function()
+            prepareHalf721()
+            prepare(w,h)
+            layer:setFilter('linear','linear')
+        end)
+        if ok then
+            d.economy549='half-volume'
+            d.adaptive721=opt~=nil
+            return opt or native
+        end
+        d.economy549='native-fallback';d.economyError=tostring(e)
+        return native
+    end
     if opt then
         local ok,e=pcall(prepare,w,h)
-        if ok then d.economy549='adaptive-interior';return opt end
+        if ok then layer:setFilter('nearest','nearest');d.economy549='adaptive-interior';return opt end
         failed=e
     end
     d.economy549='native-fallback';d.economyError=tostring(failed)
@@ -120,13 +163,16 @@ function M.select(native,voxel,d,compileView)
 end
 
 function M.draw(shader,mesh,d)
-    if d.economy549~='adaptive-interior' then graphics.draw(mesh);return end
+    local half=d.economy549=='half-volume'
+    if not half and d.economy549~='adaptive-interior' then graphics.draw(mesh);return end
     -- Restore the exact framebuffer, stencil/depth, scissor and color mask
     -- before compositing onto terrain. Do not read a bound render target.
     graphics.push('all')
     local ok,err=pcall(function()
-        shader:send('resolve549',0)
-        shader:send('interior549',neutral)
+        if not half or d.adaptive721 then
+            shader:send('resolve549',0)
+            shader:send('interior549',neutral)
+        end
         graphics.setCanvas(layer)
         graphics.setScissor();graphics.setStencilTest();graphics.setDepthMode()
         graphics.setColorMask(true,true,true,true)
@@ -134,6 +180,23 @@ function M.draw(shader,mesh,d)
         graphics.draw(mesh)
     end)
     graphics.pop()
+    if half then
+        if ok then
+            graphics.push('all')
+            ok,err=pcall(function()
+                graphics.setBlendMode('alpha','premultiplied')
+                composite721:send('storm721',layer)
+                graphics.setShader(composite721)
+                graphics.draw(mesh)
+            end)
+            graphics.pop()
+        end
+        if not ok then
+            d.economy549='native-fallback';d.economyError=tostring(err)
+            graphics.draw(mesh)
+        end
+        return
+    end
     if ok then
         ok,err=pcall(function()
             shader:send('coarseSize549',{layer:getDimensions()})

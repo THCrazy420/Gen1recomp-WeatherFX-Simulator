@@ -278,8 +278,22 @@ local function selectAdaptive549(sh,voxel,d)
   if M.economyMode~='on' then return sh end
   local ok,result=pcall(function()
     adaptive549=adaptive549 or V.require('StormRender549')
-    adaptive549.remember(sh,adaptiveSources549[sh])
-    return adaptive549.select(sh,voxel,d,optimized701[sh] and compileView701 or nil)
+    local registered=adaptiveSources549[sh]
+    local range=rangePrograms687[sh]
+    -- Transform this source once, when the adaptive variant is actually
+    -- compiled. The receiver still uses the unmodified density program.
+    adaptive549.remember(sh,registered)
+    local create=optimized701[sh] and compileView701 or love.graphics.newShader
+    if range then
+      local base=create
+      create=function(source)
+        local ok,target=pcall(function() return base(range.range687(source)) end)
+        if not ok then return base(source) end
+        rangePrograms687[target]=range
+        return target
+      end
+    end
+    return adaptive549.select(sh,voxel,d,create)
   end)
   if ok then return result end
   d.economy549='native-fallback';d.economyError=tostring(result)
@@ -632,16 +646,27 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   resources()
   local sh,parcelOwner=select700(d,lights)
   local densityProgram=sh
-  if d.structure548 then sh=selectAdaptive549(sh,voxel,d) end
+  if d.structure548 then
+    d.quality721=V.require('Quality').tier()
+    sh=selectAdaptive549(sh,voxel,d)
+  end
   local range=rangePrograms687[sh]
   if range then
     -- Reset even on a near draw. Different owners reuse the same shader.
     d.pairFraction687=(M.economyMode=='on' and d.flash<=.0001)
       and range.pairFraction687(d,voxel.eye) or 0
+    -- Preserve the original extinction integrals. In the economy pass,
+    -- shade adjacent intervals together at their absorption centroid.
+    if d.economy549=='half-volume' and d.flash<=.0001 then
+      d.pairFraction687=math.max(d.pairFraction687,d.quality721=='medium' and .5 or 1)
+    end
     sh:send('pairFraction687',d.pairFraction687)
   end
   if d.sourceVariation555 then variation555.send(sh,d.sourceVariation555) end
-  if d.lightTransport553 then sh:send('skyLobes553',unpack(lights.skyLobes553)) end
+  if d.lightTransport553 then
+    sh:send('skyLobes553',unpack(lights.skyLobes553))
+    if sh:hasUniform('skyCount721') then sh:send('skyCount721',6) end
+  end
   if d.coreTowers549 then cores.send(sh,d) end
   if parcelOwner then
     sh:send('rollMaterial',structure.material());sh:send('parcelOwner',parcelOwner);sh:send('liftRoot',d.liftRoot)
@@ -689,7 +714,7 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
   love.graphics.setShader(sh)
   if d.visible and not M.qaOmit then
     if d.scissor then love.graphics.intersectScissor(unpack(d.scissor)) end
-    if d.economy549=='adaptive-interior' then adaptive549.draw(sh,mesh,d)
+    if d.economy549=='adaptive-interior' or d.economy549=='half-volume' then adaptive549.draw(sh,mesh,d)
     else love.graphics.draw(mesh) end
   end
   -- Only register material that successfully reached its native draw path.
@@ -699,7 +724,7 @@ local function drawVolume(voxel,d,rays,lights,cell,receiverPackets)
     if d.evolution667 then
       d._strikeMaterial667={bytes=source.dockWater,phase=phase,parcels=parcelOwner}
     end
-    receiverPackets[#receiverPackets+1]={ownerKey=d.key,native=densityProgram,source=adaptiveSources549[densityProgram] or program,
+    receiverPackets[#receiverPackets+1]={owner721=d,ownerKey=d.key,native=densityProgram,source=adaptiveSources549[densityProgram] or program,
       bind=function(target)
         if d.sourceVariation555 then variation555.send(target,d.sourceVariation555) end
         if d.coreTowers549 then cores.send(target,d) end

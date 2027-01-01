@@ -289,19 +289,22 @@ local function profileAction(id,label,help,selection,needsClouds)
         failed=not applyRecommended(game)
         return not failed
       end
-      local changed={}
-      for _,v in ipairs(selection) do
-        local key,wanted=v[1],v[2]
-        local old=Settings.get(key)
-        if old~=wanted then
-          changed[#changed+1]={key,old}
-          if not persist(game,key,wanted) then
-            for i=#changed,1,-1 do persist(game,changed[i][1],changed[i][2]) end
-            failed=true
-            return false
+      local applied=Settings.applyTrialSelection721(function()
+        local changed={}
+        for _,v in ipairs(selection) do
+          local key,wanted=v[1],v[2]
+          local old=Settings.get(key)
+          if old~=wanted then
+            changed[#changed+1]={key,old}
+            if not persist(game,key,wanted) then
+              for i=#changed,1,-1 do persist(game,changed[i][1],changed[i][2]) end
+              return false
+            end
           end
         end
-      end
+        return true
+      end)
+      if not applied then failed=true;return false end
       if game and game.writeOptions then pcall(game.writeOptions,game) end
       return true
     end}

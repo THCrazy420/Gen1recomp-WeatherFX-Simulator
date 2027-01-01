@@ -40,6 +40,36 @@ local function generated674(s,c)
     ]]..body..'\n  }'
   return s:sub(1,b)..replacement..s:sub(endFn+1),true
 end
+-- In the verified procedural shader, one of two adjacent branches always
+-- returns for a fixed mode 4..10. Keep the original setup and complete
+-- selected block, including all early exits. Never specialize a live mode.
+local function proceduralDensity721(s,mode)
+  if not s:find('#define WX_S16_SOURCE_VOLUME 1',1,true)
+      or not s:find('const float volumeMode = '..mode..'.0;',1,true)
+      or not s:find('float wxMode(float lo,float hi) { return step(lo,volumeMode)*(1.0-step(hi,volumeMode)); }',1,true) then return s end
+  local signature='float wxS243OriginalDensityAt(vec3 wp, out float towerMaterialDensity) '
+  local _,b=s:find(signature,1,true)
+  if not b or s:find(signature,b+1,true) then return s end
+  local _,last=s:find('^%b{}',b+1)
+  local first,open=s:find('if (cb>0.5) ',b,true)
+  if not last or not open or open>=last then return s end
+  local setup=s:sub(b+1,first-1)
+  if not setup:find('float cb=wxMode(3.5,4.5)+wxMode(8.5,9.5);',1,true)
+      or not setup:find('float cuDistant=wxMode(9.5,10.5);',1,true) then return s end
+  local _,close=s:find('^%b{}',open+1)
+  if not close or close>=last then return s end
+  local exit='return clamp%(plan%*vertical%*internal%*1%.12,0%.0,1%.0%);%s*}$'
+  if mode~=4 and mode~=9 then
+    _,open=s:find('^%s*if %(volumeMode>4%.5 && volumeMode<8%.5 || cuDistant>0%.5%) ',close+1)
+    if not open then return s end
+    _,close=s:find('^%b{}',open+1)
+    if not close or close>=last then return s end
+    exit='return clamp%(sourceDensity,0%.0,1%.0%);%s*}$'
+  end
+  local body=s:sub(open+1,close)
+  if not body:find(exit) or not closedDirectives(body) or not closedDirectives(s:sub(first,last)) then return s end
+  return s:sub(1,first-1)..body..'\n  '..s:sub(last)
+end
 -- Drop singleton declarations only. Any reference, even in an inactive
 -- preprocessor branch, keeps its declaration. Arrays, compound declarations
 -- and initializers other than the selector literals are left untouched.
@@ -178,13 +208,16 @@ local function prune(source,constants,stage693,group)
   end
   local ambient=generated and constants.frontS100ProbeMode==0
     and constants.frontS105Mode==0 and constants.frontS96LightGate==0
-  -- Procedural ambient sheets use the same main march. None of its
+  -- Procedural ambient clouds use the same main march. None of its
   -- three front-only submarch results can contribute at frontVolume=0.
-  -- Keep the full procedural density, including any flank deformation.
-  local sheet699=constants.frontVolume==0 and constants.s415AmbientGeneratedValid==0
+  -- Keep the selected procedural density, including any flank deformation.
+  local procedural721=constants.frontVolume==0 and constants.s415AmbientGeneratedValid==0
     and constants.frontNativeDetachedOnly==0 and constants.frontS100ProbeMode==0
     and constants.frontS105Mode==0 and constants.frontS96LightGate==0
-    and (group=='sheet717' or constants.volumeMode==0 or constants.volumeMode==1 or constants.volumeMode==3)
+  local mode=constants.volumeMode
+  local sheet699=procedural721 and (group=='sheet717' or mode==0 or mode==1 or mode==3)
+  local cloud721=procedural721 and (mode==4 or mode==5 or mode==6 or mode==7 or mode==8 or mode==9 or mode==10)
+  if cloud721 then source=proceduralDensity721(source,mode) end
   -- These modes have neither an ordinary Cb nor a distant Cu
   -- aggregate. This also holds for the physical nimbostratus shader.
   local deck699=sheet699 or (constants.frontVolume==1 and constants.volumeMode==2
@@ -203,9 +236,16 @@ local function prune(source,constants,stage693,group)
     -- frontVolume=0 forces macroPotential and s89CoreOn to zero.
     -- Clipped shield depth feeds only the front mix (weight zero) or
     -- the disabled S96 and S105 cores. Elide three nested density calls.
-    local dormant=(ambient or sheet699) and (condition=='if (macroPotential>0.025)'
+    local dormant=(ambient or sheet699 or cloud721) and (condition=='if (macroPotential>0.025)'
       or condition=='if (s89CoreOn>0.5)' or condition=='if (shieldSegDt>0.0005)'
       or condition=='if (false)')
+    -- In these procedural families the cirrus source experiments share
+    -- a compound guard. Only discard an exact conjunction whose trial
+    -- selector is a known zero. Keep live, missing or enabled selectors.
+    if cloud721 and not condition:find('||',1,true) then
+      local trial=condition:match('^if %(wispy>0%.5 && frontVolume<0%.5 && s415AmbientGeneratedValid<0%.5%s+&& (s4%d%d%w+)>0%.5')
+      if trial and constants[trial]==0 then dormant=true end
+    end
     if deck699 then
       dormant=dormant or condition=='if (cb>0.5)'
         or condition=='if (volumeMode>4.5 && volumeMode<8.5 || cuDistant>0.5)'

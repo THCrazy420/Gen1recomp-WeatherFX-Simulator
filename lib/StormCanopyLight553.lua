@@ -40,10 +40,13 @@ end
 
 local transport=[[
 uniform vec3 skyLobes553[6];
+// A uniform bound prevents drivers from cloning the entire density
+// evaluator for each sky probe. All six directions still contribute.
+uniform int skyCount721;
 vec3 skyDiffuse553(vec3 p) {
     const vec3 skyDirections553[6]=vec3[6](DIRECTIONS);
     vec3 incident=vec3(0.);
-    for(int j=0;j<6;j++) {
+    for(int j=0;j<skyCount721;j++) {
         float opticalDepth=max(0.,lightTau(p,boxDir(skyDirections553[j])));
         // Conservative two-stream transmission of diffuse incident light:
         // T=1/(1+(1-g)*tau), with effective g=.80 for a mixed cloud.

@@ -117,7 +117,8 @@ function P.update(dt,ctx,SP,px,pz,impact,physical)
       end
     end
   end
-  ensure()
+  -- Budget replenishment and retained drips above must still run in dry slots.
+  if live==0 then return end
   for i=1,MAX do
     if pool.alive[i] then
       pool.age[i]=pool.age[i]+dt
@@ -132,6 +133,7 @@ function P.update(dt,ctx,SP,px,pz,impact,physical)
     end
   end
 end
+function P.hasLive() return live>0 end
 function P.pool() return pool end
 
 local FORMAT={{"VertexPosition","float",3},{"RainTint","float",4}}
@@ -157,18 +159,27 @@ end
 function P.draw(Voxel3D)
   if live<=0 then return false end
   if not (Voxel3D and Voxel3D.vp and love and love.graphics) then return false end
-  local sh=getShader();if not sh then return false end;ensure();local eye=Voxel3D.eye;local ex,ez=eye and (eye[1] or 0) or 0,eye and (eye[3] or 0) or 0;local n=0
+  local sh=getShader();if not sh then return false end;local eye=Voxel3D.eye;local ex,ez=eye and (eye[1] or 0) or 0,eye and (eye[3] or 0) or 0;local n=0
   for i=1,MAX do
     if pool.alive[i] then
       local x,y,z=pool.x[i],pool.y[i],pool.z[i];local age,hang=pool.age[i] or 0,pool.hang[i] or 0;local dx,dz=ex-x,ez-z;local dl=sqrt(dx*dx+dz*dz);local rx,rz=1,0;if dl>1e-4 then rx,rz=-dz/dl,dx/dl end
       local falling=age>hang;local len=falling and pool.size[i]*5 or pool.size[i]*1.6;local half=max(.018,pool.size[i]*.25);local y0,y1=y-len*.5,y+len*.5;local a=falling and .54 or .36
       put(n+1,x-rx*half,y0,z-rz*half,1,0,0,a);put(n+2,x+rx*half,y0,z+rz*half,1,0,1,a);put(n+3,x+rx*half,y1,z+rz*half,1,1,1,a)
       put(n+4,x-rx*half,y0,z-rz*half,1,0,0,a);put(n+5,x+rx*half,y1,z+rz*half,1,1,1,a);put(n+6,x-rx*half,y1,z-rz*half,1,1,0,a);n=n+6
-    else
-      for k=1,6 do put(n+k,0,0,0,1,0,0,0) end;n=n+6
+      if n==live*6 then break end
     end
   end
-  if not mesh then local ok,m=V.safeCall(love.graphics.newMesh,FORMAT,verts,"triangles","stream");if not ok then return false end;mesh=m else local ok=V.safeCall(mesh.setVertices,mesh,verts);if not ok then return false end end
+  if n==0 then return false end
+  -- Retain allocated rows separately. Trim the upload list so even hosts
+  -- without the optional setVertices count upload only live triangles.
+  for i=#verts,n+1,-1 do verts[i]=nil end
+  if not mesh then
+    local ok,m=V.safeCall(love.graphics.newMesh,FORMAT,MAX*6,"triangles","stream")
+    if not ok or not m then return false end
+    mesh=m
+  end
+  if not V.safeCall(mesh.setVertices,mesh,verts) then return false end
+  if not V.safeCall(mesh.setDrawRange,mesh,1,n) then return false end
   V.safeCall(love.graphics.setBlendMode,"alpha","alphamultiply");V.safeCall(love.graphics.setDepthMode,"lequal",false)
   if Voxel3D.beginEffect and Voxel3D.endEffect and Voxel3D.beginEffect(sh) then V.safeCall(sh.send,sh,"vp","row",Voxel3D.vp);local ok=V.safeCall(love.graphics.draw,mesh);Voxel3D.endEffect();return ok end
   return false

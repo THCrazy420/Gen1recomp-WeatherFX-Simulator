@@ -34,8 +34,8 @@
 --    where the file compiles, rain died on its first particle. All four are
 --    defined now, and every helper is declared before its first use.
 --
--- 3. `ensureGSnow()` existed and was never called, so `gsnow.n` stayed 0,
---    `gsnow.active` was never assigned, and ground accumulation could not draw.
+-- 3. Ground accumulation did not draw until a live count was assigned.
+--    SnowPack now writes the visible prefix and sets gsnow.active itself.
 --
 -- 4. THE DRAW PATH ALLOCATED ~25,000 LUA TABLES PER FRAME.
 --    `verts[#verts+1] = { ... }` per vertex, plus a fresh `push` closure per
@@ -342,10 +342,8 @@ end
 
 -- Ground snow patches (accumulate in snow, melt when not snowing).
 local GSNOW_MAX = 4800
-local gsnow = { n = 0, active=0, x={}, z={}, y={}, baseY={}, height={}, amount={}, size={}, kind={}, class={}, profile={},
-  edgeW={}, edgeE={}, edgeN={}, edgeS={}, r1={},r2={},r3={},r4={},r5={},r6={},r7={},r8={} }
-local gsnowCursor = 0
-local groundSnowTarget = 0  -- 0..1 desired coverage from weather
+local gsnow = { active=0, x={}, z={}, y={}, baseY={}, height={}, amount={}, size={}, kind={}, class={}, profile={},
+  r1={},r2={},r3={},r4={},r5={},r6={},r7={},r8={} }
 local FOOT_MAX = 192
 local foot = { active=0, x={},y={},z={}, angle={},size={},a={},side={},depression={} }
 
@@ -354,7 +352,7 @@ local foot = { active=0, x={},y={},z={}, angle={},size={},a={},side={},depressio
 local WET_LIFE = 0.42
 local WET_MAX = 1400
 -- style: 1=soil/default, 2=vegetation, 3=hard/roof-adjacent, 4=water, 5=ice
-local wet = { n = 0, active = 0, x={}, z={}, y={}, age={}, life={}, size={}, a={}, style={} }
+local wet = { active = 0, x={}, z={}, y={}, age={}, life={}, size={}, a={}, style={} }
 local wetCursor = 0
 
 -- Melting specks on the eye, seeded only by real flake/eye intersections.
@@ -618,27 +616,6 @@ function WP._trimPool(pool,n,kind)
   pool.n=n
 end
 
-local function ensureGSnow()
-  while gsnow.n < GSNOW_MAX do
-    local i = gsnow.n + 1
-    gsnow.x[i], gsnow.z[i], gsnow.y[i], gsnow.baseY[i], gsnow.height[i] = 0, 0, 0, 0, 0
-    gsnow.amount[i], gsnow.size[i], gsnow.kind[i], gsnow.class[i], gsnow.profile[i] = 0, 1, "ground", "ground", "full"
-    gsnow.edgeW[i], gsnow.edgeE[i], gsnow.edgeN[i], gsnow.edgeS[i] = 0, 0, 0, 0
-    gsnow.r1[i],gsnow.r2[i],gsnow.r3[i],gsnow.r4[i]=1,1,1,1
-    gsnow.r5[i],gsnow.r6[i],gsnow.r7[i],gsnow.r8[i]=1,1,1,1
-    gsnow.n = i
-  end
-end
-
-local function ensureWet()
-  while wet.n < WET_MAX do
-    local i = wet.n + 1
-    wet.x[i], wet.z[i], wet.y[i] = 0, 0, 0
-    wet.age[i], wet.life[i], wet.size[i], wet.a[i], wet.style[i] = 99, WET_LIFE, 1, 0, 1
-    wet.n = i
-  end
-end
-
 local function ensureFace()
   while face.n < FACE_MAX do
     local i = face.n + 1
@@ -666,7 +643,7 @@ local function particleBatcher()
 end
 
 -- ---------------------------------------------------------------------------
--- DEPOSITS  (ring buffers — bounded, no allocation, no compaction)
+-- DEPOSITS  (bounded, reused buffers)
 -- ---------------------------------------------------------------------------
 WP._worldInteractionPrecip=nil
 function WP._interactionPrecip()
@@ -687,10 +664,32 @@ local function addWetMark(x, y, z, size, kind, class, art)
     local ok,accepted=V.safeCall(ES.depositWet,x,z,0.035+(size or .4)*.018,material,f and f.ox,f and f.oz)
     if ok and accepted==false then return false end
   end
-  ensureWet();wetCursor=wetCursor%WET_MAX+1;local i=wetCursor
+  -- Append into the live prefix. Keep ring replacement only for saturation.
+  wetCursor=wetCursor%WET_MAX+1;local i=wetCursor
   wet.x[i],wet.z[i],wet.y[i]=x,z,y;wet.age[i]=0;wet.life[i]=life or WET_LIFE;wet.style[i]=style or 1
   wet.size[i]=max(.16,(size or .4)*sizeMul*(.55+random()*.5));wet.a[i]=(.30+random()*.35)*alphaMul
   if wetCursor>wet.active then wet.active=wetCursor end;return true
+end
+
+-- Keep the live prefix dense and in draw order. Impacts have different
+-- lifetimes, so an expired mark can sit between two still-visible marks.
+-- This also keeps subsequent dry frames from scanning the full 1400 slots.
+local function ageWetMarks(dt)
+  local n=0
+  for i=1,wet.active do
+    local age=wet.age[i]+dt
+    if age<wet.life[i] then
+      n=n+1
+      if n~=i then
+        wet.x[n],wet.y[n],wet.z[n]=wet.x[i],wet.y[i],wet.z[i]
+        wet.life[n],wet.style[n]=wet.life[i],wet.style[i]
+        wet.size[n],wet.a[n]=wet.size[i],wet.a[i]
+      end
+      wet.age[n]=age
+    end
+  end
+  wet.active=n
+  if n<WET_MAX then wetCursor=n end
 end
 
 -- SPLASHES menu row (same as 2D). Cached 1s.
@@ -1750,7 +1749,7 @@ local UPDATE_CONST = {
   hostTileShapeModule=hostTileShapeModule,
   settingsModule=settingsModule, qualityBudget=qualityBudget, firstPerson=firstPerson,
   depositGroundY=depositGroundY, spawnRainAt=spawnRainAt, spawnSnowAt=spawnSnowAt, spawnGrainAt=spawnGrainAt,
-  ensureGSnow=ensureGSnow, interactionLoader=WP._interactionPrecip,
+  ageWetMarks=ageWetMarks, interactionLoader=WP._interactionPrecip,
   gsnow=gsnow, foot=foot,
   GSNOW_MAX=GSNOW_MAX, FOOT_MAX=FOOT_MAX,
 }
@@ -1789,8 +1788,8 @@ function WP.update(dt, focus, weather, streamMeta)
   local SNOW_MAX, SNOW_PER_TILE, SNOW_RADIUS_MIN, SNOW_RADIUS_MAX, SNOW_FAR_FRACTION =
     C.SNOW_MAX, C.SNOW_PER_TILE, C.SNOW_RADIUS_MIN, C.SNOW_RADIUS_MAX, C.SNOW_FAR_FRACTION
   local FACE_R2, FACE_LIFE, WET_LIFE = C.FACE_R2, C.FACE_LIFE, C.WET_LIFE
-  local snowPackModule, hostVoxelSceneModule, hostTileShapeModule, ensureGSnow =
-    C.snowPackModule, C.hostVoxelSceneModule, C.hostTileShapeModule, C.ensureGSnow
+  local snowPackModule, hostVoxelSceneModule, hostTileShapeModule =
+    C.snowPackModule, C.hostVoxelSceneModule, C.hostTileShapeModule
   local WorldInteractionPrecip = C.interactionLoader()
   local gsnow, foot, GSNOW_MAX, FOOT_MAX =
     C.gsnow, C.foot, C.GSNOW_MAX, C.FOOT_MAX
@@ -2443,17 +2442,19 @@ function WP.update(dt, focus, weather, streamMeta)
     rain.fieldBottomY=nil
   end
 
+  -- Age the old splashes before this frame's impacts. In Standard 3D
+  -- drops and runoff advance on the rain clock even on slow walking frames.
+  -- Using the smaller simulation step here made splashes accumulate.
+  if wet.active>0 then C.ageWetMarks(frontsOn and dt or rainDt) end
+
   -- WorldInteractionPrecip owns rain roof/canopy beads, not snowfall. Do not
   -- run its fixed 128-slot update loop on every pure-snow frame just because the
   -- module exists; only advance it while rain is active or retained beads are
   -- still alive from a preceding rain frame.
   if WorldInteractionPrecip and WorldInteractionPrecip.update then
-    local interactionLive=false
-    if WorldInteractionPrecip.stats then
-      local ok,st=V.safeCall(WorldInteractionPrecip.stats)
-      interactionLive=ok and st and (tonumber(st.active) or 0)>0
+    if rainI>0.02 or WorldInteractionPrecip.hasLive() then
+      WorldInteractionPrecip.update(rainDt,snowCtx,SP,px,pz,addWetMark,WP._contact661)
     end
-    if rainI>0.02 or interactionLive then WorldInteractionPrecip.update(rainDt,snowCtx,SP,px,pz,addWetMark,WP._contact661) end
   end
 
   ensureRain(rain.simActive)
@@ -2581,13 +2582,6 @@ function WP.update(dt, focus, weather, streamMeta)
   end
   rain.active = wantRain
 
-  -- Age wet marks (dry-up).
-  local wActive = wet.active or 0
-  local wage = wet.age
-  for i = 1, wActive do
-    local life=wet.life[i] or WET_LIFE
-    if wage[i] < life then wage[i] = wage[i] + dt end
-  end
 
   -- Random small wet flecks across the whole rain volume (not only under the player).
   if rainI > 0.05 and splashEnabled then
@@ -2756,7 +2750,8 @@ function WP.update(dt, focus, weather, streamMeta)
       WP._snowPackDepositAcc=0
       WP._snowPackStormAge=0
     end
-    ensureGSnow()
+    -- fillGroundPool writes every field it draws. Grow only as actual snow
+    -- arrives, including when rain needs a terrain context on bare ground.
     -- 8.2.3: accumulated banks are a slow-changing physical field, not a
     -- falling-particle animation. The old path rescanned up to 2048 SnowPack
     -- cells, restaged up to thousands of patches, rerasterized coverage, and
@@ -5242,7 +5237,7 @@ function WP.suspend()
     grain.target[k],grain.simTarget[k],grain.gpuTarget[k],grain.gpuFullVisual[k]=0,0,0,false
     grain.physicalNear[k],grain.physicalNearRadius[k]=false,0
   end
-  wet.active,face.active=0,0
+  wet.active,wetCursor,face.active=0,0,0
   drawnRainVerts,drawnSnowVerts=0,0
   drawnRainHealthy,drawnSnowHealthy=false,false
   for k=1,4 do
@@ -5284,7 +5279,7 @@ function WP.invalidate()
   vpSendMode = setmetatable({}, { __mode = "k" })
   lastEye = nil
   -- do NOT zero rain.active / snow.active / grain.active / wet / gsnow / face
-  -- do NOT clear groundSnowTarget — packs persist across adjacent maps
+  -- Ground packs persist across adjacent maps.
 end
 
 

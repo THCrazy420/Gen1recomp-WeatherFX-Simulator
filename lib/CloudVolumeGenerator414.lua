@@ -1583,23 +1583,56 @@ function M.occupiedColumn(e,halfY)
   end
   return e._s562Column*2*math.max(1,halfY)
 end
--- A seeded age starts with an expensive horizontal field. Building every
--- column synchronously inside layer 1 can dwarf the cost of all four slices.
--- Budget those rows separately on the foreground path. Never expose a
--- partial field to makeSlice, a worker or a resident texture.
+-- An age starts with an expensive horizontal field. Budget those rows
+-- separately on the foreground path. Never expose a partial field to
+-- makeSlice, a worker or a resident texture.
 local function seedRows688(e)
-  local p=e.recipe._s658
-  if not p or e.layer~=1 or p.columns then return false end
+  if e.layer~=1 then return false end
+  local r=e.recipe
+  local p,sc=r._s658,scSource658(r)
+  local w,h,t=e.dims[1],e.dims[3],e.phase-1
+  local source
+  if p then
+    if p.columns then return false end
+  elseif r._s672 or r._s564Ice then
+    if r._s564Columns and r._s564Columns.phase==t then return false end
+    source=r._s672 and Layer672 or Ice564
+  elseif sc then
+    if r._s640Columns and r._s640Columns.phase==t then return false end
+  else return false end
   local left=M.SLICES_PER_FRAME-M.frameSlices
   if left<=0 then return true end
-  local w,h,t=e.dims[1],e.dims[3],e.phase-1
   local task=e._rows688
   if not task then task={first=1,columns={}};e._rows688=task end
-  local last=min(h,task.first+max(1,floor(96*left/w))-1)
-  Plumes658.columnRows(p,w,h,t,scSource658(e.recipe),task.columns,task.first,last)
+  -- Seeded towers and cirrus strands have more work per column. Every
+  -- available turn completes at least one row even under a shared budget.
+  local cost=(p or r.family=='cirrus') and 96 or 192
+  local first,grid=task.first,task.columns
+  local last=min(h,first+max(1,floor(cost*left/w))-1)
+  if p then
+    Plumes658.columnRows(p,w,h,t,sc,grid,first,last)
+  elseif source then
+    source.columns(r,w,h,t,first,last,grid)
+  else
+    -- Same row-major coordinates as Sc640/641/643.columns. Reuse each
+    -- age A slot for age B exactly as the background sampler does.
+    for z=first,last do for x=1,w do
+      local i=(z-1)*w+x
+      grid[i]=sc.column(r._s640Sc,-1+2*(x-.5)/w,-1+2*(z-.5)/h,t,grid[i])
+    end end
+  end
   task.first=last+1
   if last==h then
-    p.phase,p.width,p.height,p.columns=t,w,h,task.columns
+    if p then
+      p.phase,p.width,p.height,p.columns=t,w,h,grid
+    else
+      grid.indices=nil
+      local cache={phase=t,width=w,height=h,values=grid}
+      if source then r._s564Columns=cache else r._s640Columns=cache end
+      -- Only non-seeded age A needs its grid again. Keep no references
+      -- once the second age is complete, including on a deferred upload.
+      if t==0 then task.first=1 else e._rows688=nil end
+    end
   end
   M.frameSlices=M.SLICES_PER_FRAME
   M.maxFrameSlices=max(M.maxFrameSlices,M.frameSlices)
@@ -1620,7 +1653,7 @@ local function advance685(catalog,e)
   end
   while M.frameSlices+sliceCost<=M.SLICES_PER_FRAME and e.phase<=2 do
     if seedRows688(e) then break end
-    e._rows688=nil
+    if e.recipe._s658 then e._rows688=nil end
     compactSlice(e);M.frameSlices=M.frameSlices+sliceCost;M.s562WarmSlices=M.s562WarmSlices+1
   end
   M.maxFrameSlices=math.max(M.maxFrameSlices,M.frameSlices)

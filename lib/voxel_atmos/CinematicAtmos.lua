@@ -15291,6 +15291,18 @@ float wxS424PhysicalNsDensity(vec3 p) {
 CinematicAtmos._S493HomogeneousFamilyShaderTrial=false
 function CinematicAtmos._S493HomogeneousFamily(regions,haveDetached)
   if CinematicAtmos._S493HomogeneousFamilyShaderTrial~=true or haveDetached then return nil end
+  -- A verified mixed receiver already specializes the actual family.
+  -- Do not evict those programs when the last other family leaves view.
+  local st=CinematicAtmos._residentStratiformVolumeState
+  local programs=CinematicAtmos._residentPrograms555
+  if st and st.shader and st._s493Mode==nil and st._s631Exact
+      and CinematicAtmos._S631ExactResidentTrial and programs and programs.watched then
+    local rec=programs.watched[st.shader]
+    if rec and not rec.fixed and (rec.bindingOnly or rec.compact674)
+       and not CinematicAtmos._S539FixedRayTrial and not CinematicAtmos._S545PhaseTraceProgram then
+      return nil
+    end
+  end
   local family=nil
   for i=1,#(regions or {}) do
     local r=regions[i]
@@ -29836,7 +29848,11 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
   -- Nil policy preserves the historical full-3D call contract. Mixed mode may
   -- request only cloud banks while classic 2D precipitation remains authoritative.
   local weather3d=(policy==nil) or policy.weather3d~=false
-  local clouds3d=weather3d or (policy and policy.clouds3d==true)
+  -- An empty descriptor array can still contain resident world sources.
+  -- Respect CLOUDS OFF before entering either draw path or compiling a
+  -- different receiver. Precipitation, world time and lightning stay live.
+  local clouds3d=(weather3d or (policy and policy.clouds3d==true))
+    and not (s137Menu and s137Menu.get and s137Menu.get("clouds")=="off")
   local lightning3d=weather3d or (policy and policy.lightning3d==true)
 
   local Voxel3D = V.require("Voxel3D")
@@ -29873,7 +29889,19 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
   -- This is the mixed-mode boundary: 2D precipitation + 3D CLOUDS wakes only
   -- descriptor/cloud geometry work, not fog, precipitation, lightning or surface FX.
   local clouds = CinematicAtmos._emptyClouds
-  if clouds3d then
+  if not clouds3d then
+    if CinematicAtmos._lastClouds~=clouds then
+      local L=V.peek and V.peek("WorldCelestialLighting")
+      if L and L.resetCloudShadowDrawContinuity then L.resetCloudShadowDrawContinuity() end
+      if L and L.releaseTerrainProof then L.releaseTerrainProof() end
+    end
+    CinematicAtmos._cloudDescriptorCount=0
+    CinematicAtmos._lastClouds=clouds
+    if weather3d then
+      local E=cachedRequire("CelestialEngine")
+      if E and E.observeCloudField then E.observeCloudField(1,0,nil) end
+    end
+  else
     local earlyAnchor=worldPrecipAnchor(Voxel3D,player)
     CinematicAtmos._safePass("cloud-origin", updateCloudOrigin,
       earlyAnchor[1] or 0,earlyAnchor[3] or 0,1/60,map and map.id or nil,neighbors,outdoor)
@@ -29951,7 +29979,7 @@ function CinematicAtmos.draw(map, outdoor, neighbors, posed, player, state, poli
   -- storm scenes defer the old shadow pass until we know whether THIS frame's
   -- density-driven receiver succeeded; never count the same owner twice.
   local start688=V.clearSky688
-  local shadows688=not start688 or start688.ready(.19)
+  local shadows688=clouds3d and (not start688 or start688.ready(.19))
   local deferShadows566=false
   if not clouds._sheet and weather3d and clouds3d and outdoor and s137Menu and s137Menu.get and
       s137Menu.get('frontOrganizedStorms')=='on' and s137Menu.get('clouds')~='off' and

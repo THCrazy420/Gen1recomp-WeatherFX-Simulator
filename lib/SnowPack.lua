@@ -329,21 +329,41 @@ local function footprintProfile(kind,class,art)
 end
 SP.footprintProfile=footprintProfile
 
+-- Shared TileShapes may change in place during host hydration. Cache only
+-- scalar classification inputs and results, never position, ice or hull state.
+local classificationCache=setmetatable({}, {__mode="k"})
 local function classifyShape(shape,surfaceY,fallback)
   if type(shape)~="table" then
     if (tonumber(surfaceY) or 0)>(tonumber(fallback) or 0)+1.5 then return "raised","raised","top","full" end
     return "ground","ground","flat","full"
   end
-  local class=tostring(shape.class or shape.kind or "ground"):lower()
-  local art=tostring(shape.art or "flat"):lower()
-  if class=="water" or art=="water" then return "water","water","flat","none" end
-  local text=table.concat({class,art,tostring(shape.name or ""),tostring(shape.tag or "")}," "):lower()
+  local source=tostring(shape.class or shape.kind or "ground")
+  local material=tostring(shape.art or "flat")
+  local cached=classificationCache[shape]
+  local class,art
+  if cached and cached.source==source and cached.material==material then
+    class,art=cached.class,cached.art
+  else
+    class,art=source:lower(),material:lower()
+    if class=="water" or art=="water" then return "water","water","flat","none" end
+  end
+  local name,tag=tostring(shape.name or ""),tostring(shape.tag or "")
+  local h=tonumber(shape.h) or 0
+  if cached and cached.class==class and cached.art==art
+      and cached.name==name and cached.tag==tag and cached.h==h then
+    return cached.kind,class,art,cached.profile
+  end
+  local text=(class.." "..art.." "..name.." "..tag):lower()
   local kind="ground"
   if text:find("tree",1,true) or text:find("canopy",1,true) or ROUND_CLASS[class] then kind="tree"
   elseif text:find("bush",1,true) or text:find("shrub",1,true) then kind="tree"
   elseif text:find("grass",1,true) or text:find("plant",1,true) or text:find("flower",1,true) or class=="grass" or class=="flower" then kind="grass"
-  elseif (tonumber(shape.h) or 0)>1.5 then kind="raised" end
-  return kind,class,art,footprintProfile(kind,class,art)
+  elseif h>1.5 then kind="raised" end
+  local profile=footprintProfile(kind,class,art)
+  if not cached then cached={};classificationCache[shape]=cached end
+  cached.source,cached.material,cached.name,cached.tag,cached.h=source,material,name,tag,h
+  cached.kind,cached.class,cached.art,cached.profile=kind,class,art,profile
+  return kind,class,art,profile
 end
 
 local function cellShape(ctx,r,cx,cz)
@@ -1108,6 +1128,7 @@ function SP._reset()
   footprints={};footTop=0;footCursor=0;clock=0;meltIntegral=0;snowFillIntegral=0;snowActive=false
   cleanupSerial=0;cleanupStart=nil;cleanupDuration=SP.POST_SNOW_DESPAWN
   playerTrack={mapKey=nil,x=nil,z=nil,accum=0,side=1};FRAME_CTX={regions={},regionByKey={},regionCount=0,frameSerial=0};shapeCache=setmetatable({}, {__mode="k"})
+  classificationCache=setmetatable({}, {__mode="k"})
 end
 
 return SP

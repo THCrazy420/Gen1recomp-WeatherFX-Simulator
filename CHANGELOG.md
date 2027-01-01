@@ -1,3 +1,11 @@
+## 8.5.11 — Dynamic Fronts and rain performance
+
+- Schedule cold cloud programs across frames, reuse compatible cloud shaders and spread cloud texture generation over smaller batches.
+- On Potato, Low and Medium, large overhead storms with render economy enabled use a half-resolution volume with a depth-tested composite. Lower tiers also reuse directional shadow samples across nearby terrain.
+- Keep the original sun, moon and sky directions. Share the last diffuse sample calculation and skip unused rain shaders.
+- Stop drawing cloud volumes and cloud shadows while Clouds is off. Apply experimental presets with one dependency refresh.
+- In Standard 3D, skip offscreen rain, compact active splashes and reuse frost geometry. Preserve saved choices.
+
 ## 8.5.10 — Standard 3D and Dynamic Fronts
 
 - Standard 3D draws one fixed volumetric cloud layer when the weather calls for it. Clearing the sky removes the layer even while rain fades out.

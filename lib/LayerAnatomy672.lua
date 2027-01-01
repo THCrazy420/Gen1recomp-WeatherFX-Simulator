@@ -307,10 +307,10 @@ function M.sampleColumn(c,y)
   if water==0 then return 0 end
   return water*c.edge*smooth((.953-abs(y))/.18)
 end
-function M.columns(r,w,h,t)
-  local out=r._s672._grid693 or {}
+function M.columns(r,w,h,t,first,last,grid)
+  local out=grid or r._s672._grid693 or {}
   out.indices=nil -- Rebuild the sparse support for this age.
-  for j=1,h do for i=1,w do
+  for j=first or 1,last or h do for i=1,w do
     local k=(j-1)*w+i
     out[k]=column(r._s672,2*(i-.5)/w-1,2*(j-.5)/h-1,t or 0,out[k])
   end end

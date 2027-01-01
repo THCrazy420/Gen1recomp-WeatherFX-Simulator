@@ -58,8 +58,10 @@ local function push(x,y,z,r,g,b,a)
   t[1],t[2],t[3],t[4],t[5],t[6],t[7] = x,y,z,r,g,b,a
 end
 
-local function disc(cx, cy, cz, radius, alpha, r, g, b, segments)
+local function disc(cx, cy, cz, radius, alpha, r, g, b, segments, clip, outside)
   if radius <= 0 or alpha <= 0 then return end
+  -- Ground bounce and cloud illumination are independent horizontal discs.
+  if clip and outside(clip,cx,cy,cz,radius,0,radius) then return end
   segments = segments or 20
   local ring=(segments==GROUND_SEGMENTS and GROUND_RING) or (segments==CLOUD_SEGMENTS and CLOUD_RING)
   if ring then
@@ -149,12 +151,24 @@ function Lighting.draw(Voxel3D, WorldLightning)
   if type(lights) ~= "table" or #lights == 0 then return true end
 
   reset()
+  local sh,clip
+  local outside=WorldLightning.lightBoxOutside
   local used = 0
   for i=1,#lights do
     local L = lights[i]
     if L and (L.intensity or 0) > 0.005 then
       used = used + 1
       if used > MAX_LIGHTS then break end
+      if not sh then
+        sh=getShader()
+        if not sh then return false end
+        if WorldLightning.bindLightView and outside then
+          clip=WorldLightning.bindLightView(sh,Voxel3D.vp)
+        else
+          local ok,sent=pcall(sh.send,sh,"vp","row",Voxel3D.vp)
+          if not ok or sent==false then pcall(sh.send,sh,"vp",Voxel3D.vp) end
+        end
+      end
       local p = max(0, min(1, (tonumber(L.intensity) or 0) * flashScale))
       local power = max(0.12, min(1, tonumber(L.power) or 0.4))
       local groundR = 22 + 82 * power
@@ -163,12 +177,12 @@ function Lighting.draw(Voxel3D, WorldLightning)
       -- buildings/world geometry occlude it naturally.
       if L.class ~= "sheet" then
         disc(L.x or 0, (L.y or 0) + GROUND_LIFT, L.z or 0,
-             groundR, p * 0.42, 0.70,0.82,1.00, GROUND_SEGMENTS)
+             groundR, p * 0.42, 0.70,0.82,1.00, GROUND_SEGMENTS, clip, outside)
       end
       -- Cloud illumination is a real world-space disc at the bolt source, not a
       -- full-screen white flash.
       disc(L.topX or L.x or 0, L.topY or 100, L.topZ or L.z or 0,
-           cloudR, p * 0.30, 0.78,0.88,1.00, CLOUD_SEGMENTS)
+           cloudR, p * 0.30, 0.78,0.88,1.00, CLOUD_SEGMENTS, clip, outside)
       -- Do not draw a full-height additive glow plane along the channel.  The
       -- old crossed full-height glow cards were mathematically world-space, but
       -- in first/third-person they projected as several long white vertical
@@ -183,16 +197,13 @@ function Lighting.draw(Voxel3D, WorldLightning)
   if vn < 3 then return true end
 
   local m = upload()
-  local sh = getShader()
-  if not (m and sh) then return false end
+  if not m then return false end
 
   pcall(love.graphics.setBlendMode, "add", "alphamultiply")
   pcall(love.graphics.setDepthMode, "lequal", false)
   local began = false
   if Voxel3D.beginEffect then began = Voxel3D.beginEffect(sh) and true or false end
   if not began then pcall(love.graphics.setShader, sh) end
-  pcall(sh.send, sh, "vp", "row", Voxel3D.vp)
-  pcall(sh.send, sh, "vp", Voxel3D.vp)
   pcall(love.graphics.setColor, 1,1,1,1)
   local ok = pcall(love.graphics.draw, m)
   if ok then drawCalls = drawCalls + 1 end

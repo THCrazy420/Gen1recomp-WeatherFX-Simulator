@@ -633,6 +633,53 @@ local function renderedWorldGrid(eye,far,count)
   local bz=math.floor((ez-far)/sz)-1
   return bx,bz,sx,sz,cols,rows
 end
+-- Standard 3D rain is keyed by absolute grid cell, independent of the
+-- submission index. Clip the *grid* before instancing. Bound a full column
+-- including all jitter, ballistic drift and streak corners for this frame.
+-- A missing matrix, another material or a probe keeps the full submission.
+local function visibleRainGrid(p,o,wind,count,bx,bz,sx,sz,cols,rows)
+  if count<64 or o.kind~='rain' or type(p)~='table' then return end
+  local abs,min,max,ceil=math.abs,math.min,math.max,math.ceil
+  for i=1,16 do
+    if type(p[i])~='number' or not (abs(p[i])<1e10) then return end
+  end
+  local top=(tonumber(o.topY) or 96)+(tonumber(o.span) or 64)
+  local height=max(8,top-(tonumber(o.bottomY) or -18))
+  local minFall=48*(.80+min(2.4,tonumber(o.intensity) or 1)*.28)
+  -- The shader divides travel by max(1,fall). Horizontal velocity ranges
+  -- over wind * [6.5,32.4] plus a personal offset in [-1.75,1.75].
+  local age=height/max(1,minFall)
+  local wx,wz=(wind[1] or 0)*32.4*age,(wind[2] or 0)*32.4*age
+  -- The largest streak reaches less than 6.3 units on any axis.
+  local pad=8+1.75*age
+  local x0,x1,z0,z1=0,cols-1,0,rows-1
+  for round=1,2 do
+    for row=1,5,4 do
+      for sign=-1,1,2 do
+        local a,b,c,d=p[13]+sign*p[row],p[14]+sign*p[row+1],p[15]+sign*p[row+2],p[16]+sign*p[row+3]
+        local x=(bx+(a>=0 and x1+1 or x0))*sx
+        local z=(bz+(c>=0 and z1+1 or z0))*sz
+        local y=b>=0 and top or top-height
+        local bias=1e-5*(1+abs(p[16])+abs(p[row+3])
+          +(abs(x)+abs(wx)+pad)*(abs(p[13])+abs(p[row]))
+          +(abs(y)+8)*(abs(p[14])+abs(p[row+1]))
+          +(abs(z)+abs(wz)+pad)*(abs(p[15])+abs(p[row+2])))
+        local hi=a*x+b*y+c*z+d+max(0,a*wx)+max(0,c*wz)
+          +pad*(abs(a)+abs(c))+8*abs(b)+bias
+        -- A malformed projection should never blank the whole field.
+        if not (hi>=0) then return end
+        if a>0 then x0=max(x0,x1-math.floor(hi/(a*sx)))
+        elseif a<0 then x1=min(x1,x0+math.floor(hi/(-a*sx))) end
+        if c>0 then z0=max(z0,z1-math.floor(hi/(c*sz)))
+        elseif c<0 then z1=min(z1,z0+math.floor(hi/(-c*sz))) end
+      end
+    end
+  end
+  local width=x1-x0+1
+  local n=(z1-z0)*width+max(0,min(width,count-z1*cols-x0))
+  if n>=count or n<=0 then return end
+  return n,bx+x0,bz+z0,width,ceil(n/width)
+end
 function P.draw(Voxel3D,opts)
   opts=opts or{};local count=math.max(0,math.floor(tonumber(opts.count)or 0));if count<=0 then return true,0 end
   local plain=opts.uniformField==true and opts.worldGrid==true and not opts.air672
@@ -686,6 +733,12 @@ function P.draw(Voxel3D,opts)
     local lg=state.lastGrid or {};state.lastGrid=lg
     lg.baseX,lg.baseZ,lg.stepX,lg.stepZ,lg.cols,lg.rows,lg.far=gbx,gbz,gsx,gsz,gcols,grows,tonumber(opts.farRadius)or 0
   else state.lastGrid=nil end
+  local submitted=count
+  if plain then
+    local n,x,z,w,h=visibleRainGrid(vp,opts,opts.wind or ZERO2,count,gbx,gbz,gsx,gsz,gcols,grows)
+    if n then submitted,gbx,gbz,gcols,grows=n,x,z,w,h end
+  end
+  state.lastSubmitted=submitted
   if not state.plain684 then
     rp=rp or {}
     patchOffset[1],patchOffset[2]=tonumber(rp.offsetX)or 0,tonumber(rp.offsetZ)or 0
@@ -734,10 +787,12 @@ function P.draw(Voxel3D,opts)
   end
   local newCount=0
   if bx~=nil then newCount=math.floor(count*handoff+0.5);if newCount<0 then newCount=0 elseif newCount>count then newCount=count end end
-  local drawn=submitFixed(ax,az,count-newCount,0)
+  local drawn=submitFixed(ax,az,submitted-newCount,0)
   if not state.failed and newCount>0 then drawn=drawn+submitFixed(bx,bz,newCount,NEXT_ID_BASE) end
   state.instances=state.instances+drawn;finishDraw()
-  if not state.failed and drawn==count then state.proven=true end
+  -- The caller checks ownership of the logical field. Only acknowledge
+  -- clipped cells after every requested batch really succeeded.
+  if not state.failed and drawn==submitted then state.proven=true;return true,count end
   return not state.failed,drawn
 end
 function P.probe(Voxel3D,opts)
@@ -746,8 +801,9 @@ function P.probe(Voxel3D,opts)
   return ok==true and n==1
 end
 function P.invalidate()
+  state.lastSubmitted=nil
   state.plain684,state.regionFailed684=nil,nil
   state.pair680,state.extraFailed680=nil,nil
   if state.base and state.base.release then pcall(state.base.release,state.base)end;if state.shader and state.shader.release then pcall(state.shader.release,state.shader)end;state.base,state.seed,state.seedCap,state.shader=nil,nil,0,nil;state.failed=false;state.proven=false;state.reason=nil;state.validated=nil;state.lastGrid=nil;state.anchorX,state.anchorZ,state.anchorCell,state.anchorNextX,state.anchorNextZ,state.anchorNextCell,state.anchorT0=nil,nil,nil,nil,nil,nil,nil;state.lastKind,state.lastTopY,state.lastBottomY,state.lastSpan=nil,nil,nil,nil;state.lastWorldGrid,state.lastUniformField=false,false end
-function P.stats()return{supported=(not state.failed and state.base~=nil),proven=state.proven,failed=state.failed,reason=state.reason,drawCalls=state.drawCalls,instances=state.instances,checks=state.checks,anchorX=state.anchorX,anchorZ=state.anchorZ,nextAnchorX=state.anchorNextX,nextAnchorZ=state.anchorNextZ,anchorCell=state.anchorCell,lastGrid=state.lastGrid,lastKind=state.lastKind,lastTopY=state.lastTopY,lastBottomY=state.lastBottomY,lastSpan=state.lastSpan,lastWorldGrid=state.lastWorldGrid,lastUniformField=state.lastUniformField}end
+function P.stats()return{lastSubmitted=state.lastSubmitted,supported=(not state.failed and state.base~=nil),proven=state.proven,failed=state.failed,reason=state.reason,drawCalls=state.drawCalls,instances=state.instances,checks=state.checks,anchorX=state.anchorX,anchorZ=state.anchorZ,nextAnchorX=state.anchorNextX,nextAnchorZ=state.anchorNextZ,anchorCell=state.anchorCell,lastGrid=state.lastGrid,lastKind=state.lastKind,lastTopY=state.lastTopY,lastBottomY=state.lastBottomY,lastSpan=state.lastSpan,lastWorldGrid=state.lastWorldGrid,lastUniformField=state.lastUniformField}end
 return P

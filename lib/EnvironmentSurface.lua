@@ -426,6 +426,44 @@ function Surface.snapshot(limit)
   return out
 end
 
+-- The rime renderer only needs five fields. Bound the number of cells
+-- visited (including clear ground) exactly as snapshot(limit) does. Sleeping
+-- chunks stay packed and the caller owns the reusable rows up to the count.
+local function writeRime(out,n,x,z,rime,wx,wz)
+  local row=out[n]
+  if not row then row={};out[n]=row end
+  row.x,row.z,row.rime,row.rimeX,row.rimeZ=x,z,rime,wx,wz
+end
+function Surface.collectRime(limit,threshold,out)
+  local seen,n=0,0
+  for _,chunk in pairs(sim.chunks) do
+    local data=chunk.data
+    local packed=data and data.__packed
+    if packed then
+      for i=1,#packed,15 do
+        if seen>=limit then return n end
+        seen=seen+1
+        local rime=tonumber(packed[i+11]) or 0
+        if rime>threshold then
+          n=n+1
+          writeRime(out,n,packed[i],packed[i+1],rime,packed[i+12],packed[i+13])
+        end
+      end
+    elseif data then
+      for _,c in pairs(data) do
+        if seen>=limit then return n end
+        seen=seen+1
+        local rime=tonumber(c.rime) or 0
+        if rime>threshold then
+          n=n+1
+          writeRime(out,n,c.x,c.z,rime,c.rimeX,c.rimeZ)
+        end
+      end
+    end
+  end
+  return n
+end
+
 function Surface.restore(rows)
   if type(rows)~="table" then return false end
   sim=ChunkSim.new({chunkSize=256,activeRadius=2,sleepRadius=5})

@@ -860,8 +860,65 @@ function WL.prewarm()
   return getBoltShader() ~= nil
 end
 
+-- Both strike shaders transform world positions directly by vp. Like the
+-- precipitation pass, only cull with the exact row matrix the shader accepted.
+-- Legacy bindings and opaque/invalid matrices keep GPU clipping.
+function WL.bindLightView(sh,vp)
+  if not sh then return end
+  local ok,sent=pcall(sh.send,sh,"vp","row",vp)
+  if not ok or sent==false then
+    pcall(sh.send,sh,"vp",vp)
+    return
+  end
+  if type(vp)~="table" then return end
+  for i=1,16 do
+    local v=vp[i]
+    if type(v)~="number" or not (abs(v)<1e12) then return end
+  end
+  if abs(vp[1])+abs(vp[2])+abs(vp[3])<1e-12 or
+     abs(vp[5])+abs(vp[6])+abs(vp[7])<1e-12 or
+     abs(vp[13])+abs(vp[14])+abs(vp[15])+abs(vp[16])<1e-12 then return end
+  return vp
+end
+
+-- Reject only if a single side plane excludes the entire padded box.
+-- Bound w and each projected axis independently, allowing skew and tilt.
+-- Include a float-rounding margin before subtracting large world offsets.
+-- No assumptions about the host's near/far convention.
+function WL.lightBoxOutside(p,x,y,z,hx,hy,hz)
+  if not (abs(x)+abs(y)+abs(z)+hx+hy+hz<1e12) then return false end
+  local dx=hx+1e-5*(abs(x)+hx)
+  local dy=hy+1e-5*(abs(y)+hy)
+  local dz=hz+1e-5*(abs(z)+hz)
+  local limit=p[13]*x+p[14]*y+p[15]*z+p[16]+
+    abs(p[13])*dx+abs(p[14])*dy+abs(p[15])*dz+
+    1e-5*(1+abs(p[16])+max(abs(p[4]),abs(p[8])))
+  return abs(p[1]*x+p[2]*y+p[3]*z+p[4])>limit+abs(p[1])*dx+abs(p[2])*dy+abs(p[3])*dz
+      or abs(p[5]*x+p[6]*y+p[7]*z+p[8])>limit+abs(p[5])*dx+abs(p[6])*dy+abs(p[7])*dz
+end
+
+local function ribbonOutside(clip,pts,width)
+  -- Include every bend and the full untapered width. A fork may enter the
+  -- view even when its parent channel is entirely behind the camera.
+  local first=pts[1]
+  if not first then return true end
+  local ax,ay,az=first[1],first[2],first[3]
+  local bx,by,bz=ax,ay,az
+  for i=2,#pts do
+    local q=pts[i]
+    local x,y,z=q[1],q[2],q[3]
+    if not (abs(x)+abs(y)+abs(z)<1e12) then return false end
+    ax,ay,az=min(ax,x),min(ay,y),min(az,z)
+    bx,by,bz=max(bx,x),max(by,y),max(bz,z)
+  end
+  local w=abs(width)
+  return WL.lightBoxOutside(clip,(ax+bx)*.5,(ay+by)*.5,(az+bz)*.5,
+    (bx-ax)*.5+w,(by-ay)*.5+w,(bz-az)*.5+w)
+end
+
 --- Emit one polyline as a camera-facing ribbon.
-local function emitRibbon(pts, ex, ey, ez, alpha, width, spectrum)
+local function emitRibbon(pts, ex, ey, ez, alpha, width, spectrum, clip)
+  if clip and ribbonOutside(clip,pts,width) then return end
   for i = 1, #pts - 1 do
     local a, b = pts[i], pts[i + 1]
     local ax, ay, az = a[1], a[2], a[3]
@@ -903,6 +960,7 @@ function WL.draw(Voxel3D)
   local ex, ey, ez = eye[1] or 0, eye[2] or 0, eye[3] or 0
 
   bufReset()
+  local sh,clip
   for i = 1, MAX_BOLTS do
     local b = bolts[i]
     if b and b.age < b.life then
@@ -918,9 +976,13 @@ function WL.draw(Voxel3D)
         if b.visibleBolt ~= false then
           local spectrum = b.weatherId == "PSYSTORM" and 2 or (b.weatherId == "DRAGONSTORM" and 1 or 0)
           if spectrum ~= 0 then w = w * 1.28 end
-          emitRibbon(b.pts, ex, ey, ez, alpha, w, spectrum)
+          if sh==nil then
+            sh=getBoltShader() or false
+            clip=WL.bindLightView(sh,Voxel3D.vp)
+          end
+          emitRibbon(b.pts, ex, ey, ez, alpha, w, spectrum, clip)
           for k = 1, #b.forks do
-            emitRibbon(b.forks[k], ex, ey, ez, alpha * 0.55, w * (spectrum == 0 and .5 or .64), spectrum)
+            emitRibbon(b.forks[k], ex, ey, ez, alpha * 0.55, w * (spectrum == 0 and .5 or .64), spectrum, clip)
           end
         end
       end
@@ -932,18 +994,13 @@ function WL.draw(Voxel3D)
   local mesh = uploadMesh()
   if not mesh then return end
 
-  local sh = getBoltShader()
   pcall(love.graphics.setBlendMode, "add", "alphamultiply")
   -- Depth-tested so a bolt behind world geometry is occluded by it, but no depth write:
   -- the channel is light, not geometry.
   pcall(love.graphics.setDepthMode, "lequal", false)
   local began = false
   if Voxel3D.beginEffect and sh then began = Voxel3D.beginEffect(sh) end
-  if sh then
-    if not began then pcall(love.graphics.setShader, sh) end
-    pcall(sh.send, sh, "vp", "row", Voxel3D.vp)
-    pcall(sh.send, sh, "vp", Voxel3D.vp)
-  end
+  if sh and not began then pcall(love.graphics.setShader, sh) end
   pcall(love.graphics.setColor, 1, 1, 1, 1)
   pcall(love.graphics.draw, mesh)
   if Voxel3D.endEffect then pcall(Voxel3D.endEffect)
