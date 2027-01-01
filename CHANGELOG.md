@@ -1,3 +1,10 @@
+## 8.5.10 — Standard 3D and Dynamic Fronts
+
+- Standard 3D draws one fixed volumetric cloud layer when the weather calls for it. Clearing the sky removes the layer even while rain fades out.
+- Improve cloud shading at night and star visibility near buildings. Skip unnecessary cloud shadow preparation and repeated experiment checks.
+- Rename 3D Fronts to Dynamic Fronts. Existing mode choices and settings carry over.
+- Hide 2D weather particles while the pause menu is open.
+
 ## 8.5.9 — Weather FX Simulator
 
 - First Simulator update after the 8.5.8 handoff from MrKrisSatan. The mod ID, saved options, renderer, audio and assets stay the same. Future updates use this repository.
